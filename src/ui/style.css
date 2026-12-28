@@ -21,6 +21,24 @@ canvas { pointer-events: none }
   pointer-events: none;
   background: linear-gradient(#00122855, transparent 20%, transparent 76%, #00122c55);
 }
+/* Keep the world visible behind the navigation, including in local views. */
+#atlas > .masthead {
+  background: transparent;
+  border-bottom: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #071622, 0 2px 8px #071622cc;
+}
+#atlas > .masthead :is(button, a, select, .locale) { pointer-events: auto }
+#atlas > .masthead .pages > a { color: var(--cream) }
+#atlas > .masthead .pages > [aria-current] { color: var(--gold) }
+#atlas > .masthead svg { filter: drop-shadow(0 1px 2px #071622) }
+#atlas > .masthead .lookup {
+  background: #07162266;
+  border-color: #e3c99155;
+  color: var(--cream);
+}
+#atlas > .masthead .locale { color: var(--cream) }
+
 button { display: flex; align-items: center; justify-content: center; gap: 9px }
 button:enabled:hover { color: white; background-color: #9acbea18 }
 #brand { background: none }
