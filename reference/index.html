@@ -6,6 +6,83 @@
   <title>Island wiki · Straw Hat Atlas</title>
   <link rel="icon" href="/icons/flag.svg">
   <link rel="stylesheet" href="gallery.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --sea: #193344; --accent: #087c78; --brass: #946124;
+      --hairline: #dce5e5; --surface: #fff; --sidebar: #f0f5f5;
+      --canvas: #f7faf9; --subtle: #526975; --selected: #174e59;
+      --selected-text: #fff; --soft: #e8f2f0; --shadow: 0 12px 32px #1933440a;
+      background: var(--canvas);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --sea: #e5eef3; --accent: #78d9cd; --brass: #efc17d;
+      --hairline: #30434e; --surface: #142630; --sidebar: #101f29;
+      --canvas: #0c1922; --subtle: #a9bdc8; --selected: #285963;
+      --selected-text: #f4ffff; --soft: #203841; --shadow: 0 12px 32px #0003;
+    }
+    body { background: var(--canvas); color: var(--sea); }
+    .masthead { box-shadow: 0 4px 20px #0002; }
+    #theme-toggle { display:grid; place-items:center; flex:none; width:40px; height:40px; border:1px solid var(--border); border-radius:12px; color:var(--cream); }
+    #theme-toggle:hover { background:#ffffff15; color:var(--gold); }
+    #theme-toggle .sun, [data-theme="dark"] #theme-toggle .moon { display:none; }
+    [data-theme="dark"] #theme-toggle .sun { display:block; }
+    aside { background:var(--sidebar); padding-top:24px; }
+    #sections a, #filter { background:var(--surface); border-color:var(--hairline); border-radius:11px; }
+    #sections a:hover, nav a:hover { background:var(--soft); }
+    #sections a[aria-current], nav a[aria-current], #visits [aria-current], .angles button[aria-pressed=true] { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
+    nav a { border-radius:10px; }
+    #count, nav small, #controls, #details, footer, .panels h2, #connections h2, #connections small { color:var(--subtle); }
+    .heading { padding:clamp(20px,3vw,40px); border:1px solid var(--hairline); border-radius:22px; background:linear-gradient(125deg,var(--surface),var(--soft)); box-shadow:var(--shadow); }
+    h1 { letter-spacing:-.045em; }
+    #open { background:var(--surface); border-color:var(--hairline); border-radius:12px; }
+    #open:hover { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
+    #visits a { border-color:var(--hairline); }
+    main .lore { --tint:var(--soft); --muted:var(--subtle); gap:24px; }
+    .lore > .account, .lore > .people, #connections section, .panels > section { background:var(--surface); border:1px solid var(--hairline); border-radius:18px; padding:clamp(16px,2.4vw,30px); box-shadow:var(--shadow); min-width:0; }
+    main .lore p { line-height:1.75; }
+    .stage, .miniature, .plate { border-radius:16px; }
+    .miniature { border:1px solid var(--hairline); box-shadow:var(--shadow); }
+    .plate, #missing, .strip button { background:var(--soft); color:var(--subtle); }
+    #motion:hover,#expand:hover { background:var(--selected); }
+    footer { border-color:var(--hairline); }
+    nav { scrollbar-color:var(--hairline) transparent; }
+    @media(max-width:760px) {
+      .heading { padding:18px; }
+      #open { position:static; align-self:flex-start; }
+      .waters { padding-right:0; min-height:0; }
+      .heading { flex-wrap:wrap; }
+      #theme-toggle { width:36px; height:36px; }
+    }
+  </style>
+  <script>
+    (() => {
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      let preference;
+      try { preference = localStorage.getItem('atlas-reference-theme'); } catch {}
+      const apply = () => {
+        const dark = preference === 'dark' || (preference !== 'light' && media.matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        const button = document.getElementById('theme-toggle');
+        if (button) {
+          button.setAttribute('aria-pressed', String(dark));
+          button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+      };
+      apply();
+      media.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', () => {
+        apply();
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('atlas-reference-theme', preference); } catch {}
+          apply();
+        });
+      });
+    })();
+  </script>
 </head>
 <body>
   <header class="masthead">
@@ -22,6 +99,10 @@
         <input id="query" type="search" aria-label="Search locations, characters and subjects" placeholder="Islands or characters" data-i18n-attrs="aria-label placeholder">
         <kbd>/</kbd>
       </label>
+      <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+      </button>
       <label class="locale">
         <i data-lucide="languages"></i>
         <select id="language" aria-label="Language"></select>
