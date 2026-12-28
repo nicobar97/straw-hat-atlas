@@ -19,7 +19,7 @@ const rows=[
 ['Long Ring Long Land',945,85,p,'A string of islands is really one ring of land at low tide. The crew put their friendships on the line in Foxy’s Davy Back Fight.'],
 ['Water 7',1105,-53,p,'The shipwrights of this canal city deliver bad news about the Merry. Robin disappears as a huge tide approaches.','Water Seven · Galley-La · Dock One'],
 ['Enies Lobby',1275,-166,p,'Across a chasm, Robin cries out that she wants to live. The Straw Hats challenge the World Government to bring her home.','Judicial Island'],
-['Back to Water 7',1105,-53,p,'The crew say goodbye to the Merry. Franky builds the Thousand Sunny from Adam wood and joins as shipwright.'],
+['Back to Water 7',1105,-53,p,'After saying goodbye to the Merry at sea, the crew return to Water 7. Franky builds the Thousand Sunny from Adam wood and joins as shipwright.'],
 ['Thriller Bark',1335,64,p,'In the Florian Triangle, a floating island swallows the Sunny. Brook, a musician with a promise to Laboon, joins the crew.'],
 ['Sabaody Archipelago',1585,-64,p,'Bubbles float between huge mangrove roots. The crew seek a ship coater, but Kuma scatters them across the world.'],
 ['Amazon Lily',1270,277,c,'Separated from his crew, Luffy lands on the island of the Kuja. Boa Hancock helps him try to reach his brother Ace.','Luffy alone'],
@@ -45,7 +45,7 @@ const more=[
 ['Spider Miles',-1440,-393,north,'A port of scrap heaps where Law encountered the Donquixote family.'],
 ['Minion Island',-1430,-615,north,'On this snowy island, Corazon gave Law the Op-Op Fruit.'],
 ['Swallow Island',-1162,-380,north,'Law lived here after his escape from the Donquixote family.'],
-['Rubeck Island',-746,-602,north,'One of the North Blue islands on Corazon and Law’s journey to find a cure.'],
+['Rubeck Island',-746,-602,north,'Diez Barrels planned to sell the Op-Op Fruit to the Marines here. Corazon intercepted it on Minion Island before the exchange.'],
 ['Ilusia Kingdom',-925,585,west,'A West Blue kingdom represented by Thalassa Lucas at the Levely.'],
 ['Kano Country',-1100,375,west,'The home of Chinjao, Sai and the Happo Navy.'],
 ['Toroa',-1480,540,west,'A West Blue kingdom known for its musicians.'],
@@ -72,3 +72,4 @@ const more=[
 ]
 export const places=journey.concat(more.map(([name,x,y,region,story],i)=>({name,x,y,region,story,id:journey.length+i,extra:true})))
 
+export const modelId=id=>id===19?17:id===26?21:id

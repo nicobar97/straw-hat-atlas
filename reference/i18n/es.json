@@ -1,0 +1,609 @@
+{
+  "07cf5ec2f7543466.webp": {
+    "name": "Aldea de Foosha",
+    "note": "Coloque los molinos de viento en el pasto rodante. Siga la curva de la carretera cercada hacia el pueblo."
+  },
+  "b4d7020ce2daaf5f.webp": {
+    "name": "El bar de la fiesta",
+    "note": "Estudiar el pináculo, el cartel en arco blanco y el marco de madera."
+  },
+  "d8c08b39b67b6147.webp": {
+    "name": "Ciudad de los proyectiles",
+    "note": "Coloque la ciudad en terrazas ascendentes debajo de la base de marines fortificada."
+  },
+  "138e756c70bede69.webp": {
+    "name": "Ciudad naranja",
+    "note": "Utilice los anchos de las calles, los bloques rectangulares y los colores variados de los tejados."
+  },
+  "d240e66669dc3eca.webp": {
+    "name": "Isla de animales raros",
+    "note": "Sólo se ve un borde de acantilado y una línea de árboles. La costa es desconocida."
+  },
+  "962116ebefc24ea3.webp": {
+    "name": "Aldea del jarabe",
+    "note": "Sigue los caminos curvos a través de las laderas abiertas. Mantenga espacio entre las cabañas."
+  },
+  "046cf54ec16c0c5a.webp": {
+    "name": "La mansión de Kaya"
+  },
+  "b18ace048223908d.webp": {
+    "name": "Puertas y acercamiento de la mansión"
+  },
+  "77450b69d0d93cdd.webp": {
+    "name": "Baratie",
+    "note": "Compare la extensión del restaurante con la forma anterior antes de elegir la época."
+  },
+  "7d3560378922c058.webp": {
+    "name": "Baratie antes de que el Timeskip",
+    "note": "El casco anterior, la cabeza de pez, el techo y el montaje. Priorizar esta versión para el viaje."
+  },
+  "52b0ae343ebafbdb.webp": {
+    "name": "Renovaciones de Baratie"
+  },
+  "c1b077caece33025.webp": {
+    "name": "Parque Arlong",
+    "note": "Centrar el techo de niveles por encima de la entrada de agua arqueada. Mantenga las dos paredes flanqueantes visibles."
+  },
+  "11f0c2d4bf7c5c52.webp": {
+    "name": "Aldea de Cocoyasi"
+  },
+  "908ae5c918878deb.webp": {
+    "name": "Islas Polestar"
+  },
+  "f8803cb7bd128791.webp": {
+    "name": "La ciudad de logue"
+  },
+  "f901ecb656afdbb4.webp": {
+    "name": "Plaza de Loguetown"
+  },
+  "4a2a54414dcf5b89.webp": {
+    "name": "Base de Marina de Loguetown"
+  },
+  "b474b4f8a0eba3a9.webp": {
+    "name": "Negocio de armas"
+  },
+  "3cbff19baa8aa442.webp": {
+    "name": "Bar Gold Roger"
+  },
+  "f2356045aec67c94.webp": {
+    "name": "Línea roja",
+    "note": "Compare la nave con la altura de la cara vertical y estriada del acantilado."
+  },
+  "9e6e8d4492e2f498.webp": {
+    "name": "Montaña inversa",
+    "note": "Rastrear los empinados canales convergentes, crestas rosadas y márgenes de aguas blancas."
+  },
+  "91237a1213a2e793.webp": {
+    "name": "Diagrama del canal de montaña inversa",
+    "note": "Compruebe el número y la dirección de las corrientes contra el terreno."
+  },
+  "3a98c94e2c4d0e96.webp": {
+    "name": "Gráfico de montaña inversa"
+  },
+  "002718f85cf124db.webp": {
+    "name": "Puerto Rojo"
+  },
+  "5231e0e3c8dc5f60.webp": {
+    "name": "Cabo Gemelo",
+    "note": "Compruebe la escala del faro en la base del acantilado."
+  },
+  "4fc7148d0b519d0a.webp": {
+    "name": "Pico del whisky"
+  },
+  "f82446254d5fbce1.webp": {
+    "name": "Isla de los cactus"
+  },
+  "46d3243c1fa4b5fd.webp": {
+    "name": "El pequeño jardín"
+  },
+  "e5100cfbb08be497.webp": {
+    "name": "Isla del tambor",
+    "note": "Compare el espacio entre los picos altos y planos con el primer plano nevado."
+  },
+  "c0d97fce65c182b0.webp": {
+    "name": "Flores de sakura"
+  },
+  "aa67b012fee4c0c2.webp": {
+    "name": "Castillo del tambor"
+  },
+  "d623ca94f503a5ae.webp": {
+    "name": "Alúbarna",
+    "note": "Rastrear las calles radial y subir el borde de la meseta."
+  },
+  "0089bd01d7933ee4.webp": {
+    "name": "Nanohana"
+  },
+  "5cde2e22e8a2c6bf.webp": {
+    "name": "Reino de Arabasta"
+  },
+  "53c6a4394f81844f.webp": {
+    "name": "Mapa de Arabasta"
+  },
+  "8c45911181ca56e3.webp": {
+    "name": "Torre del Reloj de Alubarna"
+  },
+  "faedd97f3bf67b30.webp": {
+    "name": "Juba"
+  },
+  "58b4c301934ff805.webp": {
+    "name": "Base de lluvias"
+  },
+  "9036b795b07f8538.webp": {
+    "name": "La tumba de los reyes"
+  },
+  "40bd96227bb2172b.webp": {
+    "name": "Jaya después de la corriente de \"nock-up\"",
+    "note": "Utilice la costa rota para la visita de la tripulación."
+  },
+  "6055beab23237944.webp": {
+    "name": "Jaya antes de la corriente",
+    "note": "Línea costera histórica antes de la división. Compare con el esquema posterior."
+  },
+  "88a0507302285e87.webp": {
+    "name": "Ciudad falsa"
+  },
+  "9541ad6b17eb2352.webp": {
+    "name": "JayaSkullMap"
+  },
+  "855ba3c84f8ab6a8.webp": {
+    "name": "Llegada a la isla Angel"
+  },
+  "9aad12515e4c6e89.webp": {
+    "name": "Especialidad"
+  },
+  "7d3011a6c5101534.webp": {
+    "name": "Las islas Skypiea"
+  },
+  "6073ffdb14a8d481.webp": {
+    "name": "La puerta del cielo"
+  },
+  "66da501651bdf07c.webp": {
+    "name": "Calle encantadora"
+  },
+  "2b711ee2e8219d65.webp": {
+    "name": "Gan Fall es el hogar"
+  },
+  "e65f56331ed0e3f7.webp": {
+    "name": "Aldea de las nubes ocultas"
+  },
+  "c20d0cb9fd7eaab5.webp": {
+    "name": "Café de calabaza"
+  },
+  "be3d0beba80d2b43.webp": {
+    "name": "El anillo de la tierra larga"
+  },
+  "998777c6488fcfec.webp": {
+    "name": "Agua 7",
+    "note": "Alinea la fuente central, los niveles en cascada, las aberturas de los canales y los techos de azulejos densos."
+  },
+  "9daa1bda0576897a.webp": {
+    "name": "Agua en tierra seca 7",
+    "note": "Vista histórica. Separar la base de roca expuesta de la versión inundada."
+  },
+  "b752fb9e2dd4a313.webp": {
+    "name": "Cabo Rocajo"
+  },
+  "affc5a804ba587b9.webp": {
+    "name": "Cabo Rocoso en comparación con el agua 7"
+  },
+  "d882cd6dc4904db0.webp": {
+    "name": "Primera sede de Galley-La"
+  },
+  "e98c24f86147f630.webp": {
+    "name": "Segunda sede de Galley-La"
+  },
+  "7666e55e8ab83d9a.webp": {
+    "name": "El muelle 1",
+    "note": "Busca los muelles secos, la torre central de grúas, las vías y los andamios de madera."
+  },
+  "fb6df6663d1974db.webp": {
+    "name": "Estación azul",
+    "note": "Compruebe el perfil del techo arqueado y el dosel de la estación de proyección."
+  },
+  "f1f5007c6f0bd513.webp": {
+    "name": "El bar de Blueno"
+  },
+  "639b287e6edfec4a.webp": {
+    "name": "Casa de Franky"
+  },
+  "6a721940f7aab4f0.webp": {
+    "name": "Rental Bull Shop"
+  },
+  "5d5a8a5d2183b215.webp": {
+    "name": "El lobby de Enies",
+    "note": "Rastrear el vacío, el puente de entrada alineado, la isla y la puerta distante."
+  },
+  "01ee8fcd30bdce1d.webp": {
+    "name": "Una visión general del lobby Enies",
+    "note": "Formar la parte inferior de la tierra colgada y sus soportes del puente."
+  },
+  "af9da92a8f32dee8.webp": {
+    "name": "Barco de suspense"
+  },
+  "dda11bb90a26f0e3.webp": {
+    "name": "El thriller Bark Mansion Arena"
+  },
+  "b35017fc2a65d77d.webp": {
+    "name": "Archipiélago de Sabaody",
+    "note": "Separar los racimos verdes del dosel, canales superficiales y burbujas."
+  },
+  "7dde55d585b916ce.webp": {
+    "name": "Mapa del archipiélago de Sabaody"
+  },
+  "b6e211959b2ab7cc.webp": {
+    "name": "Base marina de Sabaody"
+  },
+  "93c7c191624a6462.webp": {
+    "name": "Parque Sabaody"
+  },
+  "c9c7a606269e7be7.webp": {
+    "name": "La caída de Sabaody"
+  },
+  "f8e5849c46b9eca2.webp": {
+    "name": "Rueda de ferris"
+  },
+  "20bcf854651e4799.webp": {
+    "name": "Lírio amazónico",
+    "note": "Preserva los picos hendidos y los detalles de piedra en pareja en la masa principal."
+  },
+  "10bbff5c84666e48.webp": {
+    "name": "El lirio amazónico en el cinturón de calma"
+  },
+  "621f7ec3993781df.webp": {
+    "name": "Palacio de las Lilies de la Amazonia"
+  },
+  "d8b2cb714f9e2d30.webp": {
+    "name": "Anillo de Batalla de las Lílias Amazonas"
+  },
+  "438a2db83776a72b.webp": {
+    "name": "Fuerte Amazonas Lily"
+  },
+  "499707b43067cba4.webp": {
+    "name": "La ciudad de lirio amazónico"
+  },
+  "e0819e1ee782f965.webp": {
+    "name": "Impulso bajo el agua",
+    "note": "Tape los niveles de la prisión mientras descienden por debajo de la línea de agua."
+  },
+  "58a58c23128e73cc.webp": {
+    "name": "Impulso hacia abajo"
+  },
+  "b8748dd0d7a82b2c.webp": {
+    "name": "Impulso hacia abajo del edificio"
+  },
+  "b72e319d107e602e.webp": {
+    "name": "Marineford"
+  },
+  "42506106aa5fa672.webp": {
+    "name": "Isla de Marineford",
+    "note": "Utilice el puerto de la media luna y las fortificaciones para el plan general."
+  },
+  "bdf2441634ea3ea5.webp": {
+    "name": "Las murallas circundantes de Marineford"
+  },
+  "1580799acf2444db.webp": {
+    "name": "La ciudad de Marineford"
+  },
+  "781c7f371472c4d9.webp": {
+    "name": "Rusucaína"
+  },
+  "076481e1653756a9.webp": {
+    "name": "Rusukaina en invierno"
+  },
+  "56b10e3e2c2eee2a.webp": {
+    "name": "Árbol de seguridad de Rusukaina"
+  },
+  "8bc4995500f7eadf.webp": {
+    "name": "Ubicación de la isla Fish-Man",
+    "note": "Use la sección para el cruce submarino, separada de la cumbre de la montaña inversa."
+  },
+  "4dbb6f8250e78f23.webp": {
+    "name": "Isla del Hombre de Pescado"
+  },
+  "b2e553ded322477b.webp": {
+    "name": "Mapa de la isla de Fish-Man"
+  },
+  "bac28edd2468e3cf.webp": {
+    "name": "Café de sirenas"
+  },
+  "56ec2492f1b078d9.webp": {
+    "name": "Mansión de coral de agua"
+  },
+  "f92c55058e73d167.webp": {
+    "name": "El peligro del punk",
+    "note": "Traza el límite entre los dos climas y el lago central."
+  },
+  "679f994665a43ee7.webp": {
+    "name": "El peligro del punk después de la batalla del almirante"
+  },
+  "659634cec6b62ad8.webp": {
+    "name": "Centro del lago"
+  },
+  "0e4dca730e3a4196.webp": {
+    "name": "En el interior de Punk Hazard"
+  },
+  "6533ea58c75a1038.webp": {
+    "name": "El peligro del punk"
+  },
+  "b29ee1d6b03fc8ac.webp": {
+    "name": "Entrada de peligro de punk"
+  },
+  "ee166c824f073d3c.webp": {
+    "name": "Dressrosa"
+  },
+  "c47c3ddf7978530a.webp": {
+    "name": "Mapa de Dressrosa en el Anime"
+  },
+  "71a4954e2c62e885.webp": {
+    "name": "Acácia"
+  },
+  "9895eff41c4a93f6.webp": {
+    "name": "Primula"
+  },
+  "7ae20b4b05a6533f.webp": {
+    "name": "El Coliseo Corridor"
+  },
+  "68fab1539ac094b6.webp": {
+    "name": "Colina de las flores"
+  },
+  "30e78f5bf7da59e2.webp": {
+    "name": "La Torre del Oficial"
+  },
+  "8957cd47c9aeea4b.webp": {
+    "name": "Fábrica de sonrisas"
+  },
+  "fcbba75a7c3c2ebc.webp": {
+    "name": "Ducado de Mokomo"
+  },
+  "a4bb910ae9b6aeb0.webp": {
+    "name": "Zú",
+    "note": "Compare las patas de extensión, la meseta posterior, el bosque y la huella de la ciudad."
+  },
+  "cb4f3238e51cbba9.webp": {
+    "name": "Las lluvias eruptivas"
+  },
+  "dd5187a769e09703.webp": {
+    "name": "Llegado al bosque de ballenas"
+  },
+  "4262133a7dc40566.webp": {
+    "name": "Toda la isla del pastel",
+    "note": "Variar las colinas en forma de pastel y preservar la silueta del castillo central."
+  },
+  "478d3aac2a2c74d4.webp": {
+    "name": "Toda la isla del pastel"
+  },
+  "54951237356b25f9.webp": {
+    "name": "La apariencia inicial de toda la isla"
+  },
+  "27abe9fbdda7a685.webp": {
+    "name": "Ciudad dulce"
+  },
+  "1190861d1fbdff5f.webp": {
+    "name": "Todo el Chateau de pastel"
+  },
+  "4dbf69a11a055889.webp": {
+    "name": "Los bosques seductores"
+  },
+  "8c2660dc59977328.webp": {
+    "name": "La casa de Brûlée seduce los bosques"
+  },
+  "2ecbd81845c2c28d.webp": {
+    "name": "Muros de las montañas de Wano"
+  },
+  "85047fb7eefc9cfa.webp": {
+    "name": "País de Wano Presente",
+    "note": "Lea esto como una sección a través de los acantilados, el agua interior y la cumbre."
+  },
+  "7cd468602068a00c.webp": {
+    "name": "El pasado de Wano"
+  },
+  "e5fefbb3c995d3cb.webp": {
+    "name": "El viejo Wano bajo el agua"
+  },
+  "2cd3c3cb381d6402.webp": {
+    "name": "Capital de las flores"
+  },
+  "08a0db7b15bf2c6c.webp": {
+    "name": "Kuri"
+  },
+  "3299e720c4dfd65e.webp": {
+    "name": "El Kibi"
+  },
+  "b93cc9827f01cc8f.webp": {
+    "name": "Hakumai"
+  },
+  "a8007d1b2875f2d9.webp": {
+    "name": "Ringo"
+  },
+  "83db401597363c60.webp": {
+    "name": "Onigashima"
+  },
+  "9352042c293d5b26.webp": {
+    "name": "Cabeza de huevo",
+    "note": "Separar la isla inferior y la capa suspendida de nubes."
+  },
+  "29433873e95d50b0.webp": {
+    "name": "La cabeza de huevo antes de los discos punk"
+  },
+  "f6669bb4f661bc01.webp": {
+    "name": "Apariencia original de la cabeza de huevo"
+  },
+  "dc4d4d90f4a86a32.webp": {
+    "name": "Nivel de cabeza de huevo"
+  },
+  "20ab64eb0c84ca56.webp": {
+    "name": "Registros de punk"
+  },
+  "d429b5901435a27e.webp": {
+    "name": "Cohetes de vacío"
+  },
+  "b45b31da060d33a2.webp": {
+    "name": "Elbaph",
+    "note": "Compruebe las proporciones del árbol central con los bordes suspendidos y las cascadas."
+  },
+  "42ff74f59e7b423a.webp": {
+    "name": "El bar de Ida"
+  },
+  "61a015de299b963d.webp": {
+    "name": "Castillo de la carretera"
+  },
+  "713bbf8b92e6da7d.webp": {
+    "name": "Ohara",
+    "note": "Utilice el dosel y la orilla intactos antes de la destrucción."
+  },
+  "ca02801a67722874.webp": {
+    "name": "Ohara después de la llamada de Buster",
+    "note": "Más adelante. Manténgase distinto del Árbol del Conocimiento."
+  },
+  "465d37868435c228.webp": {
+    "name": "Reino de Alemania"
+  },
+  "d47825d9e6c15a44.webp": {
+    "name": "El Reino de Germa cruza la línea roja"
+  },
+  "6ae4190961a07d33.webp": {
+    "name": "Salón del trono del Reino de Germa"
+  },
+  "332f3961c6322be3.webp": {
+    "name": "Castillo de Yonji"
+  },
+  "448a3cb79f1b2fae.webp": {
+    "name": "Flevance"
+  },
+  "8d71d66cc5376b49.webp": {
+    "name": "Reino de Lvneel"
+  },
+  "67327c75df186db2.webp": {
+    "name": "Miles Araña"
+  },
+  "151defd62459d663.jpeg": {
+    "name": "La isla de Minion en la nieve, episodio 705",
+    "note": "Las escaleras nevadas suben hasta un escondite en llamas en la cumbre. La nave está en primer plano."
+  },
+  "4ccece780c8543d2.webp": {
+    "name": "Isla de los Hirvientos"
+  },
+  "0aef3caefa21bfdd.webp": {
+    "name": "Gráfico de Rubeck, Minion y Swallow",
+    "note": "Sólo las posiciones regionales. El gráfico no da una topografía local fiable."
+  },
+  "1ccc31279f88ac8a.webp": {
+    "name": "Op-Op Fruit, sólo el intercambio previsto",
+    "note": "Esbozo rojo en forma de corazón para un motivo simbólico de envío cancelado. La fruta nunca llegó a Rubeck."
+  },
+  "ef98242cba233ecb.webp": {
+    "name": "Nave de la delegación Ilisia",
+    "note": "Deck superior azul, velas blancas apiladas y proa dorada. No se muestra la topografía local."
+  },
+  "b26e4a1b926360b7.webp": {
+    "name": "País de Kano"
+  },
+  "1ffbaa6451c6ffe7.webp": {
+    "name": "Valle de Dios",
+    "note": "Compruebe la brecha vertical y las masas rocosas gemelas sobre la ciudad."
+  },
+  "06515306aa7dff71.webp": {
+    "name": "Baterilla"
+  },
+  "7f001b848eab71b1.webp": {
+    "name": "Reino de Torino"
+  },
+  "0f3d8bb08de2f0b0.webp": {
+    "name": "Reino del Sorbet"
+  },
+  "883d65f0761b523b.webp": {
+    "name": "Las inscripciones del Ejército Revolucionario",
+    "note": "Las estandartes rojas estrechas identifican el motivo de la victoria. No se muestra arquitectura local."
+  },
+  "04c94487bb495b00.webp": {
+    "name": "Equipo de boxeo, a bordo del tren",
+    "note": "Guantes rojos oscuros con esposas de crema para el motivo del patio de entrenamiento. No se muestran edificios locales."
+  },
+  "5d1287d7fbc7e42b.webp": {
+    "name": "San Briss antes del naufragio",
+    "note": "Decks de armas de capa, tela ancha y proa larga escala. Solo para uso en la embarcación."
+  },
+  "8579490a4244b40d.webp": {
+    "name": "Aldea de Shimotsuki"
+  },
+  "6dae604460da87e3.webp": {
+    "name": "Isshin Dojo"
+  },
+  "fd94b562ae8b271c.webp": {
+    "name": "Lobo de tequila",
+    "note": "Cuente el espacio entre los arcos y estudie la silueta en perspectiva."
+  },
+  "20e4ff225fe9b5c6.webp": {
+    "name": "Las ruinas de Tequila Wolf"
+  },
+  "2baadb9b7478a06f.webp": {
+    "name": "Isla del amanecer"
+  },
+  "f36924df3fa59be3.webp": {
+    "name": "Isla de Kuraigana"
+  },
+  "9d6d86536f32cda7.webp": {
+    "name": "Ruinas del Reino de Shikkearu"
+  },
+  "0910a154cb35eb51.webp": {
+    "name": "El castillo de Mihawk"
+  },
+  "15039457856bfd2f.webp": {
+    "name": "Archipiélago de Boin"
+  },
+  "69cee925814af3dd.webp": {
+    "name": "Bosque de la Glutonia"
+  },
+  "c2b2e2c2631005c7.webp": {
+    "name": "La isla de Karakuri después de la pesadilla de Baldimore"
+  },
+  "21f52498db39b5c7.webp": {
+    "name": "Isla de Karakuri antes de la pesadilla de Baldimore"
+  },
+  "800c6b9afadc383f.webp": {
+    "name": "Isla Momoiro"
+  },
+  "1b5c07c847341f11.webp": {
+    "name": "Isla Namakura"
+  },
+  "24370c10a37a3844.webp": {
+    "name": "El clima"
+  },
+  "4c460c0008209c43.webp": {
+    "name": "Mary Geoise",
+    "note": "Usa la línea de nubes para juzgar la elevación. Mira el palacio de cerca para detalles de la fachada."
+  },
+  "0ae64d86ec8e56b8.webp": {
+    "name": "Bondola"
+  },
+  "bd3f902a7c142f23.webp": {
+    "name": "Castillo de Pangea"
+  },
+  "520cb9deed73a633.webp": {
+    "name": "Dominio de los dioses"
+  },
+  "36371e91d54d9830.webp": {
+    "name": "Puerta del Dragón Celestial"
+  },
+  "69b757f36856ee40.webp": {
+    "name": "Hachinosu apariencia actual",
+    "note": "Alinear los ojos del cráneo con los tejados agrupados y la línea de costa."
+  },
+  "1fe4518f5996a413.webp": {
+    "name": "Hachinosu apariencia original"
+  },
+  "53e2d007e6951a61.webp": {
+    "name": "Hachinosu Ojos de roca"
+  },
+  "7a17dc77b74c6664.webp": {
+    "name": "Diagrama de rutas de los aeropuertos",
+    "note": "Sólo en el contexto de la ruta. Ninguna costa visible o edificios."
+  },
+  "58be3cf156ae2d1f.webp": {
+    "name": "La nueva pose de madera del mundo",
+    "note": "Tres globos verdes pálidos con agujas de dos tonos en un diseño triangular. Sólo un símbolo de navegación."
+  },
+  "176aebe45ea6b355.webp": {
+    "name": "Isla del ganador"
+  }
+}

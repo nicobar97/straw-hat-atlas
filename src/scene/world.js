@@ -1,7 +1,8 @@
 import * as T from 'three'
-import {extraIslands,siteWidth} from './tide.js'
+import {extraIslands,siteWidth,chartTilt} from './tide.js'
 import {places} from '../data/places.js'
 import {addLife,animateModel,disposeModel} from './island-life.js'
+import {wildlife} from './wildlife.js'
 import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
@@ -21,16 +22,9 @@ export function makeWorld(canvas){
   const orbit=new T.Group()
   orbit.add(world);scene.add(orbit,flat)
   const traffic=passages(world,flat)
+  const seaLife=wildlife(world,flat)
   const view={x:0,y:0,zoom:1,globe:true}
   const mountain=ridge('globe')
-  const water=ocean(false)
-  world.add(water,mountain)
-  const plane=ocean(true),a=ridge('flat'),b=ridge('flat',1)
-  const maps=[-1,0,1].map(i=>{
-    const m=new T.Group(),edge=b.clone()
-    edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
-    return m
-  })
   const models=places.filter(p=>p.id!==8&&modelId(p.id)===p.id).map(p=>{
     const obj=buildModel(p)
     const globeSite=new T.Group(),chartSite=new T.Group()
@@ -38,17 +32,29 @@ export function makeWorld(canvas){
     globeSite.userData.place=chartSite.userData.place=p.id
     globeSite.rotation.set(lat,lon,0,'YXZ')
     globeSite.position.set(0,0,1).applyQuaternion(globeSite.quaternion)
-    const height=p.id===62?.109:.001
+    const width=siteWidth(p),scale=width/536
+    const {coasts}=obj.userData
+    // Set the beach at the height of the sphere one island radius from center.
+    const height=p.id===62?.109:coasts.length?Math.sqrt(1-scale*scale)-1:0
     globeSite.position.multiplyScalar(1+height)
     // Local Y follows the surface normal. Z runs south along the meridian.
     obj.rotation.x=pi/2;globeSite.add(obj)
     const model=obj.clone()
-    model.rotation.x=.83
+    // Keep the oblique silhouette but make local Y=0 coplanar with the chart.
+    model.matrixAutoUpdate=false
+    model.matrix.set(1,0,0,0, 0,Math.cos(chartTilt),-Math.sin(chartTilt),0, 0,1,0,0, 0,0,0,1)
     chartSite.add(model);world.add(globeSite);flat.add(chartSite)
-    const width=siteWidth(p)
-    globeSite.scale.setScalar(width/536)
+    globeSite.scale.setScalar(scale)
     chartSite.scale.setScalar(width)
-    return {p,globeSite,chartSite}
+    return {p,coasts,globeSite,chartSite}
+  })
+  const water=ocean(false,models)
+  world.add(water,mountain)
+  const plane=ocean(true,models),a=ridge('flat'),b=ridge('flat',1)
+  const maps=[-1,0,1].map(i=>{
+    const m=new T.Group(),edge=b.clone()
+    edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
+    return m
   })
   let focused=null
   function highResolution(id){
@@ -102,6 +108,7 @@ export function makeWorld(canvas){
       gl.deleteSync(fence)
     }
     traffic(view)
+    seaLife(view)
     for(const {globeSite,chartSite} of models){
       const site=world.visible?globeSite:chartSite
       if(site.visible)animateModel(site.children.at(-1))
@@ -115,8 +122,12 @@ export function makeWorld(canvas){
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
     resize(w,h,dpr){renderer.setPixelRatio(Math.min(dpr,Math.max(1,Math.sqrt(2950000/(w*h)))));renderer.setSize(w,h,false)},
     draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav){
-      Object.assign(view,{x,y,zoom:globe?nav.zoom:1,globe})
-      extraIslands.value=Number(options.extra)
+      Object.assign(view,{x,y,zoom:globe?nav.zoom:1,globe,wildlife:options.wildlife})
+      const chosen=places[selected]
+      // A searched location stays visible even when the optional layer is off.
+      const showSelected=!options.extra&&chosen?.extra
+      extraIslands.value.set(options.extra?1:0,showSelected?chosen.x/W:0,
+        showSelected?-chosen.y/H:0,showSelected?siteWidth(chosen):0)
       const t=globe?T.MathUtils.smoothstep(nav.zoom,2.7,5.2):0
       const site=modelId(nav.target)
       scene.fog=null
@@ -125,7 +136,10 @@ export function makeWorld(canvas){
       canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
       highResolution(close?site:-1)
-      renderer.shadowMap.enabled=close
+      if(renderer.shadowMap.enabled!==close){
+        renderer.shadowMap.enabled=close
+        water.material.needsUpdate=true
+      }
       mountain.receiveShadow=true;mountain.castShadow=close&&site===8
       const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8?0:(focused?.globeSite.scale.x||0)*.4
@@ -151,6 +165,7 @@ export function makeWorld(canvas){
       Object.assign(camera,{left:-cx/size,right:(w-cx)/size,top:cy/size,bottom:(cy-h)/size,far:globe?10:2300})
       camera.updateProjectionMatrix()
       }
+      light.position.set(-2,globe?4:1.6,globe?3:6)
       world.visible=globe;halo.visible=globe&&t<.1;flat.visible=!globe
       world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-t),'ZXY')
       if(!globe)maps.forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
@@ -164,7 +179,7 @@ export function makeWorld(canvas){
         }else{
           chartSite.visible=enabled
           if(enabled)clickable.push(chartSite)
-          chartSite.position.set(wrap(p.x-x),y-p.y,p.id===62?59:1)
+          chartSite.position.set(wrap(p.x-x),y-p.y,p.id===62?59:0)
         }
       }
       render()

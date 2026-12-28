@@ -28,16 +28,47 @@ try {
 for(const engine of [chromium,webkit]) {
   const browser=await engine.launch()
   try {
-    const page=await browser.newPage({viewport:engine===webkit?{width:390,height:844}:{width:1320,height:840}})
+    const page=await browser.newPage({reducedMotion:'no-preference',viewport:engine===webkit?{width:390,height:844}:{width:1320,height:840}})
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     page.on('response',r=>{if(r.status()>=400) errors.push(r.url())})
-    await page.goto('http://127.0.0.1:4187/reference/#19')
-    await page.locator('#model').waitFor()
+    const url=(process.env.ATLAS_URL||'http://127.0.0.1:4187')+'/reference/#19'
+    await page.goto(url)
+    const canvas=page.locator('.stage canvas')
+    await canvas.waitFor()
+    assert.equal(await canvas.getAttribute('data-model'),'17')
     assert.equal(await page.locator('h1').innerText(),'Water 7')
     assert.equal(await page.locator('nav a').count(),sites.length)
-    await page.click('[data-view="overhead"]')
-    assert.match(await page.locator('#model').getAttribute('src'),/17-overhead/)
+    const moving=await canvas.screenshot()
+    await page.waitForTimeout(300)
+    assert(!moving.equals(await canvas.screenshot()))
+    await page.getByRole('button',{name:'Pause animation'}).click()
+    const front=await canvas.screenshot()
+    await page.waitForTimeout(180)
+    assert(front.equals(await canvas.screenshot()))
+    const box=await canvas.boundingBox()
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2)
+    await page.mouse.down()
+    await page.mouse.move(box.x+box.width*.75,box.y+box.height*.4,{steps:4})
+    await page.mouse.up()
+    const rotated=await canvas.screenshot()
+    assert(!front.equals(rotated))
+    await page.mouse.wheel(0,-120)
+    assert(!rotated.equals(await canvas.screenshot()))
+    for(const angle of ['overhead','back','overview']){
+      await page.click('[data-view="'+angle+'"]')
+      assert(!front.equals(await canvas.screenshot()))
+    }
+    await page.click('#expand')
+    await page.locator('dialog canvas').waitFor()
+    assert((await canvas.boundingBox()).width>box.width)
+    await page.getByRole('button',{name:'Play animation'}).click()
+    const enlarged=await canvas.screenshot()
+    await page.waitForTimeout(250)
+    assert(!enlarged.equals(await canvas.screenshot()))
+    await page.keyboard.press('Escape')
+    await page.locator('section canvas').waitFor()
+    await page.click('[data-view="front"]')
     await page.locator('.strip button').last().click()
     await page.click('.plate')
     await page.locator('dialog').waitFor()
@@ -47,7 +78,30 @@ for(const engine of [chromium,webkit]) {
     await page.fill('#query','Foosha')
     await page.locator('nav a').first().click()
     await page.waitForSelector('h1:text("Foosha Village")')
+    assert.equal(await canvas.getAttribute('data-model'),'0')
     await page.fill('#query','')
+    // Sample the frame immediately after drawing, before WebGL clears its buffer.
+    const rendered=await page.evaluate(async ids=>{
+      const sample=document.createElement('canvas')
+      sample.width=sample.height=32
+      const ctx=sample.getContext('2d',{willReadFrequently:true})
+      const canvas=document.querySelector('.stage canvas')
+      const results=[]
+      for(const id of ids){
+        if(location.hash!=='#'+id){
+          const changed=new Promise(resolve=>window.addEventListener('hashchange',resolve,{once:true}))
+          location.hash=id
+          await changed
+        }
+        document.querySelector('[data-view="front"]').click()
+        ctx.clearRect(0,0,32,32)
+        ctx.drawImage(canvas,0,0,32,32)
+        if(!ctx.getImageData(0,0,32,32).data.some(v=>v)) throw Error('Blank model '+id)
+        results.push(Number(canvas.dataset.model))
+      }
+      return results
+    },places.map(p=>p.id))
+    assert.deepEqual(rendered,places.map(p=>modelId(p.id)))
     await page.selectOption('#filter','gaps')
     const gaps=sites.filter(p=>!sources.some(s=>s.id===p.id && s.kind!=='context'))
     assert.equal(await page.locator('nav a').count(),gaps.length)
@@ -67,6 +121,24 @@ for(const engine of [chromium,webkit]) {
       }))
     },files)
     assert.deepEqual(errors,[])
-    console.log(engine.name(),files.length,'images and gallery controls OK')
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.goto(url)
+    await page.reload()
+    await page.getByRole('button',{name:'Play animation'}).waitFor()
+    const still=await canvas.screenshot()
+    await page.waitForTimeout(200)
+    assert(still.equals(await canvas.screenshot()))
+    await page.addInitScript(()=>{
+      const getContext=HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type==='webgl2'?null:getContext.call(this,type,...args)
+      }
+    })
+    await page.reload()
+    await page.locator('#model').waitFor()
+    await page.click('[data-view="overhead"]')
+    assert.match(await page.locator('#model').getAttribute('src'),/17-overhead/)
+    assert.deepEqual(errors,[])
+    console.log(engine.name(),sites.length,'models,',files.length,'images and gallery controls OK')
   } finally {await browser.close()}
 }

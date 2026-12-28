@@ -1,0 +1,17 @@
+.lore{display:grid;gap:22px;--muted:#51676c;--ink:#007268;--line:#c7d6d1;--tint:#0072680a}
+.lore h3{margin:10px 0;font:600 clamp(26px,2.4vw,36px)/1.08 Newsreader,serif;letter-spacing:-.02em}
+.lore p{font-size:16px;line-height:1.6;margin:10px 0 0;max-width:68ch}
+.lore .reading,.lore h4{font:700 12px/1.45 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
+.lore .cast+.cast{margin-top:20px}
+.cast>div,.citations{display:flex;flex-wrap:wrap;gap:6px}
+.lore .cast button{background:var(--tint);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;font-weight:550;width:auto;height:auto;margin:0;line-height:1.35}
+.lore .cast button:hover,.lore .cast button:focus-visible{color:var(--ink);border-color:currentColor}
+.lore .guide{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5}
+.lore .citations{border-top:1px solid var(--line);padding-top:16px;gap:8px 18px;align-items:baseline}
+.lore .citations h4{color:var(--muted);margin:0}
+.lore .citations a{color:var(--ink);font-size:14px;font-weight:600;margin:0;text-decoration:none}
+.lore .citations a:hover{text-decoration:underline}
+.cast-person{display:inline-flex;max-width:100%}
+.lore .cast-person button:first-child{border-radius:18px 0 0 18px;border-right:none}
+.lore .cast-person button[data-figure]{border-radius:0 18px 18px 0;color:var(--ink);font-weight:800;font-size:11px;padding:7px 10px 7px 8px;min-width:36px}
+.lore .cast-person button:hover{background:var(--line)}

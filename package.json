@@ -9,9 +9,13 @@
     "build": "vite build",
     "test:depth": "node tests/depth.cjs",
     "test:motion": "node tests/motion.cjs",
+    "test:sections": "node tests/sections.mjs",
+    "test:wildlife": "node tests/wildlife.mjs",
+    "test:characters": "node tests/characters.mjs && node tests/character-viewer.mjs",
     "catalog": "node reference/tools/catalog.mjs",
     "capture": "node reference/tools/capture.mjs",
-    "test:catalog": "node tests/catalog.mjs"
+    "test:catalog": "node tests/catalog.mjs",
+    "test:lore": "node tests/lore.mjs"
   },
   "type": "module",
   "dependencies": {

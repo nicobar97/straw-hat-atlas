@@ -9,7 +9,6 @@ const petals=new T.MeshStandardMaterial({color:0xff9ec9,side:T.DoubleSide})
 const ember=new T.MeshBasicMaterial({color:0xffac35})
 const bubble=new T.MeshPhysicalMaterial({color:0x9feefc,transparent:true,opacity:.43,roughness:.08,depthWrite:false,clearcoat:1})
 const light=new T.MeshBasicMaterial({color:0xffed9b,transparent:true,opacity:.19,depthWrite:false,blending:T.AdditiveBlending})
-const foam=new T.MeshBasicMaterial({color:0xc2fbff,transparent:true,opacity:.72,depthWrite:false})
 const weather=new Map([[12,snow],[40,snow],[49,snow],[54,snow],[58,snow],[32,petals],[53,petals],[59,petals],[28,ember],[21,bubble],[27,bubble]])
 function wing(side){
   const g=new T.BufferGeometry()
@@ -57,11 +56,6 @@ export function addLife(model,id){
     }
     model.add(birds)
   }
-  if(![8,15,16,21,27,30,54,57,61,62].includes(id)){
-    const waves=new T.InstancedMesh(new T.TorusGeometry(1,.006,4,32,.41),foam,12)
-    waves.userData.life='wavelets';waves.frustumCulled=false
-    model.add(waves)
-  }
 }
 const temp=new T.Object3D()
 export function animateModel(model){
@@ -99,7 +93,7 @@ export function animateModel(model){
       gull.children[0].rotation.z=flap
       gull.children[1].rotation.z=-flap
     })
-    if(life==='weather'||life==='wavelets'){
+    if(life==='weather'){
       const mat=node.material
       for(let j=0;j<node.count;j++){
         const a=j*2.399963,rand=(j*31.1771)%1
@@ -108,12 +102,7 @@ export function animateModel(model){
         const s=(.006+rand*.008)*Math.min(1,10*f,9*(1-f))
         temp.rotation.set(f*15,a,f*12)
         temp.scale.setScalar(s)
-        if(life==='wavelets'){
-          const q=1.321-.244*f
-          temp.position.set(0,.026+.007*sin(a+t*1.4),0)
-          temp.rotation.set(-PI/2,0,a+.047*t)
-          temp.scale.set(q,q*.925,.06+.33*sin(f*PI))
-        }else if(mat===bubble){
+        if(mat===bubble){
           temp.position.set(.9*cos(a)+.11*sin(t+j),1.85*f,.9*sin(a))
           temp.scale.setScalar(s*5)
         }else if(mat===ember){

@@ -8,6 +8,25 @@ Use Node 24 for the app and SQLite catalog tools. Run `npm ci`, then `npm run de
 
 With the local server running, run `npx playwright install chromium webkit` and `npm test`. Set ATLAS_URL to exercise another deployment. Tests use fresh, isolated browser contexts.
 
+## Island wiki
+
+Open [the wiki](http://localhost:4187/reference/) or select **Story & characters** in any map location. Search for people, aliases and events, or select a name to find related places. The two visits to [Water 7](http://localhost:4187/reference/#17) and [Sabaody](http://localhost:4187/reference/#21) have separate stories and casts. The reference page links back to each visit on the map with `/?place=ID`.
+
+The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `src/data/places.js`. Each entry has an original account, a manga reading guide and links to the wiki articles used for research. Sources include [One Piece Wiki](https://onepiecewiki.org/arcs/water-7) and [SBS Volume 84](https://one-piecewiki.com/wiki/sbs-volume-84/). Reading ranges can cover a whole arc. Stories include manga spoilers through Elbaf.
+
+- `characters` lists selected appearances, including local flashbacks and nearby waters. The cast is curated and omits some cameos.
+- `connections` identifies people associated through reports, origins or plans without a local scene in the account. These results carry a **Related** label.
+- Keep spelling consistent between entries and add alternative names to `src/data/lore-search.js`. Update the local data and source links together. Browsing the atlas makes no requests to external wikis.
+- Run `npm run test:lore` with Vite running to check coverage, sources, search and navigation. The production build includes the wiki. Private images and study tools are available only in development.
+
+## Character models
+
+Browse [People](http://localhost:4187/reference/#people) or [named animals](http://localhost:4187/reference/#animal-laboon). In a location story, the **3D** button beside each name opens a searchable viewer. Drag to orbit, scroll or pinch to zoom, and use the arrow keys to change figures.
+
+Each name in the cast has one stylized, static figurine across all visits. In `src/scene/characters/`, `designs.js` specifies the individual builds, colors and details. `createCharacter(name)` returns a Three.js group in local Y-up space. Call `disposeCharacter(group)` when done. The figures share construction techniques and use illustrative proportions and costumes. They have no skeletal rigs.
+
+Run `npm run test:characters` with Vite running to check cast coverage and exercise the viewer in Chromium and WebKit. Run `node reference/tools/character-sheets.mjs` to render labeled contact sheets under `reference/.work/cast/`. The local research portraits and their `sources.json` index live in the same ignored directory. The models work without those files.
+
 ## Repository layout
 
 - `src/main.js` connects the camera, journey, map controls and preferences.
@@ -43,7 +62,19 @@ The Map layers menu includes World animation. The preference is saved locally. R
 - tide.js creates a tiled noise texture, shelf masks and a common simulation clock. ocean.js shades wave reflections, shoals, underwater light and the Calm Belts.
 - ridge.js models layered cliffs and the Reverse Mountain channels. Fish-Man Island is shown through an illustrative cutaway in the ridge.
 - passages.js positions boats and moving clouds over the seas. island-life.js animates local details including sails, gulls, snow, petals, bubbles and lighthouse beams.
+- Open **Map layers → Find sea life** to visit a habitat on the globe or chart. The Sea life switch controls visibility. World animation controls movement.
 - Run `npm run test:depth` to check the camera transition in both directions and `npm run test:motion` to check animation and the pause setting. Both accept ATLAS_URL.
+
+### Sea life
+
+`src/data/wildlife.js` anchors each encounter to a region or island. The exact positions and sizes are illustrative. Striped, Whiskered, Hooded and Spiked describe the four Sea King models in the guide. Each appears once in each Calm Belt. Run `npm run test:wildlife` to check placement and visibility in both projections.
+
+| Species | Habitat | Story reference |
+| --- | --- | --- |
+| Sea Kings | Both Calm Belts | [Chapter 101](https://onepiecewiki.org/chapters/one-piece-101) and [episode 410](https://one-piece.com/anime/410/index.html) |
+| Sea Cat | Sandy Island, off Alabasta | [Official species profile](https://one-piece.com/character/SeaCat/index.html) |
+| Island Whales | New World entrance beyond Fish-Man Island | [Chapter 654](https://www.grandlinearchives.com/chapters/654) |
+| Fighting Fish | Waters north of Dressrosa toward Green Bit | [Chapter 710](https://www.grandlinearchives.com/chapters/710) and [official commentary](https://one-piece.com/greg/o20140917_0265/index.html) |
 
 ## Reading
 

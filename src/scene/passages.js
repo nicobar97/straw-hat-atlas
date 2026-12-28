@@ -7,10 +7,11 @@ const TAU=2*PI
 const paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.82,side:T.DoubleSide})
 const cloudPaint=new T.MeshLambertMaterial({color:0xe9f8ff,transparent:true,opacity:.78,depthWrite:false})
 const wakePaint=new T.MeshBasicMaterial({color:0xc2ffff,transparent:true,opacity:.66,depthWrite:false,side:T.DoubleSide})
-function join(objects,material){
+export function join(objects,material=paint){
   const parts=objects.map(([g,x,y,z,c])=>{
     if(g.index)g=g.toNonIndexed()
     g.translate(x,y,z)
+    if(g.attributes.color)return g
     const rgb=new Float32Array(g.attributes.position.count*3)
     const color=new T.Color(c??0xffffff)
     for(let i=0;i<rgb.length;i+=3)color.toArray(rgb,i)

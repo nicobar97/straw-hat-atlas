@@ -1,0 +1,56 @@
+#sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0 6px 24px;
+}
+#sections a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 3px;
+  border: 1px solid #d5cfbf;
+  background: #fffcf6;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#sections svg {width: 16px; height: 16px}
+#sections a:hover {background: #e9e3d5}
+#sections a[aria-current] {background: var(--sea); border-color: var(--sea); color: var(--cream)}
+#sections a[aria-current] svg {color: var(--gold)}
+#connections {display: grid; gap: 24px; min-width: 0; align-content: start}
+#connections:empty {display: none}
+main > #connections:not(:empty) {
+  grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
+  margin-top: 24px;
+}
+#connections section {min-width: 0}
+#connections h2 {margin: 0 0 12px; font-size: 12px; color: #526669; text-transform: uppercase; letter-spacing: .13em}
+#connections a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  line-height: 1.35;
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 650;
+  border-top: 1px solid var(--hairline);
+}
+#connections a:hover {color: var(--accent); background: #09686b08}
+#connections small {text-align: right; font-size: 13px; max-width: 60%; font-weight: 450; color: #526669}
+.panels:has(#connections) .stage {aspect-ratio: 1.1}
+@media(min-width: 961px) {
+  .panels > #connections {max-height: max(430px, 36vw); overflow: auto; padding-right: 12px; scrollbar-width: thin}
+}
+@media(max-width: 960px) {
+  #sections {grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 12px}
+  #sections a {font-size: 12px; min-height: 34px}
+}
+@media(max-width: 500px) {
+  #sections svg {display: none}
+}

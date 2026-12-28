@@ -2,14 +2,18 @@ import {chromium} from 'playwright'
 import {mkdir, writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
+import {seaLife} from '../../src/data/wildlife.js'
 import {places} from '../../src/data/places.js'
 import {modelId} from '../../src/scene/models.js'
 
-const ids = process.argv.slice(2).map(id => {
-  if (!places.some(p=>String(p.id)===id)) throw new Error('Expected numeric atlas ID, received '+id)
+const args=process.argv.slice(2)
+const ids = args.filter(id=>id!=='animals').map(id => {
+  if(seaLife.some(a=>a.id===id))return id
+  if (!places.some(p=>String(p.id)===id)) throw new Error('Expected an atlas or animal ID, received '+id)
   return modelId(Number(id))
 })
-const sites = places.filter(p=>p.id===modelId(p.id) && (!ids.length || ids.includes(p.id)))
+const sites = places.filter(p=>p.id===modelId(p.id) && (!args.length || ids.includes(p.id)))
+sites.push(...seaLife.filter(a=>!args.length || args.includes('animals') || ids.includes(a.id)))
 const target = fileURLToPath(new URL('../models/',import.meta.url))
 await mkdir(target,{recursive:true})
 const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']})

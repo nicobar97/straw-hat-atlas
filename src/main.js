@@ -1,13 +1,27 @@
 import {makeWorld,wrap,W,H} from './scene/world.js'
-import {createIcons,Map as MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Info,Maximize2,Minimize2,RotateCcw,Ship} from 'lucide'
-const $=q=>document.querySelector(q),icons={Map:MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Info,Maximize2,Minimize2,RotateCcw,Ship}
+import {createIcons,Map as MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Info,Maximize2,Minimize2,RotateCcw,Languages} from 'lucide'
+const $=q=>document.querySelector(q),icons={Map:MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Info,Maximize2,Minimize2,RotateCcw,Languages}
 createIcons({icons})
 const map=$('#map'),g=map.getContext('2d'),sky=$('#sky'),bg=sky.getContext('2d')
-let globe=true,x=95,y=-88,z=1,w,h,r,cx,cy,scale,dpr
+let globe=true,x=95,y=-88,z=1,w,h,r,cx,cy,scale,dpr,baseRadius
 import {modelId} from './scene/models.js'
 import {inspector} from './ui/viewer.js'
+import {drawSky} from './ui/sky.js'
 import {overlay} from './ui/overlay.js'
+import {habitats,seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
+import {matchPlace,normalize as norm,characterFor,relatedOnly} from './data/lore-search.js'
+import {escapeText,showLore} from './ui/lore.js'
+import {loadContent,localizedHref,localizePage,placeCopy,placeName,t} from './i18n/index.js'
+
+await loadContent()
+localizePage(()=>{
+  const url=new URL(location.href)
+  if(panelType==='story'||places[selected].extra)url.searchParams.set('place',selected)
+  else url.searchParams.delete('place')
+  return url
+})
+$('.atlas-link').href=localizedHref('/')
 const nav={target:-1,zoom:1,yaw:.38,tilt:.97,panX:0,panY:0}
 let lock=-1
 function resetOrbit(target=-1){
@@ -15,7 +29,7 @@ function resetOrbit(target=-1){
 }
 import {time} from './scene/tide.js'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,motion:!reduced.matches}
+let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches}
 const world=makeWorld($('#globe')),viewer=inspector()
 if(!world)globe=false
 function resize(){
@@ -23,33 +37,17 @@ function resize(){
   for(const a of [map,sky]){a.width=w*dpr;a.height=h*dpr;a.getContext('2d').scale(dpr,dpr)}
   world?.resize(w,h,dpr)
   cx=w/2;cy=h*.49
-  const grd=bg.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.61)
-  grd.addColorStop(0,'#114165');grd.addColorStop(.55,'#09223c');grd.addColorStop(1,'#030b19')
-  bg.fillStyle=grd;bg.fillRect(0,0,w,h)
-  let seed=812
-  const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
-  for(let i=0;i<w*h/650;i++){
-    bg.fillStyle='rgba(194,226,255,'+(.08+rnd()**3*.62)+')';bg.beginPath()
-    bg.arc(w*rnd(),h*rnd(),.18+rnd()**3*1.1,0,Math.PI*2);bg.fill()
-  }
-  // A fixed azimuth ring gives the globe a nautical instrument surround.
-  const radius=Math.min(w*.456,h*.385)
-  bg.save();bg.translate(cx,cy);bg.lineWidth=.85
-  for(const [factor,color] of [[1.088,'#99c9e22b'],[1.13,'#c8dbed18'],[1.52,'#99c9e211']]){
-    bg.beginPath();bg.arc(0,0,radius*factor,0,Math.PI*2);bg.strokeStyle=color;bg.stroke()
-  }
-  for(let i=0;i<240;i++){
-    bg.rotate(Math.PI/120);bg.strokeStyle=i%10?'#accce02e':'#f9d79e70'
-    bg.beginPath();bg.moveTo(radius*1.088,0);bg.lineTo(radius*1.088+(i%10?3:10),0);bg.stroke()
-  }
-  bg.restore()
+  // Keep the compass ring clear of the header and journey controls.
+  const availableRadius=Math.min(cy-$('header').offsetHeight,$('#dock').getBoundingClientRect().top-cy)
+  baseRadius=Math.max(1,Math.min(w*.425,(availableRadius-12)/1.15))
+  drawSky(bg,w,h,cx,cy,baseRadius)
   draw()
 }
 let lastDraw=0
 function draw(){
   lastDraw=performance.now()
   g.clearRect(0,0,w,h)
-  r=Math.min(w*.456,h*.385)*z;scale=Math.max(h/H,Math.min(w/1870,h/1230))*z
+  r=baseRadius*z;scale=Math.max(h/H,Math.min(w/1870,h/1230))*z
   sky.hidden=!globe
   sky.style.opacity=String(Math.min(1,Math.max(0,(4.68-z)/1.62)))
   if(!globe){
@@ -58,7 +56,7 @@ function draw(){
   nav.zoom=z
   const local=globe&&z>3.1&&nav.target>=0
   $('#local').hidden=!local
-  if(local)$('#placeName').textContent=places[nav.target].name
+  if(local)$('#placeName').textContent=placeName(places[nav.target])
   if(world)world.draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav)
   else {
     g.fillStyle='#13507a';g.fillRect(0,0,w,h)
@@ -118,7 +116,7 @@ function enter(id){
   fly(p.x,p.y,idealZoom(id))
 }
 function idealZoom(id){
-  const extent=Math.min(w,h)/Math.min(w*.456,h*.385)
+  const extent=Math.min(w,h)/baseRadius
   return Math.min(24,Math.max(4.85,extent*(id===8?.326:.26)/world.radius(id)))
 }
 function leave(){
@@ -133,10 +131,12 @@ function focusPlace(p){
   fly(p.x+(w>=571&&w<1250&&!panel.hidden?(w<821?210:130):0),p.y+(narrow&&!panel.hidden?185:0),zoom)
 }
 function update(){
-  $('#stop').innerHTML=journey[current].name+'<em>'+pad(current+1)+' / '+journey.length+'</em>'
+  $('#stop').textContent=placeName(journey[current])
+  $('#progress').textContent=pad(current+1)+' / '+journey.length
+  $('#references').href=localizedHref('/reference/#'+selected)
   $('#prev').disabled=current===0;$('#next').disabled=current===journey.length-1
   $('#play').innerHTML=timer?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>'
-  $('#play').title=timer?'Pause journey':'Play journey'
+  $('#play').title=t(timer?'Pause journey':'Play journey')
   $('#play').setAttribute('aria-label',$('#play').title)
   createIcons({icons});save()
 }
@@ -144,28 +144,34 @@ function pause(){clearInterval(timer);timer=null;update()}
 function hide(){viewer.detach();panel.className='';panel.hidden=true;panelType='';panel.innerHTML=''}
 function show(kind,heading,body){
   viewer.detach();panel.hidden=false;panel.className=panelType=kind
-  panel.innerHTML='<div class="top">'+heading+'<button id="close" title="Close" aria-label="Close"><i data-lucide="x"></i></button></div>'+body
+  panel.innerHTML=`<div class="top">${heading}<button id="close" title="${t('Close')}" aria-label="${t('Close')}"><i data-lucide="x"></i></button></div>${body}`
   $('#close').onclick=hide
   createIcons({icons})
 }
-const modelView=`<div id="viewer"><span class="hint">Drag to rotate · Scroll or pinch to zoom</span>
+const modelView=`<div id="viewer"><span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>
 <div class="view-tools">
-<button class="big" id="near" aria-label="Zoom into model"><i data-lucide="plus"></i></button>
-<button class="big" id="far" aria-label="Zoom out of model"><i data-lucide="minus"></i></button>
-<button class="big" id="resetModel" aria-label="Reset model"><i data-lucide="rotate-ccw"></i></button>
-<button id="expand"><span class="little">Explore in 3D</span><i class="little" data-lucide="maximize-2"></i><span class="big">Back to story</span><i class="big" data-lucide="minimize-2"></i></button>
+<button class="big" id="near" aria-label="${t('Zoom into model')}"><i data-lucide="plus"></i></button>
+<button class="big" id="far" aria-label="${t('Zoom out of model')}"><i data-lucide="minus"></i></button>
+<button class="big" id="resetModel" aria-label="${t('Reset model')}"><i data-lucide="rotate-ccw"></i></button>
+<button id="expand"><span class="little">${t('Explore in 3D')}</span><i class="little" data-lucide="maximize-2"></i><span class="big">${t('Back to story')}</span><i class="big" data-lucide="minimize-2"></i></button>
 </div></div>`
 function choose(id,details=true){
   const p=places[id]
   selected=id;hover=-1
   if(!p.extra)current=id
   if(details){
-    show('story','<h2>'+p.name+'</h2>',`<div class="detail">
-    ${world?modelView:'<p>Enable WebGL to explore this model.</p>'}
-    ${world?'<button class="gold" id="land"><i data-lucide="locate-fixed"></i>Zoom to location</button>':''}
-    <small>${p.region}${p.extra?'':' · Stop '+pad(id+1)}</small>
-    <p>${p.story}</p>${p.hint?'<p class="meta">'+p.hint+'</p>':''}
-    <button class="surface" id="all"><i data-lucide="book-open"></i>${p.extra?'Browse locations':'Journey log'}</button></div>`)
+    const {story,hint}=placeCopy(p)
+    show('story','<h2>'+placeName(p)+'</h2>',`<div class="story-tabs">
+    <button id="overview" aria-pressed="true">${t('Overview')}</button>
+    <button id="read" aria-pressed="false"><i data-lucide="book-open"></i>${t('Story & characters')}</button>
+    </div><div class="detail">
+    ${world?modelView:`<p>${t('Enable WebGL to explore this model.')}</p>`}
+    ${world?`<button class="gold" id="land"><i data-lucide="locate-fixed"></i>${t('Zoom to location')}</button>`:''}
+    <small>${t(p.region)}${p.extra?'':' · '+t('Stop {number}',{number:pad(id+1)})}</small>
+    <p>${escapeText(story)}</p>${hint?'<p class="meta">'+escapeText(hint)+'</p>':''}
+    <article class="lore"></article>
+    <a class="wiki" href="${localizedHref('/reference/#'+p.id)}">${t('View references ↗')}</a>
+    <button class="surface" id="all"><i data-lucide="book-open"></i>${t(p.extra?'Browse locations':'Journey log')}</button></div>`)
     if(world){
       $('#land').onclick=()=>enter(id)
       viewer.mount($('#viewer'),p)
@@ -173,6 +179,15 @@ function choose(id,details=true){
       $('#near').onclick=()=>viewer.zoom(.78)
       $('#far').onclick=()=>viewer.zoom(1.28)
       $('#resetModel').onclick=viewer.reset
+    }
+    showLore($('.lore'),p,name=>directory(false,name))
+    for(const button of panel.querySelectorAll('.story-tabs button'))button.onclick=()=>{
+      pause()
+      const reading=button.id==='read'
+      panel.classList.toggle('reading-story',reading)
+      $('#overview').setAttribute('aria-pressed',!reading)
+      $('#read').setAttribute('aria-pressed',reading)
+      $('.detail').scrollTop=0
     }
     $('#all').onclick=()=>directory(!p.extra)
   }else hide()
@@ -195,26 +210,30 @@ $('#home').onclick=()=>{pause();if(globe&&z>3)enter(selected);else focusPlace(pl
 $('#compass').onclick=()=>{pause();hide();fly(95,globe?-88:-127,1)}
 $('#flat').onclick=()=>{pause();hide();mode(false)}
 $('#sphere').onclick=()=>{pause();hide();mode(true)}
-function directory(route){
+function directory(route,initial=''){
   pause()
   if(panelType===(route?'route':'search'))return hide()
-  show(route?'route':'search',route?'<h2>Journey log</h2>':'<i data-lucide="search"></i><input id="query" placeholder="Search islands or seas" aria-label="Search islands or seas" autocomplete="off">','<div class="scroll"></div>')
-  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/seven/g,'7').replace(/elbaph/g,'elbaf')
+  show(route?'route':'search',route?`<h2>${t('Journey log')}</h2>`:`<i data-lucide="search"></i><input id="query" placeholder="${t('Islands, characters or events')}" aria-label="${t('Islands, characters or events')}" autocomplete="off">`,'<div class="scroll"></div>')
   function populate(q=''){
-    if(['laughtale','raftel','allblue'].includes(norm(q))){
-      $('.scroll').innerHTML='<div class="detail"><small>Location unknown</small><h3>'+(norm(q)==='allblue'?'All Blue':'Laugh Tale')+'</h3><p>'+(norm(q)==='allblue'?'Sanji dreams of a sea where fish from all four Blues meet. Its position has yet to be confirmed.':'The final island has no confirmed coordinates. The Straw Hats need the four Road Poneglyphs to chart its position.')+'</p></div>'
+    const unknown=norm(q)
+    const allBlue=['allblue',norm(t('All Blue'))].includes(unknown)
+    if(allBlue||['laughtale','raftel',norm(t('Laugh Tale'))].includes(unknown)){
+      const message=allBlue?'Sanji dreams of a sea where fish from all four Blues meet. Its position has yet to be confirmed.':'The final island has no confirmed coordinates. The Straw Hats need the four Road Poneglyphs to chart its position.'
+      $('.scroll').innerHTML=`<div class="detail"><small>${t('Location unknown')}</small><h3>${t(allBlue?'All Blue':'Laugh Tale')}</h3><p>${t(message)}</p></div>`
       return
     }
-    const filtered=(route?journey:places).filter(p=>norm([p.name,p.hint,p.region,p.story].join(' ')).includes(norm(q)))
-    if(q)filtered.sort((a,b)=>Number(norm(b.name).includes(norm(q)))-Number(norm(a.name).includes(norm(q))))
-    $('.scroll').innerHTML=filtered.map(p=>`<button data-id="${p.id}" aria-current="${p.id===selected}">${route?'<span class="no">'+pad(p.id+1)+'</span>':''}<span class="symbol"><i data-lucide="map-pin"></i></span><span>${p.name}<small>${p.region}</small></span></button>`).join('')||'<p style="padding:0 12px">No matches. Try an island, sea or crew member.</p>'
+    const person=characterFor(q)
+    const filtered=route?journey:places.map(p=>({p,score:matchPlace(p,q)}))
+      .filter(hit=>hit.score).sort((a,b)=>b.score-a.score).map(hit=>hit.p)
+    $('.scroll').innerHTML=filtered.map(p=>`<button data-id="${p.id}" aria-current="${p.id===selected}">${route?'<span class="no">'+pad(p.id+1)+'</span>':''}<span class="symbol"><i data-lucide="map-pin"></i></span><span>${placeName(p)}<small>${t(p.region)}${relatedOnly(p,person)?' · '+t('Related'):''}</small></span></button>`).join('')||`<p style="padding:0 12px">${t('No matches. Try an island, sea or crew member.')}</p>`
     createIcons({icons})
     $('.scroll').onclick=e=>{const el=e.target.closest('button');if(el)choose(+el.dataset.id)}
   }
-  populate()
+  populate(initial)
   if(!route){
+    $('#query').value=initial
     $('#query').focus();$('#query').oninput=e=>populate(e.target.value)
-    $('#query').onkeydown=e=>{if(e.key==='Enter')$('.scroll button')?.click()}
+    $('#query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('.scroll button')?.click()}
   }else $('.scroll button[aria-current="true"]')?.scrollIntoView({block:'center'})
 }
 $('#search').onclick=()=>directory(false)
@@ -222,25 +241,41 @@ $('#list').onclick=()=>directory(true)
 $('#layers').onclick=()=>{
   if(panelType==='layers')return hide()
   pause()
-  show('layers','<h2>Map layers</h2>','<div class="detail">'+Object.entries({route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands',motion:'World animation'}).map(([k,v])=>'<label>'+v+'<input type="checkbox" data-key="'+k+'" '+(options[k]?'checked':'')+'></label>').join('')+'<button class="surface" id="about"><i data-lucide="info"></i>About this atlas</button></div>')
+  const layers={route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands'}
+  if(world)layers.wildlife='Sea life'
+  layers.motion='World animation'
+  show('layers',`<h2>${t('Map layers')}</h2>`,`<div class="detail">
+    ${Object.entries(layers).map(([k,v])=>`<label>${t(v)}<input type="checkbox" data-key="${k}" ${options[k]?'checked':''}></label>`).join('')}
+    ${world?`<button class="surface" id="findLife"><i data-lucide="locate-fixed"></i>${t('Find sea life')}</button>`:''}
+    <button class="surface" id="about"><i data-lucide="info"></i>${t('About this atlas')}</button></div>`)
+  if(world)$('#findLife').onclick=()=>{
+    show('wildlife',`<h2>${t('Find sea life')}</h2>`,`<div class="scroll">
+      ${habitats.map(h=>`<button><span class="symbol"><i data-lucide="locate-fixed"></i></span>
+        <span>${t(h.name)}<small>${t(h.waters)}</small></span></button>`).join('')}
+    </div>`)
+    panel.querySelectorAll('.scroll button').forEach((el,i)=>el.onclick=()=>{
+      findAnimal(habitats[i])
+    })
+  }
   panel.querySelectorAll('input').forEach(el=>el.onchange=()=>{options[el.dataset.key]=el.checked;save();draw();syncClock()})
   $('#about').onclick=()=>$('#brand').click()
 }
 $('#brand').onclick=()=>{
   if(panelType==='about')return hide()
   pause()
-  show('about','<h2>Straw Hat Atlas</h2>',`<div class="detail"><small>One Piece fan tribute</small>
-  <p>Follow 35 stops from Foosha Village to Elbaf. The log includes story spoilers and follows Luffy when the crew splits up.</p>
-  <h3>Reading the chart</h3>
-  <p>The Red Line divides the Grand Line at Reverse Mountain and again at Mary Geoise. Fish-Man Island sits beneath that second crossing. The turquoise bands are the Calm Belts.</p>
-  <p>This fan reconstruction uses handcrafted 3D miniatures. Select any location to rotate its model or expand it for a closer look. Positions, scale and sailing paths are approximate. Laugh Tale’s location remains unknown.</p>
-  <h3>Navigation</h3><p>Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.</p>
-  <small class="sep">References</small>
-  <a href="https://one-piece.com/story/index.html" target="_blank" rel="noopener">Official story archive</a>
-  <a href="https://one-piece.com/comics/73357/index.html" target="_blank" rel="noopener">One Piece, volume 111</a>
-  <a href="https://one-piecewiki.com/wiki/list-of-locations/" target="_blank" rel="noopener">Location index</a>
-  <a href="https://www.grandlinearchives.com/world/four-blues-and-the-red-line" target="_blank" rel="noopener">Four Blues and Red Line geography</a>
-  <p class="meta">An unofficial tribute to Eiichiro Oda’s One Piece. Illustrations created for this atlas.</p></div>`)
+  show('about','<h2>Straw Hat Atlas</h2>',`<div class="detail"><small>${t('One Piece fan tribute')}</small>
+  <p>${t('Follow 35 stops from Foosha Village to Elbaf. The log includes story spoilers and follows Luffy when the crew splits up.')}</p>
+  <h3>${t('Reading the chart')}</h3>
+  <p>${t('The Red Line divides the Grand Line at Reverse Mountain and again at Mary Geoise. Fish-Man Island sits beneath that second crossing. The turquoise bands are the Calm Belts.')}</p>
+  <p>${t('This fan reconstruction uses handcrafted 3D miniatures. Select any location to rotate its model or expand it for a closer look. Positions, scale and sailing paths are approximate. Laugh Tale’s location remains unknown.')}</p>
+  <h3>${t('Navigation')}</h3><p>${t('Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.')}</p>
+  <small class="sep">${t('References')}</small>
+  <a href="${localizedHref('/reference/')}">${t('Island wiki · Stories and characters')}</a>
+  <a href="https://one-piece.com/story/index.html" target="_blank" rel="noopener">${t('Official story archive')}</a>
+  <a href="https://one-piece.com/comics/73357/index.html" target="_blank" rel="noopener">${t('One Piece, volume 111')}</a>
+  <a href="https://one-piecewiki.com/wiki/list-of-locations/" target="_blank" rel="noopener">${t('Location index')}</a>
+  <a href="https://www.grandlinearchives.com/world/four-blues-and-the-red-line" target="_blank" rel="noopener">${t('Four Blues and Red Line geography')}</a>
+  <p class="meta">${t('An unofficial tribute to Eiichiro Oda’s One Piece. Illustrations created for this atlas.')}</p></div>`)
 }
 function zoomBy(n,idUnderPointer=-1){
   cancelAnimationFrame(frame)
@@ -331,8 +366,9 @@ map.onwheel=e=>{
   zoomBy(n,globe&&n>1&&lock<0?pick(e):-1)
 }
 document.onkeydown=e=>{
+  if(e.isComposing)return
   if(e.key==='Escape'){if(panel.hidden&&globe&&z>3){leave();return}if(panel.classList.contains('expanded'))$('#expand').click();else hide();pause();return}
-  if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='/'){e.preventDefault();directory(false)}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pause();step(e.key==='ArrowRight'?1:-1)}
   if(e.key==='+'||e.key==='=')zoomBy(1.25)
@@ -345,7 +381,7 @@ try{
     if(current){x=journey[current].x;y=journey[current].y}
   }
 }catch{}
-if(!world){$('#sphere').disabled=true;$('#sphere').title='WebGL unavailable in this browser'}
+if(!world){$('#sphere').disabled=true;$('#sphere').title=t('WebGL unavailable in this browser')}
 let ambientFrame,lastFrame=0,interval=1000/30-1
 function animate(now){
   if(now-lastFrame>=interval){
@@ -370,3 +406,13 @@ reduced.addEventListener('change',()=>{
 })
 window.onresize=resize;update();resize();mode(globe);syncClock()
 
+function findAnimal(habitat){
+  const {x,y}=habitat.sightings[0]
+  options.wildlife=true
+  hide();save();fly(x,y,globe?2.6:4.5)
+}
+const animalId=new URLSearchParams(location.search).get('animal')
+const animal=seaLife.find(a=>a.model===animalId)
+if(animal&&world)findAnimal(animal)
+const deepLink=new URLSearchParams(location.search).get('place')
+if(deepLink && places[deepLink]?.id===Number(deepLink))choose(Number(deepLink))

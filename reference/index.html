@@ -3,43 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Island studies · Straw Hat Atlas</title>
+  <title>Island wiki · Straw Hat Atlas</title>
   <link rel="icon" href="/icons/flag.svg">
   <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
-  <aside>
-    <a class="brand" href="/"><img src="/icons/flag.svg" alt="" width="42" height="42"> Straw Hat Atlas</a>
-    <div class="filters">
-      <input id="query" type="search" aria-label="Search locations and subjects" placeholder="Search islands or details">
-      <select id="filter" aria-label="Filter locations"><option value="">All locations</option><option value="gaps">Needs a location image</option></select>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Straw Hat Atlas">
+      <img src="/icons/flag.svg" alt=""><span>Straw Hat Atlas</span>
+    </a>
+    <div class="pages" role="navigation" aria-label="Main navigation" data-i18n-attrs="aria-label">
+      <a id="atlas-link" href="/"><i data-lucide="map"></i><span data-i18n>Atlas</span></a>
+      <a href="/reference/" aria-current="page"><i data-lucide="book-open"></i><span data-i18n>References</span></a>
     </div>
-    <div id="count"></div>
-    <nav aria-label="Locations"></nav>
+    <div class="actions">
+      <label class="lookup">
+        <i data-lucide="search"></i>
+        <input id="query" type="search" aria-label="Search locations, characters and subjects" placeholder="Islands or characters" data-i18n-attrs="aria-label placeholder">
+        <kbd>/</kbd>
+      </label>
+      <label class="locale">
+        <i data-lucide="languages"></i>
+        <select id="language" aria-label="Language"></select>
+      </label>
+    </div>
+  </header>
+  <aside>
+    <div id="sections" role="group" aria-label="Reference sections" data-i18n-attrs="aria-label"></div>
+    <div class="filters">
+      <h2><i data-lucide="map-pin"></i><span data-i18n>Locations</span></h2>
+      <select id="filter" aria-label="Filter locations" data-i18n-attrs="aria-label"><option value="" data-i18n>All locations</option></select>
+    </div>
+    <div id="count" aria-live="polite"></div>
+    <nav aria-label="Locations" data-i18n-attrs="aria-label"></nav>
   </aside>
   <main>
-    <header><span id="region"></span><a href="/">Open atlas ↗</a></header>
-    <h1></h1>
+    <div class="heading">
+      <div>
+        <div class="waters"><i data-lucide="waves"></i><span id="region"></span></div>
+        <h1></h1>
+      </div>
+      <a id="open" href="/" data-i18n>Open atlas ↗</a>
+    </div>
+    <div id="visits" aria-label="Story visits" data-i18n-attrs="aria-label"></div>
+    <div id="studies" hidden>
     <div class="panels">
       <section>
-        <h2>Current 3D model</h2>
-        <button class="stage" aria-label="Enlarge model preview"><img id="model" alt=""></button>
-        <div class="angles" aria-label="Model angle">
-          <button data-view="front">Front</button><button data-view="overhead">Top</button><button data-view="back">Back</button><button data-view="overview">Globe mesh</button>
+        <h2 data-i18n>Current 3D model</h2>
+        <div class="stage">
+          <canvas hidden></canvas>
+          <img id="model" alt="" hidden>
+          <button id="motion" hidden></button>
+          <button id="expand" aria-label="Enlarge model" title="Enlarge model" data-i18n-attrs="aria-label title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            </svg>
+          </button>
         </div>
+        <div class="angles" aria-label="Model angle" data-i18n-attrs="aria-label">
+          <button data-view="front" data-i18n>Front</button><button data-view="overhead" data-i18n>Top</button><button data-view="back" data-i18n>Back</button><button data-view="overview" data-i18n>Globe mesh</button>
+        </div>
+        <p id="controls"></p>
       </section>
-      <section>
+      <section id="sources">
         <h2 id="refs"></h2>
-        <button class="plate" aria-label="Enlarge reference"><img id="source" alt=""></button>
-        <p id="missing">No location image yet. Look for an establishing shot before rebuilding the terrain.</p>
-        <div id="caption"><div class="line"><strong></strong><a target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+        <button class="plate" aria-label="Enlarge reference" data-i18n-attrs="aria-label"><img id="source" alt=""></button>
+        <div class="strip" aria-label="Select reference" data-i18n-attrs="aria-label"></div>
+        <p id="missing" data-i18n>No location image yet. Look for an establishing shot before rebuilding the terrain.</p>
+        <div id="caption"><div class="line"><strong></strong><a target="_blank" rel="noopener noreferrer" data-i18n>Source ↗</a></div>
         <div id="details"></div><p id="note"></p></div>
       </section>
     </div>
-    <div class="strip" aria-label="Select reference"></div>
-    <footer>Private study library · Contains story spoilers. Images belong to their respective rights holders.</footer>
+    </div>
+    <div id="connections"></div>
+    <article class="lore"></article>
+    <footer><span data-i18n>Unofficial One Piece atlas · Contains story spoilers.</span> <span id="study-rights" hidden data-i18n>Private study images belong to their respective rights holders.</span></footer>
   </main>
-  <dialog><button aria-label="Close image">×</button><img alt=""></dialog>
+  <dialog><button aria-label="Close enlarged view" data-i18n-attrs="aria-label">×</button><img alt="" hidden></dialog>
   <script type="module" src="gallery.js"></script>
 </body>
 </html>

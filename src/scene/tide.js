@@ -1,8 +1,7 @@
 import * as T from 'three'
-import {places} from '../data/places.js'
 // A shared time uniform keeps the surf, river channels and rain in sync in both renderers.
 export const time={value:0}
-export const extraIslands={value:1}
+export const extraIslands={value:new T.Vector4(1,0,0,0)}
 const size=256, pixels=new Uint8Array(size*size*4)
 let seed=19868
 const random=()=>((seed=seed*16807%2147483647)/2147483647)
@@ -24,55 +23,68 @@ export const swell=new T.DataTexture(pixels,size,size)
 swell.wrapS=swell.wrapT=T.RepeatWrapping
 swell.magFilter=T.LinearFilter;swell.minFilter=T.LinearMipmapLinearFilter;swell.generateMipmaps=true;swell.needsUpdate=true
 
+export const chartTilt=.83
 export function siteWidth(p){return p.id===3?19:p.id===16?38:p.id===27?52:p.extra?31:p.id<8?34:49}
 
-// Bake shelf depth in charts of the two projections, keeping the optional islands independent.
-export function shelf(flat){
-  const w=2048,h=1024,values=new Uint8Array(w*h*2)
-  for(const p of places){
-    if([8,19,26,62].includes(p.id))continue
-    const radius=siteWidth(p)*2.12
-    const sx=(flat?1:Math.max(.18,Math.cos(p.y*Math.PI/1550)))*3600/w
-    const sy=1550/h
-    const cx=w*(.5+p.x/3600),cy=h*(.5-p.y/1550)
-    for(let j=Math.max(0,Math.floor(cy-radius/sy));j<Math.min(h,cy+radius/sy);j++){
-      for(let i=Math.floor(cx-radius/sx);i<cx+radius/sx;i++){
-        const d=Math.hypot((i+.5-cx)*sx,(j+.5-cy)*sy)/radius
-        const k=2*(j*w+(i+w)%w)+Number(!!p.extra)
-        values[k]=Math.max(values[k],Math.min(255,Math.round((1-d)*417)))
-      }
-    }
+// Signed radial clearance in model units. Take the nearest shore so lagoons
+// and channels between small islands retain their own breaking waves.
+function clearance(coasts,x,z){
+  let d=1.2
+  for(const coast of coasts){
+    const u=x-coast.x,v=(z-coast.z)/.92,r=coast.radii,n=r.length
+    const a=(Math.atan2(u,v)/(2*Math.PI)+1)*n
+    const i=Math.floor(a)
+    d=Math.min(d,Math.sqrt(u*u+v*v)-mix(r[i%n],r[(i+1)%n],a-i))
   }
-  const tex=new T.DataTexture(values,w,h,T.RGFormat)
+  return d
+}
+
+function depthTexture(data,w,h){
+  const tex=new T.DataTexture(data,w,h,T.RGFormat)
   tex.magFilter=tex.minFilter=T.LinearFilter;tex.wrapS=T.RepeatWrapping;tex.needsUpdate=true
   return tex
 }
 
-export const surf=new T.ShaderMaterial({
-  uniforms:{clock:time,waves:{value:swell}},transparent:true,depthWrite:false,side:T.DoubleSide,
-  vertexShader:`
-    varying vec2 uv0;
-    varying float edge;
-    void main(){
-      uv0=position.xz;
-      edge=uv.x;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-    }`,
-  fragmentShader:`
-    uniform sampler2D waves;
-    uniform float clock;
-    varying vec2 uv0;
-    varying float edge;
-    void main(){
-      vec4 f=texture2D(waves,uv0*.7+vec2(.02,.015)*clock);
-      float e=edge+.18*(f.x-.5)+.1*(f.y-.5);
-      float crest=sin(17.*e+clock*2.6+f.z*2.);
-      float foam=smoothstep(.57,1.04,crest*.4+f.y+.14*f.z);
-      float alpha=(1.-smoothstep(.26,1.,edge))*(.33+.65*foam);
-      vec3 color=mix(vec3(.24,.91,.85),vec3(.97,1.,.98),foam);
-      gl_FragColor=vec4(color,alpha);
-    }`
-})
+// The waterline is at 1.12 / 1.28. Non-beach sites get a diffuse shoal only.
+function depth(coasts,x,z){
+  const d=coasts.length?clearance(coasts,x,z):.32+.23*(x*x+z*z)
+  return Math.round(255*T.MathUtils.clamp((1.12-d)/1.28,0,1))
+}
+
+export function shelf(flat,models){
+  const w=2048,h=1024,values=new Uint8Array(w*h*2)
+  for(const {p,coasts,globeSite} of models){
+    if(p.id===62)continue
+    const lat=-p.y*Math.PI/1550,cs=Math.cos(lat),sn=Math.sin(lat)
+    const scale=globeSite.scale.x,width=siteWidth(p)
+    const cx=w*(.5+p.x/3600),cy=h*(.5-p.y/1550)
+    const dx=flat?2.4*width*w/3600:w*Math.asin(Math.min(1,2.4*scale/cs))/(2*Math.PI)
+    const dy=flat?2.4*width*h/1550:h*2.4*scale/Math.PI
+    for(let j=Math.max(0,Math.floor(cy-dy));j<Math.min(h,cy+dy);j++){
+      const phi=((j+.5)/h-.5)*Math.PI
+      const u=Math.cos(phi)/scale,v=Math.sin(phi)/scale
+      for(let i=Math.floor(cx-dx);i<cx+dx;i++){
+        // Project the sphere back onto the model's east/south tangent axes.
+        const lon=(i+.5-cx)*2*Math.PI/w
+        const x=flat?(i+.5-cx)*3600/(width*w):u*Math.sin(lon)
+        const z=flat?(cy-j-.5)*1550/(width*h*Math.sin(chartTilt)):u*sn*Math.cos(lon)-v*cs
+        const k=2*(j*w+(i+w)%w)+Number(!!p.extra)
+        values[k]=Math.max(values[k],depth(coasts,x,z))
+      }
+    }
+  }
+  return depthTexture(values,w,h)
+}
+
+export const poolRadius=1.59
+export function poolShelf(coasts){
+  const n=192,values=new Uint8Array(n*n*2)
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    values[2*(j*n+i)]=depth(coasts,((i+.5)/n-.5)*2*poolRadius,(.5-(j+.5)/n)*2*poolRadius)
+  }
+  return depthTexture(values,n,n)
+}
+
 export const falls=new T.MeshStandardMaterial({color:0x1ac8ed,roughness:.27,side:T.DoubleSide})
 falls.onBeforeCompile=s=>{
   s.uniforms.clock=time

@@ -1653,6 +1653,18 @@
     "kind": "landscape"
   },
   {
+    "id": 40,
+    "name": "Minion Island in snowfall, episode 705",
+    "page": "https://aishiterudaisukijapanonepiece.weebly.com/1252712531125001254012473/one-piece-episode-705",
+    "url": "https://aishiterudaisukijapanonepiece.weebly.com/uploads/2/7/2/0/27204663/6236292_orig.jpg",
+    "file": "151defd62459d663.jpeg",
+    "sha256": "151defd62459d663a75b823ca71e0763b0c2196bda2cd25f2b394662e5133daf",
+    "width": 960,
+    "height": 542,
+    "kind": "landscape",
+    "note": "Stepped snowy hills climb to a burning hideout at the summit. The ship is in the foreground."
+  },
+  {
     "id": 41,
     "name": "Swallow Island",
     "page": "https://one-piecewiki.com/wiki/swallow-island/",
@@ -1674,6 +1686,30 @@
     "height": 720,
     "kind": "context",
     "note": "Regional positions only. The chart gives no reliable local topography."
+  },
+  {
+    "id": 42,
+    "name": "Op-Op Fruit, planned exchange only",
+    "page": "https://one-piecewiki.com/wiki/ope-ope-no-mi/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1ccc31279f88ac8ac57de2769b17b653.webp",
+    "file": "1ccc31279f88ac8a.webp",
+    "sha256": "1ccc31279f88ac8ac57de2769b17b6534508acc3b37ab16bf3c4a721bf2dc17a",
+    "width": 877,
+    "height": 935,
+    "kind": "context",
+    "note": "Heart-shaped red outline for a symbolic cancelled shipment motif. The fruit never reached Rubeck."
+  },
+  {
+    "id": 43,
+    "name": "Ilisia delegation ship",
+    "page": "https://one-piecewiki.com/wiki/ilisia-kingdom/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/ef98242cba233ecb2f87114a7dc94355.webp",
+    "file": "ef98242cba233ecb.webp",
+    "sha256": "ef98242cba233ecb2f87114a7dc9435521deafc1fd986953b31104adf5fdbd42",
+    "width": 313,
+    "height": 524,
+    "kind": "detail",
+    "note": "Blue upper deck, stacked white sails and golden prow. No local topography shown."
   },
   {
     "id": 44,
@@ -1730,6 +1766,42 @@
     "width": 838,
     "height": 1003,
     "kind": "plan"
+  },
+  {
+    "id": 50,
+    "name": "Revolutionary Army pennants",
+    "page": "https://one-piecewiki.com/wiki/revolutionary-army/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/883d65f0761b523b6a8abaf4b433ba41.webp",
+    "file": "883d65f0761b523b.webp",
+    "sha256": "883d65f0761b523b6a8abaf4b433ba41bb86af95591a5081131c0cd1cdbc736e",
+    "width": 1920,
+    "height": 984,
+    "kind": "context",
+    "note": "Narrow forked red standards identify the victory motif. No local architecture shown."
+  },
+  {
+    "id": 51,
+    "name": "Boxing equipment, aboard the train",
+    "page": "https://one-piecewiki.com/wiki/jerry/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/04c94487bb495b003f5320ecee983b15.webp",
+    "file": "04c94487bb495b00.webp",
+    "sha256": "04c94487bb495b003f5320ecee983b15f6fe3c6a9b787eb7fa8079795afe29c3",
+    "width": 968,
+    "height": 720,
+    "kind": "context",
+    "note": "Dark red gloves with cream cuffs for the training yard motif. No local buildings shown."
+  },
+  {
+    "id": 52,
+    "name": "St. Briss before the wreck",
+    "page": "https://one-piecewiki.com/wiki/st-briss/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/5d1287d7fbc7e42b8f8662f34b5819e1.webp",
+    "file": "5d1287d7fbc7e42b.webp",
+    "sha256": "5d1287d7fbc7e42b8f8662f34b5819e165912068c5370bae5d082d1320f115a5",
+    "width": 350,
+    "height": 393,
+    "kind": "detail",
+    "note": "Layered gun decks, broad canvas and long scaled prow. Only use for the vessel."
   },
   {
     "id": 53,
@@ -1998,6 +2070,18 @@
     "height": 1077,
     "kind": "context",
     "note": "Route context only. No visible coastline or buildings."
+  },
+  {
+    "id": 64,
+    "name": "New World Log Pose",
+    "page": "https://one-piecewiki.com/wiki/log-pose/",
+    "url": "https://wikiassets.net/one-piece-9bbbf5/images/58be3cf156ae2d1f7fd521620dd721e0.webp",
+    "file": "58be3cf156ae2d1f.webp",
+    "sha256": "58be3cf156ae2d1f7fd521620dd721e0569bc601d4579ec9cab70214ff768217",
+    "width": 700,
+    "height": 667,
+    "kind": "context",
+    "note": "Three pale green globes with two-tone needles in a triangular layout. A navigation symbol only."
   },
   {
     "id": 65,

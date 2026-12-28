@@ -1,9 +1,11 @@
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
+import {locale,placeName,t} from '../i18n/index.js'
+const seaLabel=name=>t(name).toLocaleUpperCase(locale)
 const tau=Math.PI*2
 export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,webgl}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
- const k=globe?r/545:scale,small=globe&&k<.435
+ const k=globe?r/545:scale,small=globe&&k<.37
  const project=(u,v)=>{
    if(!globe)return [cx+wrap(u-x)*scale,cy+(v-y)*scale,1]
    const a=(u-x)*pi/1800,b=v*pi/H,ca=Math.cos(a)*Math.cos(b),sb=Math.sin(b)
@@ -23,7 +25,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
    g.beginPath();g.arc(cx,cy,r+1,0,tau);g.clip()
  }
  if(options.regions){
-   const lines=[['NORTH BLUE',-361,-353],['EAST BLUE',globe?260:901,globe?-643:-545],['WEST BLUE',-266,340],['SOUTH BLUE',globe?365:680,348],['NORTH BLUE',-1200,-463],['WEST BLUE',-1280,479],['EAST BLUE',1250,-600],['SOUTH BLUE',1380,495]]
+   const lines=[['North Blue',-361,-353],['East Blue',globe?260:901,globe?-643:-545],['West Blue',-266,globe?376:340],['South Blue',globe?365:680,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]
    const regionsDrawn=new Set()
    if(!small)for(const [txt,u,v] of lines.sort((a,b)=>Math.abs(wrap(a[1]-x))-Math.abs(wrap(b[1]-x)))){
      if(regionsDrawn.has(txt))continue
@@ -32,23 +34,23 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
      if(a<f*3.1||a>w-f*3.1||b<f||b>h-f)continue
      if(globe&&Math.hypot(Math.abs(a-cx)+f*3.1,Math.abs(b-cy)+f*.42)>r)continue
      regionsDrawn.add(txt);g.globalAlpha=Math.min(.94,d*2.15)
-     title(txt,a,b,f,'#efe5c9',f*.15)
+     title(seaLabel(txt),a,b,f,'#efe5c9',f*.15)
    }
    for(const u of [-1150,-370,435,1220])for(const v of [-277,277]){
      const [a,b,d]=project(u,v)
      if(d<.44||small||k<.8||v>0&&u===1220)continue
      const [a1,b1]=project(u+4,v)
      g.save();g.translate(a,b);g.rotate(Math.atan2(b1-b,a1-a));g.globalAlpha=.9
-     title('CALM BELT',0,0,Math.min(18,Math.max(10,k*14)),'#d7f8ff',2);g.restore()
+     title(seaLabel('Calm Belt'),0,0,Math.min(18,Math.max(10,k*14)),'#d7f8ff',2);g.restore()
    }
    g.globalAlpha=.95
    for(const u of [0,-1800]){
      const [a,b,d]=project(u,globe?421:168)
-     if(d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title('RED LINE',0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
+     if(d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
    for(const u of [-500,425,1225,-1340]){
      const [a,b,d]=project(u,26)
-     if(a>62&&a<w-62&&d>.47&&k>.46&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(u>0?'GRAND LINE':'NEW WORLD',a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
+     if(a>62&&a<w-62&&d>.47&&k>.46&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?'Grand Line':'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
    }
    g.globalAlpha=1
  }
@@ -99,7 +101,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
    if(active||hot){
      g.beginPath();g.arc(a,b,radius+6,0,tau);g.fillStyle='#ffb33a46';g.fill();g.strokeStyle='#ffe397';g.lineWidth=1.5;g.stroke()
    }
-   if(active||hot||!p.extra&&k<.42||!webgl){
+   if(active||hot||!p.extra&&k<.37||!webgl){
      g.beginPath();g.arc(a,b,radius,0,tau)
      g.strokeStyle='#402618';g.lineWidth=2;g.stroke();g.fillStyle=active?'#ff6439':p.extra?'#c5f8ff':'#ffce67';g.fill()
      if(active){g.strokeStyle='#ffe9ae';g.stroke()}
@@ -109,14 +111,14 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
  }
  for(const {p,a,b,d,size,rank,active,hot} of labels){
    if(!hot&&(!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small)))continue
-   const fs=Math.min(25,Math.max(14,k*19))+(active?2:0)
+   const fs=Math.min(25,Math.max(k<.435?13:14,k*19))+(active?2:0)
    const yy=b+(size*.39)+fs*.85
    g.font='600 '+fs+'px Newsreader,Georgia'
-   const len=g.measureText(p.name).width
+   const name=placeName(p),len=g.measureText(name).width
    const box=[a-len/2-3,yy-fs*.55,a+len/2+3,yy+fs*.55]
    if(p.id!==8&&!active&&!hot&&(!clear(box)||globe&&Math.hypot(Math.abs(a-cx)+len/2,Math.abs(yy-cy)+fs*.45)>r+17))continue
    occupied.push(box)
-   title(p.name,a,yy,fs,active?'#ffda80':'#fff9e6')
+   title(name,a,yy,fs,active?'#ffda80':'#fff9e6')
    hits.push({x:a,y:yy,w:len/2,h:fs*.7,id:p.id})
  }
  return hits.reverse()

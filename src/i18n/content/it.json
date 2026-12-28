@@ -1,0 +1,559 @@
+{
+  "Foosha Village": {
+    "story": "Sull’isola di Dawn, Shanks affida a Luffy il suo cappello di paglia. Dieci anni dopo, Luffy salpa da quella riva su una piccola barca per trovare una ciurma tutta sua.",
+    "hint": "Villaggio dei mulini · Romance Dawn",
+    "title": "Il prezzo di un cappello di paglia",
+    "events": [
+      "Nel bar di Makino, Luffy mangia un frutto dal bottino di Shanks. Le sue braccia si allungano come gomma, ma ha perso la capacità di nuotare. Quando il bandito Higuma lo porta al largo, la scoperta rischia di costargli la vita.",
+      "Shanks strappa Luffy alle fauci del Signore della Costa e perde un braccio. Gli affida il cappello finché non sarà diventato un grande pirata. Dieci anni dopo, con il suo primo pugno in mare, Luffy scaraventa via lo stesso mostro."
+    ]
+  },
+  "Shells Town": {
+    "story": "Un spadaccino legato a un posto nel cortile dei marines di Morgan diventa il primo compagno d'equipaggio di Luffy. Si chiama Roronoa Zoro.",
+    "hint": "Isole di Yotsuba",
+    "title": "Palle di riso nel giardino dei marines",
+    "events": [
+      "Zoro accetta di andare un mese senza cibo dopo aver protetto Rika dal lupo di Helmeppo. Helmeppo calpa le palle di riso che gli porta. Zoro li mangia comunque e chiede a Luffy di dirle che erano deliziosi.",
+      "Helmeppo prevede di giustiziare Zoro prima. Luffy riprende le spade e insieme rovesciano il capitano Morgan. I Marines liberati salutano i pirati in uscita mentre Koby rimane per arruolarsi."
+    ]
+  },
+  "Orange Town": {
+    "story": "Luffy e Zoro si incrociano con Nami. I cannoni di Buggy superano gli edifici, ma un cane di nome Chouchou sta ancora alla guardia fuori da un negozio di animali.",
+    "hint": "Isole degli organi",
+    "title": "Che cosa custodisce Chouchou",
+    "events": [
+      "Nami ruba un grafico della Grand Line all'equipaggio di Buggy e cerca di scambiare Luffy per la sua sicurezza. Quando Buggy le ordina di sparare un cannone su di lui, lei spegne il fusibile con le mani.",
+      "Richie brucia il negozio che Chouchou custodisce per il suo defunto padrone. Luffy porta al cane l'ultimo sacchetto di cibo. Più tardi Nami lega pezzi del corpo diviso di Buggy, dando a Luffy un'apertura per lanciarlo fuori città."
+    ]
+  },
+  "Island of Rare Animals": {
+    "story": "Luffy e Nami incontrano Gaimon, un pirata che ha passato venti anni a custodire le casse del tesoro su una scogliera. Decide di restare con gli animali che ha fatto amicizia.",
+    "hint": "Capitolo 22 · Ordine dei manga",
+    "title": "Cinque casse vuote",
+    "events": [
+      "Mentre Zoro dorme a bordo della barca, una voce nella foresta avverte Luffy e Nami di una maledizione. Il speaker e' Gaimon, un pirata bloccato dentro una cassa da una caduta venti anni fa.",
+      "Luffy scala la scogliera che Gaimon non può più scalare. Quando si rifiuta di gettare il tesoro, Gaimon indovina il perché. Ogni scatola è vuota. Ha lasciato un berno con Luffy per proteggere gli animali. Più tardi, aiuta un Buggy bloccato a mettere insieme una balena e trova un nuovo compagno a Sarfunkel."
+    ]
+  },
+  "Syrup Village": {
+    "story": "Gli avvertimenti di Usopp finalmente si avverano. Dopo la lotta con Kuro, Kaya dà all'equipaggio una caravela con la testa di una pecora, il Going Merry.",
+    "hint": "Isole di Gecko",
+    "title": "Il giorno in cui Usopp disse la verità",
+    "events": [
+      "Ogni mattina Usopp annuncia un'invasione pirata. Quando sente che il maggiordomo di Kaya, Klahadore, sta tramando il suo omicidio con Jango, nessuno crede al suo avvertimento. Il maggiordomo è il capitano Kuro, che intende ereditare la fortuna di Kaya.",
+      "Usopp e i visitatori tengono i Pirati del Gatto Nero sulla pendenza. Il villaggio dorme attraverso una vera e propria invasione, proprio come sperava Usopp. Kaya dà ai pirati il Going Merry, e Usopp scioglie la sua piccola squadra per unirsi a loro."
+    ]
+  },
+  "Baratie": {
+    "story": "Nel ristorante galleggiante di Zeff, Sanji alimenta un pirata affamato. Si imbarca con Luffy alla ricerca del Blue.",
+    "hint": "Ristorante marino",
+    "title": "Un pasto per un nemico",
+    "events": [
+      "Sanji serve un piatto di riso fritto al gin affamato. Gin ritorna con Don Krieg, che mangia a satietà e cerca di prendere il ristorante. Sanji sa cosa fa la fame a una persona. Una volta Zeff gli ha dato tutto il cibo quando erano bloccati.",
+      "Mihawk spezza due spade di Zoro. Sanguinato dal duello, Zoro promette a Luffy che non perderà mai più. Nami scappa con il Merry, e dopo che Krieg cade, Sanji si inginocchierà per ringraziare Zeff prima di partire per trovare l'All Blue."
+    ]
+  },
+  "Arlong Park": {
+    "story": "Nami chiede aiuto a Luffy. Mette il cappello sulla sua testa prima che l'equipaggio marcia verso la roccaforte con vista sulla sua casa.",
+    "hint": "Villaggio di Cocoyasi · Isole Conomi",
+    "title": "La stanza delle mappe cade.",
+    "events": [
+      "Dopo aver ucciso Bell-mère, Arlong costringe Nami a disegnare le sue carte. Promette di venderla di nuovo al villaggio di Cocoyasi per cento milioni di bacche, poi manda un marine a confiscare i suoi risparmi quando si avvicina.",
+      "Nami chiede aiuto. Luffy lascia il cappello con lei e marcia nel complesso. Al piano di sopra trova la scrivania dove ha lavorato per anni per Arlong. Lo distrugge, poi abbatte l'edificio su Arlong. Nami parte come navigatore dell'equipaggio."
+    ]
+  },
+  "Loguetown": {
+    "story": "L'equipaggio si trova nella citta' in cui Roger e' nato ed e' stato giustiziato. Una tempesta e un intervento misterioso li aiutano a sfuggire a Smoker.",
+    "hint": "Isole Polestar",
+    "title": "Un sorriso sull'impalcatura",
+    "events": [
+      "Le ultime parole di Roger hanno mandato una generazione in mare. Anni dopo, Buggy mette Luffy sullo stesso scaffale. Luffy sorride mentre scende la lama, e un fulmine spezza la piattaforma.",
+      "Attraverso la città Zoro prova una maledetta lama contro la sua fortuna e lascia il negozio di spade con Sandai Kitetsu e Yubashiri. Il fumatore ha quasi fermato Luffy ai porti, ma il Drago interviene e una tempesta spazza le strade."
+    ]
+  },
+  "Reverse Mountain": {
+    "story": "Quattro correnti si arrampicano sulla linea rossa e si incontrano alla sua vetta. Il Merry scatta il quinto canale nella prima metà della Grand Line.",
+    "hint": "Entrata della Grande Linea · Capitolo 101",
+    "title": "La corrente ascendente",
+    "events": [
+      "Una deviazione verso la Cintura Calma senza vento lascia il Merry circondato dai Re del Mare. Tornando nella tempesta, Nami si dirige verso un stretto canale dove il mare scorre dritto verso la montagna.",
+      "Il timone si spacca. Luffy sfiora il suo corpo gonfiato tra lo scafo e il cancello, rimbalzando la nave sulla rotta. Quattro correnti si incontrano al vertice. Il quinto li porta verso quello che sembra un muro fino a quando non sentono il grido di una balena."
+    ]
+  },
+  "Twin Cape": {
+    "story": "Al faro, Crocus spiega la posa del Log. Luffy dipinge un segno su Laboon e promette alla balena una rivincita.",
+    "title": "Una rivincita per Laboon",
+    "events": [
+      "Il Merry scompare nella bocca di Laboon. All'interno della balena, il guardiano del faro Crocus ha costruito un posto per curarlo. Laboon ha trascorso decenni a battere la linea rossa, cercando di raggiungere i Pirati Rumbar che lo hanno lasciato qui.",
+      "Luffy sceglie una lotta, la chiama un pareggio e dipinge la sua bandiera sulla testa di Laboon. Se la balena continua a colpire la scogliera cancellerà la promessa di un altro combattimento. Crocus spiega la posa del Log e l'equipaggio porta a bordo due cacciatori di balene."
+    ]
+  },
+  "Whisky Peak": {
+    "story": "Un generoso accoglienza nasconde un'isola di cacciatori di premi. Il segreto di Vivi cambia il corso dei Merry.",
+    "hint": "Whiskey Peak · Cactus Island",
+    "title": "Una città di cacciatori di premi",
+    "events": [
+      "Gli abitanti della città danno un banchetto per addormentare i pirati. Zoro rimane sveglio e passa attraverso l'imboscata Baroque Works. Luffy si sveglia, vede i loro ospiti a terra e attacca il suo spadaio.",
+      "Due assassini arrivano per Miss Wednesday. E' la principessa Vivi, che lavora sotto copertura per salvare Alabasta da Crocodile. L'Igaram parte come seducente, ma la sua nave esplode. Miss All Sunday, la compagna di Crocodile, è già a bordo della Merry."
+    ]
+  },
+  "Little Garden": {
+    "story": "Dorry e Brogy stanno duellando qui da un secolo. I giganti ispirano Usopp a visitare la loro patria un giorno.",
+    "title": "Un duello misurato in eruzioni",
+    "events": [
+      "Ogni eruzione vulcanica invita Dorry e Brogy ad un altro duello di un secolo. Usopp desidera diventare un guerriero come loro. Baroque Works rig il concorso con esplosivi e trappole Brogy, Zoro, Nami e Vivi in cera.",
+      "Il fuoco scioglie la trappola del signor 3. Altrove Sanji risponde a una chiamata destinata all'agente, imbecille Crocodile e si assicura una Pose Eterna ad Alabasta. I giganti fanno un passaggio attraverso un pesce dorato colossale per il Merry in partenza."
+    ]
+  },
+  "Drum Island": {
+    "story": "La ricerca di un dottore porta l'equipaggio su una montagna congelata. L'elicottero sbarca sul Merry mentre la neve rosa fiorisce sull'isola.",
+    "hint": "Regno di Sakura",
+    "title": "Fiori di ciliegio nella neve",
+    "events": [
+      "Wapol ha cacciato i medici del paese per controllare l'accesso alla medicina. Con Nami bruciato e Sanji ferito, Luffy li porta entrambi su una scogliera fino al castello del dottor Kureha.",
+      "Il suo apprendista Chopper una volta cercò di curare il suo mentore Hiriluk con un fungo velenoso. Quando Wapol ritorna, Chopper combatte per difendere la bandiera di Hiriluk. Kureha spara la polvere del dottore nel cielo mentre Chopper parte a vela, trasformando la neve rosa."
+    ]
+  },
+  "Alabasta": {
+    "story": "Vivi corre per fermare una guerra civile mentre Luffy si confronta con il coccodrillo. Alla costa l'equipaggio alza le braccia in un silenzioso addio.",
+    "hint": "Arabasta · Isola di Sandy · Nanohana · Base piovosa · Alubarna",
+    "title": "Pioggia su Alubarna",
+    "events": [
+      "Il coccodrillo incastrò il re per aver rubato la pioggia. Vivi insegue i ribelli attraverso un deserto di città abbandonate, mentre Luffy insiste che vanno a cercare l'uomo che progetta la guerra. Il coccodrillo lo lascia sepolto nella sabbia, e Robin lo salva.",
+      "Nella capitale, Pell porta una bomba lontano dalla folla. Sotto il palazzo Luffy usa il suo sangue per colpire il corpo di sabbia di Crocodile. La pioggia ha finalmente permesso a Vivi di farsi sentire. Lei rimane per ricostruire, e l'equipaggio risponde ad addio sollevando le croci sulle braccia."
+    ]
+  },
+  "Jaya": {
+    "story": "In Mock Town, la gente ride all'idea di un'isola nel cielo. Mont Blanc Cricket aiuta l'equipaggio a trovare il Knock Up Stream.",
+    "title": "L'altra metà della casa",
+    "events": [
+      "In Mock Town, Bellamy batte Luffy e Zoro per aver creduto nelle isole del cielo. Dall'esterno, un estraneo che si rivela essere Barba Nera è d'accordo che alcuni sogni valono la pena di essere inseguiti.",
+      "Mont Blanc Cricket si immerge per provare che il suo antenato Noland ha davvero visto una città d'oro. Quando Bellamy ruba l'oro recuperato da Cricket, Luffy lo riprende con un pugno. Gli alleati del Cricket guidano i Merry verso l'ascendente Knock Up Stream."
+    ]
+  },
+  "Skypiea": {
+    "story": "Il Merry cavalca una colonna d'acqua nel cielo. Luffy suona il campanello d'oro di Shandora cosi' Cricket puo' sentirlo fino in fondo al Mar Azul.",
+    "hint": "Sky Island · Upper Yard",
+    "title": "Il campanello sopra le nuvole",
+    "events": [
+      "Upper Yard è il pezzo mancante di Jaya, gettato nel cielo con la città di Shandora. Gli Shandiani hanno combattuto per generazioni per recuperarlo. Enel trasforma la lotta in una competizione per decidere chi può salire sulla sua barca volante.",
+      "Il fulmine non puo' fermare il corpo di gomma di Luffy. Colpisce Enel nella campana d'oro, mandando la sua voce al Cricket. Accanto alla campana Robin trova un poneglifo su Poseidon e un messaggio scolpito da Oden per conto di Roger."
+    ]
+  },
+  "Long Ring Long Land": {
+    "story": "Una serie di isole è in realtà un anello di terra a bassa marea. L'equipaggio ha messo in pericolo le loro amicizie nel Davy Back Fight di Foxy.",
+    "title": "Un equipaggio in gioco",
+    "events": [
+      "L'equipaggio libera Tonjit dalle sue alte stelle. Foxy ferisce il cavallo nomade e coinvolge Luffy in un Davy Back Fight. La prima perdita costa ai Cappelli di Paglia il loro dottore, finché Zoro e Sanji non coopereranno abbastanza a lungo per vincere Chopper.",
+      "Luffy sconfigge Foxy nel ring di boxe. Poi l'ammiraglio Kuzan congela un sentiero attraverso il mare per Tonjit. Lo stesso potere uccide quasi Robin e Luffy, lasciando l'equipaggio con uno sguardo a cosa significa inseguire Robin per i Marines."
+    ]
+  },
+  "Water 7": {
+    "story": "I costruttori di navi di questa città del canale portano cattive notizie sul Merry. Robin scompare quando si avvicina una marea enorme.",
+    "hint": "Acqua Sette · Galley-La · Dock Uno",
+    "title": "Una nave che non può essere riparata",
+    "events": [
+      "Kaku trova una quila rotta sulla Going Merry. Usopp, già incolpato di aver perso i soldi per la riparazione alla famiglia Franky, sfida Luffy per la nave. Luffy vince il duello, ma lascia il Merry con lui.",
+      "Un tentativo di uccisione del sindaco Iceburg espone gli agenti del CP9 nascosti tra i costruttori. Vogliono i progetti di Plutone. Robin accetta di andare con loro per risparmiare ai suoi amici una Buster Call. Mentre l'Aqua Laguna inonda la città, l'equipaggio salire su un treno marittimo fuggito per riportarla indietro."
+    ]
+  },
+  "Enies Lobby": {
+    "story": "Attraverso un abisso, Robin grida che vuole vivere. I Cappelli di Paglia sfidano il governo mondiale a portarla a casa.",
+    "hint": "Isola giudiziaria",
+    "title": "Una bandiera sale in fiamme .",
+    "events": [
+      "Dal tetto del tribunale, Luffy ordina a Sogeking di abbattere la bandiera del governo mondiale. Finalmente Robin chiede ai suoi amici di riportarla in mare. Franky brucia i piani per Pluton davanti a Spandam.",
+      "Spandam accidentale scatena una Buster Call sulla sua stessa isola. L'equipaggio recupera le chiavi delle manette di Robin e Luffy fa cadere Lucci. Circondati da navi da guerra, i salvatori sentono una voce familiare sotto il ponte. Il Merry è venuto per loro un'ultima volta.",
+      "Al ritorno il casco si spezza. Iceburg spiega come la nave abbia lasciato l'acqua 7 da sola. Luffy dà al Merry un funerale in mare."
+    ]
+  },
+  "Back to Water 7": {
+    "story": "Dopo aver detto addio al Merry in mare, l'equipaggio torna all'acqua 7. Franky costruisce il \"Migliaia di sole\" dal legno di Adam e si unisce come costruttore navale.",
+    "title": "Il primo volo del Sunny",
+    "events": [
+      "Garp colpisce un muro per visitare suo nipote e dice casualmente a Luffy che Dragon è suo padre. Al molo, Franky e i costruttori di navi di Galley-La trasformano il legno di Adam acquistato con i soldi rubati in una nuova nave.",
+      "Iceburg la chiama il Mille Sole. Franky entra a bordo per vedere la sua creazione navigare intorno al mondo. Le scuse di Usopp raggiungono l'equipaggio giusto in tempo per Luffy per portarlo a bordo prima che il primo Coup de Burst li porti oltre le palline di cannone di Garp."
+    ]
+  },
+  "Thriller Bark": {
+    "story": "Nel Triangolo Floriano, un'isola galleggiante ingoia il Sole. Brook, un musicista con una promessa a Laboon, si unisce all'equipaggio.",
+    "title": "Ombre prima dell'alba",
+    "events": [
+      "Brook ha passato anni senza ombra. Sull'enorme nave di Moria l'equipaggio scopre dove è andato. Un zombie samurai usa la spada di Brook, e il gigante Oars si sveglia con la personalità di Luffy.",
+      "L'equipaggio rovescia Oars e sconfigge Moria proprio quando la luce del giorno inizia a bruciare i sopravvissuti senza ombre. Poi arriva Kuma. Zoro offre la sua vita per Luffy e silenziosamente assume tutto il dolore del suo capitano.",
+      "Brook suona una registrazione dell'ultima canzone dei Rumbar Pirates. Sapendo che Laboon aspetta ancora a Twin Cape, si unisce ai Sunny per portare la loro musica alla balena."
+    ]
+  },
+  "Sabaody Archipelago": {
+    "story": "Le bolle galleggiano tra le radici di grandi mangrovie. L'equipaggio cerca un coater, ma Kuma li disperde in tutto il mondo.",
+    "title": "Tre giorni nei mangroves",
+    "events": [
+      "L'equipaggio ha bisogno di un rivestimento per navigare sott'acqua. Invece trovano Camie in vendita nella casa d'asta. Quando Charlos spara a Hatchan, Luffy colpisce il Dragone Celeste di fronte agli offerenti.",
+      "Rayleigh offre di rivestire il Sunny in tre giorni. Un ammiraglio e i pacifisti si avvicinano prima che l'equipaggio si riorganizzi. Uno dopo l'altro Kuma tocca i pirati con le zampe. Luffy scompare per ultimo, credendo di aver perso tutti."
+    ]
+  },
+  "Amazon Lily": {
+    "story": "Separato dal suo equipaggio, Luffy sbarca sull'isola di Kuja. Boa Hancock lo aiuta a trovare suo fratello Ace.",
+    "hint": "Luffy da solo.",
+    "title": "Un segreto nell'arena",
+    "events": [
+      "I Kuja portano un estraneo avvelenato da funghi nel loro villaggio. Condannata a combattere le sorelle di Hancock per l'ingresso sull'isola, Luffy copre la schiena di Sandersonia esposta per nascondere il marchio lasciato dai suoi schiavi.",
+      "Hancock gli confida il suo passato e lo aiuta a infiltrarsi nell'Impel Down quando apprende dell'esecuzione di Ace. Dopo la guerra, di nuovo sulla costa dell'isola, Jinbe chiede a Luffy di ricordare chi ha ancora. Luffy conta i suoi otto compagni di squadra."
+    ]
+  },
+  "Impel Down": {
+    "story": "Luffy scende attraverso la prigione subacquea per trovare Ace. La sua fuga riunisce vecchi nemici e alleati inaspettati.",
+    "hint": "Luffy da solo.",
+    "title": "Un jailbreak al contrario .",
+    "events": [
+      "Hancock passa Luffy di contrabbando dall'ingresso. Buggy, il signor 3 e Bon Clay lo aiutano a scendere, ma il veleno di Magellano lo lascia morire nel freddo quinto livello. Bon Clay lo trascina attraverso la neve finché non trovano il rifugio nascosto di Ivankov.",
+      "Ace è già partito quando Luffy raggiunge il Livello Sei. Libera Jinbe e il coccodrillo e corre indietro attraverso la prigione. Bon Clay rimane dietro travestito da Magellano per aprire le porte della giustizia per i fuggitivi."
+    ]
+  },
+  "Marineford": {
+    "story": "Luffy combatte al fianco dei Whitebeard Pirates al quartier generale dei Marine. La perdita di Ace cambia i suoi piani per la riunione.",
+    "hint": "Luffy da solo",
+    "title": "L'ultimo posto di Barba Bianca",
+    "events": [
+      "Sengoku rivela che Ace è il figlio di Roger. Le navi di Barba Bianca sorgono all'interno della baia, e Luffy entra in battaglia con i fuggitivi di Impel Down. Una chiave di cera di Mr. 3 finalmente libera Ace.",
+      "Ace protegge Luffy da Akainu e muore nelle sue braccia. La barba bianca rimane per lasciare scappare la sua famiglia. L'equipaggio di Barba Nera lo uccide e il loro capitano prende il suo potere terremoto. Koby supplica di fermare i combattimenti. Shanks arriva per porre fine alla guerra.",
+      "Luffy torna con Jinbe e Rayleigh per suonare la campana del toro. Una fotografia dei tre giorni trascurati sul braccio dice ai suoi amici di incontrarsi tra due anni."
+    ]
+  },
+  "Rusukaina": {
+    "story": "Vicino all'Amazzonia Lily, Rayleigh insegna a Luffy le basi del Haki mentre gli altri Cappelli di Paglia si allenano nei loro angoli del mondo.",
+    "hint": "Due anni di distanza · 3D2Y",
+    "title": "Due anni senza il cappello",
+    "events": [
+      "Rayleigh sceglie un'isola con 48 stagioni e centinaia di bestie più forti di Luffy. Trasforma un elefante caricabile in una lezione nel rilevare gli attacchi, difendersi con Haki e schiacciare la volontà di un avversario.",
+      "Luffy lascia il cappello su una roccia mentre si allenano. Quando Hancock viene a prenderlo, le bestie sono diventate suoi amici. Rivestisce il cappello e si dirige verso Sabaody."
+    ]
+  },
+  "Return to Sabaody": {
+    "story": "Due anni dopo, l'equipaggio si riunisce nei mangrovie. Il Sunny coperto si immerge sotto le onde.",
+    "title": "I veri cappelli di paglia",
+    "events": [
+      "Un falso Luffy recluta dei pirati sotto la bandiera di Straw Hat. Il vero cammina dritto davanti a lui. Due anni dopo che un solo pacifista ha esaurito l'intero equipaggio, Luffy ne fa cadere uno con un pugno e Zoro e Sanji ne mandano un altro.",
+      "Il Sole è ancora in attesa, protetto dalla separazione da amici e da un ordine finale programmato in Kuma. Mentre i loro insegnanti trattenono i Marines, tutti e nove i Cappelli di Paglia saliono sulla nave rivestita e si immergono."
+    ]
+  },
+  "Fish-Man Island": {
+    "story": "Diecimila metri sotto la superficie, l'equipaggio raggiunge il Regno Ryugu all'interno di una doppia bolla. Al di là si trova il Nuovo Mondo.",
+    "hint": "Palazzo Ryugu · Cova della sirena · Noè",
+    "title": "Sangue attraverso la divisione",
+    "events": [
+      "Jinbe racconta all'equipaggio come Fisher Tiger e la regina Otohime hanno combattuto per un futuro con gli umani. Hody Jones, che ha ucciso la regina e incolpato un essere umano, prende la piazza e minaccia di giustiziare la famiglia reale.",
+      "Vander Decken invia l'arca Noah in corsa verso Shirahoshi. I Re del Mare rispondono alla sua chiamata e la catturano. Dopo la battaglia Jinbe dà sangue a Luffy in pubblico, infrangendo una legge che ha tenuto i loro popoli separati. Robin scopre che la principessa è Poseidon."
+    ]
+  },
+  "Punk Hazard": {
+    "story": "Una chiamata di soccorso attira l'equipaggio ad un'isola divisa tra fuoco e ghiaccio. Luffy e Law formano un'alleanza.",
+    "title": "Bambini in laboratorio",
+    "events": [
+      "Un duello tra ammiragli ha lasciato una costa bruciata e l'altra congelata. All'interno di un laboratorio governativo, Nami e Chopper trovano bambini dipendenti dai dolci che Caesar usa nei suoi esperimenti per creare giganti.",
+      "Law propone un'alleanza per abbattere Kaido. Mentre il gas velenoso riempie l'impianto, l'equipaggio salva i bambini, riunisce Kin'emon con Momonosuke e cattura Caesar. Togliere lo scienziato taglia l'approvvigionamento di un ingrediente chiave dei frutti del diavolo artificiali."
+    ]
+  },
+  "Dressrosa": {
+    "story": "I giocattoli vivi camminano per le strade sotto il dominio di Doflamingo. La battaglia per il regno porta alla formazione della Grande Flotta del Cappello di Paglia.",
+    "title": "Il giorno in cui i giocattoli tornano",
+    "events": [
+      "Luffy entra nel colosseo per il frutto di Ace e trova vivo Sabo. Suo fratello prende il suo posto nel ring e eredita le fiamme di Ace. Sotto terra, Usopp spaventa Sugar inconscio. Migliaia di giocattoli tornano a essere persone e le famiglie si ricordano improvvisamente chi è stato rapito.",
+      "Doflamingo chiude una gabbia di filo di rasoio intorno alla città. I cittadini e i pirati si ritrovano mentre Luffy recupera abbastanza forza per fare l'ultimo colpo. Sette capitano poi promettono ai loro equipaggi di far fronte alle sue obiezioni."
+    ]
+  },
+  "Zou": {
+    "story": "La tribù Mink vive sul retro di Zunesha, un elefante vagante. Qui l'equipaggio impara come quattro poneglifi di strada puntano verso Laugh Tale.",
+    "hint": "Isola in movimento",
+    "title": "Il segreto nell'albero della balena",
+    "events": [
+      "Jack avvelena la tribù Mink quando rifiuta di consegnare un ninja. Chopper e Caesar neutralizzano il gas, e Sanji aiuta a nutrire i sopravvissuti. Quando Luffy arriva, Bege ha portato Sanji a un matrimonio.",
+      "I samurai si piegano ai governanti feriti e chiedono Raizo. Per sorpresa dell'equipaggio, i Minks lo hanno tenuto al sicuro per tutto il tempo. All'interno dell'albero balena Robin trova una pietra rossa che segna uno dei quattro punti necessari per individuare Laugh Tale.",
+      "Quando Jack attacca di nuovo, Momonosuke sente Zunesha chiedere il permesso di combattere. Al suo comando l'elefante spazza via la flotta di Jack."
+    ]
+  },
+  "Whole Cake Island": {
+    "story": "Parte dell'equipaggio naviga nel territorio di Big Mom per riportare Sanji. Un matrimonio diventa una fuga disperata.",
+    "hint": "Totto Land · Sweet City · Seducente Bosco",
+    "title": "Una scatola di pranzo sotto la pioggia",
+    "events": [
+      "Le minacce contro Zeff costringono Sanji a respingere Luffy. Luffy rifiuta di mangiare finche' il cuoco non torna. Nella pioggia, Sanji finalmente gli offre un pranzo rovinato e ammette di voler tornare a casa, ma non può lasciare la sua famiglia uccisa al matrimonio.",
+      "Il budino vacilla quando Sanji dice che il suo terzo occhio è bello. I complotti dell'assassinio si svolgono e una scatola esplosiva del tesoro abbatte il castello. Brook fugge con delle copie dei Poneglyphs di Big Mom.",
+      "Pedro si sacrifica per liberare Sunny. Luffy attira Katakuri nel mondo dello specchio, mentre Sanji, Pudding e Chiffon preparano una torta per fermare la rabbia di Big Mom attraverso Totto Land."
+    ]
+  },
+  "Wano Country": {
+    "story": "L'alleanza sale una cascata per entrare a Wano. Il raid su Onigashima porta la lotta contro Kaido al suo culmine.",
+    "hint": "Terra di Wano · Kuri · Fiore Capitale · Onigashima",
+    "title": "L'alba sopra la capitale dei fiori",
+    "events": [
+      "Tama condivide il suo prezioso riso di compleanno con Luffy in un paese dove le fabbriche di armi hanno avvelenato i fiumi. Nella capitale, la gente di Ebisu Town ride di Yasuie. I frutti che non hanno un sorriso hanno perso la loro capacità di piangere.",
+      "Venti anni dopo la morte di Oden, i suoi custodi conducono un raid su Onigashima durante il Festival del Fuoco. Jinbe torna come timone. Law e Kid abbatteranno Big Mom mentre Momonosuke lotta per impedire che l'isola galleggiante schiacci la capitale.",
+      "Il battito cardiaco di Luffy cambia di ritmo quando il frutto si sveglia. In Gear Five guida Kaido sulla terra. Momonosuke atterra' a Onigashima in sicurezza e avanza come shogun."
+    ]
+  },
+  "Egghead": {
+    "story": "Nell'isola del futuro, l'equipaggio incontra il dottor Vegapunk e i suoi satelliti. Gli alleati giganti li aiutano a sfuggire ad un assedio dei marinai.",
+    "hint": "Isola del futuro · Labofase · Fabriophase",
+    "title": "Un messaggio al mondo",
+    "events": [
+      "Vegapunk chiede all'equipaggio di aiutarlo a fuggire dall'isola che ha costruito. Uno dei suoi sei satelliti, York, ha tradito gli altri per avere la possibilità di diventare un drago celeste. Bonney trova una bolla contenente i ricordi di suo padre e impara cosa Kuma ha rinunciato per curarla.",
+      "Kuma raggiunge l'isola in tempo per proteggere Bonney da Saturno. La morte di Vegapunk inizia un avvertimento che il mondo sta affondando. Mentre i Cinque Anziani cacciano il trasmettitore, l'antico robot Emet rilascia Haki memorizzato da Joy Boy, dando ai sopravvissuti una via d'uscita con i giganti."
+    ]
+  },
+  "Elbaf": {
+    "story": "I giganti guidano il sole verso la loro patria, l'isola che Usopp sognava di visitare fin da Little Garden.",
+    "hint": "Elbaph · Terra dei Giganti · Treasure Tree Adamo",
+    "title": "I libri che sopravvissero a Ohara",
+    "events": [
+      "Prima dell'arrivo di Sunny, Kid rivolge la sua cannone a Shanks. Shanks vede la distruzione un attimo prima che accada e taglia Kid e Killer. Dorry e Brogy affondano il Victoria Punk.",
+      "Parte dell'equipaggio si sveglia in un castello fatto di blocchi. Tutto il loro regno si inserisce nella stanza del Giant Road. Oltre alle sue mura Luffy trova il principe Loki incatenato sotto i rami dell'Albero del Tesoro Adam, accusato di aver ucciso suo padre.",
+      "Robin va in riva prima della festa di benvenuto. Saul si trova lì a fingere di essere lavato, proprio come era quando si incontrarono per la prima volta. 22 anni dopo che Ohara e' cremata, finalmente puo' dirgli che ha trovato degli amici. I libri che gli studiosi hanno salvato riempiono la Biblioteca degli Owl.",
+      "I Cavalieri di Dio puntano i figli dei giganti. Le loro richieste hanno messo in pericolo la scuola e la biblioteca, e il racconto di Loki sulla morte del re Harald mette in discussione la versione del regno del suo crimine."
+    ]
+  },
+  "Ohara": {
+    "story": "Robin è a casa. Gli studiosi dell'Albero della Conoscenza hanno studiato la storia nascosta nei Poneglifi.",
+    "title": "Una biblioteca nel lago",
+    "events": [
+      "Robin, otto anni, passa l'esame degli archeologi proprio quando il governo si avvicina alla loro indagine sul Vago Secolo. Sua madre Olvia torna in tempo per un abbraccio. Durante il Buster Call, gli studiosi gettano i loro libri nel lago per salvarli dal fuoco.",
+      "Saul combatte il bombardamento e Kuzan lascia a Robin un sentiero attraverso il mare. mesi dopo Dragon e Vegapunk si incontrano tra le rovine. I Giganti stanno già portando i libri bagnati in sicurezza su Elbaf."
+    ]
+  },
+  "Germa Kingdom": {
+    "story": "La famiglia di Sanji governa un regno mobile assemblato da gigantesche navi di lumaca. La sua posizione cambia.",
+    "title": "Il figlio del Giudice cancellato",
+    "events": [
+      "Gli esperimenti del giudice danno ai suoi figli corpi straordinari. Sanji sente ancora dolore e cucina per sua madre malata. Vergognato di lui, il giudice lo dichiara morto e lo rinchiude sotto il castello. Reiju lo spezza quando il regno in movimento attraversa l'East Blue.",
+      "Anni dopo le navi di lumache si accostarono nel territorio di Big Mom. Il giudice ha bisogno del figlio che ha rinnegato per un matrimonio politico. Durante il loro duello, mette un soldato tra se stesso e il calcio di Sanji."
+    ]
+  },
+  "Flevance": {
+    "story": "La città natale di Trafalgar Law era conosciuta come la Città Bianca a causa dei suoi depositi di piombo d'ambra.",
+    "title": "Il costo della Città Bianca",
+    "events": [
+      "L'Amber Lead rende ricco Flevance mentre avvelena lentamente le famiglie che lo estraggono. I paesi vicini confondono la malattia con un'infezione e sigillano i confini. Law rimane con la sorella malato Lami quando gli altri bambini cercano di andarsene.",
+      "I soldati sparano ai suoi genitori e l'ospedale brucia con Lami dentro. La Legge scappa nascondendosi tra i morti. Al di fuori di Flevance, anche i medici si ritrovano per le macchie bianche sulla sua pelle."
+    ]
+  },
+  "Lvneel": {
+    "story": "Il regno che inviò l'esploratore Mont Blanc Noland ai suoi viaggi.",
+    "title": "L'esecuzione di un narratore della verità",
+    "events": [
+      "Noland torna da Jaya con notizie di una città d'oro. Quando il re finalmente naviga con lui, parte dell'isola è scomparsa. La spedizione torna a casa a mani vuote e Noland viene giustiziato come bugiardo.",
+      "La sua ultima ipotesi è che Shandora è affondata sotto le onde. Generazioni dopo il suo discendente Cricket cerca il fondo del mare, senza sapere che la città è andata nella direzione opposta."
+    ]
+  },
+  "Spider Miles": {
+    "story": "Un porto dove Law ha incontrato la famiglia Donquixote.",
+    "title": "Un ragazzo con tre anni a disposizione",
+    "events": [
+      "Indossando una cintura di esplosivi, Law, dieci anni, entra nella base di scarto dei Pirati di Donquixote e chiede di unirsi. Si aspetta di morire entro tre anni e vuole distruggere quanto prima.",
+      "Corazon lo lancia attraverso una finestra nel rovino di sotto. La legge risponde con una lama. Quando Corazon mantiene la ferita segreta, Law ottiene la sua prima ragione per dubitare della crudeltà dell'uomo."
+    ]
+  },
+  "Minion Island": {
+    "story": "Su questa isola innevata, Corazon ha dato a Law il frutto Op-Op.",
+    "title": "Il silenzio intorno al petto",
+    "events": [
+      "Corazon ruba il frutto di Op-Op da Diez Barrels e fa ingoiare Law. Cercando un marine per aiutare il ferito Corazon, Law consegna accidentalmente un rapporto segreto a Vergo, l'uomo di Doflamingo all'interno della Marina.",
+      "Corazon nasconde Law in una cassa del tesoro e usa il suo potere per mettere a tacere i gridi del ragazzo. Doflamingo spara a suo fratello. Quando il suono ritorna, Law si è allontanato abbastanza da piangere senza essere udito."
+    ]
+  },
+  "Swallow Island": {
+    "story": "Law ha vissuto qui dopo la sua fuga dalla famiglia Donquixote.",
+    "title": "I primi Heart Pirates",
+    "events": [
+      "Le navi marines rovinano il piano di Doflamingo di riunirsi qui prima dello scambio di frutta. Law raggiunge l'isola dopo essere fuggito da Minion.",
+      "Nella domanda dei lettori del volume 84, Oda racconta cosa è successo dopo. Shachi e Pinguino stanno prendendo in giro un giovane orso polare di nome Bepo. La legge li batte entrambi. Tutti e tre lo seguono, formando le origini dei Pirati del Cuore."
+    ]
+  },
+  "Rubeck Island": {
+    "story": "Diez Barrels aveva in programma di vendere il frutto operativo ai Marines qui. Corazon l'ha intercettato su Minion Island prima dello scambio.",
+    "title": "Lo scambio che non è mai avvenuto",
+    "events": [
+      "I Marines concordano di comprare il frutto Op-Op da Diez Barrels per cinque miliardi di bacche. Rubeck e' il punto di incontro. Sengoku condivide i dettagli con il suo agente sotto copertura Corazon.",
+      "Il frutto non arriva mai alla riunione. Corazon invade prima la base dei pirati sull'isola di Minion, scommettente che Law possa usare il suo potere per curarsi."
+    ]
+  },
+  "Ilusia Kingdom": {
+    "story": "Un regno blu occidentale rappresentato da Thalassa Lucas al Levely.",
+    "title": "Due re al Levely",
+    "events": [
+      "Il re Thalassa Lucas avverte i governanti radunati a Mary Geoise di prestare più attenzione al movimento crescente del Drago. Otto anni dopo, il nome Ilisia appare su una nave reale diretto al consiglio. Un nuovo re, Cesare, rappresenta il paese."
+    ]
+  },
+  "Kano Country": {
+    "story": "La casa di Chinjao, Sai e della Marina Happo.",
+    "title": "Un fidanzamento rotto",
+    "events": [
+      "Kano manda la Marina Happo per rintracciare le armi che raggiungono il nemico. La ricerca porta Chinjao e i suoi nipoti a Dressrosa, dove Sai prende il sopravvento alla tradizione di combattimento della famiglia e incontra il Bambino 5.",
+      "Di nuovo a Kano, Sai deve affrontare le conseguenze di aver promesso di sposarla. Ha rotto il fidanzamento con Uholisia e si sposa con Baby 5."
+    ]
+  },
+  "Toroa": {
+    "story": "Un regno blu occidentale noto per i suoi musicisti.",
+    "title": "Un musicista al blocco delle aste",
+    "events": [
+      "L'asta di Sabaody introduce il pirata prigioniero Byron nominando la sua casa West Blue e le generazioni di musicisti nella sua famiglia. Quel lancio di vendita ci dà un'idea di Toroa attraverso la vita di qualcuno che l'ha lasciata."
+    ]
+  },
+  "God Valley": {
+    "story": "Un'isola scomparsa dopo il confronto tra i Pirati delle Rocche, Roger e Garp. La sua posizione è illustrativa.",
+    "title": "L'isola cancellata dalle carte",
+    "events": [
+      "I Dragoni Celestiali trasformano l'isola in un campo di caccia e offrono i Frutti del Diavolo come premi. Ginny ha diffuso la notizia del concorso. Nel caos Kuma mangia il frutto della palma e inizia a mandare la gente in sicurezza.",
+      "Roger e Garp combattono contro Rocks, i Pirati Rocks si rompono e l'isola scompare dalle classifiche. Per i bambini che fuggono insieme, il prossimo rifugio è una piccola chiesa nel Regno Sorbet."
+    ]
+  },
+  "Baterilla": {
+    "story": "Portgas D. Rouge ha dato alla luce Ace qui, lontano dagli occhi del governo mondiale.",
+    "title": "Venti mesi",
+    "events": [
+      "Dopo l'esecuzione di Roger il governo cerca Baterilla per un bambino che potrebbe portare il suo sangue. Portgas D. Rouge tiene la sua gravidanza per venti mesi, oltre la ricerca.",
+      "Con Garp vicino, Rouge chiama suo figlio Ace e muore dopo la nascita. Garp si assume la responsabilità del bambino, onorando una promessa fatta a Roger in prigione."
+    ]
+  },
+  "Torino Kingdom": {
+    "story": "L'elicottero atterrò tra gli uccelli giganti e scoprì una notevole biblioteca di conoscenze mediche.",
+    "title": "Cosa stavano guardando gli uccelli",
+    "events": [
+      "Chopper cade da un nido in un villaggio la cui gente vuole cucinarlo. Una volta che riesce a parlare con entrambe le parti, si rende conto che gli uccelli pensano che i raccoglitori di piante che si arrampicano sull'albero stanno venendo per le loro uova.",
+      "Con il malinteso risolto, Chopper viene accompagnato. Il messaggio di Luffy lo manda subito indietro per studiare la biblioteca medica degli isolani e le piante che crescono sopra."
+    ]
+  },
+  "Sorbet Kingdom": {
+    "story": "La casa di Kuma e Bonney, dove Kuma una volta si prendeva cura dei malati in una chiesa.",
+    "title": "Domenica alla chiesa di Kuma",
+    "events": [
+      "Dopo essere fuggiti da God Valley, Kuma e Ginny crescono accanto a una chiesa. Domenica Kuma tira il dolore dai vicini anziani. Una volta che tutti se ne vanno, prende il dolore nel proprio corpo.",
+      "Ginny muore lasciando un bambino, Bonney, che Kuma cresce come sua figlia. Scaccia il re Bekori, poi rinuncia alla sua corona in cerca di una cura per le sue Scale di Sapphire. Dopo il trattamento, Bonney sfugge alla sorveglianza del governo nella chiesa e si mette a cercarlo."
+    ]
+  },
+  "Centaurea": {
+    "story": "Un'isola blu del sud dove l'esercito rivoluzionario ha aiutato i ribelli a vincere la loro battaglia.",
+    "title": "Le notizie del Sud Blu",
+    "events": [
+      "Dopo Enies Lobby, la notizia raggiunge il quartier generale dell'Esercito rivoluzionario a Baltigo che Centaurea è caduta ai rivoluzionari. Alcuni ufficiali sono pronti a trasferirsi in un altro mare. Il drago li ricorda che la guerra è ancora in corso. Il rapporto lascia i caccia a terra senza nome."
+    ]
+  },
+  "Karate Island": {
+    "story": "Un'isola blu meridionale nota per i suoi artisti marziali, tra cui il pugile Jerry.",
+    "title": "Le credenziali di un pugile",
+    "events": [
+      "L'agente del CP6 Jerry ha nominato Karate Island come il luogo in cui ha padroneggiato la boxe. Lo sentiamo vantare a bordo del Puffing Tom, dove il soffitto basso lo costringe a piegarsi per combattere. Sanji lo passa mentre va da Robin."
+    ]
+  },
+  "Briss Kingdom": {
+    "story": "La nave perduta St. Briss, che cade dal cielo vicino a Jaya, proveniva da questo regno.",
+    "title": "La nave caduta dal cielo",
+    "events": [
+      "Il regno mandò la St. Briss a esplorare 208 anni prima che il suo relitto cadesse vicino al Merry vicino a Jaya. Robin esamina i resti di un marinaio e riconosce un'usanza sud blu di rivestimento dei denti. Un libro di storia le dà l'identità della nave.",
+      "Luffy porta una mappa di Skypiea. All'improvviso l'ago sul Log Pose di Nami, che punta dritto in alto, sembra valere la pena di essere fidato."
+    ]
+  },
+  "Shimotsuki Village": {
+    "story": "Zoro e Kuina si sono allenati insieme nel dojo di Koushirou qui.",
+    "title": "Il duello 2.001",
+    "events": [
+      "Dopo due mila perdite al dojo, Zoro sfida Kuina con vere spade. Lei vince di nuovo, poi confida la sua paura che crescere finirà le sue possibilità di diventare il più grande spadaio. Si promettono che uno di loro lo farà.",
+      "Kuina muore il giorno dopo. Zoro chiede a suo padre la sua spada, Wado Ichimonji. Anni dopo a Wano, si rende conto che il vecchio con cui parlava nel villaggio l'ha falsificato."
+    ]
+  },
+  "Tequila Wolf": {
+    "story": "Kuma ha mandato Robin a questo enorme progetto di costruzione di ponte. I rivoluzionari hanno aiutato a liberare i suoi prigionieri.",
+    "title": "Sette secoli di lavoro forzato",
+    "events": [
+      "Il ponte continua a crescere mentre i campi abbandonati si sgretolano dietro di esso. Mandato qui da Kuma, Robin trova prigionieri e persone di nazioni non affiliate costrette a continuare un progetto ordinato dai nobili del mondo sette secoli fa.",
+      "L'esercito rivoluzionario libera i lavoratori. Bunny Joe dice a Robin che Dragon la sta cercando. Quando Luffy ritarda la riunione, accetta l'invito dei rivoluzionari."
+    ]
+  },
+  "Dawn Island": {
+    "story": "Il regno di Goa, il terminal grigio, il monte Colubo e il villaggio di Foosha condividono questa isola.",
+    "title": "Fratelli del Gray Terminal",
+    "events": [
+      "Garp lascia Luffy con i banditi di montagna di Dadan. Luffy guadagna la fiducia di Ace e Sabo rifiutando di rinunciare ai loro risparmi nascosti sotto tortura. Per tre tazze di sake, i ragazzi diventano fratelli.",
+      "I nobili di Goa organizzano di bruciare il Grey Terminal prima di una visita reale. Il drago apre una via di fuga attraverso le fiamme. Quando Sabo cerca di partire sulla sua barca, un drago celeste gli spara. I suoi fratelli passano anni a credere che sia morto."
+    ]
+  },
+  "Kuraigana Island": {
+    "story": "Zoro trascorre il suo tempo all'allenamento per saltare al castello dei Mihawk.",
+    "title": "Un arco al suo rivale",
+    "events": [
+      "Perona cura di un Zoro ferito tra le rovine del Regno di Shikkearu. Gli Humandrill al di fuori del castello dei Mihawk hanno imparato a usare la spada guardando gli umani combattere.",
+      "Dopo aver attraversato gli Humandrill, Zoro si piega davanti all'uomo che aveva giurato di sconfiggere. Mihawk si rende conto del motivo per cui il suo rivale avrebbe ingoiato il suo orgoglio e accetta di allenarlo per amore di Luffy."
+    ]
+  },
+  "Boin Archipelago": {
+    "story": "Usopp si addestra con Eracco tra le piante carnivore giganti.",
+    "title": "La foresta mangia l'ultima.",
+    "events": [
+      "Usopp trova una foresta con cibo dappertutto, fino ad un fiume di ramen. Eracle lo salva dagli insetti giganti, ma il più grande predatore è l'isola stessa. I suoi petali si piegano per inghiottire gli animali ingrassati dalla festa.",
+      "Determinato a diventare più forte per Luffy, Usopp chiede ad Eracle di addestrarlo. Imparerà a trasformare semi chiamati Pop Greens in trappole istantanee e armi per la sua lancia."
+    ]
+  },
+  "Karakuri Island": {
+    "story": "Franky trova il laboratorio infantile di Vegapunk nel paese invernale di Baldimore.",
+    "title": "L'incubo di Baldimore",
+    "events": [
+      "Franky sta cercando un rompiglio di ghiaccio nel laboratorio dell'infanzia di Vegapunk. Delighted da un pulsante con un cranio pirata, lo premere e fa saltare in aria il laboratorio. Il suo tentativo di nascondere le sue ustioni sotto un tappeto di tigre termina con una bestia fiamma che spaventa i Marines.",
+      "L'esplosione espone un altro laboratorio pieno di progetti. Nel corso dei due anni successivi Franky studia i progetti e ricostruisce il suo corpo."
+    ]
+  },
+  "Momoiro Island": {
+    "story": "Sanji trene con gli abitanti del Regno di Kamabakka.",
+    "title": "99 ricette",
+    "events": [
+      "Sanji vuole imparare le tecniche di cucina del Regno Kamabakka per rafforzare il suo equipaggio. Ivankov gli offre una sfida. Deve strappare 99 ricette dai maestri di Newkama Kenpo. La persecuzione costante lo aiuta ad imparare a correre in aria.",
+      "Dopo la caduta di Baltigo, l'esercito rivoluzionario fa dell'isola il suo quartier generale. Qui Sabo torna con i rifugiati e racconta a Dragon e Ivankov quello che ha visto nella sala del trono di Mary Geoise."
+    ]
+  },
+  "Namakura Island": {
+    "story": "Brook è scambiato per uno spirito convocato dagli abitanti di Harahettania.",
+    "title": "Lo scheletro della seduta",
+    "events": [
+      "La gente di Harahettania sta chiamando un diavolo per punire i raiders Longarm quando un scheletro vivente cade nel loro cerchio. La musica di Brook dà ai villaggi il coraggio di catturare i raiders.",
+      "Brook convince i villaggi a rilasciare i loro prigionieri. I Longarms ripagano la sua gentilezza portandolo in mostra per curiosità, l'improbabile inizio della sua carriera come Re dell'Anima."
+    ]
+  },
+  "Weatheria": {
+    "story": "Nami studia la scienza meteorologica su questa isola itinerante. La sua posizione cambia.",
+    "title": "Lezioni sul tempo in bottiglia",
+    "events": [
+      "Haredas cerca di animare Nami sganciando un nodo del vento e prontamente la fa saltare in aria. Gli scienziati di questa isola vagante possono portare il tempo con loro e vendere pioggia alle città colpite dalla siccità.",
+      "Nami cerca di rubare le loro attrezzature per raggiungere Luffy. Il suo messaggio cambia i suoi piani. Lei rimane per studiare il clima del Nuovo Mondo e lavorare le invenzioni dell'isola nel suo Clima-Tact."
+    ]
+  },
+  "Mary Geoise": {
+    "story": "La Terra Santa si trova in cima alla linea rossa, sopra il passaggio sottomarino attraverso l'isola Fish-Man.",
+    "title": "Il trono occupato",
+    "events": [
+      "Al Levely, Mjosgard impedisce a Charlos di prendere Shirahoshi come schiavo. Mentre i re discutono del sistema dei signori della guerra, Sabo e i comandanti rivoluzionari si infiltrano in Terra Santa per liberare Kuma e dichiarare guerra ai draghi celesti.",
+      "Cobra chiede ai Cinque Anziani della Regina Lili. Imu siede sul presunto trono vuoto di fronte a lui. Cobra muore aiutando Sabo a fuggire con un messaggio per Luffy e Vivi. Un altro testimone, Wapol, fugge con Vivi."
+    ]
+  },
+  "Hachinosu": {
+    "story": "L'Isola dei Pirati era una volta la nascita dei Pirati delle Rocce. Una enorme formazione cranica domina il porto.",
+    "title": "Gli addestrati portano la nave a casa.",
+    "events": [
+      "Perona aiuta Koby a uscire dalla sua cella sull'Isola Pirata in cambio di liberare Moria. Koby tira via i cacciatori di premi dai prigionieri fuggitivi finche' la nave di Garp non si schianta in citta'.",
+      "Kuzan affronta il suo ex insegnante. Ferito proteggendo Koby, Garp lascia l'evacuazione ai suoi studenti. Koby rompe la gigantesca mano di pietra Pizarro si estende sulla nave, e i sopravvissuti salpano via con Garp ancora sull'isola."
+    ]
+  },
+  "Lodestar Island": {
+    "story": "L'ultima destinazione raggiunta seguendo il Log Pose. Laugh Tale richiede i Poneglyphs della Strada.",
+    "title": "Dove si fermano gli aghi",
+    "events": [
+      "Roger racconta ad Oden che il suo equipaggio ha raggiunto la fine delle rotte di Log Pose tredici anni prima. A Lodestar hanno capito che c'era un'altra isola. Nessuna bussola li porterebbe lì.",
+      "Su Zou, Inuarashi spiega a Nami che la maggior parte degli equipaggi scoprirebbe solo l'importanza dei Poneglyphs a questo punto. I Cappelli di Paglia hanno un vantaggio nella ricerca di Laugh Tale."
+    ]
+  },
+  "Winner Island": {
+    "story": "I Heart Pirates incontrano Blackbeard dopo aver lasciato Wano.",
+    "title": "L'ultima immersione del Tang Polare",
+    "events": [
+      "Barba nera aspetta su una delle rotte di Wano per impadronirsi delle copie di un rivale Road Poneglyph. La legge fa questo. Il suo equipaggio combatte dall'acqua, intercetta esplosivi e cerca di affondare la nave di Barba Nera.",
+      "Il Polar Tang cade e Law sta sconfitto. Bepo prende la medicina da Chopper che gli permette di trasformarsi in Sulong senza luna piena. Colpisce Blackbeard e si allontana nuotando con il suo capitano."
+    ]
+  }
+}

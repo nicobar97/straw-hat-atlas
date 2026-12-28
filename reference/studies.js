@@ -1,0 +1,104 @@
+import {createViewer} from './viewer.js'
+import {locale,placeName,t} from '../src/i18n/index.js'
+
+const sources=import.meta.env.DEV?(await import('./sources.json')).default:[]
+
+const translations=import.meta.env.DEV?import.meta.glob('./i18n/*.json',{import:'default'}):{}
+const load=translations[`./i18n/${locale}.json`]
+const captions=load?await load():{}
+export const images=sources.map(image=>({...image,originalName:image.name,...captions[image.file]}))
+
+const $ = selector => document.querySelector(selector)
+const canvas=$('.stage canvas'), preview=$('#model'), dialog=$('dialog')
+const showModel=createViewer(canvas,$('#motion'))
+const animalPreviews=import.meta.glob('./models/animal-*.png',{eager:true,import:'default'})
+let site, angle='front'
+const setText = (selector,text)=>{$(selector).textContent=text}
+function view(){
+  if(!site)return
+  const live=showModel?.(site,angle)
+  preview.hidden=!!live
+  canvas.hidden=!live
+  $('#motion').hidden=!live
+  if(!live&&site.character){
+    $('#studies').hidden=true
+    $('#studies').after($('#connections'))
+    return
+  }
+  $('#studies').hidden=false
+  if(!live){
+    const path='./models/'+site.id+'-'+angle+'.png'
+    preview.src=animalPreviews[path]??path
+    preview.alt=(site.label??placeName(site))+' · '+document.querySelector(`[data-view=${angle}]`).textContent
+  }
+  setText('#controls',t(live?'Drag to rotate · Scroll or pinch to zoom':'Saved preview · WebGL 2 unavailable'))
+  for(const button of document.querySelectorAll('[data-view]'))
+    button.setAttribute('aria-pressed',String(button.dataset.view===angle))
+}
+function select(index){
+  const r=site.refs[index]
+  setText('#refs',r?t('Reference {index} of {total}',{index:index+1,total:site.refs.length}):t('Reference needed'))
+  $('#missing').hidden=!!r
+  $('.plate').hidden=$('#caption').hidden=!r
+  if(!r) return
+  $('#source').src='./images/'+r.file
+  $('#source').alt=r.name
+  $('.line a').hidden=!r.page
+  if(r.page)$('.line a').href=r.page
+  setText('.line strong',r.name)
+  setText('#details',t(r.kind[0].toUpperCase()+r.kind.slice(1))+' · '+r.width+' × '+r.height)
+  setText('#note',r.note||'')
+  Array.from($('.strip').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
+}
+export function show(current){
+  if(site?.section!==current.section)angle='front'
+  site=current
+  const portrait=!!current.section
+  if(import.meta.env.DEV&&current.seaKing){
+    site={...current,refs:[{file:'sea-kings.png',name:t('Sea Kings'),width:1200,height:674,kind:'detail',
+      note:t({striped:'The central giant has broad black bands, a pale dorsal fin and a long row of teeth.',
+        whiskered:'At the center, two long red whiskers curl back from a pink face above a segmented neck.',
+        hooded:'At the lower right, green and yellow stripes continue from a flared hood along a narrow snout.',
+        spiked:'At the lower right, two round eyes rise in front of rows of orange spines.'}[current.model])}]}
+  }
+  const compare=!portrait||site.refs.length>0
+  $('#sources').hidden=!compare
+  if(!compare)$('.panels').append($('#connections'))
+  $('.strip').hidden=portrait
+  setText('[data-view="overview"]',t(portrait?'Side':'Globe mesh'))
+  view()
+  $('.strip').replaceChildren(...site.refs.map((r,i)=>{
+    const button=document.createElement('button'), img=new Image()
+    img.src='./images/'+r.file
+    img.alt=r.name
+    button.title=r.name
+    button.onclick=()=>select(i)
+    button.append(img)
+    return button
+  }))
+  select(0)
+}
+for(const button of document.querySelectorAll('[data-view]')) button.onclick=()=>{angle=button.dataset.view;view()}
+$('.plate').onclick=()=>{
+  const img=$('dialog > img')
+  img.src=$('#source').src
+  img.alt=$('#source').alt
+  img.hidden=false
+  dialog.showModal()
+}
+$('#expand').onclick=()=>{
+  dialog.append($('.stage'))
+  dialog.showModal()
+}
+dialog.onclick=e=>{
+  if(!e.target.closest('.stage')) dialog.close()
+}
+dialog.onclose=()=>{
+  $('dialog > img').hidden=true
+  if($('dialog .stage')){
+    $('.angles').before($('.stage'))
+    $('#expand').focus({preventScroll:true})
+  }
+}
+canvas.addEventListener('webglcontextlost',view)
+canvas.addEventListener('webglcontextrestored',view)

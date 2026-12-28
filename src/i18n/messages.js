@@ -1,0 +1,183 @@
+// English key | Italian | French | Spanish | German | Japanese
+const rows = `
+About Straw Hat Atlas|Informazioni su Straw Hat Atlas|À propos de Straw Hat Atlas|Acerca de Straw Hat Atlas|Über Straw Hat Atlas|Straw Hat Atlasについて
+Main navigation|Navigazione principale|Navigation principale|Navegación principal|Hauptnavigation|メインナビゲーション
+Map projection|Proiezione della mappa|Projection cartographique|Proyección del mapa|Kartenprojektion|地図の投影法
+Atlas|Atlante|Atlas|Atlas|Atlas|地図
+Layers|Livelli|Couches|Capas|Ebenen|レイヤー
+Journey|Viaggio|Voyage|Viaje|Reise|航海
+View current stop|Vedi la tappa attuale|Voir l’étape actuelle|Ver parada actual|Aktuelle Etappe ansehen|現在の寄港地を見る
+Language|Lingua|Langue|Idioma|Sprache|言語
+Search characters|Cerca personaggi|Rechercher un personnage|Buscar personajes|Figuren suchen|キャラクターを検索
+No characters found|Nessun personaggio trovato|Aucun personnage trouvé|No se encontraron personajes|Keine Figuren gefunden|該当するキャラクターなし
+Previous character|Personaggio precedente|Personnage précédent|Personaje anterior|Vorherige Figur|前のキャラクター
+Next character|Personaggio successivo|Personnage suivant|Personaje siguiente|Nächste Figur|次のキャラクター
+One Piece World Map|Mappa di One Piece|Carte du monde de One Piece|Mapa del mundo de One Piece|Weltkarte von One Piece|ONE PIECE 世界地図
+Straw Hat Atlas • One Piece World Map|Straw Hat Atlas • Mappa di One Piece|Straw Hat Atlas • Carte du monde de One Piece|Straw Hat Atlas • Mapa del mundo de One Piece|Straw Hat Atlas • Weltkarte von One Piece|Straw Hat Atlas • ONE PIECE 世界地図
+Turn the globe and follow the Straw Hats from the East Blue to Elbaf. An illustrated fan atlas of One Piece.|Ruota il globo e segui la ciurma di Cappello di paglia dall’East Blue a Elbaf. Un atlante illustrato di One Piece creato dai fan.|Faites tourner le globe et suivez l’équipage du Chapeau de paille d’East Blue à Elbaf. Un atlas illustré de One Piece créé par des fans.|Gira el globo y sigue a los Sombrero de Paja desde el East Blue hasta Elbaf. Un atlas ilustrado de One Piece creado por fans.|Drehe den Globus und folge den Strohhüten vom East Blue bis nach Elbaf. Ein illustrierter Fanatlas zu One Piece.|地球儀を回して、東の海からエルバフまで麦わらの一味をたどろう。ファンが制作した『ONE PIECE』のイラスト付き地図です。
+Interactive world map. Drag to navigate, scroll to zoom, or use the island search.|Mappa interattiva del mondo. Trascina per spostarti, scorri per ingrandire o cerca un’isola.|Carte interactive du monde. Faites glisser pour vous déplacer, utilisez la molette pour zoomer ou recherchez une île.|Mapa interactivo del mundo. Arrastra para moverte, desplázate para acercar la imagen o busca una isla.|Interaktive Weltkarte. Zum Navigieren ziehen, zum Zoomen scrollen oder eine Insel suchen.|インタラクティブな世界地図。ドラッグで移動、スクロールで拡大・縮小、検索で島を探せます。
+About the atlas|Informazioni sull’atlante|À propos de l’atlas|Acerca del atlas|Über den Atlas|地図について
+2D Map|Mappa 2D|Carte 2D|Mapa 2D|2D-Karte|2D地図
+3D Globe|Globo 3D|Globe 3D|Globo 3D|3D-Globus|3D地球儀
+Search locations|Cerca luoghi|Rechercher un lieu|Buscar lugares|Orte suchen|場所を検索
+Map layers|Livelli della mappa|Couches de la carte|Capas del mapa|Kartenebenen|地図のレイヤー
+Reset view|Ripristina vista|Réinitialiser la vue|Restablecer vista|Ansicht zurücksetzen|表示をリセット
+Center on selected island|Centra sull’isola selezionata|Centrer sur l’île sélectionnée|Centrar en la isla seleccionada|Ausgewählte Insel zentrieren|選択した島を中央に表示
+Zoom in|Ingrandisci|Zoom avant|Acercar|Vergrößern|拡大
+Zoom out|Riduci|Zoom arrière|Alejar|Verkleinern|縮小
+World view|Vista del mondo|Vue du monde|Vista del mundo|Weltansicht|世界地図に戻る
+Open journey log|Apri il diario di viaggio|Ouvrir le carnet de voyage|Abrir el diario de viaje|Reisetagebuch öffnen|航海日誌を開く
+Straw Hat Journey|Viaggio di Cappello di paglia|Voyage du Chapeau de paille|Viaje de los Sombrero de Paja|Reise der Strohhüte|麦わらの一味の航海
+Previous stop|Tappa precedente|Étape précédente|Parada anterior|Vorherige Etappe|前の寄港地
+Play journey|Riproduci il viaggio|Lancer le voyage|Reproducir el viaje|Reise abspielen|航海を再生
+Pause journey|Metti in pausa il viaggio|Mettre le voyage en pause|Pausar el viaje|Reise pausieren|航海を一時停止
+Next stop|Tappa successiva|Étape suivante|Siguiente parada|Nächste Etappe|次の寄港地
+All journey stops|Tutte le tappe|Toutes les étapes|Todas las paradas|Alle Etappen|すべての寄港地
+Close|Chiudi|Fermer|Cerrar|Schließen|閉じる
+Drag to rotate · Scroll or pinch to zoom|Trascina per ruotare · Scorri o pizzica per ingrandire|Faites glisser pour tourner · Utilisez la molette ou pincez pour zoomer|Arrastra para girar · Desplázate o pellizca para hacer zoom|Zum Drehen ziehen · Zum Zoomen scrollen oder zwei Finger verwenden|ドラッグで回転 · スクロールまたはピンチで拡大・縮小
+Zoom into model|Ingrandisci il modello|Agrandir le modèle|Acercar el modelo|Modell vergrößern|モデルを拡大
+Zoom out of model|Riduci il modello|Réduire le modèle|Alejar el modelo|Modell verkleinern|モデルを縮小
+Reset model|Ripristina il modello|Réinitialiser le modèle|Restablecer el modelo|Modell zurücksetzen|モデルをリセット
+Explore in 3D|Esplora in 3D|Explorer en 3D|Explorar en 3D|In 3D erkunden|3Dで探索
+Back to story|Torna alla storia|Retour au récit|Volver a la historia|Zurück zur Geschichte|物語に戻る
+Overview|Panoramica|Aperçu|Vista general|Überblick|概要
+Story & characters|Storia e personaggi|Récit et personnages|Historia y personajes|Geschichte und Figuren|物語と登場人物
+Enable WebGL to explore this model.|Attiva WebGL per esplorare il modello.|Activez WebGL pour explorer ce modèle.|Activa WebGL para explorar este modelo.|Aktiviere WebGL, um dieses Modell zu erkunden.|このモデルを探索するにはWebGLを有効にしてください。
+Zoom to location|Ingrandisci il luogo|Zoomer sur le lieu|Acercar el lugar|Zum Ort zoomen|場所にズーム
+Stop {number}|Tappa {number}|Étape {number}|Parada {number}|Etappe {number}|寄港地 {number}
+View references ↗|Vedi i riferimenti ↗|Voir les références ↗|Ver referencias ↗|Referenzen ansehen ↗|参考資料を見る ↗
+Browse locations|Sfoglia i luoghi|Parcourir les lieux|Explorar lugares|Orte durchsuchen|場所一覧
+Journey log|Diario di viaggio|Carnet de voyage|Diario de viaje|Reisetagebuch|航海日誌
+Islands, characters or events|Isole, personaggi o eventi|Îles, personnages ou événements|Islas, personajes o sucesos|Inseln, Figuren oder Ereignisse|島・登場人物・出来事
+Location unknown|Posizione sconosciuta|Emplacement inconnu|Ubicación desconocida|Lage unbekannt|位置不明
+No matches. Try an island, sea or crew member.|Nessun risultato. Prova il nome di un’isola, un mare o un membro della ciurma.|Aucun résultat. Essayez le nom d’une île, d’une mer ou d’un membre de l’équipage.|Sin resultados. Prueba con una isla, un mar o un miembro de la tripulación.|Keine Treffer. Suche nach einer Insel, einem Meer oder einem Crewmitglied.|一致する結果がありません。島、海、または一味の名前で検索してください。
+Sanji dreams of a sea where fish from all four Blues meet. Its position has yet to be confirmed.|Sanji sogna un mare in cui si incontrano i pesci dei quattro mari. La sua posizione resta da scoprire.|Sanji rêve d’une mer où se retrouvent les poissons des quatre Blues. Son emplacement reste inconnu.|Sanji sueña con un mar donde se reúnen los peces de los cuatro Blues. Su ubicación sigue sin confirmarse.|Sanji träumt von einem Meer, in dem Fische aus allen vier Blues zusammenkommen. Seine Lage ist bislang unbekannt.|サンジは、四つの海の魚が集う海を夢見ている。その場所はまだ確認されていない。
+The final island has no confirmed coordinates. The Straw Hats need the four Road Poneglyphs to chart its position.|Le coordinate dell’ultima isola sono ancora sconosciute. Alla ciurma servono i quattro Road Poneglyph per individuarla.|Les coordonnées de la dernière île restent inconnues. L’équipage du Chapeau de paille doit réunir les quatre Road Ponéglyphes pour la localiser.|Las coordenadas de la última isla siguen sin confirmarse. Los Sombrero de Paja necesitan los cuatro Road Poneglyphs para ubicarla.|Die Koordinaten der letzten Insel sind unbekannt. Die Strohhüte brauchen alle vier Road-Porneglyphen, um sie zu finden.|最後の島の座標はまだわかっていない。麦わらの一味が場所を特定するには、四つのロードポーネグリフが必要だ。
+Related|Collegato|Associé|Relacionado|Verknüpft|関連
+Straw Hat route|Rotta di Cappello di paglia|Itinéraire du Chapeau de paille|Ruta de los Sombrero de Paja|Route der Strohhüte|麦わらの一味の航路
+Location names|Nomi dei luoghi|Noms des lieux|Nombres de lugares|Ortsnamen|地名
+Seas and regions|Mari e regioni|Mers et régions|Mares y regiones|Meere und Regionen|海と地域
+Other islands|Altre isole|Autres îles|Otras islas|Weitere Inseln|その他の島
+Sea life|Fauna marina|Faune marine|Fauna marina|Meereslebewesen|海の生き物
+World animation|Animazione del mondo|Animation du monde|Animación del mundo|Weltanimation|世界のアニメーション
+Find sea life|Cerca la fauna marina|Observer la faune marine|Buscar fauna marina|Meereslebewesen finden|海の生き物を探す
+About this atlas|Informazioni sull’atlante|À propos de cet atlas|Acerca de este atlas|Über diesen Atlas|この地図について
+One Piece fan tribute|Omaggio dei fan a One Piece|Hommage de fans à One Piece|Homenaje de fans a One Piece|Fanprojekt zu One Piece|ONE PIECE ファン作品
+Follow 35 stops from Foosha Village to Elbaf. The log includes story spoilers and follows Luffy when the crew splits up.|Segui 35 tappe dal villaggio di Foosha a Elbaf. Il diario contiene anticipazioni e segue Luffy quando la ciurma si divide.|Suivez 35 étapes du village de Fuchsia à Elbaf. Le carnet révèle des éléments de l’intrigue et suit Luffy lorsque l’équipage se sépare.|Recorre 35 paradas desde la aldea Foosha hasta Elbaf. El diario contiene spoilers y sigue a Luffy cuando la tripulación se separa.|Folge 35 Etappen vom Windmühlendorf bis nach Elbaf. Das Tagebuch enthält Spoiler und folgt Ruffy, wenn sich die Crew trennt.|フーシャ村からエルバフまで、35の寄港地をたどります。航海日誌にはネタバレがあり、一味が分かれた際はルフィの足取りを追います。
+Reading the chart|Come leggere la mappa|Lire la carte|Cómo leer el mapa|Die Karte lesen|地図の読み方
+The Red Line divides the Grand Line at Reverse Mountain and again at Mary Geoise. Fish-Man Island sits beneath that second crossing. The turquoise bands are the Calm Belts.|La Red Line incrocia la Grand Line a Reverse Mountain e a Mary Geoise. Sotto il secondo incrocio si trova l’isola degli uomini-pesce. Le fasce turchesi indicano le fasce di bonaccia.|Red Line coupe Grand Line à Reverse Mountain, puis à Mary Geoise. L’île des Hommes-Poissons se trouve sous ce second croisement. Les bandes turquoise représentent les Calm Belts.|La Red Line cruza la Grand Line en Reverse Mountain y en Mary Geoise. La isla Gyojin queda bajo el segundo cruce. Las franjas turquesas representan los cinturones de calma.|Die Redline kreuzt die Grandline am Rivers Mountain und bei Mary Geoise. Unter der zweiten Kreuzung liegt die Fischmenscheninsel. Die türkisfarbenen Streifen zeigen die Calm Belts.|赤い土の大陸はリヴァース・マウンテンとマリージョアで偉大なる航路を横切ります。二つ目の交差地点の下に魚人島があります。水色の帯は凪の帯です。
+This fan reconstruction uses handcrafted 3D miniatures. Select any location to rotate its model or expand it for a closer look. Positions, scale and sailing paths are approximate. Laugh Tale’s location remains unknown.|Questa ricostruzione dei fan usa miniature 3D realizzate a mano. Seleziona un luogo per ruotare o ingrandire il suo modello. Posizioni, scala e rotte sono approssimative. La posizione di Laugh Tale resta sconosciuta.|Cette reconstitution de fans utilise des miniatures 3D créées à la main. Sélectionnez un lieu pour faire tourner ou agrandir son modèle. Les positions, l’échelle et les routes maritimes sont approximatives. L’emplacement de Laugh Tale reste inconnu.|Esta recreación de fans usa miniaturas 3D hechas a mano. Selecciona un lugar para girar su modelo o ampliarlo y verlo de cerca. Las posiciones, la escala y las rutas son aproximadas. La ubicación de Laugh Tale sigue siendo un misterio.|Für diese Rekonstruktion haben Fans 3D-Miniaturen von Hand erstellt. Wähle einen Ort, um sein Modell zu drehen oder zu vergrößern. Positionen, Maßstab und Schiffsrouten sind ungefähre Angaben. Die Lage von Laugh Tale bleibt unbekannt.|このファン作品では手作りの3Dミニチュアを使用しています。場所を選ぶと、モデルを回転させたり拡大したりできます。位置、縮尺、航路はおおよその目安です。ラフテルの位置は不明です。
+Navigation|Navigazione|Navigation|Navegación|Navigation|操作方法
+Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.|Seleziona un’isola sul globo o usa lo scorrimento per avvicinarti. Trascina per orbitare, pizzica o scorri per ingrandire e trascina tenendo premuto Maiusc per spostarti. Seleziona il nome per leggere la storia. Vista del mondo ti riporta al globo. La bussola ripristina la vista. Premi / per cercare e usa le frecce sinistra e destra per cambiare tappa.|Sélectionnez une île sur le globe ou utilisez la molette pour vous en approcher. Faites glisser pour tourner, pincez ou utilisez la molette pour zoomer et maintenez Maj en faisant glisser pour vous déplacer. Sélectionnez son nom pour lire son histoire. Vue du monde vous ramène au globe. La boussole réinitialise la vue. Appuyez sur / pour rechercher et utilisez les flèches gauche et droite pour changer d’étape.|Selecciona una isla en el globo o desplázate sobre ella para acercarte. Arrastra para girar, pellizca o desplázate para hacer zoom y mantén Mayús al arrastrar para mover la vista. Selecciona su nombre para leer la historia. Vista del mundo vuelve al globo. La brújula restablece la vista. Pulsa / para buscar y usa las flechas izquierda y derecha para cambiar de parada.|Wähle eine Insel auf dem Globus oder scrolle darüber, um hinzufliegen. Ziehe zum Drehen, scrolle oder nutze zwei Finger zum Zoomen und halte beim Ziehen Umschalt gedrückt, um den Ausschnitt zu verschieben. Wähle den Namen, um die Geschichte zu lesen. Die Weltansicht führt zum Globus zurück. Der Kompass setzt die Ansicht zurück. Mit / suchst du und mit den Pfeiltasten wechselst du die Etappe.|地球儀で島を選ぶか、島の上でスクロールすると近づけます。ドラッグで回転、ピンチやスクロールで拡大・縮小、Shiftを押しながらドラッグで平行移動できます。島の名前を選ぶと物語を読めます。「世界地図に戻る」で地球儀に戻り、コンパスで表示をリセットできます。/ キーで検索し、左右の矢印キーで寄港地を切り替えます。
+References|Riferimenti|Références|Referencias|Quellen|参考資料
+Island wiki · Stories and characters|Wiki delle isole · Storie e personaggi|Wiki des îles · Récits et personnages|Wiki de las islas · Historias y personajes|Insel-Wiki · Geschichten und Figuren|島のWiki · 物語と登場人物
+Official story archive|Archivio ufficiale della storia|Archives officielles du récit|Archivo oficial de la historia|Offizielles Story-Archiv|公式ストーリー一覧
+One Piece, volume 111|One Piece, volume 111|One Piece, tome 111|One Piece, tomo 111|One Piece, Band 111|ONE PIECE 第111巻
+Location index|Indice dei luoghi|Index des lieux|Índice de lugares|Ortsverzeichnis|地名索引
+Four Blues and Red Line geography|Geografia dei quattro mari e della Red Line|Géographie des quatre Blues et de Red Line|Geografía de los cuatro Blues y la Red Line|Geografie der vier Blues und der Redline|四つの海と赤い土の大陸の地理
+An unofficial tribute to Eiichiro Oda’s One Piece. Illustrations created for this atlas.|Un omaggio non ufficiale a One Piece di Eiichiro Oda. Le illustrazioni sono state create per questo atlante.|Un hommage non officiel au One Piece d’Eiichiro Oda. Les illustrations ont été créées pour cet atlas.|Un homenaje no oficial a One Piece de Eiichiro Oda. Las ilustraciones se crearon para este atlas.|Eine inoffizielle Hommage an Eiichiro Odas One Piece. Die Illustrationen wurden für diesen Atlas erstellt.|尾田栄一郎の『ONE PIECE』を題材とした非公式ファン作品です。イラストはこの地図のために制作されました。
+WebGL unavailable in this browser|WebGL non disponibile in questo browser|WebGL indisponible dans ce navigateur|WebGL no está disponible en este navegador|WebGL ist in diesem Browser nicht verfügbar|このブラウザーではWebGLを利用できません
+Island wiki · Straw Hat Atlas|Wiki delle isole · Straw Hat Atlas|Wiki des îles · Straw Hat Atlas|Wiki de las islas · Straw Hat Atlas|Insel-Wiki · Straw Hat Atlas|島のWiki · Straw Hat Atlas
+Island wiki|Wiki delle isole|Wiki des îles|Wiki de las islas|Insel-Wiki|島のWiki
+Search locations, characters and subjects|Cerca luoghi, personaggi e argomenti|Rechercher des lieux, personnages et sujets|Buscar lugares, personajes y temas|Orte, Figuren und Themen suchen|場所・登場人物・話題を検索
+Islands or characters|Isole o personaggi|Îles ou personnages|Islas o personajes|Inseln oder Figuren|島や登場人物
+Filter locations|Filtra luoghi|Filtrer les lieux|Filtrar lugares|Orte filtern|場所を絞り込む
+All locations|Tutti i luoghi|Tous les lieux|Todos los lugares|Alle Orte|すべての場所
+Locations|Luoghi|Lieux|Lugares|Orte|場所
+Open atlas ↗|Apri l’atlante ↗|Ouvrir l’atlas ↗|Abrir el atlas ↗|Atlas öffnen ↗|地図を開く ↗
+Story visits|Visite nella storia|Visites dans le récit|Visitas en la historia|Besuche in der Geschichte|物語での訪問
+First visit|Prima visita|Première visite|Primera visita|Erster Besuch|最初の訪問
+Return|Ritorno|Retour|Regreso|Rückkehr|再訪
+Current 3D model|Modello 3D attuale|Modèle 3D actuel|Modelo 3D actual|Aktuelles 3D-Modell|現在の3Dモデル
+Enlarge model|Ingrandisci il modello|Agrandir le modèle|Ampliar modelo|Modell vergrößern|モデルを大きく表示
+Model angle|Angolazione del modello|Angle du modèle|Ángulo del modelo|Modellansicht|モデルの角度
+Front|Fronte|Face|Frente|Vorderseite|正面
+Top|Dall’alto|Dessus|Vista superior|Draufsicht|上面
+Back|Retro|Arrière|Parte trasera|Rückseite|背面
+Globe mesh|Geometria sul globo|Maillage du globe|Malla del globo|Gitternetz des Globus|地球儀用メッシュ
+Enlarge reference|Ingrandisci il riferimento|Agrandir la référence|Ampliar referencia|Referenzbild vergrößern|参考画像を拡大
+No location image yet. Look for an establishing shot before rebuilding the terrain.|Il luogo non ha ancora un’immagine. Cerca una veduta d’insieme prima di ricostruire il terreno.|Il manque une image du lieu. Cherchez une vue d’ensemble avant de reconstruire le terrain.|Aún falta una imagen del lugar. Busca una vista general antes de reconstruir el terreno.|Ein Bild des Orts fehlt noch. Suche vor dem Nachbau des Geländes nach einer Übersichtsaufnahme.|場所の画像はまだありません。地形を作り直す前に、全景がわかる資料を探してください。
+Source ↗|Fonte ↗|Source ↗|Fuente ↗|Quelle ↗|出典 ↗
+Select reference|Seleziona il riferimento|Choisir une référence|Seleccionar referencia|Referenzbild auswählen|参考画像を選択
+Unofficial One Piece atlas · Contains story spoilers.|Atlante non ufficiale di One Piece · Contiene anticipazioni.|Atlas non officiel de One Piece · Révélations sur l’intrigue.|Atlas no oficial de One Piece · Contiene spoilers.|Inoffizieller One-Piece-Atlas · Enthält Spoiler.|ONE PIECE 非公式地図 · ネタバレを含みます。
+Private study images belong to their respective rights holders.|Le immagini di studio private appartengono ai rispettivi titolari dei diritti.|Les images d’étude privées appartiennent à leurs ayants droit respectifs.|Las imágenes privadas de estudio pertenecen a sus respectivos titulares.|Die privaten Studienbilder gehören den jeweiligen Rechteinhabern.|非公開の資料画像の権利は、各権利者に帰属します。
+Close enlarged view|Chiudi la vista ingrandita|Fermer la vue agrandie|Cerrar vista ampliada|Vergrößerte Ansicht schließen|拡大表示を閉じる
+Needs a location image|Senza immagine del luogo|Image du lieu manquante|Falta una imagen del lugar|Ortsbild fehlt|場所の画像なし
+Gap|Manca|Manque|Falta|Fehlt|未収録
+{n} location|{n} luogo|{n} lieu|{n} lugar|{n} Ort|{n}か所
+{n} locations|{n} luoghi|{n} lieux|{n} lugares|{n} Orte|{n}か所
+{n} image|{n} immagine|{n} image|{n} imagen|{n} Bild|画像{n}枚
+{n} images|{n} immagini|{n} images|{n} imágenes|{n} Bilder|画像{n}枚
+Reference {index} of {total}|Riferimento {index} di {total}|Référence {index} sur {total}|Referencia {index} de {total}|Referenz {index} von {total}|参考画像 {index} / {total}
+Reference needed|Riferimento mancante|Référence manquante|Falta una referencia|Referenz fehlt|参考画像が必要です
+Saved preview · WebGL 2 unavailable|Anteprima salvata · WebGL 2 non disponibile|Aperçu enregistré · WebGL 2 indisponible|Vista previa guardada · WebGL 2 no disponible|Gespeicherte Vorschau · WebGL 2 nicht verfügbar|保存済みプレビュー · WebGL 2を利用できません
+Pause|Pausa|Pause|Pausa|Pause|一時停止
+Play|Riproduci|Lire|Reproducir|Abspielen|再生
+Pause animation|Metti in pausa l’animazione|Mettre l’animation en pause|Pausar animación|Animation pausieren|アニメーションを一時停止
+Play animation|Riproduci l’animazione|Lancer l’animation|Reproducir animación|Animation abspielen|アニメーションを再生
+{name} 3D model|Modello 3D di {name}|Modèle 3D de {name}|Modelo 3D de {name}|3D-Modell von {name}|{name}の3Dモデル
+Drag to orbit and scroll to zoom.|Trascina per orbitare e scorri per ingrandire.|Faites glisser pour tourner et utilisez la molette pour zoomer.|Arrastra para girar y desplázate para hacer zoom.|Zum Drehen ziehen und zum Zoomen scrollen.|ドラッグで回転、スクロールで拡大・縮小できます。
+Landscape|Paesaggio|Paysage|Paisaje|Landschaft|風景
+Detail|Dettaglio|Détail|Detalle|Detail|詳細
+Plan|Pianta|Plan|Plano|Grundriss|平面図
+Context|Contesto|Contexte|Contexto|Kontext|背景資料
+Spoilers|Anticipazioni|Révélations|Spoilers|Spoiler|ネタバレ
+Key appearances|Personaggi presenti|Personnages présents|Personajes que aparecen|Auftretende Figuren|主な登場人物
+Related characters|Personaggi collegati|Personnages associés|Personajes relacionados|Verknüpfte Figuren|関連人物
+Find locations for {name}|Trova i luoghi legati a {name}|Trouver les lieux liés à {name}|Buscar lugares relacionados con {name}|Orte zu {name} finden|{name}に関連する場所を探す
+Includes local flashbacks and nearby waters.|Include i flashback ambientati sul posto e le acque vicine.|Inclut les flashbacks sur place et les eaux voisines.|Incluye escenas del pasado en el lugar y las aguas cercanas.|Umfasst Rückblenden vor Ort und die umliegenden Gewässer.|現地の回想や周辺海域での登場を含みます。
+Related characters are linked by the story, without a scene here.|I personaggi collegati sono legati al luogo dalla storia, anche se non vi compaiono.|Les personnages associés sont liés au lieu par le récit, même s’ils n’y apparaissent pas.|Los personajes relacionados están vinculados al lugar por la historia, aunque no aparecen allí.|Verknüpfte Figuren stehen durch die Handlung mit dem Ort in Verbindung, treten hier aber nicht auf.|関連人物は物語上つながりがありますが、現地の場面には登場しません。
+Select a name to find locations.|Seleziona un nome per trovare i luoghi a esso legati.|Sélectionnez un nom pour trouver les lieux associés.|Selecciona un nombre para buscar los lugares relacionados.|Wähle einen Namen, um verknüpfte Orte zu finden.|名前を選ぶと関連する場所を検索できます。
+Wiki sources|Fonti wiki|Sources wiki|Fuentes de la wiki|Wiki-Quellen|Wikiの出典
+{name} Arc|Saga di {name}|Arc {name}|Arco de {name}|{name}-Arc|{name}編
+Chapter {number}|Capitolo {number}|Chapitre {number}|Capítulo {number}|Kapitel {number}|第{number}話
+Ch. {number}|Cap. {number}|Ch. {number}|Cap. {number}|Kap. {number}|第{number}話
+From ch. {number}|Dal cap. {number}|À partir du ch. {number}|Desde el cap. {number}|Ab Kap. {number}|第{number}話以降
+SBS vol. {number}|SBS vol. {number}|SBS tome {number}|SBS tomo {number}|SBS Band {number}|第{number}巻 SBS
+Grand Fleet cover story|Miniserie di copertina della Grande Flotta|Mini-aventure de la Grande Flotte|Historia de portada de la Gran Flota|Coverstory der Großflotte|大船団の扉絵連載
+Elbaf flashback|Flashback di Elbaf|Flashback d’Elbaf|Recuerdo de Elbaf|Elbaf-Rückblende|エルバフの回想
+Separation cover story|Miniserie di copertina sulla separazione|Mini-aventure de la séparation|Historia de portada de la separación|Coverstory zur Trennung|一味離散の扉絵連載
+Covers {number}|Copertine {number}|Couvertures {number}|Portadas {number}|Cover {number}|第{number}話の扉絵
+East Blue|East Blue|East Blue|East Blue|East Blue|東の海
+North Blue|North Blue|North Blue|North Blue|North Blue|北の海
+West Blue|West Blue|West Blue|West Blue|West Blue|西の海
+South Blue|South Blue|South Blue|South Blue|South Blue|南の海
+Paradise|Paradiso|Paradis|Paraíso|Paradies|楽園
+New World|Nuovo Mondo|Nouveau Monde|Nuevo Mundo|Neue Welt|新世界
+Red Line|Red Line|Red Line|Red Line|Redline|赤い土の大陸
+Calm Belt|Fascia di bonaccia|Calm Belt|Cinturón de calma|Calm Belt|凪の帯
+Grand Line|Grand Line|Grand Line|Grand Line|Grandline|偉大なる航路
+White-White Sea|Mare Bianco-Bianco|Mer Blanche-Blanche|Mar Blanco-Blanco|Weißes Weißmeer|白々海
+Under the Red Line|Sotto la Red Line|Sous Red Line|Bajo la Red Line|Unter der Redline|赤い土の大陸の下
+Sky Island|Isola del cielo|Île céleste|Isla del Cielo|Himmelsinsel|空島
+Reference sections|Sezioni dei riferimenti|Sections des références|Secciones de referencia|Referenzbereiche|参考資料の分類
+Striped Sea King|Re del mare a strisce|Roi des mers rayé|Rey Marino rayado|Gestreifter Seekönig|縞模様の海王類
+Whiskered Sea King|Re del mare con baffi|Roi des mers à moustaches|Rey Marino con bigotes|Seekönig mit Barteln|ひげのある海王類
+Hooded Sea King|Re del mare incappucciato|Roi des mers à capuche|Rey Marino encapuchado|Seekönig mit Haube|フード状の頭を持つ海王類
+Spiked Sea King|Re del mare spinoso|Roi des mers épineux|Rey Marino espinoso|Stacheliger Seekönig|トゲのある海王類
+The central giant has broad black bands, a pale dorsal fin and a long row of teeth.|Il gigante al centro ha larghe fasce nere, una pinna dorsale chiara e una lunga fila di denti.|Le géant au centre a de larges bandes noires, une nageoire dorsale claire et une longue rangée de dents.|El gigante del centro tiene franjas negras anchas, una aleta dorsal clara y una larga hilera de dientes.|Der Riese in der Mitte hat breite schwarze Streifen, eine helle Rückenflosse und eine lange Zahnreihe.|中央の巨体には太い黒い縞、淡い色の背びれ、長く並んだ歯がある。
+At the center, two long red whiskers curl back from a pink face above a segmented neck.|Al centro, due lunghi baffi rossi si incurvano all’indietro da un muso rosa sopra un collo segmentato.|Au centre, deux longs barbillons rouges se recourbent derrière un museau rose surmontant un cou segmenté.|En el centro, dos largos bigotes rojos se curvan hacia atrás desde un hocico rosa sobre un cuello segmentado.|In der Mitte biegen sich zwei lange rote Barteln von einem rosa Gesicht über einem gegliederten Hals nach hinten.|中央では、節のある首の上にピンクの顔があり、二本の長い赤いひげが後ろに反っている。
+At the lower right, green and yellow stripes continue from a flared hood along a narrow snout.|In basso a destra, strisce verdi e gialle proseguono dal cappuccio aperto lungo un muso stretto.|En bas à droite, des rayures vertes et jaunes se prolongent d’une collerette évasée jusqu’au bout d’un museau étroit.|Abajo a la derecha, unas rayas verdes y amarillas se extienden desde una capucha abierta a lo largo de un hocico estrecho.|Unten rechts ziehen sich grüne und gelbe Streifen von der aufgefächerten Haube über eine schmale Schnauze.|右下では、広がったフードから細い鼻先まで緑と黄色の縞が続く。
+At the lower right, two round eyes rise in front of rows of orange spines.|In basso a destra, due occhi tondi sporgono davanti a file di spine arancioni.|En bas à droite, deux yeux ronds se dressent devant des rangées d’épines orange.|Abajo a la derecha, dos ojos redondos sobresalen delante de varias hileras de espinas naranjas.|Unten rechts ragen zwei runde Augen vor Reihen orangefarbener Stacheln auf.|右下では、オレンジ色のトゲが並ぶ手前に二つの丸い目が突き出ている。
+Sea Kings|Re del mare|Rois des mers|Reyes Marinos|Seekönige|海王類
+Northern Calm Belt|Fascia di bonaccia settentrionale|Calm Belt nord|Cinturón de calma del norte|Nördlicher Calm Belt|北側の凪の帯
+Southern Calm Belt|Fascia di bonaccia meridionale|Calm Belt sud|Cinturón de calma del sur|Südlicher Calm Belt|南側の凪の帯
+Sea Cat|Gatto marino|Chat de mer|Gato marino|Seekatze|海ネコ
+Alabasta coast|Costa di Alabasta|Côte d’Alabasta|Costa de Alabasta|Küste von Alabasta|アラバスタ沖
+Island Whales|Balene isola|Baleines-îles|Ballenas isla|Inselwale|アイランドクジラ
+New World entrance|Ingresso del Nuovo Mondo|Entrée du Nouveau Monde|Entrada al Nuevo Mundo|Eingang zur Neuen Welt|新世界の入り口
+Fighting Fish|Pesci combattenti|Poissons combattants|Peces luchadores|Kampffische|闘魚
+Dressrosa to Green Bit|Da Dressrosa a Green Bit|De Dressrosa à Green Bit|De Dressrosa a Green Bit|Dressrosa bis Green Bit|ドレスローザからグリーンビット
+Places|Luoghi|Lieux|Lugares|Orte|場所
+People|Persone|Personnages|Personas|Personen|人物
+Animals|Animali|Animaux|Animales|Tiere|動物
+Regions|Regioni|Régions|Regiones|Regionen|地域
+Named animals|Animali con nome|Animaux nommés|Animales con nombre|Tiere mit Namen|名前のある動物
+Side|Lato|Profil|Perfil|Seite|側面
+Related places|Luoghi collegati|Lieux associés|Lugares relacionados|Verwandte Orte|関連する場所
+No results|Nessun risultato|Aucun résultat|Sin resultados|Keine Ergebnisse|該当なし
+All Blue|All Blue|All Blue|All Blue|All Blue|オールブルー
+Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|ラフテル
+`.trim().split('\n').map(row=>row.split('|'))
+
+export const messages = new Map(rows.map(([english,...localized])=>[english,localized]))

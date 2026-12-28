@@ -1,0 +1,368 @@
+import {around,pi,shade,sides} from './shapes.js'
+
+export function head(parent,d){
+  const {parts,has,hair,style,skin,accent,top}=d
+  const p=parts(parent)
+  const {ball,ring,rod,line,box,drum}=p
+  const skull=has('skull skullMask'), animal=has('bear reindeer cat dog lion rabbit sheep wolf mouse monkey goat jackal')&&d.name!=='Atlas'
+  if(d.name==='Shaka'||d.name==='Edison'||d.name==='Emet'){
+    const edison=d.name==='Edison', emet=d.name==='Emet'
+    ball(emet?'olive':top,0,0,0,.722,.691,.628)
+    ball('ink',0,-.015,.332,.709,.462,.368)
+    for(const s of sides){
+      ball('gold',s*.69,0,0,.122,.292,.283)
+      ball('silver',s*.774,0,0,.068,.186,.19)
+      if(edison){
+        ring('white',s*.21,.014,.672,.093,.027)
+        rod('cream',[s*.205,.452,0],[s*.52,1.193,0],.113,.16)
+        ball('green',s*.52,1.193,0,.168,.27,.189).rotation.z=-s*.337
+      }
+      if(emet){
+        line('gold',.129,[s*.44,.398,0],[s*.947,.577,0],[s*1.126,.921,.03])
+        rod('gold',[s*1.126,.921,.03],[s*1.059,1.376,.116],.131,.004)
+        ball('ice',s*.181,.089,.701,.054)
+      }
+    }
+    if(edison)ball('yellow',0,-.237,.681,.314,.115,.06)
+    else if(emet){
+      for(let i=-3;i<=3;i++)box('silver',i*.123,-.203,.701-i*i*.014,.068,.294,.063)
+    }else{
+      ring('gold',-.138,0,.703,.129,.027).scale.x=.663
+      box('gold',.112,0,.708,.051,.292,.031)
+      rod('silver',[.635,.003,-.077],[.788,.983,-.098],.017)
+      ball('red',.788,.983,-.098,.041)
+    }
+    return
+  }
+  const face=skull?'cream':skin
+  ball(face,0,0,0,.679,.682,.624)
+  if(!has('shadow')){
+    for(const s of sides){
+      ball(face,s*.646,-.136,0,.106,.157,.102)
+      ball(shade(face),s*.666,-.139,.063,.058,.094,.044)
+      if(has('triple')?s===1:has('earrings goldEars')){
+        const n=has('triple')?3:1
+        for(let i=0;i<n;i++){
+          ring('gold',s*(.65+i*.038),-.313,.07-i*.047,.087,.018).rotation.y=s*.62
+          ball('gold',s*(.65+i*.038),-.425,.07-i*.047,.028,.064,.028)
+        }
+      }
+    }
+    eyes(p,d,skull)
+    if(animal){
+      ball('cream',0,-.278,.552,.279,.177,.135)
+      ball(has('reindeer')?'blue':'ink',0,-.213,.677,.082,.062,.047)
+      for(const s of sides)line('ink',.012,[0,-.26,.686],[s*.066,-.323,.68],[s*.128,-.297,.667])
+    }else if(skull){
+      ball('ink',0,-.224,.588,.043,.066,.023)
+      ball('cream',0,-.45,.369,.35,.212,.14)
+      line('ink',.012,[-.3,-.388,.446],[0,-.438,.519],[.3,-.388,.446])
+      for(let i=-3;i<=3;i++)box('ink',i*.077,-.435,.51-.006*i*i,.012,.142,.014)
+    }else{
+      ball(face,0,-.17,.588,.055,.049,.054)
+      if(has('clown')) ball('red',0,-.18,.647,.144)
+      if(has('squareNose'))box(face,0,-.17,.9,.122,.132,.7)
+      if(has('saw longNose')){
+        rod(face,[0,-.17,.57],[0,-.135,1.26],.081,.052)
+        ball(face,0,-.135,1.26,.051)
+        if(has('saw'))for(let i=0;i<6;i++)drum(face,0,-.094,.71+.099*i,0,.052,.11)
+      }
+      if(has('beak bird'))rod(has('bird')?'yellow':'ink',[0,-.15,.55],[0,-.377,1.03],.151,.009)
+      if(has('trunk'))line(face,.114,[0,-.16,.54],[0,-.52,.79],[.23,-.83,.81],[.32,-.7,.83])
+      mouth(p,d)
+    }
+    if(has('scars scarEye scar faceMark stitches')){
+      const n=has('scars')?3:1
+      for(let i=0;i<n;i++){
+        const x=.22+(i-1)*.067
+        line('wine',.016,[x+.101,.243,.516],[x+.04,.031,.58],[x-.025,-.18,.578],[x-.058,-.323,.528])
+      }
+    }
+    if(has('stitch scarFace')){
+      const x=has('stitch')?.268:0
+      line('brown',.012,[x-.113,-.255,.587],[x,-.282,.581-x*.21],[x+.116,-.249,.577-x*.39])
+      for(const a of [-.047,.047])line('brown',.011,[x+a,-.315,.574-x*(.241+a)],[x+a+.011,-.24,.592-x*(.235+a)])
+      if(!x)for(const s of sides)line('wine',.013,[s*.11,-.25,.573],[s*.38,-.22,.479],[s*.56,-.18,.31])
+    }
+    if(has('freckles blush whiskers'))for(const s of sides){
+      if(has('blush'))ball('pink',s*.355,-.241,.471,.079,.031,.017).rotation.y=s*.56
+      else for(let j=0;j<3;j++){
+        const x=.274+j*.046
+        if(has('whiskers'))rod('ink',[s*.19,-.28,.573],[s*.82,-.44+j*.111,.62],.009)
+        else ball('brown',s*x,-.237+(j===1?.036:0),.534-j*.021,.014)
+      }
+    }
+    if(has('beard goatee stubble')){
+      if(has('stubble')){
+        for(let i=-6;i<=6;i++)rod(shade(face,.31),[i*.068,-.516+i*i*.0035,.457-i*i*.0029],[i*.071,-.566+i*i*.0036,.416-i*i*.0029],.009)
+      }else{
+        const n=has('goatee')?1:4
+        for(let i=-n;i<=n;i++){
+          const x=i*.116
+          ball(has('curl')?'ink':hair,x,-.542+x*x*.789,.351-x*x*.48,.114,has('goatee')?.113:.182+.076*Math.cos(i),.138).rotation.z=-x
+        }
+      }
+    }
+    if(has('mustache beard crescent'))for(const s of sides){
+      const c=has('crescent')?'white':hair
+      const end=has('crescent')?[s*.95,.082,.52]:[s*.484,-.307,.46]
+      line(c,.064,[0,-.296,.591],[s*.22,-.317,.595],end)
+      rod(c,end,[end[0]*1.19,end[1]+.151,.505],.065,0)
+    }
+    if(has('smoke cigar')){
+      const r=has('cigar')?.047:.02
+      rod(has('cigar')?'brown':'white',[.113,-.343,.545],[.549,-.398,.86],r)
+      ball('orange',.549,-.398,.86,r)
+    }
+    if(has('tusks'))for(const s of sides)rod('cream',[s*.221,-.434,.52],[s*.275,-.187,.645],.068,0)
+    if(has('jaw metalJaw mask zipper')){
+      ball(has('mask')?top:'silver',0,-.365,.332,.538,.275,.312)
+      for(let i=-3;i<=3;i++)box('ink',i*.066,-.385,.645-.003*i*i,.025,.13,.017)
+    }
+  }else for(const s of sides)ring('red',s*.233,-.06,.573,.051,.016)
+
+  hairdo(p,d)
+  headwear(p,d)
+}
+
+function eyes({ball,line,ring,box,rod},d,skull){
+  const {has,style,slim,hair}=d
+  const fierce=has('stern scarEye scars sword cape armor open')&&!has('grin')&&!slim
+  for(const s of sides){
+    const x=s*.252
+    const lens=(c,z,w,h,depth)=>{const o=ball(c,x,-.058,z,w,h,depth);o.rotation.y=s*.36;return o}
+    if(skull)lens('ink',.551,.182,.194,.079)
+    else if(has('blind')||has('scarEye eyePatch')&&s===1){
+      line('ink',.022,[s*.11,-.076,.618],[x,-.055,.592],[s*.39,-.073,.507])
+      if(has('eyePatch'))lens('ink',.6,.18,.151,.064)
+    }else{
+      const height=fierce?.109:slim?.155:.145
+      lens('white',.558,.157,height,.067)
+      const r=slim?.096:has('grin')?.059:.078
+      lens(slim?'brown':'ink',.615,r,height*.75,.034)
+      lens('ink',.634,r*.72,height*.62,.025)
+      ball('white',x-.028,-.013,.661,.023)
+      if(slim||fierce||has('lashes')){
+        line('ink',.016,[s*.111,fierce?.001:.013,.619],[x,height-.064,.609],[s*.413,.045,.507])
+        if(slim)rod('ink',[s*.36,.038,.548],[s*.46,.094,.49],.023,0)
+      }
+    }
+    const brow=style==='bald'?'ink':shade(hair,.36)
+    line(brow,slim?.015:.023,[s*.104,fierce?.052:.132,.617],[x,fierce?.121:.172,.571],[s*.409,.143,.482])
+    if(has('curl'))ring('ochre',s*.109,.133,.614,.048,.014)
+    if(has('glasses specs shades scope')&&(!has('scope')||s===1)){
+      ring('gold',x,-.061,.683,.185,.018).rotation.y=s*.19
+      if(has('shades scope'))lens('ink',.667,.193,.18,.063)
+      line('gold',.016,[s*.437,-.06,.646],[s*.592,-.041,.36],[s*.683,-.027,0])
+    }
+  }
+  if(has('glasses specs shades'))box('gold',0,-.044,.695,.178,.028,.028)
+  if(has('thirdEye')){ball('white',0,.228,.592,.121,.071,.04);ball('brown',0,.228,.627,.048)}
+  if(has('visor')){ball('ink',0,-.049,.463,.607,.158,.246);box('sky',0,-.044,.714,.38,.027,.02)}
+}
+
+function mouth({ball,line,rod,ring},d){
+  const {has,accent}=d
+  if(has('grin shark teeth vampire')){
+    const smile=(c,r,y,z)=>line(c,r,[-.31,-.282,.485+z],[-.18,y+.023,.531+z],[0,y,.542+z],[.18,y+.023,.531+z],[.31,-.282,.485+z])
+    smile('ink',.086,-.365,0)
+    smile('white',.064,-.359,.036)
+    if(has('shark vampire teeth'))for(let i=-3;i<=3;i++)rod('ink',[i*.075,-.407,.601],[i*.075+.031,-.316,.616],.009)
+  }else{
+    line(has('lips')?'rose':'brown',has('lips')?.036:.015,[-.137,-.339,.536],[0,has('stern')?-.31:has('smile sly')?-.405:-.37,.563],[.137,-.324,.55])
+  }
+  if(has('tongue'))ball('rose',0,-.54,.552,.099,.228,.077)
+  if(has('pacifier'))ring(accent,0,-.445,.605,.083,.027)
+}
+
+function hairdo({ball,rod,drum,box},d){
+  const {style,hair,has}=d
+  if(style==='bald')return
+  const long=['long','mane','locs','braid','pony','bob'].includes(style)
+  const full=['afro','curls','mane'].includes(style)
+  const hatted=has('straw cap top crossHat pirate helmet viking brim bucket spotted fedora wide hat cowboy')
+  ball(hair,0,.241,-.102,.721,.548,.657)
+  ball(hair,0,.032,-.239,.69,.661,.516)
+  if(style==='square')box(hair,0,.308,-.274,1.72,.88,.84)
+  if(style==='flat')drum(hair,0,.61,-.02,.861,.619,.369)
+  if(full){
+    const r=style==='afro'?.829:hatted?.389:.604
+    for(let i=0;i<3;i++)around(14,(x,z,j)=>{
+      const a=r*(1-i*.11)
+      if(z>.52&&(i===0||hatted))return
+      ball(hair,x*a,.161+i*(hatted?.144:.215)+.04*(j%2),z*a-.19,.28+.03*Math.sin(j),.338,.295)
+    })
+  }
+  around(26,(x,z,i)=>{
+    const a=[x*.504,.48,z*.456]
+    const b=[x*.686,(z>0?.025+.224*z:-.218)+.041*(i%3),z*.631]
+    if(style==='spikes'||style==='shag'||style==='crop'){
+      const k=style==='crop'?.075:.21
+      const out=style==='spikes'?.19:.033
+      b[0]+=x*out+.069
+      b[1]-=k*(.55+.45*Math.sin(i*4))
+      b[2]+=z*out
+    }
+    if(style==='part'||long||style==='sweep'){
+      if(z>.81)return
+      b[1]-=.171
+    }
+    rod(i%3?hair:shade(hair,1.24),a,b,.149,.006)
+  })
+  if(long){
+    for(let i=-8;i<=8;i++){
+      const a=i*.239
+      if(style==='pony'&&Math.abs(i)>3)continue
+      const x=Math.sin(a),z=-Math.cos(a)
+      const l=style==='bob'?.518:1.324
+      const end=[x*.84+.117*Math.cos(i),-l+.092*Math.cos(i*3),z*.821]
+      const mid=[x*.678,-.293,z*.654]
+      ball(hair,...mid,.165,.569,.161)
+      rod(has('ombre')?'teal':hair,mid,end,.181,.019)
+    }
+    if(style==='braid')for(let j=0;j<7;j++)ball(hair,Math.sin(j*3.4)*.068,-.12-j*.21,-.831,.216-.016*j)
+  }
+  if(style==='sweep')for(let i=0;i<8;i++){
+    const a=[.339-i*.049,.447,.444+i*.014]
+    rod(i%2?hair:shade(hair,1.15),a,[-.126-i*.056,-.199-i*.017,.689-i*.011],.16,.007)
+  }
+  if(style==='tails')for(const s of sides){
+    ball(hair,s*.735,.19,-.22,.29,.327,.278)
+    ball(hair,s*.838,-.303,-.19,.233,.692,.198).rotation.z=s*.158
+  }
+  if(!hatted&&(style==='bun'||style==='pony'))ball(hair,0,.687,-.372,.32)
+  if(style==='pompadour')ball(hair,0,.665,.361,.467,.271,.863)
+  if(!hatted&&['crest','tuft','clover','moon','candle'].includes(style)){
+    for(let i=-2;i<=2;i++)ball(hair,style==='clover'?i*.24:i*.043,.759,.191*i,.146,.36,.176).rotation.z=-i*.29
+    if(style==='candle')ball('orange',0,1.163,0,.114,.213,.114)
+  }
+  if(style==='fox'||style==='hornsHair'||style==='spikes'&&!hatted)
+    for(const s of sides)rod(hair,[s*.41,.423,0],[s*.765,1.002,-.145],.266,.006)
+}
+
+function headwear({ball,box,rod,line,drum,ring,profile,star},d){
+  const {has,accent,top,hair,skin}=d
+  if(has('wheel')){
+    ring('brown',0,.742,0,.313,.051)
+    around(8,(x,z)=>rod('brown',[0,.742,0],[x*.454,.742+z*.454,0],.028))
+  }
+  if(has('chestnut'))ball('brown',0,.739,0,.218,.206,.201)
+  if(has('beetle'))for(const s of sides)rod('ink',[s*.096,.507,0],[s*.541,1.194,.126],.211,.002)
+  if(has('propeller'))for(const s of sides)ball('silver',s*.392,.799,0,.41,.068,.084)
+  if(has('penguin')){ball('white',0,.692,.583,.232,.186,.12);ball('orange',0,.617,.72,.119,.052,.082)}
+  if(has('snakeHair'))for(const s of sides)for(let i=0;i<3;i++){
+    const x=s*(.841+.099*i),y=.71-.291*i
+    line(hair,.086,[0,.578,0],[x*.829,y-.176,-.229],[x,y,0])
+    ball(hair,x,y,.098,.124,.119,.167)
+    ball('yellow',x,y+.034,.246,.033)
+  }
+  if(has('straw cowboy')){
+    const c=has('straw')?'sand':'orange'
+    profile(c,1,[.39,0],[.386,.826],[.403,1.056],[.439,1.126],[.476,1.126],[.433,.818],[.455,.727],[.691,.659],[.844,.555],[.91,.34],[.928,0])
+    drum(has('straw')?'red':'brown',0,.556,0,.694,.748,.17)
+    for(let i=0;i<5;i++)ring(shade(c,.78),0,.387+i*.009,0,.861+i*.058,.008,true)
+    around(66,(x,z,i)=>rod(shade(c,i%2?.79:1.13),[x*.934,.405,z*.934],[x*1.092,.424,z*1.092],.008))
+    if(has('cowboy'))for(const s of sides){
+      ball('sky',s*.133,.583,.706,.117,.117,.035)
+      for(const j of sides)ball('ink',s*.133+j*.039,.611,.74,.015)
+      line('ink',.009,[s*.133-.047,.56,.742],[s*.133,.556+.029*s,.742],[s*.133+.047,.56,.742])
+    }
+  }
+  if(has('cap bucket spotted crossHat top hat brim fedora wide chef wizard bonnet')){
+    const c=has('chef spotted')?'white':has('crossHat')?'sky':has('top wide fedora')?'ink':top
+    const radius=has('wide wizard')?1.237:has('brim hat')?1.01:.825
+    const h=has('chef top wizard')?.72:.417
+    drum(c,0,.408+h/2,0,has('wizard')?0:has('top chef')?.778:.625,.738,h)
+    if(!has('wizard'))ball(c,0,.401+h,0,.624,has('top')?.039:.156,.63)
+    if(has('chef'))around(9,(x,z)=>ball(c,x*.563,1.13,z*.563,.267))
+    if(has('cap'))ball(accent,0,.354,.572,.643,.056,.526)
+    else drum(has('crossHat')?'rose':c,0,.416,0,radius,radius*.98,.095)
+    drum(has('crossHat')?'pink':accent,0,.522,0,.729,.747,.121)
+    if(has('spotted'))around(14,(x,z,i)=>ball('ink',x*.709,.562+.069*(i%3),z*.709,.072))
+    if(has('crossHat nurse')){
+      ball('pink',0,.664,.676,.282,.263,.083)
+      for(const s of sides)box('white',0,.685,.754,.352,.091,.022).rotation.z=s*pi/4
+    }else if(has('cap'))star('gold',0,.683,.681,.119)
+  }
+  if(has('pirate')){
+    ball(top,0,.65,0,.786,.386,.664)
+    for(const s of sides){
+      ball(top,s*.462,.638,.35,.686,.229,.39).rotation.z=s*.277
+      line('gold',.038,[0,.458,.738],[s*.652,.53,.651],[s*1.086,.806,.45])
+    }
+    ball('white',0,.739,.673,.167,.155,.067)
+    box('white',0,.612,.692,.167,.119,.052)
+    for(const s of sides)ball('ink',s*.067,.729,.738,.045)
+  }
+  if(has('band kerchief headband turban')){
+    const c=has('turban')?'cream':accent
+    for(let i=0;i<(has('turban')?4:1);i++)drum(c,0,.318+i*.13,0,.725-i*.025,.752-i*.025,.195).rotation.z=i%2?.09:-.06
+    if(has('kerchief'))ball(c,0,.451,-.028,.727,.393,.692)
+  }
+  if(has('viking helmet')){
+    ball('silver',0,.406,0,.767,.516,.745)
+    drum('gold',0,.397,0,.782,.78,.142)
+    around(15,(x,z)=>ball('silver',x*.781,.396,z*.781,.029))
+  }
+  if(has('horns viking goat reindeer sheep')){
+    for(const s of sides){
+      const c=has('reindeer')?'brown':'cream'
+      line(c,.091,[s*.541,.485,0],[s*.882,.609,0],[s*1.002,.849,0])
+      rod(c,[s*1.002,.849,0],[s*.984,1.164,-.083],.094,.004)
+      if(has('reindeer'))for(let i=0;i<2;i++)
+        rod(c,[s*(.821+i*.16),.58+i*.21,0],[s*(1.16+i*.18),.745+i*.17,.054],.066,.018)
+    }
+  }
+  if(has('crown royal spire')){
+    const c=has('spire')?'ink':'gold'
+    drum(c,0,.765,0,.505,.465,.202)
+    around(8,(x,z,i)=>{
+      const h=has('spire')?1.144:.231+i%2*.094
+      rod(c,[x*.426,.799,z*.426],[x*.586,.799+h,z*.586],.183,.016)
+      ball(c,x*.586,.8+h,z*.586,.047)
+      ball('red',x*.504,.772,z*.504,.063)
+    })
+  }
+  if(has('bear bearEars reindeer rabbit cat jackal dog mouse wolf lion monkey phones')){
+    for(const s of sides){
+      const long=has('rabbit'), pointed=has('cat jackal wolf'), round=has('bear bearEars mouse monkey')
+      const c=has('phones')?'gold':has('bearEars')?'white':skin
+      if(pointed)rod(c,[s*.481,.418,0],[s*.66,.971,0],.252,.003)
+      else{
+        const y=long?.912:round?.497:.032
+        const h=long?.641:round?.197:.342
+        ball(c,s*.676,y,0,.199,h,.133).rotation.z=-s*.252
+        ball(has('phones')?accent:'pink',s*.676,y,.075,.119,h*.766,.072).rotation.z=-s*.252
+      }
+    }
+  }
+  if(has('goggles shadesUp sleepMask maskUp')){
+    ring('brown',0,.349,0,.721,.052,true)
+    for(const s of sides){
+      ring('gold',s*.236,.369,.723,.177,.034)
+      ball('navy',s*.236,.369,.723,.176,.164,.062)
+      ball('ice',s*.236-.047,.419,.772,.049,.021,.017).rotation.z=.62
+    }
+  }
+  if(has('clown'))for(const s of sides)ball('rose',s*.375,-.24,.461,.086,.04,.031)
+  if(has('hood veil'))ball(top,0,.067,-.354,.82,.836,.641)
+  if(has('apple')){ball('red',0,.723,0,.412,.153,.411);rod('brown',[0,.747,0],[.061,1.069,0],.048)}
+  if(has('spikeHead antenna pinwheel')){
+    rod('silver',[0,.618,0],[0,1.14,0],.131,.02)
+    ball(accent,0,1.155,0,.082)
+    if(has('pinwheel'))star('red',0,1.155,.044,.247)
+  }
+  if(has('plume pins flower petals')){
+    const c=has('plume')?'white':'rose'
+    const n=has('petals')?13:6
+    around(n,(x,z)=>ball(c,.55+x*.138,.383+z*.138,.474,.074,.073,.051))
+    ball('gold',.55,.383,.504,.077)
+    if(has('plume pins'))for(let i=0;i<3;i++)rod(c,[.55,.383,.31],[.953+i*.112,1.237-i*.135,0],.093,.006)
+  }
+  if(has('bubble')){
+    const dome=ball('ice',0,.026,0,1.024)
+    dome.material=dome.material.clone()
+    Object.assign(dome.material,{transparent:true,opacity:.175,depthWrite:false})
+    ring('gold',0,-.741,0,.702,.069,true)
+  }
+}

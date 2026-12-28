@@ -1,13 +1,19 @@
-# Island studies
+# Atlas references
 
-Run `npm ci`, `npx playwright install chromium webkit` and `npm run dev` from the repository root using Node 24. Open [the catalog](http://localhost:4187/reference/) or [Water 7](http://localhost:4187/reference/#17). The catalog is for local study and contains story spoilers. Click a thumbnail to compare it to four angles or levels of detail. Click an image to enlarge it. Select **Needs a location image** for missing references and context-only charts.
+Run `npm ci`, `npx playwright install chromium webkit` and `npm run dev` from the repository root using Node 24. Open [the catalog](http://localhost:4187/reference/) or [Water 7](http://localhost:4187/reference/#17). The [island wiki](../README.md#island-wiki) contains story spoilers. In development the private study catalog appears alongside the atlas models.
+
+Use the sidebar to browse [Places](http://localhost:4187/reference/#places), [People](http://localhost:4187/reference/#people), [Animals](http://localhost:4187/reference/#animals) or [Regions](http://localhost:4187/reference/#regions). Search and filters apply within the current section. Select an appearance to open its story. On a sea life page, **Open atlas** takes you to the first sighting.
+
+Select a location to load its animated atlas model. Drag to rotate, scroll or pinch to zoom, and use the expand button for a larger view. Dragging or choosing a preset stops the automatic rotation while local effects continue. **Pause** freezes all motion and **Play** resumes the turntable. Reduced motion starts the viewer paused. **Globe mesh** shows the lower-detail model. The people and animal turntables use **Side** for their fourth angle. Without WebGL 2, the location studies and seven sea life entries use saved previews. Character pages still show linked stories.
+
+Click a thumbnail to compare a reference with the current model. Click the reference to enlarge it. Select **Needs a location image** for missing references and context-only charts.
 
 ## What's stored
 
 - `sources.json` is the versioned image catalog. Each record links a canonical atlas model ID to a caption, source page, direct URL, dimensions, SHA-256, kind, local file and optional modeling note. Files in `images/` are downloaded originals. Names and notes are for finding and interpreting scenes. Verify period and scale against primary sources.
 - `models/` holds four generated views of each physical site. The front, overhead and back show the high-detail mesh. The globe mesh shows the lightweight version. These static previews omit ambient effects.
 - `tools/` contains the CLI and the Playwright capture scene. The CLI rebuilds the SQLite index in `.work/atlas.sqlite` from the catalog and project data on each invocation. The append-only revision log stays in the same local database. Use the same checkout to resume a pass. Raw research and temporary images can stay in the ignored `.work/` folder.
-- Source art remains the property of its rights holders. Keep the reference collection private. The Vite production entry is the atlas alone. The Vercel ignore file excludes this folder and the project skills. Do not copy reference images into public assets.
+- Source art remains the property of its rights holders. Keep the reference collection private. The public wiki uses the turntable code and generated sea life previews. Vite loads the source catalog and the supplied comparison image in `images/sea-kings.png` only in development. The Vercel ignore file excludes the rest of the catalog and project skills. Do not copy reference images into public assets.
 
 ## Work from the repository root
 
@@ -16,10 +22,12 @@ npm run catalog -- check
 npm run catalog -- show "Water 7"
 npm run --silent catalog -- queue coastline-v1
 npm run capture -- 17
+npm run capture -- animals
+npm run test:sections
 npm run test:catalog
 ```
 
-Use the location's exact name or numeric stop ID for `show`. Use numeric IDs for `capture`. It accepts a space-separated list and refreshes all sites if omitted. Capture and browser tests need Vite on port 4187. Display names and aliases come from `src/data/places.js` and the shared `modelId` function. Run `check` to validate hashes, check preview coverage and print gaps. The gallery test opens every file in Chromium and WebKit.
+Use the location's exact name or numeric stop ID for `show`. For `capture`, supply numeric place IDs, a model ID such as `animal-striped`, or `animals` for all sea life. With no arguments it refreshes all site and sea life previews. Capture and browser tests need Vite on port 4187. Display names and aliases come from `src/data/places.js` and the shared `modelId` function. Run `check` to validate hashes, check preview coverage and print gaps. The gallery test opens every file in Chromium and WebKit.
 
 To add a reference, inspect the source, confirm its subject and era, and save the original PNG, WebP or JPEG locally. Use one of `landscape`, `plan`, `detail` or `context`. Reserve context for charts and other evidence that cannot establish local geometry. Record the page URL and direct image URL separately. Both must use HTTPS. The importer verifies image decoding and rejects duplicate URLs and file hashes.
 

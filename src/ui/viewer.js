@@ -1,10 +1,13 @@
 import * as T from 'three'
+import {poolSurface} from '../scene/ocean.js'
+import {poolShelf,poolRadius} from '../scene/tide.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {addLife,animateModel,disposeModel} from '../scene/island-life.js'
 import {buildModel,modelId} from '../scene/models.js'
+import {placeName,t} from '../i18n/index.js'
 
-export function inspector(){
-  let renderer,controls,model,container,scene,camera,fit,place
+export function inspector(canvas){
+  let surface,renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
   const resize=new ResizeObserver(()=>frame(false))
   function draw(){if(container&&renderer){animateModel(model);renderer.render(scene,camera)}}
@@ -28,7 +31,7 @@ export function inspector(){
     draw()
   }
   function setup(){
-    renderer=new T.WebGLRenderer({alpha:true,antialias:true})
+    renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,2))
     renderer.shadowMap.enabled=true
     renderer.shadowMap.type=T.PCFShadowMap
@@ -45,7 +48,8 @@ export function inspector(){
     sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.008;sun.shadow.bias=-.0002
     const back=new T.DirectionalLight(0xadeeff,1.58);back.position.set(1,2,-4)
     scene.add(sun,back,new T.HemisphereLight(0xe4f6ff,0xd3c2b9,1.59))
-    const pool=new T.Mesh(new T.CylinderGeometry(1.59,1.54,.12,128),new T.MeshStandardMaterial({color:0x087da6,roughness:.36}))
+    surface=poolSurface();scene.add(surface)
+    const pool=new T.Mesh(new T.CylinderGeometry(poolRadius,1.54,.12,128),new T.MeshStandardMaterial({color:0x087da6,roughness:.36}))
     pool.position.y=-.062;pool.receiveShadow=true;scene.add(pool)
     for(const [r,y,t,c] of [[1.584,-.004,.012,0x78dde4],[1.566,-.072,.013,0xffc15d]]){
       const ring=new T.Mesh(new T.TorusGeometry(r,t,8,128),new T.MeshStandardMaterial({color:c}))
@@ -57,6 +61,7 @@ export function inspector(){
     if(!renderer)return
     renderer.domElement.remove();container=null
     if(model){
+      surface.material.uniforms.depthMap.value.dispose()
       scene.remove(model)
       disposeModel(model)
       model=null
@@ -67,9 +72,10 @@ export function inspector(){
     detach()
     container=el;place=p
     model=buildModel(place,true)
+    surface.material.uniforms.depthMap.value=poolShelf(model.userData.coasts||[])
     scene.add(model)
     el.prepend(renderer.domElement)
-    renderer.domElement.setAttribute('aria-label',place.name+' 3D model. Drag to orbit and scroll to zoom.')
+    renderer.domElement.setAttribute('aria-label',t('{name} 3D model',{name:placeName(place)})+'. '+t('Drag to orbit and scroll to zoom.'))
     el.dataset.model=String(modelId(place.id))
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
     resize.observe(el)

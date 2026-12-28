@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict'
+import {chromium,webkit} from 'playwright'
+import {places,modelId} from '../src/data/places.js'
+import {lore} from '../src/data/lore.js'
+import {matchPlace} from '../src/data/lore-search.js'
+
+assert.deepEqual(Object.keys(lore).sort(),places.map(p=>p.name).sort())
+const cast=new Set(), sources=new Set()
+for(const place of places){
+  const entry=lore[place.name]
+  const {title,reading,characters=[],connections=[],events}=entry
+  assert.ok(title && reading && events.length && events.every(s=>s.trim()),place.name)
+  const people=[...characters,...connections]
+  assert.ok(people.length && people.length===new Set(people).size,place.name)
+  for(const name of people){
+    assert.ok(name.trim()===name && matchPlace(place,name),name)
+    cast.add(name)
+  }
+  assert.ok(entry.sources.length,place.name)
+  for(const url of entry.sources){
+    assert.match(url,/^https:\/\/one-?piecewiki\.(org|com)\/(locations|arcs|chapters|wiki)\//)
+    sources.add(url)
+  }
+}
+const results=q=>places.filter(p=>matchPlace(p,q)).map(p=>p.name)
+assert.deepEqual(results('Corazón'),results('Donquixote Rosinante'))
+assert.deepEqual(results('Koby'),['Shells Town','Back to Water 7','Marineford','Hachinosu'])
+assert(!results('Ace').includes('Fish-Man Island'))
+assert(!results('Roronoa Zoro').includes('Whole Cake Island'))
+assert(results('Aqua Laguna').includes('Water 7'))
+assert(!lore['Rubeck Island'].characters)
+console.log(places.length,'entries,',cast.size,'characters,',sources.size,'sources')
+
+const base=process.env.ATLAS_URL || 'http://127.0.0.1:4187/'
+for(const engine of [chromium,webkit]){
+  const browser=await engine.launch()
+  try{
+    const p=await browser.newPage({viewport:engine===webkit?{width:390,height:844}:{width:1320,height:840},reducedMotion:'reduce'})
+    const errors=[]
+    p.on('pageerror',err=>errors.push(err.message))
+    p.on('response',resp=>{if(resp.status()>=400)errors.push(resp.url())})
+    // Exercise both readers on devices without WebGL. The atlas and catalog
+    // suites cover the live models.
+    await p.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type==='webgl2'?null:get.call(this,type,...args)
+      }
+    })
+    await p.goto(new URL('/reference#19',base).href)
+    const headline=p.locator('.lore h3')
+    assert.equal(await headline.innerText(),lore['Back to Water 7'].title)
+    assert.equal(await p.locator('nav a').count(),new Set(places.map(p=>modelId(p.id))).size)
+    await p.click('#visits [href="#17"]')
+    await p.waitForSelector('.lore h3:text("A ship beyond repair")')
+    await p.fill('#query','Koby')
+    await p.click('nav [href="#19"]')
+    await p.waitForSelector('.lore h3:text("The first flight")')
+    await p.click('#open')
+    await p.click('#read')
+    assert.equal(await headline.innerText(),lore['Back to Water 7'].title)
+    await p.locator('.cast button').getByText('Koby').click()
+    assert.equal(await p.inputValue('#query'),'Koby')
+    assert.equal(await p.locator('.scroll button').count(),4)
+    await p.fill('#query','Rubeck')
+    await p.keyboard.press('Enter')
+    await p.click('#read')
+    assert.match(await p.locator('.cast h4').innerText(),/related characters/i)
+    assert.equal(await p.locator('.citations a').count(),2)
+    await p.click('.wiki')
+    await p.waitForSelector('.lore h3:text("The exchange")')
+    await p.locator('.cast button').getByText('Trafalgar Law').click()
+    assert.equal(await p.inputValue('#query'),'Trafalgar Law')
+    assert.match(await p.locator('nav [href="#42"]').innerText(),/Related/)
+    await p.click('nav [href="#65"]')
+    await p.waitForSelector('.lore h3:text("Polar Tang")')
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    assert.deepEqual(errors,[])
+    console.log(engine.name(),'wiki and map OK')
+  }finally{await browser.close()}
+}

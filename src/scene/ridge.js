@@ -23,6 +23,9 @@ red.onBeforeCompile=shader=>{
     sediment*=.77+.34*vein.r+.28*stone.g;
     sediment*=1.-.33*band;
     sediment+=vec3(.138,.058,.02)*smoothstep(.63,.9,vein.g);
+    // Iron-pink sandstone ribs flank the five channels close to the crossing.
+    float banks=(1.-smoothstep(.085,.29,d))*(1.-smoothstep(1.,1.43,length(vChannel)));
+    sediment=mix(sediment,vec3(.93,.31,.294)*(.61+.51*vein.r+.35*layer),banks*.76);
     float valley=smoothstep(.22,.72,stone.a+.45*vein.r);
     float moss=smoothstep(.67,.815,stone.g+.11*vein.b)*smoothstep(.051,.081,altitude)*(1.-smoothstep(.095,.12,altitude));
     sediment=mix(sediment,vec3(.22,.294,.058)*valley,moss*.87);
@@ -64,7 +67,8 @@ function cliff(u,v){
   const relief=.048+.019*weather+.035*ridge**2+.031*teeth**2+.005*chisel
   const raised=.024*smooth(clamp((weather-.494)/.085))*smooth(clamp((.69-d)/.19))
   const peaks=.067*mountain**.86*(.38+teeth)*smooth(clamp((river-.043)/.36))
-  const plateau=relief+raised+peaks+.127*mountain**1.8
+  const lip=.024*smooth(clamp((river-.082)/.07))*(1-smooth(clamp((river-.152)/.119)))
+  const plateau=relief+raised+peaks+.127*mountain**1.8+lip*smooth(clamp(mountain*3))
   const channel=.049+.145*mountain**1.55
   const height=Math.max(.0005,lerp(plateau*bank,channel*(1-smooth(clamp((d-.59)/.395))),pass))
   const c=new T.Color(0x671725).lerp(new T.Color(0xdb5030),.16+.79*bank)
