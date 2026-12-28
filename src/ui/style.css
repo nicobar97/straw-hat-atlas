@@ -17,7 +17,7 @@ canvas { pointer-events: none }
 .chart #atlas::after, #atlas:has(#local:not([hidden]))::after {
   content: '';
   position: absolute;
-  inset: var(--bar) 0 0;
+  inset: 0;
   pointer-events: none;
   background: linear-gradient(#00122855, transparent 20%, transparent 76%, #00122c55);
 }
