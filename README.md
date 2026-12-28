@@ -4,9 +4,27 @@ An unofficial One Piece tribute with a Three.js globe, a flat Canvas chart, a se
 
 ## Development
 
-Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev` for http://localhost:4187. Run `npm run build` for the static Vercel output in dist.
+Use Node 24 for the app and SQLite catalog tools. Run `npm ci`, then `npm run dev` for http://localhost:4187. Run `npm run build` for the static Vercel output in dist.
 
 With the local server running, run `npx playwright install chromium webkit` and `npm test`. Set ATLAS_URL to exercise another deployment. Tests use fresh, isolated browser contexts.
+
+## Repository layout
+
+- `src/main.js` connects the camera, journey, map controls and preferences.
+- `src/data/` contains locations, routes and story notes.
+- `src/scene/` contains Three.js models, the globe, Red Line, ocean and animation.
+- `src/ui/` contains the chart overlay, model viewer and styles.
+- `public/` contains the public font files, licenses and icons.
+- `tests/` contains Playwright checks.
+- `reference/` contains the [image catalog, model previews and local tools](reference/README.md). Open [Island studies](http://localhost:4187/reference/) while Vite is running.
+- `.agents/skills/` contains two project skills. Open Codex at the repository root to use them.
+
+## Modeling workflows
+
+- `$refine-island Refine Water 7’s waterfront and canal entrances using the reference catalog.`
+- `$refine-all-islands Run pass coastline-v1 to improve shoreline silhouettes on every unique site.`
+
+The second skill uses the first for each location and records progress in the local SQLite database. Return visits share a model. Run `npm run catalog -- check` to see the current coverage.
 
 ## Geography and art
 
@@ -25,7 +43,7 @@ The Map layers menu includes World animation. The preference is saved locally. R
 - tide.js creates a tiled noise texture, shelf masks and a common simulation clock. ocean.js shades wave reflections, shoals, underwater light and the Calm Belts.
 - ridge.js models layered cliffs and the Reverse Mountain channels. Fish-Man Island is shown through an illustrative cutaway in the ridge.
 - passages.js positions boats and moving clouds over the seas. island-life.js animates local details including sails, gulls, snow, petals, bubbles and lighthouse beams.
-- Run `node depth-test.cjs` to check the camera transition in both directions and `node motion-test.cjs` to check animation and the pause setting. Both accept ATLAS_URL.
+- Run `npm run test:depth` to check the camera transition in both directions and `npm run test:motion` to check animation and the pause setting. Both accept ATLAS_URL.
 
 ## Reading
 

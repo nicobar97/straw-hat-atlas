@@ -1,0 +1,72 @@
+@font-face{font-family:Newsreader;src:url(/fonts/serif.woff2);font-weight:600}
+@font-face{font-family:'DM Sans';src:url(/fonts/sans.woff2);font-weight:100 900}
+:root{font:15px 'DM Sans',sans-serif;color:#142e3b;background:#f7f5ef;--sea:#102d3b;--accent:#00766e}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-columns:265px minmax(0,1fr)}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #e79236}
+aside{background:var(--sea);color:#f9f2da;height:100dvh;position:sticky;top:0;padding:24px 16px 0;display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;font:600 23px Newsreader;margin:0 6px 26px}
+.filters{display:grid;gap:9px}
+input,select{color-scheme:dark;min-width:0;width:100%;border:1px solid #46616b;border-radius:8px;padding:10px;font-size:14px;background:#1a3b49}
+input::placeholder{color:#bbced4}
+#count{font-size:12px;color:#a6c1ca;padding:23px 10px 12px}
+nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#506d77 transparent;padding-bottom:15px}
+nav a,.line,header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav a{font-size:14px;padding:10px;border-radius:7px;margin-bottom:2px}
+nav a:hover{background:#ffffff14}
+nav a[aria-current]{background:#ffd28a;color:#142e3b;font-weight:700}
+small{opacity:.8;font-variant-numeric:tabular-nums}
+.gap{color:#ffcb81}
+[aria-current] small{color:inherit}
+main{padding:clamp(22px,3.8vw,68px);max-width:1600px;min-width:0;width:100%;margin:auto auto 0;margin-top:0}
+header a,.line a{font-size:14px;color:var(--accent);font-weight:650;white-space:nowrap}
+header a:hover,.line a:hover{text-decoration:underline}
+#region,h2{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:750;color:#51676c}
+#region{white-space:pre-wrap;color:var(--accent)}
+h1{font:600 clamp(38px,5vw,76px)/1.07 Newsreader;margin:21px 0 24px;letter-spacing:-.03em}
+h2{margin:0 0 12px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.stage,.plate,#missing{width:100%;aspect-ratio:1.31;background:#102d3b;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.stage{background:radial-gradient(ellipse at 50% 40%,#347683,#102d3b)}
+.plate{background:#e5e3dc}
+#missing{padding:12%;color:#52666e;background:#e5e3dc;margin:0;cursor:auto}
+.stage img,.plate img,.strip img{display:block;width:100%;height:100%;object-fit:contain}
+.angles{display:flex;gap:4px;flex-wrap:wrap;margin:15px 0}
+.angles button{border-radius:20px;font-size:13px;font-weight:650;padding:8px 13px}
+.angles button[aria-pressed=true]{color:white;background:var(--sea)}
+.angles button:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+.line{margin:16px 0 5px}
+strong{font-size:17px}
+#note{margin:9px 0 0;line-height:1.5}
+#details,footer{font-size:13px;color:#556b71}
+#details{text-transform:capitalize}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:26px 0}
+.strip button{overflow:hidden;aspect-ratio:1.68;border-radius:6px;background:#e5e3dc}
+.strip button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:3px}
+.strip button:hover{opacity:.82}
+.strip img{object-fit:cover}
+footer{border-top:1px solid #d5dad7;padding:18px 0;margin-top:36px}
+dialog{background:transparent;border:none;padding:0;max-width:96vw;max-height:96dvh}
+dialog::backdrop{background:#04151eef}
+dialog button{position:fixed;top:15px;right:15px;font-size:28px;width:44px;background:white;border-radius:50%;height:44px}
+dialog img{max-width:94vw;max-height:90dvh;display:block;cursor:zoom-out}
+@media(max-width:980px){
+  body{display:block}
+  aside{height:auto;position:static;padding:13px 18px 0}
+  .brand{margin:0 0 14px;font-size:21px}
+  .brand img{width:32px;height:32px}
+  .filters{grid-template-columns:1.3fr 1fr}
+  #count{padding:12px 0 7px}
+  nav{display:flex;gap:5px;padding-bottom:9px}
+  nav a{white-space:nowrap}
+}
+@media(max-width:660px){
+  .panels{grid-template-columns:minmax(0,1fr);gap:10px}
+  .angles button{padding:7px 10px}
+  .stage,.plate,#missing{aspect-ratio:1.7}
+  h1{margin:15px 0}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #region{font-size:10px}
+}

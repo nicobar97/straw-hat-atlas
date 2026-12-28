@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine All Islands"
+  short_description: "Run a resumable detail pass across the whole atlas"
+  default_prompt: "Use $refine-all-islands for a reference-guided pass over all unique Straw Hat Atlas locations, resuming unfinished work."

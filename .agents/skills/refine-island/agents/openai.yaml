@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine an Island"
+  short_description: "Rebuild one atlas location from visual references"
+  default_prompt: "Use $refine-island to refine Foosha Village in Straw Hat Atlas from the image library, then compare the result with the references."

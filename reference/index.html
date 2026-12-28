@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Island studies · Straw Hat Atlas</title>
+  <link rel="icon" href="/icons/flag.svg">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/"><img src="/icons/flag.svg" alt="" width="42" height="42"> Straw Hat Atlas</a>
+    <div class="filters">
+      <input id="query" type="search" aria-label="Search locations and subjects" placeholder="Search islands or details">
+      <select id="filter" aria-label="Filter locations"><option value="">All locations</option><option value="gaps">Needs a location image</option></select>
+    </div>
+    <div id="count"></div>
+    <nav aria-label="Locations"></nav>
+  </aside>
+  <main>
+    <header><span id="region"></span><a href="/">Open atlas ↗</a></header>
+    <h1></h1>
+    <div class="panels">
+      <section>
+        <h2>Current 3D model</h2>
+        <button class="stage" aria-label="Enlarge model preview"><img id="model" alt=""></button>
+        <div class="angles" aria-label="Model angle">
+          <button data-view="front">Front</button><button data-view="overhead">Top</button><button data-view="back">Back</button><button data-view="overview">Globe mesh</button>
+        </div>
+      </section>
+      <section>
+        <h2 id="refs"></h2>
+        <button class="plate" aria-label="Enlarge reference"><img id="source" alt=""></button>
+        <p id="missing">No location image yet. Look for an establishing shot before rebuilding the terrain.</p>
+        <div id="caption"><div class="line"><strong></strong><a target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+        <div id="details"></div><p id="note"></p></div>
+      </section>
+    </div>
+    <div class="strip" aria-label="Select reference"></div>
+    <footer>Private study library · Contains story spoilers. Images belong to their respective rights holders.</footer>
+  </main>
+  <dialog><button aria-label="Close image">×</button><img alt=""></dialog>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

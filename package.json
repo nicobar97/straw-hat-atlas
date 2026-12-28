@@ -1,12 +1,17 @@
 {
   "name": "straw-hat-atlas",
   "version": "1.0.0",
-  "description": "An illustrated Three.js atlas of the Straw Hats’ voyage",
+  "description": "An illustrated Three.js atlas of the Straw Hats\u2019 voyage",
   "scripts": {
-    "test": "node test.cjs",
+    "test": "node tests/atlas.cjs",
     "start": "npm run dev",
     "dev": "vite --host 127.0.0.1 --port 4187 --strictPort",
-    "build": "vite build"
+    "build": "vite build",
+    "test:depth": "node tests/depth.cjs",
+    "test:motion": "node tests/motion.cjs",
+    "catalog": "node reference/tools/catalog.mjs",
+    "capture": "node reference/tools/capture.mjs",
+    "test:catalog": "node tests/catalog.mjs"
   },
   "type": "module",
   "dependencies": {
