@@ -1,0 +1,21 @@
+{
+  "name": "straw-hat-atlas",
+  "version": "1.0.0",
+  "description": "An illustrated Three.js atlas of the Straw Hats’ voyage",
+  "scripts": {
+    "test": "node test.cjs",
+    "start": "npm run dev",
+    "dev": "vite --host 127.0.0.1 --port 4187 --strictPort",
+    "build": "vite build"
+  },
+  "type": "module",
+  "dependencies": {
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

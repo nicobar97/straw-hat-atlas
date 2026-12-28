@@ -1,0 +1,26 @@
+# Straw Hat Atlas
+
+An unofficial One Piece tribute with a Three.js globe, a flat Canvas chart, a searchable location index and a 35-stop journey. Vite serves plain JavaScript modules. Browser storage retains the last journey stop, projection and layers.
+
+## Development
+
+Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev` for http://localhost:4187. Run `npm run build` for the static Vercel output in dist.
+
+With the local server running, run `npx playwright install chromium webkit` and `npm test`. Set ATLAS_URL to exercise another deployment. Tests use fresh, isolated browser contexts.
+
+## Geography and art
+
+- The map is a fan interpretation. Longitude, latitude, scale and paths are illustrative. The two Red Line crossings are antipodal. Islands use illustrated markers, with a few generic proxies for secondary locations. The globe has raised terrain based on cliff colors. There are no explorable island interiors.
+- Coordinates in places.js are chart units. Reverse Mountain is near the origin. Longitude wraps every 3,600 units. Latitude spans 1,550 units with positive values toward the bottom.
+- The journey includes selected return visits and follows Luffy during the separation. It contains story spoilers through Elbaf. The final destination has no invented coordinates.
+- Public assets include original generated illustrations, a custom compass and pirate flag, and DM Sans and Newsreader with their licenses.
+
+## Reading
+
+- [Official story archive](https://one-piece.com/story/index.html)
+- [Volume 111](https://one-piece.com/comics/73357/index.html)
+- [Chapter 22 and Gaimon](https://onepiecewiki.org/chapters/one-piece-22)
+- [Four Blues and Red Line](https://www.grandlinearchives.com/world/four-blues-and-the-red-line)
+- [Reverse Mountain](https://one-piecewiki.com/wiki/reverse-mountain/)
+- [Location index](https://one-piecewiki.com/wiki/list-of-locations/)
+
