@@ -2,6 +2,12 @@
 
 :root {
   color-scheme: dark;
+  --night: #091923;
+  --cream: #E8F1F4;
+  --gold: #F4C36D;
+  --muted: #afc7cf;
+  --border: #8eb6bf55;
+  --primary: #56C9C1;
   color: var(--cream);
   --bottom: max(24px, env(safe-area-inset-bottom));
   --tools-top: calc(var(--bar) + 22px);
@@ -33,7 +39,7 @@ canvas { pointer-events: none }
 #atlas > .masthead .pages > [aria-current] { color: var(--gold) }
 #atlas > .masthead svg { filter: drop-shadow(0 1px 2px #071622) }
 #atlas > .masthead .lookup {
-  background: #07162266;
+  background: #09192366;
   border-color: #e3c99155;
   color: var(--cream);
 }
@@ -51,13 +57,13 @@ small {
   letter-spacing: .14em;
 }
 .surface, aside {
-  background: #0b1e2ded;
+  background: #142C38ed;
   border: 1px solid var(--border);
   box-shadow: 0 4px 16px #01081133;
   backdrop-filter: blur(16px);
   border-radius: 12px;
 }
-button.surface:hover { background-color: #163247; border-color: #d3ebff77 }
+button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
 #modes, #layers, #local, #compass, #zoom, #dock { position: absolute; z-index: 1 }
 #modes, #layers, #local { top: var(--tools-top) }
 #modes, #compass { left: var(--gutter) }
@@ -71,7 +77,7 @@ button.surface:hover { background-color: #163247; border-color: #d3ebff77 }
   border-radius: 8px;
   color: var(--muted);
 }
-#modes button[aria-pressed=true] { background: #ffce771c; color: var(--gold) }
+#modes button[aria-pressed=true] { background: #56C9C12b; color: var(--primary) }
 #layers, #local button { height: 46px; color: var(--cream); border-radius: 12px }
 #local { left: var(--gutter); display: flex; gap: 8px }
 #local #placeName { font: 600 19px var(--serif); color: var(--gold); padding-top: 4px }
@@ -102,8 +108,8 @@ button.surface:hover { background-color: #163247; border-color: #d3ebff77 }
   padding: 11px 17px;
   gap: 18px;
   border-radius: 18px;
-  background: #0b1d2df5;
-  border-color: #e7c18163;
+  background: #142C38f5;
+  border-color: #F4C36D63;
   box-shadow: 0 10px 24px #0004;
 }
 #dock button { border-radius: 50% }
@@ -142,7 +148,7 @@ aside {
   overflow: hidden;
   border-radius: 16px;
   box-shadow: 0 14px 60px #01081155;
-  background: #0b1c2bfa;
+  background: #142C38fa;
 }
 aside h2{margin:4px 0 0;font:600 27px/1.12 Newsreader}
 aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
@@ -150,7 +156,7 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 #close:hover{background:#c9e6ff26}
 .scroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#45617b transparent;scrollbar-width:thin;padding:8px}
 .scroll>button{width:100%;padding:11px 12px;gap:14px;border-radius:10px;justify-content:flex-start;text-align:left}
-.scroll>button[aria-current=true]{background:#e8bc5c22;color:var(--gold)}
+.scroll>button[aria-current=true]{background:#56C9C12b;color:var(--gold)}
 .scroll img,.scroll .symbol{width:39px;height:39px;object-fit:contain;flex-shrink:0}
 .scroll .symbol{display:grid;place-items:center}
 .scroll .no{font-size:13px;font-variant-numeric:tabular-nums;color:#aac0d4}
@@ -199,7 +205,7 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 #panel.reading-story .detail>:not(.lore,.wiki,#all){display:none}
 #panel.reading-story{width:min(450px,calc(100% - 32px))}
 #panel.reading-story .detail{padding:21px}
-#panel .lore{--ink:var(--gold);--line:var(--border);--tint:#447c9326;--muted:#aac0d4}
+#panel .lore{--ink:var(--primary);--line:var(--border);--tint:#447c9326;--muted:#aac0d4}
 #panel .lore h3{font-size:29px}
 #panel .lore .account p{line-height:1.55;margin-bottom:12px}
 #panel .lore .cast button{margin:0;width:auto;height:auto}
@@ -272,3 +278,8 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   aside { max-height: calc(100% - 135px) }
   #panel.expanded #viewer { height: 70dvh }
 }
+
+/* Grand Line: turquoise for navigation, gold for voyage highlights. */
+#atlas > .masthead .pages > [aria-current] { color: var(--primary); }
+#atlas .story-tabs button[aria-pressed=true], #atlas .scroll>button[aria-current=true] { color: var(--primary); }
+#atlas button:focus-visible, #atlas a:focus-visible, #atlas select:focus-visible { outline-color: var(--primary); }
