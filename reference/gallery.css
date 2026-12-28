@@ -198,3 +198,19 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
 @media (max-width: 660px) {
   .panels { grid-template-columns: minmax(0,1fr) }
 }
+
+/* Replace the platform-dependent select arrow with an inset, theme-aware chevron. */
+:root #filter {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23526975' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 20px;
+}
+:root[data-theme="dark"] #filter {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a9bdc8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+#filter:hover { border-color: var(--accent); }
+#filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
