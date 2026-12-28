@@ -10,10 +10,13 @@ With the local server running, run `npx playwright install chromium webkit` and 
 
 ## Geography and art
 
-- The map is a fan interpretation. Longitude, latitude, scale and paths are illustrative. The two Red Line crossings are antipodal. Islands use illustrated markers, with a few generic proxies for secondary locations. The globe has raised terrain based on cliff colors. There are no explorable island interiors.
+- The map is a fan interpretation. Longitude, latitude, scale and paths are illustrative. The two Red Line crossings are antipodal. Each of the 64 physical sites has a procedural Three.js miniature. Return visits share the same model. Each miniature is a stylized interpretation. It does not represent every building or an explorable interior.
+- WebGL 2 renders the globe and planar map. Canvas 2D draws the chart annotations and route. Without WebGL, the atlas falls back to a schematic canvas with markers.
+- models.js constructs geometry in local Y-up space at sea level Y=0, with a typical island radius of one unit. world.js orients lightweight meshes on the globe. The globe blends from an orthographic atlas to a perspective view as the camera approaches a location. The high-detail version replaces the overview mesh during the approach. Click a model or scroll over it to zoom to the location. Drag to orbit, Shift-drag to pan and pinch or scroll to zoom. World view or Escape returns to the globe. The location name opens the story. The separate viewer.js module provides an isolated turntable inside the story panel.
+- ridge.js builds the continuous Red Line, the two chart meridians and the Reverse Mountain close-up from a shared height field. ocean.js shades the water, Calm Belts and nautical grid.
 - Coordinates in places.js are chart units. Reverse Mountain is near the origin. Longitude wraps every 3,600 units. Latitude spans 1,550 units with positive values toward the bottom.
 - The journey includes selected return visits and follows Luffy during the separation. It contains story spoilers through Elbaf. The final destination has no invented coordinates.
-- Public assets include original generated illustrations, a custom compass and pirate flag, and DM Sans and Newsreader with their licenses.
+- Public assets include a custom compass and pirate flag, and DM Sans and Newsreader with their licenses.
 
 ## Reading
 

@@ -123,3 +123,56 @@ header,#dock,#zoom,#compass{z-index:2}aside{z-index:3}
 @media(max-width:820px) and (min-width:571px){aside{top:128px}}
 @media(max-width:570px){#atlas:has(.story:not([hidden])) #zoom,#atlas:has(.story:not([hidden])) #compass{visibility:hidden}}
 
+
+#viewer{position:relative;width:100%;height:218px;background:radial-gradient(ellipse at 50% 63%,#15516d,#0c283f 58%,#081c30);border-radius:16px;margin-bottom:17px;border:1px solid #649bbc45;overflow:hidden}
+#viewer canvas{pointer-events:auto;cursor:grab;outline:none}
+#viewer canvas:active{cursor:grabbing}
+#viewer .view-tools{position:absolute;display:flex;gap:6px;right:9px;bottom:9px}
+#viewer button{background:#071625e6;color:#ffdd95;border:1px solid #7092ac80;border-radius:10px;font-size:13px;width:34px;height:34px;margin:0}
+#viewer button:hover{background:#1b3d56}
+#viewer button svg{width:17px}
+#viewer #expand{width:auto;padding:0 12px}
+#viewer .hint{display:none}
+#panel.expanded{width:min(1040px,calc(100% - 40px));max-height:none;bottom:auto;top:50%;right:50%;transform:translate(50%,-50%);box-shadow:0 0 0 120vmax #020c19d6}
+#panel.expanded .detail{padding:0}
+#panel.expanded .detail>:not(#viewer){display:none}
+#panel.expanded #viewer{height:min(75dvh,780px);border:0;border-radius:0;margin:0}
+#panel.expanded .hint{display:block;position:absolute;bottom:20px;left:20px;font-size:14px;color:#bed3e3;pointer-events:none}
+#panel:not(.expanded) #viewer .big,#panel.expanded #viewer .little{display:none}
+#panel .view-tools button:focus-visible{outline:2px solid #fc6}
+#panel.story:not(.expanded) .top{padding:14px 18px}
+#panel.story:not(.expanded) .detail{padding:14px 16px}
+#panel.story:not(.expanded) .detail p{margin:8px 0}
+#panel.story:not(.expanded) .detail #all{margin-bottom:0}
+#panel.story:not(.expanded){max-height:calc(100% - 134px)}
+#log .shipIcon{width:54px;height:54px;color:#ffca66;padding:6px}
+@media(max-width:820px){
+ #log .shipIcon{width:40px;height:40px;padding:3px}
+ #panel.story:not(.expanded){max-height:calc(100% - 231px)}
+}
+@media(max-width:570px){
+ #panel.story:not(.expanded){max-height:48%;top:auto}
+ #viewer{height:170px;margin-bottom:10px}
+ #panel.expanded .hint{bottom:auto;top:20px}
+ #panel.expanded{width:calc(100% - 20px)}
+ #viewer #expand{font-size:12px}
+}
+@media(max-width:380px){#log .shipIcon{display:none}}
+
+
+#local{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:8px;align-items:center}
+#local button{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap;border-radius:26px}
+#local #placeName{color:var(--gold);font:600 19px Newsreader;padding-top:4px}
+#local #placeName::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-top:-6px}
+#atlas:has(#local:not([hidden])) #modes{visibility:hidden}
+#atlas:has(#local:not([hidden])):before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(to bottom,#0012285c,transparent 19%,transparent 80%,#00122c55)}
+@media(max-width:1020px){#local{top:80px}}
+@media(max-width:570px){#local{top:73px;width:calc(100% - 24px);justify-content:center}#local button{font-size:13px;padding:0 12px}#local #placeName{font-size:16px;white-space:normal}}
+@media(max-height:575px){#local{top:12px}#local #placeName{display:none}}
+
+#atlas{background:linear-gradient(#458dbd,#b3e4f6 42%,#c9eeff 65%)}
+#panel #land{margin:0 0 15px}
+#panel #land:hover{background:#ffdf91;color:#152639}
+#panel.expanded #land{display:none}
+#local:not([hidden])~#dock{border-color:#e4c78688}
+

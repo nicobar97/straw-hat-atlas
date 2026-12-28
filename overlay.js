@@ -1,10 +1,7 @@
 import {places,journey} from './places.js'
 import {wrap,H} from './world.js'
-const art={},tau=Math.PI*2
-export const loaded=Promise.all([...new Set(places.map(p=>p.art).filter(Boolean).concat('a8'))].map(async id=>{
-  const pic=new Image();pic.src='/'+id+'.webp';await pic.decode();art[id]=pic
-}))
-export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover}){
+const tau=Math.PI*2
+export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,webgl}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
  const k=globe?r/545:scale,small=globe&&k<.435
  const project=(u,v)=>{
@@ -49,8 +46,8 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover}){
      const [a,b,d]=project(u,globe?421:168)
      if(d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title('RED LINE',0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
-   for(const u of [-500,452,1225,-1340]){
-     const [a,b,d]=project(u,4)
+   for(const u of [-500,425,1225,-1340]){
+     const [a,b,d]=project(u,26)
      if(a>62&&a<w-62&&d>.47&&k>.46&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(u>0?'GRAND LINE':'NEW WORLD',a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
    }
    g.globalAlpha=1
@@ -64,6 +61,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover}){
      for(let j=0;j<=42;j++){
        const t=j/42,amt=Math.sin(t*pi)*bend
        const [px,py,d]=project(a.x+dx*t+amt*Math.sign(dy),a.y+dy*t-amt*Math.sign(dx))
+       if((Math.hypot(t*dx,dy*t)<34||Math.hypot((1-t)*dx,dy*(1-t))<34)){pen=false;continue}
        if(d<.03||Math.abs(px-cx)>w/2+12){pen=false;continue}
        if(pen)path.lineTo(px,py);else path.moveTo(px,py)
        pen=true
@@ -82,44 +80,37 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover}){
    const featured=[0,5,7,8,12,13,17,21,27,29,31,32,33,34].includes(p.id)
    const size=Math.min(192,(p.extra?82:globe&&p.id<8&&k<.8?87:featured?121:97)*k**.84)*(active?1.18:hot?1.1:1)*(.59+.41*d)
    return {p,a,b,d,active,hot,size,rank:active?10:hot?9:featured?3:p.extra?0:1}
- }).filter(t=>t.d>.075&&t.a>-180&&t.b>-180&&t.a<w+180&&t.b<h+180&&(!t.p.extra||t.active||options.extra&&(k>.8||t.p.art&&t.d>.45)))
+ }).filter(t=>t.d>.075&&t.a>-180&&t.b>-180&&t.a<w+180&&t.b<h+180&&(!t.p.extra||t.active||options.extra&&(k>.8||t.d>.35)))
  .sort((a,b)=>b.rank-a.rank||b.d-a.d)
  for(const node of nodes){
    const {p,a,b,d,active,hot,size}=node,key=p.x+','+p.y
    if(seen.has(key))continue
    seen.add(key)
-   const s=p.art?size:0
-   if(p.extra&&!active&&!hot&&p.art&&k<.91&&p.id>39)continue
-   const box=[a-s*.38,b-s*.56,a+s*.38,b+s*.17]
-   if(!clear(box)&&!active&&!hot&&p.art&&globe)node.size=0
-   else if(p.art)occupied.push(box)
+   const s=size
+   const box=[a-s*.38,b-s*.56,a+s*.38,b+s*.26]
+   occupied.push(box)
    labels.push(node)
  }
  for(const node of [...labels].reverse()){
-   const {p,a,b,d,active,hot}=node,s=p.art?node.size:0
-   const radius=active?8:hot?6:s?3.5:4.5
+   const {p,a,b,d,active,hot}=node,s=node.size
+   const radius=active?5:hot?4:3
    g.save()
    g.globalAlpha=Math.min(1,d*3)
-   if(s>0&&art[p.art]){
-     g.shadowBlur=s*.1;g.shadowColor='#002544c0';g.shadowOffsetY=s*.05
-     g.drawImage(art[p.art],a-s/2,b-s*.76,s,s)
-     g.shadowBlur=0;g.shadowOffsetY=0
-   }
    if(active||hot){
      g.beginPath();g.arc(a,b,radius+6,0,tau);g.fillStyle='#ffb33a46';g.fill();g.strokeStyle='#ffe397';g.lineWidth=1.5;g.stroke()
    }
-   if(!p.extra||!s||active||hot){
+   if(active||hot||!p.extra&&k<.42||!webgl){
      g.beginPath();g.arc(a,b,radius,0,tau)
      g.strokeStyle='#402618';g.lineWidth=2;g.stroke();g.fillStyle=active?'#ff6439':p.extra?'#c5f8ff':'#ffce67';g.fill()
      if(active){g.strokeStyle='#ffe9ae';g.stroke()}
    }
    g.restore()
-   hits.push({x:a,y:b-s*.26,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id})
+   hits.push({x:a,y:b-s*.06,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id})
  }
  for(const {p,a,b,d,size,rank,active,hot} of labels){
    if(!hot&&(!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small)))continue
    const fs=Math.min(25,Math.max(14,k*19))+(active?2:0)
-   const yy=b+(p.art?size*.15:5)+fs*.85
+   const yy=b+(size*.39)+fs*.85
    g.font='600 '+fs+'px Newsreader,Georgia'
    const len=g.measureText(p.name).width
    const box=[a-len/2-3,yy-fs*.55,a+len/2+3,yy+fs*.55]
