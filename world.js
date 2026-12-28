@@ -1,5 +1,8 @@
 import * as T from 'three'
+import {extraIslands,siteWidth} from './tide.js'
 import {places} from './places.js'
+import {addLife,animateModel,disposeModel} from './island-life.js'
+import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
 import {ocean} from './ocean.js'
@@ -9,6 +12,7 @@ const pi=Math.PI
 export function makeWorld(canvas){
   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return null
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  // Limit the offscreen pixel budget for the animated layer. HTML and type retain full device resolution.
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.01,10)
   const perspective=new T.PerspectiveCamera(36,1,.0005,120)
   let camera=ortho
@@ -16,8 +20,11 @@ export function makeWorld(canvas){
   const world=new T.Group(),flat=new T.Group()
   const orbit=new T.Group()
   orbit.add(world);scene.add(orbit,flat)
+  const traffic=passages(world,flat)
+  const view={x:0,y:0,zoom:1,globe:true}
   const mountain=ridge('globe')
-  world.add(ocean(false),mountain)
+  const water=ocean(false)
+  world.add(water,mountain)
   const plane=ocean(true),a=ridge('flat'),b=ridge('flat',1)
   const maps=[-1,0,1].map(i=>{
     const m=new T.Group(),edge=b.clone()
@@ -31,15 +38,14 @@ export function makeWorld(canvas){
     globeSite.userData.place=chartSite.userData.place=p.id
     globeSite.rotation.set(lat,lon,0,'YXZ')
     globeSite.position.set(0,0,1).applyQuaternion(globeSite.quaternion)
-    const height=p.id===62?.079:p.id===27?.077:.001
+    const height=p.id===62?.109:.001
     globeSite.position.multiplyScalar(1+height)
     // Local Y follows the surface normal. Z runs south along the meridian.
     obj.rotation.x=pi/2;globeSite.add(obj)
     const model=obj.clone()
     model.rotation.x=.83
     chartSite.add(model);world.add(globeSite);flat.add(chartSite)
-    const radius=p.extra?31:p.id<8?34:49
-    const width=p.id===3?19:p.id===16?38:p.id===27?52:radius
+    const width=siteWidth(p)
     globeSite.scale.setScalar(width/536)
     chartSite.scale.setScalar(width)
     return {p,globeSite,chartSite}
@@ -51,12 +57,12 @@ export function makeWorld(canvas){
       const site=focused.globeSite
       const old=site.children[1]
       site.remove(old);site.children[0].visible=true
-      old.traverse(obj=>obj.geometry?.dispose())
+      disposeModel(old)
       focused=null
     }
     const next=models.find(m=>m.p.id===id)
     if(!next)return
-    const mesh=buildModel(next.p,true);mesh.rotation.x=pi/2
+    const mesh=buildModel(next.p,true);addLife(mesh,next.p.id);mesh.rotation.x=pi/2
     next.globeSite.children[0].visible=false
     next.globeSite.add(mesh);focused=next
   }
@@ -87,19 +93,41 @@ export function makeWorld(canvas){
     while(node&&node.userData.place==null)node=node.parent
     return node?.userData.place??-1
   }
+  let fence=null
+  const gl=renderer.getContext()
+  function render(ambient=false){
+    // Avoid queuing animation frames behind an in-flight render on slow GPUs.
+    if(fence){
+      if(ambient&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)return
+      gl.deleteSync(fence)
+    }
+    traffic(view)
+    for(const {globeSite,chartSite} of models){
+      const site=world.visible?globeSite:chartSite
+      if(site.visible)animateModel(site.children.at(-1))
+    }
+    renderer.render(scene,camera)
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+  }
   return {
     pick,
+    tick:()=>render(true),
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
-    resize(w,h,dpr){renderer.setPixelRatio(dpr);renderer.setSize(w,h,false)},
+    resize(w,h,dpr){renderer.setPixelRatio(Math.min(dpr,Math.max(1,Math.sqrt(2950000/(w*h)))));renderer.setSize(w,h,false)},
     draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav){
+      Object.assign(view,{x,y,zoom:globe?nav.zoom:1,globe})
+      extraIslands.value=Number(options.extra)
       const t=globe?T.MathUtils.smoothstep(nav.zoom,2.7,5.2):0
       const site=modelId(nav.target)
       scene.fog=null
+      const submerged=site===27?t:0
+      water.material.uniforms.submerged.value=submerged
+      canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
       highResolution(close?site:-1)
       renderer.shadowMap.enabled=close
       mountain.receiveShadow=true;mountain.castShadow=close&&site===8
-      const anchor=site===8?.126:site===27||site===62?.077:0
+      const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8?0:(focused?.globeSite.scale.x||0)*.4
       const lift=(anchor+halfHeight)*t
       orbit.rotation.set(-nav.tilt*t,0,nav.yaw*t,'XYZ')
@@ -110,12 +138,16 @@ export function makeWorld(canvas){
       if(camera===perspective){
         camera.fov=Math.max(.45,36*t);camera.aspect=w/h
         camera.position.z=1+h/(2*r*Math.tan(camera.fov*pi/360))
-        camera.setViewOffset(w,h,nav.panX*t,h*.5-cy+nav.panY*t,w,h)
         const dist=camera.position.z-1
-        scene.fog=new T.Fog(0x9bd3e9,dist+.065,dist+.528/t)
-        camera.updateProjectionMatrix()
+        // At the start of the perspective blend the camera is far from the unit sphere.
+        // Enclose the actual scene so depth precision stays stable as the lens narrows.
+        camera.near=Math.max(.002,dist-.48)
+        camera.far=dist+3.6
+        camera.setViewOffset(w,h,nav.panX*t,h*.5-cy+nav.panY*t,w,h)
+        scene.fog=new T.Fog(new T.Color(0x9bd3e9).lerp(new T.Color(0x046080),submerged),dist+.065,dist+(.528-.342*submerged)/t)
       }else{
       camera.position.z=globe?4:1000
+      camera.near=globe?1:500
       Object.assign(camera,{left:-cx/size,right:(w-cx)/size,top:cy/size,bottom:(cy-h)/size,far:globe?10:2300})
       camera.updateProjectionMatrix()
       }
@@ -132,10 +164,10 @@ export function makeWorld(canvas){
         }else{
           chartSite.visible=enabled
           if(enabled)clickable.push(chartSite)
-          chartSite.position.set(wrap(p.x-x),y-p.y,p.id===27||p.id===62?55:1)
+          chartSite.position.set(wrap(p.x-x),y-p.y,p.id===62?59:1)
         }
       }
-      renderer.render(scene,camera)
+      render()
     }
   }
 }

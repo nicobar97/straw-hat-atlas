@@ -176,3 +176,5 @@ header,#dock,#zoom,#compass{z-index:2}aside{z-index:3}
 #panel.expanded #land{display:none}
 #local:not([hidden])~#dock{border-color:#e4c78688}
 
+#atlas.submerged{background:linear-gradient(180deg,#087ca1,#014463 42%,#041f41)}
+#atlas.submerged #globe{filter:saturate(1.08)}

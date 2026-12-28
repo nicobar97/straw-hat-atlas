@@ -1,16 +1,42 @@
 import * as T from 'three'
+import {time,swell} from './tide.js'
 const pi=Math.PI
 const red=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96})
 // Evaluate channel boundaries per fragment for smooth banks at any zoom.
 red.onBeforeCompile=shader=>{
-  shader.vertexShader='attribute vec2 channel; varying vec2 vChannel;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvChannel=channel;')
-  shader.fragmentShader='varying vec2 vChannel;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+  shader.uniforms.clock=time
+  shader.uniforms.stoneMap={value:swell}
+  shader.vertexShader='attribute vec3 channel; varying vec2 vChannel; varying float altitude;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvChannel=channel.xy;altitude=channel.z;')
+  shader.fragmentShader='uniform float clock; uniform sampler2D stoneMap; varying vec2 vChannel; varying float altitude;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     vec2 side=abs(vChannel);
     float d=min(abs(side.y-side.x*.86),vChannel.x>=0.?side.y:80.);
     float edge=max(.002,min(.04,fwidth(d)));
+    // Warped strata run along the face. The cap is sunlit sandstone.
+    vec4 stone=texture2D(stoneMap,vChannel*vec2(.48,.27)+vec2(.5,.2));
+    vec4 vein=texture2D(stoneMap,vec2(vChannel.y+vChannel.x*.39,altitude*33.)*.49+stone.xy*.12);
+    float h=altitude*715.+stone.x*4.+stone.z*2.7;
+    float layer=.5+.5*sin(h+sin(h*.32)*1.3);
+    float band=(1.-smoothstep(.0,.13,layer))*(1.-smoothstep(.45,1.65,fwidth(h)));
+    vec3 sediment=mix(vec3(.215,.024,.021),vec3(.88,.183,.068),smoothstep(.007,.078,altitude));
+    sediment=mix(sediment,vec3(1.,.345,.115),smoothstep(.38,.816,stone.r)*.72);
+    sediment*=.77+.34*vein.r+.28*stone.g;
+    sediment*=1.-.33*band;
+    sediment+=vec3(.138,.058,.02)*smoothstep(.63,.9,vein.g);
+    float valley=smoothstep(.22,.72,stone.a+.45*vein.r);
+    float moss=smoothstep(.67,.815,stone.g+.11*vein.b)*smoothstep(.051,.081,altitude)*(1.-smoothstep(.095,.12,altitude));
+    sediment=mix(sediment,vec3(.22,.294,.058)*valley,moss*.87);
+    float coast=1.-smoothstep(.0008,.005,altitude);
+    sediment=mix(sediment,vec3(.58,.94,1.)*(.76+.22*sin(vChannel.y*28.+clock*2.)),coast);
+    diffuseColor.rgb=mix(sediment,diffuseColor.rgb,.105);
     vec3 current=mix(vec3(.006,.43,.85),vec3(.67,.97,1.),smoothstep(.056-edge,.07+edge,d));
-    current+=vec3(.15,.16,.12)*smoothstep(.85,1.,sin(d*174.+sin(side.x*32.+side.y*21.)));
+    float outlet=step(0.,vChannel.x)*step(side.y,abs(side.y-side.x*.86));
+    float flow=mix(-length(vChannel),side.x,outlet);
+    vec4 rapids=texture2D(stoneMap,vec2(d*4.,flow*.93-clock*.23));
+    float streak=sin(flow*51.-clock*10.+rapids.g*4.+d*35.);
+    current+=vec3(.49,.54,.39)*smoothstep(.6,1.45,rapids.r+.42*streak);
+    current+=vec3(.17,.14,.08)*smoothstep(.48,.86,rapids.a);
+    current+=vec3(.43,.39,.27)*(1.-smoothstep(.005,.086,length(vChannel)));
     diffuseColor.rgb=mix(current,diffuseColor.rgb,smoothstep(.079-edge,.079+edge,d));
   `)
 }
@@ -26,15 +52,21 @@ function cliff(u,v){
   const d=Math.abs(u),a=Math.abs(v),r=Math.hypot(u,v)
   const chisel=noise(12*u+2,15*v+3)
   const weather=.54*noise(4*u+7,2.4*v)+.3*noise(8*u-1,6.1*v)+.16*chisel
-  const cliffFace=clamp((d-.736-.14*(weather-.5))/.25)
-  const bank=1-smooth(cliffFace)
+  const shelf=.69+.22*(weather-.5)+.053*Math.sin(13*v+u*3)+.029*Math.sin(22*v+u*6)
+  const wall=1-smooth(clamp((d-shelf)/.114))
+  const apron=1-smooth(clamp((d-shelf-.11)/.17))
+  const bank=wall*.75+apron*.25
   const mountain=Math.max(0,1-r/1.49)
   const river=Math.min(Math.abs(a-d*.86),u>=0?a:100)
   const pass=1-smooth(clamp((river-.072)/.085))
-  const relief=.039+.041*weather+.021*(1-d)+.004*chisel
-  const plateau=relief+.134*mountain**1.48
-  const channel=.052+.137*mountain**1.46
-  const height=Math.max(.0005,lerp(plateau,channel,pass)*bank)
+  const teeth=noise(u*5+10,v*3.4+6)
+  const ridge=Math.max(0,1-Math.abs(u+.16*Math.sin(v*4)+.097*Math.sin(v*11)))
+  const relief=.048+.019*weather+.035*ridge**2+.031*teeth**2+.005*chisel
+  const raised=.024*smooth(clamp((weather-.494)/.085))*smooth(clamp((.69-d)/.19))
+  const peaks=.067*mountain**.86*(.38+teeth)*smooth(clamp((river-.043)/.36))
+  const plateau=relief+raised+peaks+.127*mountain**1.8
+  const channel=.049+.145*mountain**1.55
+  const height=Math.max(.0005,lerp(plateau*bank,channel*(1-smooth(clamp((d-.59)/.395))),pass))
   const c=new T.Color(0x671725).lerp(new T.Color(0xdb5030),.16+.79*bank)
   c.lerp(new T.Color(0xff9f55),clamp((weather-.32)*.76+mountain*.11)*bank)
   if(d>.962)c.setHex(d>.988?0x4ab5c5:0xb8edff)
@@ -43,7 +75,7 @@ function cliff(u,v){
 }
 // The mountain, the planar meridian and the circular globe ridge use one altitude field.
 export function ridgeGeometry(view,side=0,fine=false){
-  const local=view==='local', flat=view==='flat',N=local?(fine?120:46):78,M=local?(fine?190:70):flat?440:880
+  const local=view==='local', flat=view==='flat',N=local?(fine?140:46):92,M=local?(fine?210:70):flat?536:1072
   const p=[],col=[],idx=[],channel=[]
   for(let i=0;i<=M;i++){
     const t=i/M,q=local?(t-.5)*3.24:flat?pi*(t-.5):2*pi*(t-.5)
@@ -52,26 +84,34 @@ export function ridgeGeometry(view,side=0,fine=false){
     for(let j=0;j<=N;j++){
       const u=2*j/N-1
       const [h,c]=cliff(u,side?100+q*7:v)
-      const ht=!flat&&!local&&i===M?cliff(u,(-pi+pi*27/1550)/.158)[0]:h
+      let ht=!flat&&!local&&i===M?cliff(u,(-pi+pi*27/1550)/.158)[0]:h
       const lon=u*width
+      // Leave space for the underwater cutaway and the plateau under Mary Geoise.
+      if(!local&&(flat?side:Math.abs(q)>2.35)){
+        const lat=flat?q:Math.asin(Math.sin(q))
+        const hollow=1-smooth(clamp((Math.hypot(lon,lat)-.102)/.099))
+        const capital=1-smooth(clamp((Math.hypot(lon,lat+205*pi/1550)-.038)/.048))
+        ht=lerp(ht,-.008,hollow)
+        ht=lerp(ht,.109,capital)
+      }
       if(local)p.push(u*.87,h*5.24,q*.765)
-      else if(flat)p.push(lon*1800/pi,-q*1550/pi,h*520)
+      else if(flat)p.push(lon*1800/pi,-q*1550/pi,ht*520)
       else p.push(Math.sin(lon)*(1+ht),-Math.sin(q)*Math.cos(lon)*(1+ht),Math.cos(q)*Math.cos(lon)*(1+ht))
-      col.push(c.r,c.g,c.b);channel.push(u,side?100+q*7:v)
+      col.push(c.r,c.g,c.b);channel.push(u,side?100+q*7:v,ht)
       if(i&&j){const k=i*(N+1)+j;idx.push(k-N-2,k-1,k,k-N-2,k,k-N-1)}
     }
   }
   if(local){
     for(const i of [0,M])for(let j=0;j<N;j++){
       const a=i*(N+1)+j,b=a+1,k=p.length/3
-      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100)}
+      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100,.045)}
       if(i===0)idx.push(a,b,k,k,b,k+1);else idx.push(a,k,b,k,k+1,b)
     }
   }
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(p,3))
   geo.setAttribute('color',new T.Float32BufferAttribute(col,3))
-  geo.setAttribute('channel',new T.Float32BufferAttribute(channel,2));geo.setIndex(idx);geo.computeVertexNormals()
+  geo.setAttribute('channel',new T.Float32BufferAttribute(channel,3));geo.setIndex(idx);geo.computeVertexNormals()
   return geo
 }
 export function ridge(view,side=0,fine=false){return new T.Mesh(ridgeGeometry(view,side,fine),red)}

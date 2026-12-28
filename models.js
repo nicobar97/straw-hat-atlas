@@ -1,3 +1,4 @@
+import {surf,falls} from './tide.js'
 import {ridge} from './ridge.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -27,6 +28,16 @@ export function buildModel(place,detail=false){
     geo.setAttribute('color',new T.BufferAttribute(data,3))
     parts.push(geo)
   }
+  // Separate moving parts before merging the static scenery.
+  function pivot(start,x,y,z,kind,rate,material=basic){
+    const geometry=mergeGeometries(parts.splice(start))
+    geometry.translate(-x,-y,-z)
+    const m=new T.Mesh(geometry,material)
+    m.position.set(x,y,z);m.castShadow=m.receiveShadow=true
+    m.userData.motion={kind,rate,x,y,z}
+    group.add(m)
+    return m
+  }
   const box=(x,y,z,w,h,d,c,ry=0,rz=0,rx=0)=>add(new T.BoxGeometry(w,h,d),c,x,y,z,rx,ry,rz)
   const ball=(x,y,z,w,h,d,c,rz=0,ry=0)=>add(new T.SphereGeometry(1,levels,detail?14:6).scale(w,h,d),c,x,y,z,0,ry,rz)
   const drum=(x,y,z,r,h,c,top=r,n=levels,rot=0)=>add(new T.CylinderGeometry(top,r,h,n),c,x,y+h/2,z,0,rot)
@@ -54,8 +65,23 @@ export function buildModel(place,detail=false){
       })
       rings.push(pts)
     }
-    const colors=[sea,0xb5fffb,0x52d5d4,beach,cliff,c,c,c]
-    for(let k=1;k<rings.length;k++){
+    const wash=[],uv=[]
+    for(let j=0;j<=n;j++){
+      const [a,,b]=rings[3][j%n]
+      for(const q of [0,1]){
+        wash.push(x+(a-x)*(.969+q*.272),.027-q*.004,z+(b-z)*(.969+q*.272))
+        uv.push(q,j/n)
+      }
+    }
+    const indices=[]
+    for(let j=0;j<2*n;j+=2)indices.push(j,j+1,j+2,j+2,j+1,j+3)
+    const foam=new T.BufferGeometry()
+    foam.setAttribute('position',new T.Float32BufferAttribute(wash,3))
+    foam.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+    foam.setIndex(indices);if(id!==62&&id!==27)group.add(new T.Mesh(foam,surf))
+    rings[2].forEach(q=>q[1]=-.045)
+    const colors=[sea,0xb5fffb,id===62?cliff:beach,id===62?cliff:beach,cliff,c,c,c]
+    for(let k=3;k<rings.length;k++){
       const data=[],a=rings[k-1],b=rings[k]
       for(let j=0;j<n;j++){
         const l=(j+1)%n
@@ -151,13 +177,14 @@ export function buildModel(place,detail=false){
   function mill(x,z,y,s){
     drum(x,y,z,.125*s,.43*s,chalk,.079*s)
     drum(x,y+.43*s,z,.139*s,.154*s,tile,.002)
-    const m=y+.37*s
+    const m=y+.37*s,start=parts.length
     for(let i=0;i<4;i++){
       const a=i*pi/2+.5
       box(x+Math.cos(a)*.166*s,m+Math.sin(a)*.166*s,z+.133*s,.305*s,.032*s,.027*s,wood,0,a)
       box(x+Math.cos(a)*.213*s,m+Math.sin(a)*.213*s,z+.125*s,.194*s,.064*s,.012*s,chalk,0,a)
       if(detail)for(let j=0;j<4;j++)box(x+Math.cos(a)*(.125+.06*j)*s,m+Math.sin(a)*(.125+.06*j)*s,z+.146*s,.008*s,.07*s,.014*s,wood,0,a)
     }
+    pivot(start,x,m,z+.133*s,'mill',.64/s**.5)
     ball(x,m,z+.164*s,.044*s,.044*s,.036*s,gold)
     box(x,y+.069*s,z+.117*s,.07*s,.14*s,.015*s,wood)
     if(detail){
@@ -176,11 +203,13 @@ export function buildModel(place,detail=false){
     ball(0,y+1.25*s,0,.641*s,.38*s,.612*s,c)
   }
   function ship(x,z,s,black=false){
+    const start=parts.length
     ball(x,.14*s,z,.31*s,.16*s,.64*s,black?ink:wood)
     drum(x,.18*s,z,.022*s,.83*s,wood)
     box(x,.66*s,z,.55*s,.48*s,.04*s,black?0x372b49:chalk)
     box(x,.92*s,z,.66*s,.025*s,.025*s,wood)
     box(x+.092*s,1.02*s,z,.206*s,.105*s,.02*s,tile)
+    pivot(start,x,.055*s,z,'boat',s)
   }
   const cliff=0xb54730
   switch(id){
@@ -296,7 +325,10 @@ export function buildModel(place,detail=false){
       isle();woods(17,.718)
       for(const i of [-1,1]){
         drum(.299*i,.17,-.246,.38,.69,stone,.145);drum(.299*i,.86,-.246,.151,.033,tile,.119)
-        for(let j=0;j<3;j++)ball(i*.298+.079*j,.96+j*.11,-.246,.09+j*.024,.09,.121,0xd3dadb)
+        for(let j=0;j<4;j++){
+          ball(i*.298,.96,-.246,.09,.09,.121,0xd3dadb)
+          pivot(parts.length-1,i*.298,.96,-.246,'smoke',j*.25)
+        }
       }
       ball(0,.38,.312,.289,.144,.134,0x759c45)
       bend([[-.17,.399,.32],[-.28,.679,.32],[-.43,.731,.32]],.054,0x719f45)
@@ -355,6 +387,7 @@ export function buildModel(place,detail=false){
       rim(0,1.126,0,.387,.019,snow)
       circle(8,.923,(x,z,a)=>{
         const run=[[0,1.326,0],[x*.331,1.186,z*.331],[x*.422,1.134,z*.422],[x*.531,.86,z*.531],[x*.682,.692,z*.682],[x*.882,.47,z*.882],[x,.065,z]]
+        const start=parts.length
         bend(run,.033,sea)
         if(detail){
           for(const j of [-1,1]){
@@ -362,6 +395,7 @@ export function buildModel(place,detail=false){
           }
           for(let j=0;j<5;j++)ball(x+(rand()-.5)*.092,.029+rand()*.026,z+(rand()-.5)*.089,.041,.045,.04,snow)
         }
+        pivot(start,0,0,0,'water',1,falls)
       })
       if(detail){
         ball(0,1.319,0,.046,.16,.047,sea)
@@ -437,6 +471,7 @@ export function buildModel(place,detail=false){
         bend([[i*.159,.559,.781],[i*.224,.304,1.031],[i*.3,.421,1.173]],.034,chalk)
       }
       bend([[0,.6,.81],[0,.299,1],[0,.047,.94]],.093,0x738399)
+      pivot(parts.length-1,0,.60,.81,'trunk',1)
       ball(0,1.039,0,.599,.185,.62,grass);woods(12,.43,1.13)
       tower(0,0,1.185,.318,.142,gold);break
 
@@ -457,7 +492,7 @@ export function buildModel(place,detail=false){
       drum(0,.17,-.121,.568,.405,stone,.398)
       rim(0,.578,-.121,.365,.039,grass)
       pagoda(0,-.121,.582,1.06,5,tile,0x184861)
-      for(const i of [-1,1]){house(i*.411,.313,.816,.17,ink);bend([[.163*i,.59,.22],[.166*i,.346,.37],[.192*i,.204,.48],[.168*i,.021,.954]],.044,sea)}
+      for(const i of [-1,1]){house(i*.411,.313,.816,.17,ink);bend([[.163*i,.59,.22],[.166*i,.346,.37],[.192*i,.204,.48],[.168*i,.021,.954]],.044,sea);pivot(parts.length-1,0,0,0,'water',1,falls)}
       break
     case 33:
       isle();circle(6,.63,(x,z,a,i)=>{

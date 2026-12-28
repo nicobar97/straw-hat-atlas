@@ -18,6 +18,15 @@ With the local server running, run `npx playwright install chromium webkit` and 
 - The journey includes selected return visits and follows Luffy during the separation. It contains story spoilers through Elbaf. The final destination has no invented coordinates.
 - Public assets include a custom compass and pirate flag, and DM Sans and Newsreader with their licenses.
 
+## Water, weather and motion
+
+The Map layers menu includes World animation. The preference is saved locally. Reduced motion starts the atlas with ambient animation paused. Hidden tabs stop scheduling ambient frames. The journey playback control is independent.
+
+- tide.js creates a tiled noise texture, shelf masks and a common simulation clock. ocean.js shades wave reflections, shoals, underwater light and the Calm Belts.
+- ridge.js models layered cliffs and the Reverse Mountain channels. Fish-Man Island is shown through an illustrative cutaway in the ridge.
+- passages.js positions boats and moving clouds over the seas. island-life.js animates local details including sails, gulls, snow, petals, bubbles and lighthouse beams.
+- Run `node depth-test.cjs` to check the camera transition in both directions and `node motion-test.cjs` to check animation and the pause setting. Both accept ATLAS_URL.
+
 ## Reading
 
 - [Official story archive](https://one-piece.com/story/index.html)

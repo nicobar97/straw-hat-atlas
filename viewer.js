@@ -1,12 +1,13 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {addLife,animateModel,disposeModel} from './island-life.js'
 import {buildModel,modelId} from './models.js'
 
 export function inspector(){
   let renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
   const resize=new ResizeObserver(()=>frame(false))
-  function draw(){if(container&&renderer)renderer.render(scene,camera)}
+  function draw(){if(container&&renderer){animateModel(model);renderer.render(scene,camera)}}
   function frame(reset){
     if(!container||!container.clientWidth)return
     const w=container.clientWidth,h=container.clientHeight
@@ -14,7 +15,8 @@ export function inspector(){
     camera.updateProjectionMatrix()
     renderer.setSize(w,h,false)
     if(reset||!fit){
-      const bound=new T.Box3().setFromObject(model)
+      const bound=new T.Box3()
+      for(const obj of model.children)if(!obj.userData.life)bound.expandByObject(obj)
       bound.getSize(size);bound.getCenter(center)
       fit=Math.max(Math.hypot(size.x,size.z)*.77/camera.aspect,size.y+size.z*.38,size.x*.81)*1.82
       center.y*=.78
@@ -56,7 +58,7 @@ export function inspector(){
     renderer.domElement.remove();container=null
     if(model){
       scene.remove(model)
-      model.traverse(o=>o.geometry?.dispose())
+      disposeModel(model)
       model=null
     }
   }
@@ -72,6 +74,7 @@ export function inspector(){
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
     resize.observe(el)
     frame(true)
+    addLife(model,modelId(place.id));draw()
   }
-  return {mount,detach,reset:()=>frame(true),zoom:v=>{if(model){camera.position.sub(controls.target).multiplyScalar(v).add(controls.target);controls.update();draw()}}}
+  return {mount,detach,tick:draw,reset:()=>frame(true),zoom:v=>{if(model){camera.position.sub(controls.target).multiplyScalar(v).add(controls.target);controls.update();draw()}}}
 }

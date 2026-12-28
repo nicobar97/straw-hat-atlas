@@ -1,26 +1,31 @@
 import * as T from 'three'
-// Continuous water shading in world coordinates, shared by the globe and chart.
+import {time,swell,shelf,extraIslands} from './tide.js'
+
 export function ocean(flat){
- return new T.Mesh(flat?new T.PlaneGeometry(3600,1550):new T.SphereGeometry(1,192,128),new T.ShaderMaterial({
+ const mat=new T.ShaderMaterial({
    defines:flat?{PLANAR:1}:{},
+   uniforms:{submerged:{value:0},clock:time,waves:{value:swell},depthMap:{value:shelf(flat)},extras:extraIslands},
    vertexShader:`
-    varying vec3 localPos;
-    varying vec3 norm;
+    varying vec3 localPos,norm,eye;
     varying float zoom;
+    uniform float clock;
     void main(){
-      zoom=1.-smoothstep(.07,.82,cameraPosition.z-1.);
+      zoom=1.-smoothstep(.1,1.2,cameraPosition.z-1.);
       localPos=position;norm=normalMatrix*normal;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      vec3 p=position;
+      #ifndef PLANAR
+        float height=.00063*sin(dot(p,vec3(127.,21.,-72.))+clock*1.56)
+                     +.00047*sin(dot(p,vec3(32.,-181.,39.))-clock*1.98);
+        p+=normal*height*zoom;
+      #endif
+      vec4 view=modelViewMatrix*vec4(p,1.);
+      eye=-view.xyz;gl_Position=projectionMatrix*view;
     }`,
    fragmentShader:`
-    varying vec3 localPos;
-    varying vec3 norm;
+    varying vec3 localPos,norm,eye;
     varying float zoom;
-    float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
-    float noise(vec2 p){
-      vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
-      return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);
-    }
+    uniform float clock,extras,submerged;
+    uniform sampler2D waves,depthMap;
     void main(){
     #ifdef PLANAR
       vec2 uv=vec2(localPos.x/3600.,localPos.y/1550.);
@@ -28,32 +33,65 @@ export function ocean(flat){
       vec3 a=normalize(localPos);
       vec2 uv=vec2(atan(a.x,a.z)*.15915494,asin(a.y)*.31830989);
     #endif
-      vec2 p=uv*vec2(49.,30.);
-      float n=.5*noise(p)+.25*noise(p*2.7)+.15*noise(p*6.)+.1*noise(p*16.);
+      vec2 depth=texture2D(depthMap,uv+.5).rg;
+      float shelf=max(depth.r,depth.g*extras);
+      vec2 p=uv*vec2(8.,4.);
+      float t=clock;
+      vec4 undulation=texture2D(waves,p*.94+vec2(.003,-.002)*t);
+      vec2 drift=(undulation.rg-.5)*.069;
+      vec4 swell=texture2D(waves,p*vec2(1.7,3.8)+drift+vec2(-.017,.009)*t);
+      vec4 crossSea=texture2D(waves,p.yx*vec2(6.,3.7)+drift+vec2(.023,.011)*t);
+      vec4 ripple=texture2D(waves,p*vec2(6.,23.)+crossSea.rg*.077+vec2(-.036,-.052)*t);
+      vec2 slope=(swell.rg-.5)*.42+(crossSea.br-.5)*.25+(ripple.ag-.5)*.23;
+      vec3 N=normalize(norm);
+      vec3 viewDir=isOrthographic?vec3(0.,0.,1.):normalize(eye);
+      vec3 sun=normalize(vec3(-.42,.61,.72));
+      vec3 bump=normalize(N+vec3(slope,.0));
+      float fres=pow(1.-clamp(dot(viewDir,bump),0.,1.),3.);
+      float rim=1.-clamp(dot(N,viewDir),0.,1.);
+      float scatter=clamp(.17+.55*undulation.b+.35*swell.a-.24*crossSea.r,0.,1.);
+      vec3 water=mix(vec3(.008,.099,.272),vec3(.014,.434,.695),scatter);
       float belt=abs(abs(uv.y)-.179);
-      float ripples=noise(p*vec2(3.,17.)+n*4.);
-      float shimmer=smoothstep(.78,.97,ripples)*smoothstep(.48,.69,n);
-      vec3 water=mix(vec3(.016,.16,.36),vec3(.027,.535,.735),n);
-      water+=vec3(.0,.046,.069)*(1.-smoothstep(.13,.185,abs(uv.y)));
-      water+=vec3(.01,.08,.102)*ripples+vec3(.22,.25,.23)*shimmer;
+      water+=vec3(.0,.072,.062)*(1.-smoothstep(.11,.18,abs(uv.y)));
+      water+=vec3(.016,.09,.115)*(swell.g+ripple.y-.86);
+      float shoal=smoothstep(.1,.98,shelf+drift.x*3.+.15*(swell.r-.5));
+      water=mix(water,vec3(.015,.815,.786)+vec3(.16,.108,.07)*swell.g,shoal*.93);
+      water+=vec3(.12,.2,.16)*shoal*smoothstep(.85,1.3,swell.b+crossSea.g*.7);
+      float band=1.-smoothstep(.005,.023,belt+.002*(swell.g-.5));
+      vec4 tide=texture2D(waves,p*vec2(1.6,22.)+drift*4.+vec2(.026,.013)*t);
+      water=mix(water,vec3(.09,.76,.83),band*(.41+.36*undulation.a));
+      water+=vec3(.46,.29,.26)*band*smoothstep(.66,.93,tide.b);
       vec2 grid=uv*vec2(60.,30.);
       vec2 line=abs(fract(grid+.5)-.5)/max(fwidth(grid),vec2(.0001));
-      water+=vec3(.019,.053,.063)*(1.-zoom)*(1.-smoothstep(.0,.65,min(line.x,line.y)));
-      float op=(1.-smoothstep(.008,.028,belt))*(.36+.56*n);
-      water=mix(water,vec3(.1,.84,.83),op);
-      water+=vec3(.32,.23,.22)*op*smoothstep(.66,.77,noise(p*vec2(1.4,28.)+n*2.2));
-      float fres=1.-clamp(normalize(norm).z,0.,1.);
-      float sun=dot(normalize(norm),normalize(vec3(-.43,.68,.67)));
-      water*=.78+.36*max(sun,0.);
-      water+=vec3(.12,.15,.13)*pow(max(0.,sun),14.);
-      water+=vec3(.37,.58,.72)*pow(fres,3.);
+      water+=vec3(.019,.063,.071)*(1.-zoom)*(1.-smoothstep(.0,.8,min(line.x,line.y)));
+      vec3 H=normalize(sun+viewDir);
+      float sunDot=max(0.,dot(H,bump));
+      float gloss=pow(sunDot,72.);
+      float reflection=pow(sunDot,470.);
+      water*=.79+.29*max(dot(N,sun),0.);
+      water+=vec3(.125,.22,.21)*gloss+vec3(.85,.78,.62)*reflection;
+      water+=vec3(.18,.34,.44)*fres;
+      water+=vec3(.32,.54,.66)*pow(rim,3.6);
       if(zoom>.001){
-        float wave=noise(p*vec2(19.,164.)+noise(p*31.)*1.3);
-        water+=zoom*vec3(.05,.13,.14)*smoothstep(.53,1.,wave);
-        water+=zoom*vec3(.47,.51,.51)*smoothstep(.87,.97,wave);
-        water=mix(water,vec3(.6,.81,.94),smoothstep(.64,.99,fres)*zoom);
+        // Cross-waves refract light into a moving caustic network over the shallows.
+        vec4 lace=texture2D(waves,p*vec2(16.,24.)+ripple.rg*.12+vec2(.03,-.036)*t);
+        vec4 fleck=texture2D(waves,p*vec2(22.,69.)+slope*.21-vec2(.039,.071)*t);
+        float caustic=1.-smoothstep(.008,.05,abs(lace.b-.46+.16*(fleck.r-.5)));
+        water+=vec3(.22,.22,.15)*caustic*shoal*zoom*.68;
+        float cap=smoothstep(.66,.86,(ripple.r*.65+swell.g*.35)+.14*(lace.a-.5));
+        float glitter=smoothstep(.66,.93,fleck.g+.32*cap);
+        water+=zoom*(.076*(lace.r-.5)+.031*(fleck.g-.5));
+        water+=vec3(.82,.89,.83)*zoom*glitter*(cap+.13);
+        water=mix(water,vec3(.57,.78,.91),smoothstep(.55,1.,rim)*zoom);
+      }
+      if(submerged>0.){
+        float caustic=1.-smoothstep(.004,.064,abs(tide.r*.72+.28*crossSea.b-.5));
+        vec3 floorLight=mix(vec3(.015,.083,.194),vec3(.039,.44,.53),.24*scatter+shoal*.74);
+        floorLight+=vec3(.045,.17,.19)*caustic;
+        water=mix(water,floorLight,submerged);
       }
       gl_FragColor=vec4(water,1.);
     }`
- }))
+ })
+ return new T.Mesh(flat?new T.PlaneGeometry(3600,1550):new T.SphereGeometry(1,384,224),mat)
 }

@@ -13,7 +13,9 @@ let lock=-1
 function resetOrbit(target=-1){
   lock=target;Object.assign(nav,{target,yaw:target===8?.83:.38,tilt:target===8?.5:.97,panX:0,panY:0})
 }
-let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true}
+import {time} from './tide.js'
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,motion:!reduced.matches}
 const world=makeWorld($('#globe')),viewer=inspector()
 if(!world)globe=false
 function resize(){
@@ -43,7 +45,9 @@ function resize(){
   bg.restore()
   draw()
 }
+let lastDraw=0
 function draw(){
+  lastDraw=performance.now()
   g.clearRect(0,0,w,h)
   r=Math.min(w*.456,h*.385)*z;scale=Math.max(h/H,Math.min(w/1870,h/1230))*z
   sky.hidden=!globe
@@ -218,8 +222,8 @@ $('#list').onclick=()=>directory(true)
 $('#layers').onclick=()=>{
   if(panelType==='layers')return hide()
   pause()
-  show('layers','<h2>Map layers</h2>','<div class="detail">'+Object.entries({route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands'}).map(([k,v])=>'<label>'+v+'<input type="checkbox" data-key="'+k+'" '+(options[k]?'checked':'')+'></label>').join('')+'<button class="surface" id="about"><i data-lucide="info"></i>About this atlas</button></div>')
-  panel.querySelectorAll('input').forEach(el=>el.onchange=()=>{options[el.dataset.key]=el.checked;save();draw()})
+  show('layers','<h2>Map layers</h2>','<div class="detail">'+Object.entries({route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands',motion:'World animation'}).map(([k,v])=>'<label>'+v+'<input type="checkbox" data-key="'+k+'" '+(options[k]?'checked':'')+'></label>').join('')+'<button class="surface" id="about"><i data-lucide="info"></i>About this atlas</button></div>')
+  panel.querySelectorAll('input').forEach(el=>el.onchange=()=>{options[el.dataset.key]=el.checked;save();draw();syncClock()})
   $('#about').onclick=()=>$('#brand').click()
 }
 $('#brand').onclick=()=>{
@@ -337,10 +341,32 @@ document.onkeydown=e=>{
 try{
   const memo=JSON.parse(localStorage.getItem('atlas-v2'))
   if(memo&&journey[memo.current]){
-    current=selected=memo.current;globe=memo.globe;Object.assign(options,memo.options)
+    current=selected=memo.current;globe=memo.globe;Object.assign(options,memo.options);if(reduced.matches)options.motion=false
     if(current){x=journey[current].x;y=journey[current].y}
   }
 }catch{}
 if(!world){$('#sphere').disabled=true;$('#sphere').title='WebGL unavailable in this browser'}
-window.onresize=resize;update();resize();mode(globe)
+let ambientFrame,lastFrame=0,interval=1000/30-1
+function animate(now){
+  if(now-lastFrame>=interval){
+    if(lastFrame)time.value+=Math.min(.1,(now-lastFrame)*.001)
+    lastFrame=now
+    if(now-lastDraw>17&&!panel.classList.contains('expanded'))world.tick()
+    viewer.tick()
+  }
+  ambientFrame=requestAnimationFrame(animate)
+}
+function syncClock(){
+  cancelAnimationFrame(ambientFrame)
+  lastFrame=0
+  if(world&&options.motion&&!document.hidden)ambientFrame=requestAnimationFrame(animate)
+}
+document.addEventListener('visibilitychange',syncClock)
+reduced.addEventListener('change',()=>{
+  options.motion=!reduced.matches
+  const toggle=panel.querySelector('[data-key="motion"]')
+  if(toggle)toggle.checked=options.motion
+  syncClock()
+})
+window.onresize=resize;update();resize();mode(globe);syncClock()
 
