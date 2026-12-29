@@ -33,7 +33,7 @@ for(const engine of [chromium,webkit]){
     await page.waitForSelector('#panel',{state:'hidden'})
     await page.click('#ship')
     await page.click('.crew-list button:first-child')
-    await animated('#travel .picker-value','.appearance-menu')
+    await animated('#travel .outfit-heading .picker-value','.appearance-menu')
     await page.keyboard.press('Escape')
     await page.waitForSelector('.appearance-menu',{state:'detached'})
     assert.ok(await page.isVisible('#travel'))

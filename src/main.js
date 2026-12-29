@@ -58,14 +58,13 @@ export function mount(){
   function draw(){
     lastDraw=performance.now()
     g.clearRect(0,0,w,h)
-    r=baseRadius*z;scale=Math.max(h/H,Math.min(w/1870,h/1230))*z
+    r=baseRadius*z;scale=w/W*z
     sky.hidden=!globe
     sky.style.opacity=String(Math.min(1,Math.max(0,(4.68-z)/1.62)))
     if(!globe){
-      scale=w/W*z
       const limit=Math.max(0,(H-h/scale)/2)
       y=Math.max(-limit,Math.min(limit,y))
-      if(scale===w/W)x=0
+      if(z<=1)x=0
     }
     nav.zoom=z
     const local=globe&&z>3.1&&nav.target>=0
@@ -138,8 +137,14 @@ export function mount(){
   }
   function mode(b,initial=false){
     zoomButtons.cancel()
-    if(globe!==b&&current===0&&Math.abs(x-95)<5)y=b?-88:-127
+    if(!globe&&b&&z<=1){x=current?places[current].x:95;y=current?places[current].y:-88}
     cancelAnimationFrame(frame);resetOrbit();globe=b&&!!world;z=1
+    // On a portrait screen start with the current sea in view. Zoom out
+    // or use the compass for the centered full sheet at any screen size.
+    if(!globe&&innerHeight>innerWidth){
+      z=Math.min(3.2,innerHeight/innerWidth*1.41)
+      x=current?places[current].x:Math.max(930,places[0].x-W*.405/z)
+    }
     document.body.classList.toggle('chart',!globe)
     $('#sphere').setAttribute('aria-pressed',globe)
     $('#flat').setAttribute('aria-pressed',!globe)
@@ -324,7 +329,7 @@ export function mount(){
   $('#next').onclick=()=>{pause();step(1)}
   $('#log').onclick=()=>{pause();choose(bookmark,{advance:true})}
   $('#home').onclick=()=>{pause();if(globe&&z>3)enter(selected);else focusPlace(places[selected])}
-  $('#compass').onclick=()=>{pause();hide();fly(95,globe?-88:-127,1)}
+  $('#compass').onclick=()=>{pause();hide();fly(globe?95:0,globe?-88:0,1)}
   $('#flat').onclick=()=>{pause();hide();mode(false)}
   $('#sphere').onclick=()=>{pause();hide();mode(true)}
   function directory(route,initial=''){

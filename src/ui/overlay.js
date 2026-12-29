@@ -7,7 +7,7 @@ const seaLabel=name=>t(name).toLocaleUpperCase(locale)
 const tau=Math.PI*2
 export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl,hiddenStop,exclusions}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
- const k=globe?r/545:scale,small=globe&&k<.37
+ const k=globe?r/545:scale,small=globe&&k<.37,compact=!globe&&k<.23
  const project=(u,v)=>{
    if(!globe)return [cx+wrap(u-x)*scale,cy+(v-y)*scale,1]
    const a=(u-x)*pi/1800,b=v*pi/H,ca=Math.cos(a)*Math.cos(b),sb=Math.sin(b)
@@ -33,18 +33,18 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.beginPath();g.arc(cx,cy,r+1,0,tau);g.clip()
  }
  if(options.regions){
-   const lines=globe?[['North Blue',-361,-353],['East Blue',260,-643],['West Blue',-266,376],['South Blue',365,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]:[['North Blue',-900,-650],['East Blue',900,-650],['West Blue',-900,650],['South Blue',900,650]]
+   const lines=globe?[['North Blue',-361,-353],['East Blue',260,-643],['West Blue',-266,376],['South Blue',365,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]:[['North Blue',-900,-650],['East Blue',compact?806:900,compact?-761:-650],['West Blue',-900,650],['South Blue',900,650]]
    const regionsDrawn=new Set()
    if(!small)for(const [txt,u,v] of lines.sort((a,b)=>Math.abs(wrap(a[1]-x))-Math.abs(wrap(b[1]-x)))){
      if(regionsDrawn.has(txt))continue
      const [a,b,d]=project(u,v);if(d<.29)continue
-     const f=Math.min(34,Math.max(13,k*(globe?24:29)))
+     const f=compact?10:Math.min(34,Math.max(13,k*(globe?24:29)))
      if(a<f*3.1||a>w-f*3.1||b<f||b>h-f)continue
      if(globe&&Math.hypot(Math.abs(a-cx)+f*3.1,Math.abs(b-cy)+f*.42)>r)continue
      regionsDrawn.add(txt);g.globalAlpha=Math.min(.94,d*2.15)
      title(seaLabel(txt),a,b,f,'#efe5c9',f*.15)
    }
-   for(const u of [-1150,-370,435,1220])for(const v of [-belt,belt]){
+   if(!compact)for(const u of globe?[-1150,-370,435,1220]:[-900,900])for(const v of [-belt,belt]){
      const [a,b,d]=project(u,v)
      if(d<.44||small||globe&&k<.8||v>0&&u===1220)continue
      const [a1,b1]=project(u+4,v)
@@ -54,11 +54,11 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.globalAlpha=.95
    for(const u of [0,-1800]){
      const [a,b,d]=project(u,globe?421:-442)
-     if(a>12&&a<w-12&&d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,globe?436:-427);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
+     if(!compact&&a>12&&a<w-12&&d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,globe?436:-427);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
-   for(const u of [-500,425,1225,-1340]){
-     const [a,b,d]=project(u,-128)
-     if(a>62&&a<w-62&&d>.47&&(!globe||k>.46)&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?'Grand Line':'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
+   if(!compact)for(const u of globe?[-500,425,1225,-1340]:[-1500,270]){
+     const [a,b,d]=project(u,globe?-128:-119)
+     if(a>62&&a<w-62&&d>.47&&(!globe||k>.46)&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?(globe?'Grand Line':'Paradise'):'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
    }
    g.globalAlpha=1
  }
@@ -125,7 +125,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    if(active||hot){
      g.beginPath();g.arc(a,b,radius+6,0,tau);g.fillStyle='#ffb33a46';g.fill();g.strokeStyle='#ffe397';g.lineWidth=1.5;g.stroke()
    }
-   if(active||hot||!p.extra&&k<.37||!webgl){
+   if(active||hot||!p.extra&&k<.21||!webgl){
      g.beginPath();g.arc(a,b,radius,0,tau)
      g.strokeStyle='#402618';g.lineWidth=2;g.stroke();g.fillStyle=active?'#ff6439':p.extra?'#c5f8ff':'#ffce67';g.fill()
      if(active){g.strokeStyle='#ffe9ae';g.stroke()}
@@ -140,17 +140,19 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    hits.push({x:a,y:b-s*.06,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id})
  }
  for(const {p,a,b,d,size,rank,active,hot} of labels){
-   if(!hot&&(!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small&&rank<8)))continue
+   if(!hot&&(compact||!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small&&rank<8)))continue
    const fs=Math.min(25,Math.max(k<.435?13:14,k*19))+(active?2:0)
    const yy=b+(size*.39)+fs*.85
    g.font='600 '+fs+'px Newsreader,Georgia'
    const name=placeName(p),len=g.measureText(name).width
-   const box=[a-len/2-3,yy-fs*.55,a+len/2+3,yy+fs*.55]
+   const labelX=globe?a:Math.max(len/2+6,Math.min(w-len/2-6,a))
+   if(Math.abs(labelX-a)>len*.38)continue
+   const box=[labelX-len/2-3,yy-fs*.55,labelX+len/2+3,yy+fs*.55]
    if(!clear(box,exclusions)||box[0]<0||box[2]>w)continue
    if(p.id!==8&&!active&&!hot&&(!clear(box)||globe&&Math.hypot(Math.abs(a-cx)+len/2,Math.abs(yy-cy)+fs*.45)>r+17))continue
    occupied.push(box)
-   title(name,a,yy,fs,active?'#ffda80':'#fff9e6')
-   hits.push({x:a,y:yy,w:len/2,h:fs*.7,id:p.id})
+   title(name,labelX,yy,fs,active?'#ffda80':'#fff9e6')
+   hits.push({x:labelX,y:yy,w:len/2,h:fs*.7,id:p.id})
  }
  return hits.reverse()
 }
