@@ -2,7 +2,7 @@ import {pi,tau,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow,clif
 
 export const eastBlue={
   // Foosha Village
-  0({detail,rand,pick,box,ball,drum,rim,isle,tree,house,dock,mill,ship,gable,arch}){
+  0({detail,rand,pick,box,ball,beam,drum,rim,isle,tree,house,dock,mill,ship,gable,arch}){
     isle();ball(-.13,.14,-.27,.64,.27,.54,grass)
     mill(-.12,-.26,.396,1.42);mill(-.54,-.27,.30,.87);mill(.38,-.24,.27,.83)
     house(-.54,.34,.94,.17,blue);house(-.315,.286,.89,.17,tile)
@@ -35,10 +35,25 @@ export const eastBlue={
         ball(x,.175,.526+.075*Math.sin(x*4.12),.065,.007,.048,0xe9bb72)
       }
       for(let i=0;i<6;i++)ball(0,.176,.51+i*.047,.056,.006,.048,0xe9bb72)
-      for(let j=0;j<12;j++){
-        const z=.475-.045*j,x=-.121-.033*Math.sin(j*pi/11)
-        const y=.14+.27*Math.sqrt(Math.max(0,1-((z+.27)/.54)**2))
-        box(x,Math.max(.181,y),z,.089,.019,.05,0xdcae69)
+      // Follow the pasture surface on either side of the bend. End the
+      // rails where the path opens onto the mill yard.
+      const ground=(x,z)=>Math.max(.175,.14+.27*Math.sqrt(Math.max(0,1-((z+.27)/.54)**2-((x+.13)/.64)**2)))
+      const lane=j=>[-.127-.048*Math.sin(j*pi/13),.49-.044*j]
+      for(let j=0;j<=13;j++){
+        const [x,z]=lane(j),y=ground(x,z)
+        box(x,y-.009,z,.093,.033,.059,0xe5bd80,0,0,Math.atan2(ground(x,z-.022)-ground(x,z+.022),.044))
+      }
+      for(const side of [-1,1]){
+        let previous
+        for(let j=0;j<=12;j+=2){
+          const [mid,z]=lane(j),x=mid+side*.063,y=ground(x,z)
+          drum(x,y-.01,z,.009,.094,wood,.007,6)
+          if(previous)for(const h of [.029,.063]){
+            const [px,py,pz]=previous
+            beam([px,py+h,pz],[x,y+h,z],.0055,0xa36b3b)
+          }
+          previous=[x,y,z]
+        }
       }
       for(const i of [-1,1]){
         for(let k=0;k<6;k++){
@@ -156,17 +171,36 @@ export const eastBlue={
     dock(0,.898,.16,.82)
   },
   // Baratie
-  5({detail,box,ball,drum,beam,gable,windows,flag,gallery,arch}){
+  5({detail,box,ball,drum,beam,gable,circle,flag,gallery,arch}){
     ball(0,.117,0,.947,.217,.527,0xae4731)
     ball(0,.263,0,.914,.063,.537,wood)
-    for(let i=0;i<3;i++){
-      const y=.284+i*.176,r=.559-i*.036
-      drum(0,y,0,r,.176,0x6ab79e)
-      gallery(0,y+.009,0,r+.04,.07,0x572e28)
-      windows(0,y+.104,0,r,16,.077,.089,ink)
+    // The original restaurant has two open galleries and a broad
+    // sea-green gable. The extra decks belong to the later refit.
+    for(let i=0;i<2;i++){
+      const y=.284+i*.207,r=.559-i*.036
+      drum(0,y,0,r,.207,0x86cdb1)
+      gallery(0,y+.009,0,r+.04,.063,0x572e28)
+      circle(16,r,(x,z,a,j)=>{
+        if(j===0&&!i)return
+        box(x,y+.103,z,.079,.102,.018,ink,a)
+        ball(x,y+.152,z,.041,.039,.014,gold,0,a)
+        if(!detail)return
+        ball(x*1.014,y+.152,z*1.014,.032,.031,.013,ink,0,a)
+        box(x*1.017,y+.103,z*1.017,.058,.094,.009,0x597698,a)
+        box(x*1.026,y+.103,z*1.026,.007,.094,.006,chalk,a)
+      })
+      if(detail)circle(16,r+.04,(x,z,a)=>{
+        const u=(r+.04)*Math.sin(a+pi/8),v=(r+.04)*Math.cos(a+pi/8)
+        for(const h of [.02,.071])beam([x,y+h,z],[u,y+.091-h,v],.005,wood)
+      })
     }
-    box(0,.861,0,.664,.142,.591,0x85c9b0)
-    gable(0,.928,0,.692,.153,.618,0x85c9b0,0xdb6738)
+    gallery(0,.698,0,.531,.063,wood)
+    box(0,.77,0,.77,.144,.66,0x85c9b0)
+    gable(0,.84,0,.805,.292,.706,0x85c9b0,0xcd4b2d)
+    for(const side of [-1,1]){
+      box(0,.819,.358*side,.107,.194,.018,tile)
+      if(detail)for(let k=1;k<=3;k++)box(side*k*.091,.752,.337,.048,.075,.014,ink)
+    }
     for(const i of [-1,1]){
       const x=i*.684
       drum(x,.23,0,.025,1.05,wood,.018,8)
@@ -187,10 +221,20 @@ export const eastBlue={
     arch(0,.286,.56,.14,.164,.024,gold)
   },
   // Arlong Park
-  6({detail,box,drum,bend,isle,tree,pagoda,flag,arch}){
+  6({detail,box,drum,bend,isle,tree,flag,arch}){
     isle(0,0,1,.17,0xb5a481)
-    pagoda(0,-.207,.229,1.2,5,0xffd264,0x963c32)
-    box(0,.23,-.202,.968,.142,.849,0x91aacc)
+    // Short, shallow eaves leave a band of yellow wall on each floor.
+    for(let j=0;j<5;j++){
+      const w=.732-.111*j,y=.42+j*.183
+      box(0,y+.071,-.207,w,.142,w,0xffcf54)
+      drum(0,y+.131,-.207,w*.884,.067,0x863239,w*.42,4,pi/4)
+      for(const side of [-1,1]){
+        box(0,y+.035,-.207+side*w*.5,w,.025,.026,0xd95131)
+        if(detail)for(let k=-2;k<=2;k++)
+          box(k*w*.163,y+.087,-.207+side*(w*.5+.002),w*.071,.058,.01,ink)
+      }
+    }
+    box(0,.298,-.202,.968,.244,.849,0xc0d6df)
     box(0,.181,.513,.393,.028,.822,sea)
     for(const i of [-1,1]){
       box(i*.494,.298,.487,.46,.263,.093,0x9a4935)
@@ -198,9 +242,14 @@ export const eastBlue={
       tree(i*.67,-.143,1.443)
       if(detail)for(let j=0;j<5;j++)box(i*.503,.204+j*.049,.531,.431,.009,.013,0xd58c64)
     }
-    for(let i=-2;i<=2;i++)arch(i*.173,.249,.29,.175,.22,.022,0xd3e4ed)
-    arch(0,.175,.394,.39,.306,.054,ink)
-    if(detail)for(let j=-5;j<=5;j++)box(j*.028,.275,.393,.008,.182,.014,ink)
+    for(let i=-2;i<=2;i++){
+      const x=i*.173
+      box(x,.274,.228,.151,.183,.017,0x354062)
+      arch(x,.18,.327,.175,.281,.03,0xeaf0f4)
+      if(detail)box(x,.244,.24,.093,.122,.012,0x65819a)
+    }
+    box(0,.469,.293,.972,.052,.167,chalk)
+    for(const i of [-1,1])drum(i*.318,.504,.479,.088,.086,0x803633,.008,8)
     flag(0,1.355,-.207,.183,ink)
     for(const i of [-1,1])box(i*.202,.161,.638,.028,.084,.626,stone)
     bend([[0,.18,.879],[0,.144,.976],[0,-.021,1.035]],.065,sea)
