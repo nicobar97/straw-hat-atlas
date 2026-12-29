@@ -12,6 +12,7 @@ body { background: var(--night); overflow: hidden }
 #map:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px }
 #map { pointer-events: auto; touch-action: none; cursor: grab; outline: none }
 #atlas { background: linear-gradient(#458dbd, #b3e4f6 42%, #c9eeff 65%) }
+.chart #atlas { background: #071e31 }
 #atlas.submerged { background: linear-gradient(#087ca1, #014463 42%, #041f41) }
 #atlas.submerged #globe { filter: saturate(1.08) }
 .chart #atlas::after, #atlas:has(#local:not([hidden]))::after {

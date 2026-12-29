@@ -1,3 +1,4 @@
+import {legs} from '../data/course.js'
 import {belt} from '../data/chart.js'
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
@@ -32,7 +33,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.beginPath();g.arc(cx,cy,r+1,0,tau);g.clip()
  }
  if(options.regions){
-   const lines=globe?[['North Blue',-361,-353],['East Blue',globe?260:901,globe?-643:-545],['West Blue',-266,globe?376:340],['South Blue',globe?365:680,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]:[['North Blue',-900,-650],['East Blue',900,-650],['West Blue',-900,650],['South Blue',900,650]]
+   const lines=globe?[['North Blue',-361,-353],['East Blue',260,-643],['West Blue',-266,376],['South Blue',365,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]:[['North Blue',-900,-650],['East Blue',900,-650],['West Blue',-900,650],['South Blue',900,650]]
    const regionsDrawn=new Set()
    if(!small)for(const [txt,u,v] of lines.sort((a,b)=>Math.abs(wrap(a[1]-x))-Math.abs(wrap(b[1]-x)))){
      if(regionsDrawn.has(txt))continue
@@ -53,7 +54,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.globalAlpha=.95
    for(const u of [0,-1800]){
      const [a,b,d]=project(u,globe?421:168)
-     if(d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
+     if(a>12&&a<w-12&&d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
    for(const u of [-500,425,1225,-1340]){
      const [a,b,d]=project(u,-128)
@@ -62,32 +63,34 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.globalAlpha=1
  }
  if(options.route){
-   const paths=[new Path2D(),new Path2D(),new Path2D()]
+   const paths=Array.from({length:4},()=>new Path2D())
    let arrow
    for(let i=1;i<journey.length;i++){
-     const a=journey[i-1],b=journey[i],dx=wrap(b.x-a.x),dy=b.y-a.y
-     if(hiddenStop(b))break
-     const path=paths[i<=current?0:i===current+1?2:1]
-     const bend=Math.min(66,Math.hypot(dx,dy)*.17)*((i>3?i-1:i)%2?1:-1)
-     let pen=false,prev
-     for(let j=0;j<=42;j++){
-       const t=j/42,amt=Math.sin(t*pi)*bend
-       const [px,py,d]=project(a.x+dx*t+amt*Math.sign(dy),a.y+dy*t-amt*Math.sign(dx))
-       if(webgl&&Math.hypot(dx,dy)>100&&Math.min(t,1-t)*Math.hypot(dx,dy)<30){pen=false;continue}
-       if(d<.03||Math.abs(px-cx)>w/2+12){pen=false;continue}
-       if(pen&&Math.abs(prev[0]-px)>w/2)pen=false
-       if(pen&&i===current+1&&j===23)arrow=[px,py,Math.atan2(py-prev[1],px-prev[0])]
+     if(hiddenStop(journey[i]))break
+     const {at,length}=legs[i]
+     const next=i===current+1
+     const path=paths[next?3:i===22?1:i>=26?2:0]
+     const steps=Math.max(16,Math.ceil(length/4))
+     let prev
+     for(let j=0;j<=steps;j++){
+       const t=j/steps
+       const point=at(t)
+       const [px,py,d]=project(point.x,point.y)
+       if(webgl&&Math.min(t,1-t)*length<Math.min(18,length*.14))continue
+       if(d<.03||Math.abs(px-cx)>w/2+12){prev=null;continue}
+       if(prev&&Math.abs(prev[0]-px)>w/2)prev=null
+       if(prev&&next&&j===Math.round(steps*.55))arrow=[px,py,Math.atan2(py-prev[1],px-prev[0])]
+       if(prev)path.lineTo(px,py);else path.moveTo(px,py)
        prev=[px,py]
-       if(pen)path.lineTo(px,py);else path.moveTo(px,py)
-       pen=true
      }
    }
    g.lineCap='round'
    paths.forEach((path,i)=>{
-     g.setLineDash(i===1?[4,6]:[])
-     g.lineWidth=i===2?6:3.5;g.strokeStyle='#092036aa';g.stroke(path)
-     g.lineWidth=i===2?3.5:1.9;g.strokeStyle=['#7bcec6','#e4d7b4b8','#ffce64'][i];g.stroke(path)
+     g.setLineDash(i===1||i===3?[]:[.1,Math.min(12,Math.max(5,12*k))])
+     g.lineWidth=i===3?5:4.2;g.strokeStyle='#071c35cc';g.stroke(path)
+     g.lineWidth=i===3?3:2.6;g.strokeStyle=['#ff4035','#567aff','#ffeb33','#ffce64'][i];g.stroke(path)
    })
+   g.setLineDash([])
    if(arrow){
      const [a,b,angle]=arrow
      g.save();g.translate(a,b);g.rotate(angle);g.beginPath()

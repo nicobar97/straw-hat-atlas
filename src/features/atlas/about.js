@@ -6,6 +6,7 @@ export function showAbout(show){
   <p>${t('Follow 35 stops from Foosha Village to Elbaf. The log includes story spoilers and follows Luffy when the crew splits up.')}</p>
   ${creatorLinks}
   <h3>${t('Reading the chart')}</h3>
+  <p>One Piece World Map (Fanmade) · XADS181</p>
   <p>${t('The Red Line divides the Grand Line at Reverse Mountain and again at Mary Geoise. Fish-Man Island sits beneath that second crossing. The turquoise bands are the Calm Belts.')}</p>
   <p>${t('This fan reconstruction uses handcrafted 3D miniatures. Select any location to rotate its model or expand it for a closer look. Positions, scale and sailing paths are approximate. Laugh Tale’s location remains unknown.')}</p>
   <h3>${t('Navigation')}</h3><p>${t('Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.')}</p>

@@ -1,3 +1,4 @@
+import {course} from '../data/course.js'
 import {W,H} from '../data/chart.js'
 import * as T from 'three'
 import {extraIslands,siteWidth,chartTilt} from './tide.js'
@@ -18,9 +19,9 @@ const shipScale=17
 // Keep the ship out of the label below each island. Use the north or west
 // shore where a neighbouring island or sea creature occupies the east side.
 function offshore(p){
-  const distance=siteWidth(p)+40
-  if([3,4,22,23].includes(p.id))return {id:p.id,x:p.x,y:p.y-distance}
-  const side=[13,15,25].includes(p.id)?-1:1
+  const distance=siteWidth(p)+25
+  if([3,4,7,18,22,23,24,28].includes(p.id))return {id:p.id,x:p.x,y:p.y-distance}
+  const side=[0,13,21,25,26].includes(p.id)?-1:1
   const dx=distance/Math.cos(p.y*pi/H)
   return {id:p.id,x:p.x+side*dx,y:p.y+10}
 }
@@ -38,7 +39,7 @@ export function makeWorld(canvas,shipButton,createButton){
   orbit.add(world);scene.add(orbit,flat)
   const berth=new T.Group(),deck=new T.Group()
   berth.add(deck)
-  let trip,port,origin,departure
+  let trip,port,origin,departure,track
   function sail(p){
     if(port?.id===p.id)return trip
     trip?.dispose()
@@ -46,6 +47,7 @@ export function makeWorld(canvas,shipButton,createButton){
     const destination=offshore(p)
     origin=port||destination
     port=destination
+    track=course(origin,port)
     trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id))
     departure=performance.now()
     deck.add(trip.root)
@@ -61,8 +63,7 @@ export function makeWorld(canvas,shipButton,createButton){
     berth.visible=!focused
     if(focused)return
     const progress=sailingProgress()
-    const x=origin.x+wrap(port.x-origin.x)*progress
-    const y=T.MathUtils.lerp(origin.y,port.y,progress)
+    const {x,y}=track.at(progress)
     if(view.globe){
       if(berth.parent!==world)world.add(berth)
       berth.rotation.set(y*pi/H,x*pi/1800,0,'YXZ')
