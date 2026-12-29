@@ -1,4 +1,4 @@
-export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onTap,selectShip,zoomBy,target}){
+export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onRelease,onTap,selectShip,zoomBy,target}){
   const pointers=new Map()
   let drag=false,origin,prevDistance
   const distance=()=>Math.hypot(...['clientX','clientY'].map(k=>[...pointers.values()][0][k]-[...pointers.values()][1][k]))
@@ -23,10 +23,12 @@ export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onTap,selectShi
     }
     if(Math.hypot(e.clientX-origin.clientX,e.clientY-origin.clientY)>4)drag=true
     if(!drag)return
-    onDrag(e,e.clientX-last.clientX,e.clientY-last.clientY)
+    onDrag(e,e.clientX-last.clientX,e.clientY-last.clientY,e.timeStamp-last.timeStamp)
   }
   mapShip.onpointerup=map.onpointerup=e=>{
-    pointers.delete(e.pointerId);map.style.cursor='grab'
+    if(!pointers.delete(e.pointerId))return
+    map.style.cursor='grab'
+    if(drag&&!pointers.size)onRelease(e)
     if(e.currentTarget===mapShip)return
     if(!drag)onTap(e)
   }

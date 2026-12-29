@@ -4,6 +4,7 @@ import {createPanel} from './features/atlas/panel.js'
 import {showLayers} from './features/atlas/layers.js'
 import {showAbout} from './features/atlas/about.js'
 import {showDirectory} from './features/atlas/directory.js'
+import {globeRotation} from './features/atlas/rotation.js'
 import {bindGestures} from './features/atlas/gestures.js'
 import {makeWorld,wrap,W,H} from './scene/world.js'
 import {createIcons,Map as MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Box,Info,Maximize2,Minimize2,RotateCcw,Languages} from 'lucide'
@@ -267,17 +268,26 @@ export function mount(){
     const mesh=world?.pick(e.clientX,e.clientY)??-1
     if(mesh!==-1)return modelId(selected)===mesh?selected:mesh
     return hits.find(t=>Math.abs(t.x-e.clientX)<t.w&&Math.abs(t.y-e.clientY)<t.h)?.id??-1}
+  const rotation=globeRotation()
+  function longitudeScale(){
+    return r*Math.PI/1800*Math.max(.35,Math.cos(y*Math.PI/H))
+  }
+  function rotate(dx,dy,scaleX=longitudeScale()){
+    x=wrap(x-(.978*dx+.208*dy)/scaleX)
+    y=Math.min(750,Math.max(-750,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
+    draw()
+  }
   bindGestures(map,mapShip,{
     selectShip,
     zoomBy(factor,id){zoomButtons.cancel();zoomBy(factor,id)},
     target:e=>globe&&lock<0?pick(e):-1,
-    onStart(){zoomButtons.cancel();cancelAnimationFrame(frame);pause()},
+    onStart(){rotation.reset();zoomButtons.cancel();cancelAnimationFrame(frame);pause()},
     onHover(e){
       if(globe&&z>3){map.style.cursor=world?.onShip(e.clientX,e.clientY)?'pointer':'grab';return}
       const id=pick(e)
       if(id!==hover){hover=id;map.style.cursor=id<0?'grab':'pointer';refreshLabels()}
     },
-    onDrag(e,dx,dy){
+    onDrag(e,dx,dy,elapsed){
       hover=-1;map.style.cursor='grabbing'
       if(globe&&z>3.1){
         if(e.shiftKey||e.buttons===2){
@@ -290,9 +300,28 @@ export function mount(){
         draw();return
       }
       if(lock!==-1)resetOrbit()
-      x=wrap(x-(globe?(.978*dx+.208*dy)/(r*Math.PI/1800*Math.max(.35,Math.cos(y*Math.PI/H))):dx/scale))
-      y=Math.min(750,Math.max(-750,y-(globe?(.978*dy-.208*dx)/(r*Math.PI/H):dy/scale)))
+      if(globe){
+        const gain=options.motion?rotation.drag(dx,dy,elapsed,e.timeStamp):1
+        rotate(dx*gain,dy*gain)
+        return
+      }
+      x=wrap(x-dx/scale)
+      y=Math.min(750,Math.max(-750,y-dy/scale))
       draw()
+    },
+    onRelease(e){
+      if(!globe||z>3.1||!options.motion)return
+      const glide=rotation.release(e.timeStamp,performance.now())
+      if(!glide)return
+      // Keep angular momentum independent of latitude as the globe spins.
+      const scaleX=longitudeScale()
+      function tick(now){
+        if(!options.motion)return
+        const {dx,dy,done}=glide(now)
+        if(dx||dy)rotate(dx,dy,scaleX)
+        if(!done)frame=requestAnimationFrame(tick)
+      }
+      frame=requestAnimationFrame(tick)
     },
     onTap(e){
       if(world?.onShip(e.clientX,e.clientY))return selectShip()
