@@ -39,7 +39,7 @@ export function mount(){
     lock=target;Object.assign(nav,{target,yaw:target===8?.83:.38,tilt:target===8?.5:.97,panX:0,panY:0})
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches}
+  let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true}
   const mapShip=$('#mapShip'),travel=$('#travel')
   const world=makeWorld($('#globe'),mapShip),viewer=inspector()
   if(!world)globe=false
@@ -269,6 +269,7 @@ export function mount(){
     if(mesh!==-1)return modelId(selected)===mesh?selected:mesh
     return hits.find(t=>Math.abs(t.x-e.clientX)<t.w&&Math.abs(t.y-e.clientY)<t.h)?.id??-1}
   const rotation=globeRotation()
+  const accelerationEnabled=()=>options.motion&&options.acceleration
   function longitudeScale(){
     return r*Math.PI/1800*Math.max(.35,Math.cos(y*Math.PI/H))
   }
@@ -301,7 +302,7 @@ export function mount(){
       }
       if(lock!==-1)resetOrbit()
       if(globe){
-        const gain=options.motion?rotation.drag(dx,dy,elapsed,e.timeStamp):1
+        const gain=accelerationEnabled()?rotation.drag(dx,dy,elapsed,e.timeStamp):1
         rotate(dx*gain,dy*gain)
         return
       }
@@ -310,13 +311,13 @@ export function mount(){
       draw()
     },
     onRelease(e){
-      if(!globe||z>3.1||!options.motion)return
+      if(!globe||z>3.1||!accelerationEnabled())return
       const glide=rotation.release(e.timeStamp,performance.now())
       if(!glide)return
       // Keep angular momentum independent of latitude as the globe spins.
       const scaleX=longitudeScale()
       function tick(now){
-        if(!options.motion)return
+        if(!accelerationEnabled())return
         const {dx,dy,done}=glide(now)
         if(dx||dy)rotate(dx,dy,scaleX)
         if(!done)frame=requestAnimationFrame(tick)

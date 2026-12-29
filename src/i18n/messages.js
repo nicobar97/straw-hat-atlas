@@ -139,6 +139,8 @@ Seas and regions|Mari e regioni|Mers et régions|Mares y regiones|Meere und Regi
 Other islands|Altre isole|Autres îles|Otras islas|Weitere Inseln|その他の島
 Sea life|Fauna marina|Faune marine|Fauna marina|Meereslebewesen|海の生き物
 World animation|Animazione del mondo|Animation du monde|Animación del mundo|Weltanimation|世界のアニメーション
+Globe acceleration|Accelerazione del globo|Accélération du globe|Aceleración del globo|Globusbeschleunigung|地球儀の加速
+Turn off for precise dragging and no spin after release.|Disattiva per ruotare con precisione e fermare il globo al rilascio.|Désactivez pour tourner le globe avec précision et l’arrêter dès que vous le relâchez.|Desactiva esta opción para girar el globo con precisión y detenerlo al soltarlo.|Für präzises Drehen ohne Nachlauf beim Loslassen deaktivieren.|オフにすると細かく回転でき、指やマウスを離すとすぐに止まります。
 Find sea life|Cerca la fauna marina|Observer la faune marine|Buscar fauna marina|Meereslebewesen finden|海の生き物を探す
 About this atlas|Informazioni sull’atlante|À propos de cet atlas|Acerca de este atlas|Über diesen Atlas|この地図について
 One Piece fan tribute|Omaggio dei fan a One Piece|Hommage de fans à One Piece|Homenaje de fans a One Piece|Fanprojekt zu One Piece|ONE PIECE ファン作品
