@@ -172,6 +172,17 @@ export const paradise={
         ball(x,y+.28,z,.079,.12,.081,0x83cee9)
         if(detail)for(let k=0;k<3;k++)ball(x,y+.28,z,.084,.123,.012,snow,0,k*pi/3)
       }
+      // Tilt the complete rainbow hoop behind the terraced cloud gardens.
+      const colors=[0xbba3fc,0x7ad4fa,0x78edbb,0xffea92,0xffb079,0xff859d]
+      for(let j=0;j<colors.length;j++){
+        if(!detail&&j%2===0)continue
+        const radius=.775+.018*j
+        const hoop=Array.from({length:33},(_,k)=>{
+          const a=tau*k/32,u=radius*Math.cos(a),v=.37*radius*Math.sin(a)
+          return [-.41+.76*u-.65*v,.958+.65*u+.76*v,-.46-.929*radius*Math.sin(a)]
+        })
+        bend(hoop,detail?.01:.019,colors[j])
+      }
       bubble(.014,.014,.028,.271)
     }
   },

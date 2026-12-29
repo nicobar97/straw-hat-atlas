@@ -221,7 +221,7 @@ export const outposts={
     }
   },
   // Hachinosu
-  63({parts,detail,add,box,drum,circle,isle,tree,house,dock,ship}){
+  63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship}){
     isle(0,0,1,.177,0x89724a,0x675a4b)
     // Carve the sockets directly into the rock and shade their inner walls.
     {
@@ -247,6 +247,13 @@ export const outposts={
     drum(0,.177,-.117,.414,.498,0xe5bd73,.396,10)
     for(let j=-3;j<=3;j++)box(.083*j,.481,.232-.009*j*j,.076,.279,.119,0xf7cd7a)
     for(const i of [-1,1]){
+      // Short paired bone ends project from the back of the rock skull.
+      for(const k of [-1,1]){
+        const end=[i*.756,.939+k*.162,-.234]
+        beam([i*.425,.939+k*.048,-.211],end,.058,0xf5c974)
+        for(const offset of [-1,1])
+          ball(end[0],end[1]+offset*.04,end[2],.067,.052,.066,0xffdd94)
+      }
       tree(i*.547,-.246,1.031,.176)
       tree(i*.499,.297,.752,.176)
     }

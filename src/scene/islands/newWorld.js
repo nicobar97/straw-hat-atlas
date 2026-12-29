@@ -24,28 +24,47 @@ export const newWorld={
   },
   // Punk Hazard
   28({detail,box,ball,drum,rim,isle,beam}){
-    // Keep the central lake visible from both coasts.
+    // In the aerial study the ice lies southwest of a diagonal fault.
+    // Extend the two shores around the lake without covering its center.
     for(const i of [-1,1]){
-      const frost=i===1
-      isle(i*.489,0,.486,.118,frost?snow:0x5e3a41)
-      for(let j=0;j<7;j++){
-        const a=j*pi/6,x=i*(.388+.306*Math.sin(a)),z=.334*Math.cos(a)
-        const h=.285+.264*Math.sin(a)+.21*Math.sin(j*3.48)**2
-        drum(x,.113,z,.158,h,frost?0xbeedfc:0x994535,frost?.004:.062,7)
-        if(!frost){
-          drum(x,.11+h,z,.061,.018,0xff9631,.053)
-          if(detail)beam([x,.11+h,z],[x+.142,.116,z],.009,0xff8e26)
+      const frost=i<0,top=frost?snow:0x743632,base=frost?0x7797be:0x472934
+      isle(i*.37,-i*.292,.518,.118,top,base,frost?0xbfe5f1:0x803a2d)
+      for(const end of [-1,1]){
+        isle(i*.191+end*.405,-i*.178+end*.406,.31,.111,top,base,top)
+      }
+      for(const end of [-1,1]){
+        for(let k=0;k<4;k++){
+          const along=end*(.245+.089*k),across=i*(.103+.015*Math.sin(k*4))
+          const x=across*.781+along*.625,z=-across*.625+along*.781
+          const h=.065+.05*Math.sin(2*k)**2
+          drum(x,.063,z,.119,h,frost?0x99d2e6:0x9f4432,.079,7)
+          if(detail)ball(x,.063+h,z,.079,.014,.078,frost?snow:0xcc5932)
         }
       }
-      drum(i*.439,.119,0,.222,.967,frost?0x61ceef:0x753a39,frost?.003:.104)
-      if(!frost)ball(-.439,1.08,0,.11,.041,.117,0xff9827)
+      for(let j=0;j<9;j++){
+        const a=j*pi/8,along=.675*Math.cos(a)
+        const across=.269+.311*Math.sin(a)
+        const x=i*across*.781+along*.625,z=-i*across*.625+along*.781
+        const h=.19+.297*Math.sin(a)+.21*Math.sin(j*3.48)**2
+        drum(x,.108,z,.154,h,frost?0x90d3ed:0x84392e,frost?.004:.062,7)
+        if(frost){
+          drum(x,.108+h*.51,z,.081,h*.51,snow,.002,7)
+        }else{
+          drum(x,.106+h,z,.061,.018,0xff9631,.053)
+          if(detail)for(const d of [-1,1])
+            beam([x+d*.055,.116+h,z],[x+d*.152,.116,z],.009,0xff8e26)
+        }
+      }
+      drum(i*.39,.119,-i*.278,.222,.879,frost?0x61ceef:0x753a39,frost?.003:.104)
+      if(frost)drum(-.39,.664,.278,.091,.349,snow,.003,7)
+      else ball(.39,1,-.278,.11,.041,.117,0xff9827)
     }
     drum(0,-.061,0,.345,.188,0x45657a,.296,28)
     drum(0,.126,0,.285,.009,0x2698b9,.284,28)
     rim(0,.129,0,.288,.012,0x84cccc)
-    for(const i of [-1,1])box(-.477+i*.096,.227,.391,.023,.228,.029,ink)
-    box(-.477,.315,.391,.242,.062,.025,tile)
-    if(detail)for(let j=-3;j<=3;j++)box(-.477+j*.029,.314,.407,.014,.056,.007,ink,0,-.43)
+    for(const i of [-1,1])box(.607+i*.096,.227,.482,.023,.228,.029,ink)
+    box(.607,.315,.482,.242,.062,.025,tile)
+    if(detail)for(let j=-3;j<=3;j++)box(.607+j*.029,.314,.498,.014,.056,.007,ink,0,-.43)
   },
   // Dressrosa
   29({detail,box,ball,drum,rim,circle,isle,house,town,castle}){
@@ -152,7 +171,9 @@ export const newWorld={
     // Keep daylight between the lower city and the laboratory cloud.
     ball(0,.843,0,.812,.189,.798,snow)
     circle(14,.686,(x,z,a,i)=>ball(x,.841+.027*Math.sin(i),z,.231,.159,.229,snow))
-    rim(0,.841,0,.888,.028,blue)
+    // The thin violet transit ring sits clear of the rolling cloud edge.
+    rim(0,.877,0,1.065,.019,0x8977f5)
+    if(detail)rim(0,.885,0,1.084,.005,0xbfeaff)
     ball(0,1.29,0,.49,.478,.479,0xff9bbc)
     rim(0,1.32,0,.486,.032,ink)
     box(0,1.298,.448,.609,.147,.105,ink)

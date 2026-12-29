@@ -203,8 +203,9 @@ export const otherSeas={
       // Inward faces stay nearly vertical while the outer slopes fall away.
       const color=i<0?0xd2833e:0x965138
       for(let j=0;j<5;j++){
-        const x=i*(.141+.119*j),h=1.521/(1+.38*j*j)
-        drum(x,.17,-.109,.145,h,color,j===0?.077:.036,7)
+        const x=i*(.186+.107*j),h=1.521/(1+.31*j*j)
+        drum(x,.17,-.109,.144,h,color,j===0?.108:.036,7)
+        if(!j)drum(i*.119,.17,-.108,.066,1.49,color,.052,6)
         if(detail)for(const k of [-1,1])
           drum(x,.17,-.101+k*.118,.084,h*(.546+.059*j),k<0?stone:0xc46c31,.018,6)
       }

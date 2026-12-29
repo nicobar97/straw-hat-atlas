@@ -110,7 +110,7 @@ export function animateModel(model){
           temp.position.set(.9*cos(a)+.11*sin(t+j),1.85*f,.9*sin(a))
           temp.scale.setScalar(s*5)
         }else if(mat===ember){
-          temp.position.set(-.409+.26*cos(a)*f+.14*f*f,.79+1.14*f,sin(a)*.177*f)
+          temp.position.set(.39+.26*cos(a)*f+.14*f*f,1+1.02*f,-.278+sin(a)*.177*f)
         }else{
           temp.position.set(cos(a)*radius*1.06+.16*sin(a+f*6),1.84*(1-f),sin(a)*radius+.082*cos(f*8))
           if(mat===petals)temp.scale.multiplyScalar(1.7)
