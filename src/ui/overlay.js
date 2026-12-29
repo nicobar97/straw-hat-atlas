@@ -3,7 +3,7 @@ import {wrap,H} from '../scene/world.js'
 import {locale,placeName,t} from '../i18n/index.js'
 const seaLabel=name=>t(name).toLocaleUpperCase(locale)
 const tau=Math.PI*2
-export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,webgl}){
+export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl,hiddenStop,exclusions}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
  const k=globe?r/545:scale,small=globe&&k<.37
  const project=(u,v)=>{
@@ -12,10 +12,16 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
    const i=Math.sin(a)*Math.cos(b),j=sb*cl-ca*sl,cos=Math.cos(.21),sin=Math.sin(.21)
    return [cx+r*(cos*i-sin*j),cy+r*(sin*i+cos*j),ca*cl+sb*sl]
  }
- const clear=box=>!occupied.some(b=>box[0]<b[2]&&b[0]<box[2]&&box[1]<b[3]&&b[1]<box[3])
+ const clear=(box,areas=occupied)=>!areas.some(b=>box[0]<b[2]&&b[0]<box[2]&&box[1]<b[3]&&b[1]<box[3])
  function title(text,X,Y,size,color='#fffae9',track=0,weight=600){
    g.save();g.textAlign='center';g.textBaseline='middle'
    g.font=weight+' '+size+'px Newsreader,Georgia';g.letterSpacing=track+'px'
+   const width=g.measureText(text).width/2
+   const matrix=g.getTransform(),ratio=Math.hypot(matrix.a,matrix.b)
+   const {x:tx,y:ty}=matrix.transformPoint({x:X,y:Y})
+   const dx=(Math.abs(matrix.a)*width+Math.abs(matrix.c)*size*.6)/ratio
+   const dy=(Math.abs(matrix.b)*width+Math.abs(matrix.d)*size*.6)/ratio
+   if(!clear([tx/ratio-dx,ty/ratio-dy,tx/ratio+dx,ty/ratio+dy],exclusions)){g.restore();return}
    g.lineJoin='round';g.lineWidth=Math.max(2.8,size*.19)
    g.strokeStyle='#04142fcc';g.shadowColor='#001932';g.shadowBlur=4;g.shadowOffsetY=1.5
    g.strokeText(text,X,Y);g.fillStyle=color;g.fillText(text,X,Y);g.restore()
@@ -55,33 +61,47 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
    g.globalAlpha=1
  }
  if(options.route){
-   const path=new Path2D()
+   const paths=[new Path2D(),new Path2D(),new Path2D()]
+   let arrow
    for(let i=1;i<journey.length;i++){
      const a=journey[i-1],b=journey[i],dx=wrap(b.x-a.x),dy=b.y-a.y
+     if(hiddenStop(b))break
+     const path=paths[i<=current?0:i===current+1?2:1]
      const bend=Math.min(66,Math.hypot(dx,dy)*.17)*((i>3?i-1:i)%2?1:-1)
-     let pen=false
+     let pen=false,prev
      for(let j=0;j<=42;j++){
        const t=j/42,amt=Math.sin(t*pi)*bend
        const [px,py,d]=project(a.x+dx*t+amt*Math.sign(dy),a.y+dy*t-amt*Math.sign(dx))
-       if((Math.hypot(t*dx,dy*t)<34||Math.hypot((1-t)*dx,dy*(1-t))<34)){pen=false;continue}
+       if(webgl&&Math.hypot(dx,dy)>100&&Math.min(t,1-t)*Math.hypot(dx,dy)<30){pen=false;continue}
        if(d<.03||Math.abs(px-cx)>w/2+12){pen=false;continue}
+       if(pen&&Math.abs(prev[0]-px)>w/2)pen=false
+       if(pen&&i===current+1&&j===23)arrow=[px,py,Math.atan2(py-prev[1],px-prev[0])]
+       prev=[px,py]
        if(pen)path.lineTo(px,py);else path.moveTo(px,py)
        pen=true
      }
    }
    g.lineCap='round'
-   g.setLineDash(k<.8?[4,5]:[6,7])
-   g.lineWidth=k<.8?3.7:5;g.strokeStyle='#653527c4';g.stroke(path)
-   g.lineWidth=k<.8?2.1:3;g.strokeStyle='#ffd477';g.stroke(path);g.setLineDash([])
+   paths.forEach((path,i)=>{
+     g.setLineDash(i===1?[4,6]:[])
+     g.lineWidth=i===2?6:3.5;g.strokeStyle='#092036aa';g.stroke(path)
+     g.lineWidth=i===2?3.5:1.9;g.strokeStyle=['#7bcec6','#e4d7b4b8','#ffce64'][i];g.stroke(path)
+   })
+   if(arrow){
+     const [a,b,angle]=arrow
+     g.save();g.translate(a,b);g.rotate(angle);g.beginPath()
+     g.moveTo(-6,-6);g.lineTo(6,0);g.lineTo(-6,6);g.closePath()
+     g.fillStyle='#ffce64';g.strokeStyle='#442813';g.lineWidth=1;g.stroke();g.fill();g.restore()
+   }
  }
  g.restore()
  const seen=new Set()
- const nodes=places.map(p=>{
+ const nodes=places.filter(p=>!hiddenStop(p)).map(p=>{
    const [a,b,d]=project(p.x,p.y)
    const active=p.id===selected,hot=p.id===hover
    const featured=[0,5,7,8,12,13,17,21,27,29,31,32,33,34].includes(p.id)
    const size=Math.min(192,(p.extra?82:globe&&p.id<8&&k<.8?87:featured?121:97)*k**.84)*(active?1.18:hot?1.1:1)*(.59+.41*d)
-   return {p,a,b,d,active,hot,size,rank:active?10:hot?9:featured?3:p.extra?0:1}
+   return {p,a,b,d,active,hot,size:webgl?size:30,rank:active?10:hot?9:!p.extra&&Math.abs(p.id-current)===1?8:featured?3:p.extra?0:1}
  }).filter(t=>t.d>.075&&t.a>-180&&t.b>-180&&t.a<w+180&&t.b<h+180&&(!t.p.extra||t.active||options.extra&&(k>.8||t.d>.35)))
  .sort((a,b)=>b.rank-a.rank||b.d-a.d)
  for(const node of nodes){
@@ -106,16 +126,23 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,we
      g.strokeStyle='#402618';g.lineWidth=2;g.stroke();g.fillStyle=active?'#ff6439':p.extra?'#c5f8ff':'#ffce67';g.fill()
      if(active){g.strokeStyle='#ffe9ae';g.stroke()}
    }
+   if(active&&!p.extra&&options.route){
+     g.beginPath();g.arc(a,b,11,0,tau);g.fillStyle='#ffcf79';g.fill()
+     g.strokeStyle='#142c38';g.lineWidth=1.5;g.stroke()
+     g.fillStyle='#142c38';g.font='bold 11px sans-serif';g.textAlign='center';g.textBaseline='middle'
+     g.fillText(String(p.id+1).padStart(2,'0'),a,b+.5)
+   }
    g.restore()
    hits.push({x:a,y:b-s*.06,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id})
  }
  for(const {p,a,b,d,size,rank,active,hot} of labels){
-   if(!hot&&(!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small)))continue
+   if(!hot&&(!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small&&rank<8)))continue
    const fs=Math.min(25,Math.max(k<.435?13:14,k*19))+(active?2:0)
    const yy=b+(size*.39)+fs*.85
    g.font='600 '+fs+'px Newsreader,Georgia'
    const name=placeName(p),len=g.measureText(name).width
    const box=[a-len/2-3,yy-fs*.55,a+len/2+3,yy+fs*.55]
+   if(!clear(box,exclusions)||box[0]<0||box[2]>w)continue
    if(p.id!==8&&!active&&!hot&&(!clear(box)||globe&&Math.hypot(Math.abs(a-cx)+len/2,Math.abs(yy-cy)+fs*.45)>r+17))continue
    occupied.push(box)
    title(name,a,yy,fs,active?'#ffda80':'#fff9e6')

@@ -12,7 +12,7 @@ import {modelId} from './scene/models.js'
 import {inspector} from './ui/viewer.js'
 import {drawSky} from './ui/sky.js'
 import {overlay} from './ui/overlay.js'
-import {sunnyStart,vesselName} from './data/crew.js'
+import {merryStart,sunnyStart,vesselName} from './data/crew.js'
 import {seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
 import {loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
@@ -27,7 +27,7 @@ export function mount(){
 
   localizePage(()=>{
     const url=new URL(location.href)
-    if(panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',selected)
+    if(started||panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',selected)
     else url.searchParams.delete('place')
     return url
   })
@@ -79,10 +79,21 @@ export function mount(){
     }
     drawLabels()
   }
+  let exclusions=[]
+  function measureTools(){
+    if(!map.isConnected)return
+    $('#atlas').style.setProperty('--dock-height',$('#dock').offsetHeight+'px')
+    exclusions=[...document.querySelectorAll('header,#dock,#panel,#zoom,#modes,#layers,#compass,#local')]
+      .filter(el=>!el.hidden&&el.offsetWidth).map(el=>{
+        const {left,top,right,bottom}=el.getBoundingClientRect()
+        return [left-5,top-5,right+5,bottom+5]
+      })
+    refreshLabels()
+  }
   function drawLabels(){
     if(globe&&z>=3.1){hits=[];return}
     g.globalAlpha=globe?Math.min(1,(3.1-z)/.6):1
-    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,options,hover,webgl:!!world})
+    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl:!!world,hiddenStop,exclusions})
     g.globalAlpha=1
   }
   function refreshLabels(){
@@ -92,11 +103,35 @@ export function mount(){
   }
 
 
-  let sailing=false
-  let current=0,timer,frame
+  let current=0,bookmark=0,started=false,timer,frame
   const panel=$('#panel'),pad=n=>String(n).padStart(2,'0')
+  const last=journey.length-1
+  const hiddenStop=p=>options.safe&&(p.extra||p.id>bookmark)
   function save(){
-    try{localStorage.setItem('atlas-v2',JSON.stringify({globe,current,options}))}catch{}
+    try{localStorage.setItem('atlas-v2',JSON.stringify({globe,current,bookmark,started,options}))}catch{}
+  }
+  function record(id,replace=false){
+    const url=new URL(location.href)
+    if(url.searchParams.get('place')===String(id))return
+    url.searchParams.delete('animal')
+    url.searchParams.set('place',id)
+    history[replace?'replaceState':'pushState'](history.state,'',url)
+  }
+  function mark(id){
+    bookmark=id
+    started=true
+  }
+  function revealNext(){
+    pause()
+    const id=bookmark+1
+    if(id>last)return
+    show('gate','<h2>'+t('Next stop')+'</h2>',`<div class="detail"><small id="chapters"></small>
+      <button class="gold" id="revealStop">${t('Reveal stop')} ${pad(id+1)}</button></div>`)
+    const chapters=$('#chapters')
+    Promise.all([import('./data/lore.js'),import('./ui/lore.js')]).then(([{lore},{readingLabel}])=>{
+      chapters.textContent=readingLabel(lore[journey[id].name].reading)
+    })
+    $('#revealStop').onclick=()=>choose(id,{advance:true})
   }
   function mode(b,initial=false){
     zoomButtons.cancel()
@@ -109,7 +144,7 @@ export function mount(){
     if(!initial)draw()
     save()
   }
-  function fly(u,v,zoom){
+  function fly(u,v,zoom,arrive){
     zoomButtons.cancel()
     cancelAnimationFrame(frame)
     const start=performance.now(),ox=x,oy=y,oz=z,dx=wrap(u-x)
@@ -125,11 +160,13 @@ export function mount(){
       if(t===1&&!diving)resetOrbit()
       draw()
       if(t<1)frame=requestAnimationFrame(tick)
+      else arrive?.()
     }
     frame=requestAnimationFrame(tick)
   }
   function enter(id){
-    if(!world)return
+    if(!world||hiddenStop(places[id]))return
+    record(id)
     pause();hide()
     if(!globe)mode(true)
     selected=id;hover=-1
@@ -149,32 +186,71 @@ export function mount(){
   }
   $('#backMap').onclick=leave
   $('#placeName').onclick=()=>choose(nav.target)
-  function focusPlace(p){
-    const narrow=w<571
-    const zoom=globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?1.9:1.65,Math.min(3,z))
-    fly(p.x+(w>=571&&w<1250&&!panel.hidden?(w<821?210:130):0),p.y+(narrow&&!panel.hidden?185:0),zoom)
+  function watchIsland(p){
+    // Leave the previous harbor before swapping in the detailed island.
+    const dive=()=>{
+      if(selected!==p.id||(!timer&&p.id!==last)||!panel.classList.contains('story'))return
+      resetOrbit(p.id)
+      const sheet=w<=650
+      const bounds=panel.getBoundingClientRect()
+      const right=sheet?w:bounds.left
+      const bottom=sheet?bounds.top:$('#dock').getBoundingClientRect().top
+      const top=$('#modes').getBoundingClientRect().bottom
+      nav.panX=(w-right)/2
+      nav.panY=cy-(top+bottom)/2
+      const available=Math.min(right,bottom-top)
+      const fit=Math.min(1.12,1.22*available/Math.min(w,h))
+      fly(p.x,p.y,Math.max(5.2,idealZoom(p.id)*fit))
+    }
+    if(reduced.matches||nav.target===p.id&&z>3.1)dive()
+    else fly(p.x,p.y,1.95,dive)
+  }
+  function focusPlace(p,zoomOverride){
+    const narrow=w<=650
+    const zoom=zoomOverride??(globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?1.9:1.65,Math.min(3,z)))
+    const sheet=narrow&&!panel.hidden
+    const lift=sheet?Math.max(0,cy-(panel.getBoundingClientRect().top+92)/2):0
+    const dy=globe?Math.asin(Math.min(.78,lift/(baseRadius*zoom)))*H/Math.PI:lift/(scale*zoom/z)
+    const shift=w>650&&w<1250&&!panel.hidden?(w<821?210:130):0
+    fly(p.x+shift,p.y+dy,zoom)
   }
   function update(){
     world?.sail(journey[current])
     const icon=$('#ship img')
-    const src=current<sunnyStart?'/icons/ship-going-merry.webp':'/icons/ship-thousand-sunny.webp'
+    const src=current<merryStart?'/icons/flag.svg':current<sunnyStart?'/icons/ship-going-merry.webp':'/icons/ship-thousand-sunny.webp'
     if(icon.getAttribute('src')!==src)icon.src=src
     for(const button of [mapShip,$('#ship')]){
-      button.title=vesselName(current)+' · '+t('Travel summary')
+      button.title=t(vesselName(current))+' · '+t('Travel summary')
       button.setAttribute('aria-label',button.title)
     }
-    const name=placeName(journey[current])
+    const name=placeName(journey[bookmark])
     if($('#stop').textContent!==name)reveal($('#log > span'))
-    $('#stop').textContent=name
-    $('#progress').textContent=pad(current+1)+' / '+journey.length
     $('#references').href=localizedHref('/reference/#'+selected)
-    $('#prev').disabled=current===0;$('#next').disabled=current===journey.length-1
-    $('#play').innerHTML=timer?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>'
-    $('#play').title=t(timer?'Pause journey':'Play journey')
-    $('#play').setAttribute('aria-label',$('#play').title)
+    const end=current===last
+    const detour=current!==bookmark||!!places[selected].extra
+    $('#action').textContent=t(detour?'Resume':end?'Latest mapped stop':started?'Continue':'Start here')
+    $('#stop').textContent=name
+    $('#dock').classList.toggle('start',!started||detour)
+    $('#prev').title=current?t('Previous stop')+' · '+placeName(journey[current-1]):t('Previous stop')
+    $('#prev').setAttribute('aria-label',$('#prev').title)
+    $('#progress').textContent=pad(bookmark+1)+' / '+journey.length
+    $('#log').title=t(detour?'Resume':started?'Continue':'Start here')+' · '+placeName(journey[bookmark])
+    $('#prev').disabled=current===0
+    $('#next').disabled=end
+    const next=end?t('Final stop'):hiddenStop(journey[current+1])?t('Next stop'):placeName(journey[current+1])
+    $('#destination').textContent=next
+    $('#next').setAttribute('aria-label',t('Next stop')+' · '+next)
+    const play=t(timer?'Pause journey':end?'Replay from Foosha':'Watch route')
+    $('#play').hidden=!!options.safe
+    $('#play').innerHTML=`<i data-lucide="${timer?'pause':'play'}"></i><span>${play}</span>`
+    $('#play').title=play
+    $('#play').setAttribute('aria-label',play)
+    $('#list span').textContent=t(end?'Review journey':'Journey log')
+    $('#dock').classList.toggle('watching',!!timer)
+    $('#dock').style.setProperty('--progress',100*(bookmark+1)/journey.length+'%')
     createIcons({icons});save()
   }
-  function pause(){if(timer){clearInterval(timer);timer=null;update()}}
+  function pause(){if(timer){clearInterval(timer);timer=null;panel.classList.remove('watch');update()}}
   function createButton(ship,place){
     const button=document.createElement('button')
     button.className='harbor-ship'
@@ -209,30 +285,41 @@ export function mount(){
   }
   $('#ship').onclick=selectShip
   const {show,hide,close:closePanel}=createPanel(panel,viewer,icons)
-  function choose(id,details=true){
+  function choose(id,{advance=false,replace=false,restore=false,reading=false,watch=false}={}){
     const p=places[id]
+    if(!p.extra&&advance)mark(id)
+    if(hiddenStop(p))return revealNext()
     selected=id;hover=-1
     if(!p.extra)current=id
-    const trip=sailing&&world&&!p.extra?world.sail(p):null
-    if(details){
-      showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory})
-    }else hide()
-    update();if(globe&&nav.target===p.id&&z>3.1)return;focusPlace(p)
+    if(!restore)record(id,replace)
+    const trip=world&&!p.extra?world.sail(p):null
+    showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory,
+      reading,watch:watch&&!!timer,detour:current!==bookmark,commit:()=>choose(id,{advance:true})})
+    update()
+    if(watch)return globe?watchIsland(p):focusPlace(p,4.5)
+    if(globe&&nav.target===p.id&&z>3.1)return
+    focusPlace(p)
   }
   function step(n){
-    if(current+n>=journey.length||current+n<0){pause();return}
-    choose(current+n,true)
-    if(current===journey.length-1)pause()
+    const id=current+n
+    if(!journey[id]){pause();return}
+    if(hiddenStop(journey[id]))return revealNext()
+    const timed=!!timer
+    if(id===last)pause()
+    choose(id,{advance:true,replace:timed,reading:panel.classList.contains('reading-story'),watch:timed})
   }
   $('#play').onclick=()=>{
     if(timer){pause();return}
-    sailing=true
-    choose(current===journey.length-1?0:current,true)
-    timer=setInterval(()=>step(1),7200);update()
+    if(options.safe)return
+    timer=setInterval(()=>step(1),7200)
+    choose(current===last?0:current,{advance:true,watch:true})
   }
+  panel.addEventListener('click',pause,true)
+  panel.addEventListener('keydown',pause)
+  panel.addEventListener('wheel',pause,{passive:true})
   $('#prev').onclick=()=>{pause();step(-1)}
   $('#next').onclick=()=>{pause();step(1)}
-  $('#log').onclick=()=>{pause();choose(current)}
+  $('#log').onclick=()=>{pause();choose(bookmark,{advance:true})}
   $('#home').onclick=()=>{pause();if(globe&&z>3)enter(selected);else focusPlace(places[selected])}
   $('#compass').onclick=()=>{pause();hide();fly(95,globe?-88:-127,1)}
   $('#flat').onclick=()=>{pause();hide();mode(false)}
@@ -240,14 +327,20 @@ export function mount(){
   function directory(route,initial=''){
     pause()
     if(panel.classList.contains(route?'route':'search'))return closePanel()
-    showDirectory(route,initial,{panel,show,selected,pad,icons,choose})
+    showDirectory(route,initial,{panel,show,selected,pad,icons,bookmark,hiddenStop,choose:id=>choose(id,{advance:route})})
   }
   $('#search').onclick=()=>directory(false)
   $('#list').onclick=()=>directory(true)
   $('#layers').onclick=()=>{
     if(panel.classList.contains('layers'))return closePanel()
     pause()
-    showLayers({world,panel,show,options,findAnimal,onChange(){save();draw();syncClock()},about:()=>$('#brand').click()})
+    showLayers({world,panel,show,options,findAnimal,onChange(){
+      if(hiddenStop(places[selected])){
+        selected=current=bookmark
+        record(bookmark,true);focusPlace(journey[bookmark])
+      }
+      update();draw();syncClock()
+    },about:()=>$('#brand').click()})
   }
   $('#brand').onclick=()=>{
     if(panel.classList.contains('about'))return closePanel()
@@ -264,7 +357,7 @@ export function mount(){
     const old=z
     if(z*n>2.65&&lock===-1){
       const distance=p=>Math.hypot(wrap(x-p.x)*Math.cos(y*Math.PI/H),p.y-y)
-      const nearest=places.filter(p=>!p.extra||options.extra).sort((a,b)=>distance(a)-distance(b))[0]
+      const nearest=places.filter(p=>!hiddenStop(p)&&(!p.extra||options.extra)).sort((a,b)=>distance(a)-distance(b))[0]
       resetOrbit(nearest.id)
     }
     const cap=lock>=0?Math.min(58,idealZoom(lock)*(lock===8?2.45:3.75)):3
@@ -275,6 +368,7 @@ export function mount(){
       x=wrap(x+wrap(p.x-x)*fraction);y+=(p.y-y)*fraction
       if(z>2.65&&selected!==lock){
         selected=lock;if(!p.extra)current=lock
+        record(lock,true)
         update()
       }
       if(z>3&&panel.classList.contains('story'))hide()
@@ -369,11 +463,19 @@ export function mount(){
   try{
     const memo=JSON.parse(localStorage.getItem('atlas-v2'))
     if(memo&&journey[memo.current]){
+      bookmark=journey[memo.bookmark]?memo.bookmark:memo.current
+      started=memo.started??true
       current=selected=memo.current;globe=memo.globe;Object.assign(options,memo.options);if(reduced.matches)options.motion=false
+      if(hiddenStop(journey[current]))current=selected=bookmark
       if(current){x=journey[current].x;y=journey[current].y}
     }
   }catch{}
-  if(!world){$('#sphere').disabled=true;$('#sphere').title=t('WebGL unavailable in this browser')}
+  if(!world){
+    $('#sphere').disabled=true
+    $('#sphere').title=t('WebGL unavailable in this browser')
+    $('#sphere').setAttribute('aria-label',$('#sphere').title)
+    $('#sphere span').textContent=t('2D only')
+  }
   let ambientFrame,lastFrame=0,interval=1000/30-1
   function animate(now){
     if(now-lastFrame>=interval){
@@ -399,6 +501,8 @@ export function mount(){
   })
   window.onresize=()=>{if(map.isConnected)resize()}
   update();mode(globe,true);resize();syncClock()
+  const observer=new ResizeObserver(measureTools)
+  for(const el of [panel,$('#dock'),map,$('header'),$('#local')])observer.observe(el)
   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{if(map.isConnected)refreshLabels()})
 
   function findAnimal(habitat){
@@ -411,9 +515,25 @@ export function mount(){
     const animal=seaLife.find(a=>a.model===animalId)
     if(animal&&world)findAnimal(animal)
     const deepLink=new URLSearchParams(location.search).get('place')
-    if(deepLink && places[deepLink]?.id===Number(deepLink))choose(Number(deepLink))
+    if(deepLink && places[deepLink]?.id===Number(deepLink)){
+      const id=Number(deepLink)
+      if(hiddenStop(places[id]))choose(bookmark,{replace:true})
+      else {
+        if(!started&&!places[id].extra)mark(id)
+        choose(id,{restore:true})
+      }
+    }else if(!animal){
+      hide()
+      if(current!==bookmark){x=journey[bookmark].x;y=journey[bookmark].y}
+      selected=current=bookmark;update();draw()
+    }
   }
   followLink()
+  window.addEventListener('popstate',()=>{
+    if(!map.isConnected||location.pathname!=='/')return
+    pause();followLink()
+  })
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
   return {
     leave(){
       pause()

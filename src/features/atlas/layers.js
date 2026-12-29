@@ -3,7 +3,7 @@ import {t} from '../../i18n/index.js'
 
 export function showLayers({world,panel,show,options,findAnimal,onChange,about}){
   const $=selector=>panel.querySelector(selector)
-  const layers={route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands'}
+  const layers={safe:'Hide future stops',route:'Straw Hat route',names:'Location names',regions:'Seas and regions',extra:'Other islands'}
   if(world)layers.wildlife='Sea life'
   layers.motion='World animation'
   const tip=t('Turn off for precise dragging and no spin after release.')

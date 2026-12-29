@@ -3,6 +3,28 @@ import {formNames} from './form-names.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Crew|Ciurma|Équipage|Tripulación|Crew|一味
+Small boat|Barchetta|Barque|Bote|Ruderboot|小舟
+Hide future stops|Nascondi le tappe future|Masquer les prochaines escales|Ocultar futuras paradas|Künftige Stationen ausblenden|先の寄港地を隠す
+Reveal stop|Mostra tappa|Révéler l’escale|Mostrar parada|Station aufdecken|寄港地を表示
+Resume|Riprendi|Reprendre|Retomar|Fortsetzen|再開
+Start here|Inizia qui|Commencer ici|Empieza aquí|Hier starten|ここから開始
+Continue|Continua|Continuer|Continuar|Weiter|続き
+Watch route|Guarda il viaggio|Voir le trajet|Ver viaje|Reise ansehen|航路を再生
+Replay from Foosha|Riparti da Foosha|Repartir de Foosha|Repetir desde Foosha|Ab Foosha wiederholen|フーシャ村から再生
+Review journey|Rivedi viaggio|Revoir le voyage|Repasar viaje|Reiserückblick|旅を振り返る
+Latest mapped stop|Ultima tappa in mappa|Dernière escale connue|Última parada en el mapa|Letzte kartierte Station|最新の寄港地
+Continue from here|Continua da qui|Continuer d’ici|Continuar desde aquí|Ab hier fortsetzen|ここから続ける
+Saved stop|Tappa salvata|Escale enregistrée|Parada guardada|Gespeicherte Station|保存した寄港地
+Crew reunited|Ciurma riunita|Équipage réuni|Tripulación reunida|Crew wieder vereint|一味再集結
+Separated crew|Ciurma separata|Équipage dispersé|Tripulación separada|Crew getrennt|一味離散
+{name} joins|Si unisce {name}|{name} rejoint l’équipage|Se une {name}|{name} kommt an Bord|{name}が加入
+Island|Isola|Île|Isla|Insel|島
+Expand|Espandi|Agrandir|Ampliar|Erweitern|展開
+Explore on map|Esplora sulla mappa|Explorer sur la carte|Explorar en el mapa|Auf Karte erkunden|地図で探索
+Enlarge model|Ingrandisci modello|Agrandir le modèle|Ampliar modelo|Modell vergrößern|モデルを拡大
+2D only|Solo 2D|2D seulement|Solo 2D|Nur 2D|2D のみ
+Islands & people|Isole e personaggi|Îles et personnages|Islas y personajes|Inseln und Figuren|島と人物
 Concept|Concept|Concept|Concepto|Konzept|コンセプト
 Interpretation|Interpretazione|Interprétation|Interpretación|Interpretation|独自解釈
 Reconstruction|Ricostruzione|Reconstitution|Reconstrucción|Rekonstruktion|復元
@@ -122,6 +144,8 @@ Search locations|Cerca luoghi|Rechercher un lieu|Buscar lugares|Orte suchen|場�
 Map layers|Livelli della mappa|Couches de la carte|Capas del mapa|Kartenebenen|地図のレイヤー
 Reset view|Ripristina vista|Réinitialiser la vue|Restablecer vista|Ansicht zurücksetzen|表示をリセット
 Center on selected island|Centra sull’isola selezionata|Centrer sur l’île sélectionnée|Centrar en la isla seleccionada|Ausgewählte Insel zentrieren|選択した島を中央に表示
+Model size|Dimensione modelli|Taille des modèles|Tamaño de modelos|Modellgröße|モデルのサイズ
+{n} per row|{n} per riga|{n} par ligne|{n} por fila|{n} pro Reihe|1行に{n}件
 Zoom in|Ingrandisci|Zoom avant|Acercar|Vergrößern|拡大
 Zoom out|Riduci|Zoom arrière|Alejar|Verkleinern|縮小
 World view|Vista del mondo|Vue du monde|Vista del mundo|Weltansicht|世界地図に戻る

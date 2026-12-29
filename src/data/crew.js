@@ -21,8 +21,8 @@ export function crewHeight(name,stop){
   return stop>=26?member?.height:member?.before
 }
 
-export const sunnyStart=19
-export const vesselName=stop=>stop>=sunnyStart?'Thousand Sunny':'Going Merry'
+export const merryStart=4,sunnyStart=19
+export const vesselName=stop=>stop<merryStart?'Small boat':stop>=sunnyStart?'Thousand Sunny':'Going Merry'
 
 // Each stop includes its arc's rewards. The post-Enies Lobby posters arrive
 // on the separate return to Water 7 stop. Robin and Brook join with posters.

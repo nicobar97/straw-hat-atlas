@@ -1,5 +1,6 @@
 import {cascade} from '../../ui/motion.js'
 import {collections} from '../../catalog/models.js'
+import {mainAppearance} from '../../data/shapes.js'
 import {lookFor} from '../../data/wardrobe.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
 import {t} from '../../i18n/index.js'
@@ -45,21 +46,24 @@ export function createGrid(grid,onChange){
       cards.set(item,{card})
       variants.append(card)
     }
-    return [base,{grouped,variants,node:grouped?section:variants.firstElementChild}]
+    // Match the viewer's standard-outfit form picker, keeping shapes under their parent.
+    const primary=base.type==='people'?entries.filter(item=>item===base||
+      !lookFor(item.character,item.form)&&mainAppearance(item.character,item.form)===item.form):[base]
+    return [base,{grouped,variants,primary,node:grouped?section:variants.firstElementChild}]
   }))
 
   function render({groups,hits},compact){
     const results=[]
     const nodes=groups.map(({base,entries})=>{
-      const {grouped,node,variants}=sections.get(base)
+      const {grouped,node,variants,primary}=sections.get(base)
       if(!grouped){
         node.classList.toggle('match',hits.has(base))
         results.push(base)
         return node
       }
-      const collapsible=compact&&entries.length>1
+      const collapsible=compact&&entries.length>primary.length
       const open=expanded.has(base)
-      const visible=collapsible&&!open?entries.slice(0,1):entries
+      const visible=collapsible&&!open?primary:entries
       results.push(...visible)
       variants.replaceChildren(...visible.map(item=>{
         const {card}=cards.get(item)

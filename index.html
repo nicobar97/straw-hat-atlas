@@ -30,18 +30,18 @@
 <button class="surface" id="placeName"></button>
 </div>
 <div id="dock" class="surface">
-  <button id="ship" aria-haspopup="dialog" aria-controls="travel"><img alt=""></button>
+  <button id="ship" aria-haspopup="dialog" aria-controls="travel"><img alt=""><span data-i18n>Crew</span></button>
   <button id="log" title="View current stop" data-i18n-attrs="title">
-    <span><small><span data-i18n>Straw Hat Journey</span><span class="short-label" data-i18n>Journey</span><b id="progress"></b></small>
+    <span><small><span id="action"></span><b id="progress"></b></small>
       <strong id="stop" aria-live="polite"></strong>
     </span>
   </button>
   <div class="player">
     <button id="prev" title="Previous stop" aria-label="Previous stop" data-i18n-attrs="title aria-label"><i data-lucide="skip-back"></i></button>
-    <button class="gold" id="play" title="Play journey" aria-label="Play journey" data-i18n-attrs="title aria-label"><i data-lucide="play"></i></button>
-    <button id="next" title="Next stop" aria-label="Next stop" data-i18n-attrs="title aria-label"><i data-lucide="skip-forward"></i></button>
+    <button id="play" title="Play journey" aria-label="Play journey" data-i18n-attrs="title aria-label"><i data-lucide="play"></i><span data-i18n>Watch route</span></button>
+    <button class="gold" id="next" title="Next stop" aria-label="Next stop" data-i18n-attrs="title aria-label"><span id="destination"></span><i data-lucide="skip-forward"></i></button>
   </div>
-  <button id="list" aria-label="All journey stops" data-i18n-attrs="title aria-label" title="All journey stops"><i data-lucide="list"></i></button>
+  <button id="list" aria-label="All journey stops" data-i18n-attrs="title aria-label" title="All journey stops"><i data-lucide="list"></i><span data-i18n>Journey log</span></button>
 </div><aside id="panel" hidden></aside>
 <dialog id="travel" aria-labelledby="travelTitle"></dialog>
 </main></body></html>

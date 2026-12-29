@@ -86,12 +86,18 @@ assert.deepEqual(haki(34,'Cook'),allTypes)
 for(const role of ['Navigator','Doctor','Archaeologist','Shipwright','Musician'])
   assert.deepEqual(haki(34,role),new Set())
 
-for(const [stop,count,title] of [[0,1,'Going Merry'],[12,6,'Going Merry'],[19,8,'Thousand Sunny'],[32,10,'Thousand Sunny'],[33,10,'Thousand Sunny'],[34,10,'Thousand Sunny']]){
+for(const [stop,count,title] of [[0,1,'Small boat'],[3,3,'Small boat'],[4,4,'Going Merry'],[12,6,'Going Merry'],[19,8,'Thousand Sunny'],[32,10,'Thousand Sunny'],[33,10,'Thousand Sunny'],[34,10,'Thousand Sunny']]){
   const trip=voyage(stop)
   assert.equal(trip.title,title)
   assert.equal(trip.crew.children.length,count)
   assert.equal(trip.crew.children.some(o=>o.name==='Franky'),stop>=19)
   const flag=trip.root.getObjectByName('Jolly Roger')
+  if(stop<4){
+    assert.equal(flag,undefined)
+    assert.equal(trip.root.getObjectByName('Mainsail'),undefined)
+    trip.dispose()
+    continue
+  }
   assert.equal(flag.rotation.y,0)
   const pos=flag.geometry.attributes.position
   const sail=trip.root.getObjectByName('Mainsail')

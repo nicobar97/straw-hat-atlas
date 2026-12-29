@@ -19,7 +19,7 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     await ship.focus()
     await page.keyboard.press('Enter')
     await dialog.waitFor()
-    assert.equal(await $('.travel-stage').getAttribute('data-model'),'Going Merry')
+    assert.equal(await $('.travel-stage').getAttribute('data-model'),'Small boat')
     assert.match(await $('.travel-heading').innerText(),/1 aboard/i)
     assert.equal(await $('.crew-list button').count(),1)
     assert.match(await $('.crew-list').innerText(),/Monkey D. Luffy/)
@@ -27,7 +27,7 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     assert.equal(await $('.swap-ship').count(),0)
     await click('.travel-refs')
     assert.match(await $('#travelSources').innerText(),/Ch\. 1\b/)
-    assert.equal(await $('#travelSources a[href="/reference/#ship-going-merry"]').count(),1)
+    assert.equal(await $('#travelSources a[href="/reference/#ship-going-merry"]').count(),0)
     assert.equal(await $('#travelSources a[href*="sunny"]').count(),0)
     assert.equal(await $('#travelSources a:not([target="_blank"])').count(),0)
     await click('.travel-refs')
@@ -158,6 +158,8 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     await dialog.waitFor()
     await click('.dismiss')
     await click('#play')
+    await click('#play')
+    await click('#aboard')
     const model=$('#viewer canvas')
     if(!mobile){
       const {x,y,width,height}=await model.boundingBox()
@@ -169,7 +171,7 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     }
     await click('#viewer canvas')
     await dialog.waitFor()
-    assert.equal(await $('#play').getAttribute('aria-label'),'Play journey')
+    assert.equal(await $('#play').getAttribute('aria-label'),'Watch route')
     await page.goto(new URL('?place=21',base).href)
     await click('#land')
     const polar='.harbor-ship[aria-label^="Polar Tang"]'

@@ -1,38 +1,60 @@
+import {crewAt,merryStart,sunnyStart,vesselName} from '../../data/crew.js'
+import {lore} from '../../data/lore.js'
+import {journey} from '../../data/places.js'
 import {reveal,refreshView} from '../../ui/motion.js'
 import {escapeText} from '../../ui/escape.js'
-import {localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
+import {characterName,localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
 
 const modelView=`<div id="viewer"><span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>
 <div class="view-tools">
 <button class="big" id="near" aria-label="${t('Zoom into model')}"><i data-lucide="plus"></i></button>
 <button class="big" id="far" aria-label="${t('Zoom out of model')}"><i data-lucide="minus"></i></button>
 <button class="big" id="resetModel" aria-label="${t('Reset model')}"><i data-lucide="rotate-ccw"></i></button>
-<button id="expand"><span class="little">${t('Explore in 3D')}</span><i class="little" data-lucide="maximize-2"></i><span class="big">${t('Back to story')}</span><i class="big" data-lucide="minimize-2"></i></button>
+<button id="expand"><span class="little">${t('Enlarge model')}</span><i class="little" data-lucide="maximize-2"></i><span class="big">${t('Back to story')}</span><i class="big" data-lucide="minimize-2"></i></button>
 </div></div>`
 
-export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory}){
+export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory,reading,watch,detour,commit}){
   const $=selector=>panel.querySelector(selector)
   const id=p.id
   const {story,hint}=placeCopy(p)
-  show('story','<h2>'+placeName(p)+'</h2>',`<div class="story-tabs">
+  const crew=p.extra?[]:crewAt(id)
+  const joined=crew.filter(m=>id&&m.join===id).map(m=>t('{name} joins',{name:characterName(m.name)}))
+  if(id===merryStart||id===sunnyStart)joined.push(vesselName(id))
+  if(id===26)joined.push(t('Crew reunited'))
+  const count=t('{n} aboard',{n:crew.length})
+  const status=id>=22&&id<=25?t('Separated crew'):count
+  const region=t(p.region)+(p.extra?'':' · '+t('Stop {number}',{number:pad(id+1)}))
+  show('story','<h2>'+placeName(p)+'</h2>',`
+  ${detour&&!p.extra?`<button id="commit">${t('Continue from here')}</button>`:''}
+  <div class="story-tabs">
   <button id="overview" aria-pressed="true">${t('Overview')}</button>
   <button id="read" aria-pressed="false"><i data-lucide="book-open"></i>${t('Story & characters')}</button>
+  <button id="sheet" aria-expanded="false">${t('Expand')}</button>
   </div><div class="detail">
-  ${world?modelView:`<p>${t('Enable WebGL to explore this model.')}</p>`}
-  ${trip?`<button class="surface" id="aboard" aria-pressed="true"></button>
-  <button class="surface" id="tripSummary">${t('Travel summary')}</button>`:''}
-  ${world?`<button class="gold" id="land"><i data-lucide="locate-fixed"></i>${t('Zoom to location')}</button>`:''}
-  <small>${t(p.region)}${p.extra?'':' · '+t('Stop {number}',{number:pad(id+1)})}</small>
-  <p>${escapeText(story)}</p>${hint?'<p class="meta">'+escapeText(hint)+'</p>':''}
+  <small>${region}<span class="chapters"></span>${id===journey.length-1?' · '+t('Latest mapped stop'):''}</small>
+  <p class="lead">${escapeText(story)}</p>
+  ${p.extra?'':`<button id="tripSummary">${joined.length?escapeText(joined.join(' · '))+' · ':''}${status} ›</button>`}
+  ${trip?`<div class="view-choice"><button id="island" aria-pressed="true">${t('Island')}</button>
+  <button id="aboard" aria-pressed="false">${t(trip.title)}</button></div>`:''}
+  ${world?modelView+`<button class="surface" id="land"><i data-lucide="locate-fixed"></i>${t('Explore on map')}</button>`:''}
+  ${hint?'<p class="meta">'+escapeText(hint)+'</p>':''}
   <article class="lore"></article>
   <a class="wiki" href="${localizedHref('/reference/#'+p.id)}">${t('View references ↗')}</a>
   <button class="surface" id="all"><i data-lucide="book-open"></i>${t(p.extra?'Browse locations':'Journey log')}</button></div>`)
+  panel.classList.toggle('watch',watch)
+  if($('#commit'))$('#commit').onclick=commit
+  if($('#tripSummary'))$('#tripSummary').onclick=()=>selectShip()
+  $('#sheet').onclick=()=>{
+    const full=panel.classList.toggle('full')
+    $('#sheet').setAttribute('aria-expanded',full)
+    $('#sheet').textContent=t(full?'Collapse':'Expand')
+  }
   if(world){
     $('#land').onclick=()=>enter(id)
     if(trip){
-      $('#tripSummary').onclick=selectShip
-      const button=$('#aboard'),root=trip.root.clone()
-      const preview={root,title:trip.title,tick(){
+      const button=$('#aboard')
+      let root
+      const preview={get root(){return root},title:t(trip.title),tick(){
         trip.tick(options.motion)
         const originals=[]
         trip.root.traverse(o=>originals.push(o))
@@ -45,11 +67,13 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
       }}
       function display(aboard){
         button.setAttribute('aria-pressed',aboard)
-        button.textContent=aboard?placeName(p)+' ↔ '+trip.title+' · '+trip.crew.children.length:trip.title+' · '+trip.crew.children.length
+        $('#island').setAttribute('aria-pressed',!aboard)
+        if(aboard)root??=trip.root.clone()
         viewer.mount($('#viewer'),p,aboard?preview:null)
       }
-      button.onclick=()=>display(button.getAttribute('aria-pressed')!=='true')
-      display(true)
+      button.onclick=()=>display(true)
+      $('#island').onclick=()=>display(false)
+      display(false)
     }else viewer.mount($('#viewer'),p)
     const host=$('#viewer')
     const aboard=()=>$('#aboard')?.getAttribute('aria-pressed')==='true'
@@ -88,13 +112,14 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
     if(panel.classList.contains('reading-story'))article.querySelector('.people').before(ships)
     else article.before(ships)
   }
-  import('../../ui/lore.js').then(({showLore})=>{
+  import('../../ui/lore.js').then(({showLore,readingLabel})=>{
     if(!article.isConnected)return
+    $('.chapters').textContent=' · '+readingLabel(lore[p.name].reading)
     showLore(article,p,name=>directory(false,name),selectLocal)
     ships=article.querySelector('.island-ships')
     placeShips()
   })
-  for(const button of panel.querySelectorAll('.story-tabs button'))button.onclick=()=>{
+  for(const button of panel.querySelectorAll('.story-tabs button[aria-pressed]'))button.onclick=()=>{
     pause()
     const reading=button.id==='read'
     panel.classList.toggle('reading-story',reading)
@@ -104,5 +129,6 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
     $('.detail').scrollTop=0
     reveal($('.detail'))
   }
+  if(reading)$('#read').click()
   $('#all').onclick=()=>directory(!p.extra)
 }

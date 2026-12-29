@@ -6,7 +6,7 @@ import {cascade,dismiss,enableDismiss,reveal,refreshView} from './motion.js'
 import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
 import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
 import {characterHeight} from '../data/character-heights.js'
-import {crewAt,vesselName} from '../data/crew.js'
+import {crewAt,merryStart,vesselName} from '../data/crew.js'
 import {cast} from '../catalog/index.js'
 import {journey} from '../data/places.js'
 import {chapter,lore} from '../data/lore.js'
@@ -61,7 +61,7 @@ function travelReferences(stop,member,key,total,appearance){
     if(form)addStop(form[2],formName(form[1]))
     addStop(member.posterStop,t('Bounty'))
     for(const [id,labels] of milestones)entries.push(placeLink(id,labels.join(' · ')))
-  }else{
+  }else if(stop.id>=merryStart){
     entries.push(link(localizedHref('/reference/#ship-'+ship.toLowerCase().replace(' ','-')),ship,t('Ships')))
   }
   const references=[
@@ -147,10 +147,10 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
     dialog.classList.remove('profile')
     reveal(preview)
     for(const row of list.children)row.setAttribute('aria-pressed','false')
-    const name=vesselName(current)
+    const name=t(vesselName(current))
     preview.innerHTML=`
       <div class="travel-heading">
-        <small><i data-lucide="users"></i>${t('{n} aboard',{n:crew.length})}</small>
+        <small><i data-lucide="users"></i>${current>=22&&current<=25?t('Separated crew'):t('{n} aboard',{n:crew.length})}</small>
         <h3>${name}</h3>
       </div>
       <div class="travel-stage"></div>
@@ -158,7 +158,7 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
         <small><i data-lucide="map-pin"></i>${t(stop.region)} <b>${current+1} / ${journey.length}</b></small>
         <h4>${placeName(stop)}</h4>
         <progress value="${current+1}" max="${journey.length}" aria-label="${t('Journey')}"></progress>
-        <span>${next?t('Next stop')+' · '+placeName(next):t('Final stop')}</span>
+        <span>${next?options.safe?t('Next stop'):t('Next stop')+' · '+placeName(next):t('Final stop')}</span>
       </div>`
     const host=$('.travel-stage')
     if(viewer){
@@ -195,7 +195,7 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
       ['Joined',placeName(journey[join])]
     ]
     preview.innerHTML=`
-      <button class="back-ship"><i data-lucide="arrow-left"></i>${vesselName(current)}</button>
+      <button class="back-ship"><i data-lucide="arrow-left"></i>${t(vesselName(current))}</button>
       <div class="travel-heading">
         <small>${t(role)} · ${placeName(stop)}</small>
         <h3>${characterName(name)}</h3>${amount(bounty)}

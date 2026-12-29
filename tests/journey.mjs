@@ -1,0 +1,86 @@
+import {chromium,webkit} from 'playwright'
+import assert from 'node:assert/strict'
+
+const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
+for(const engine of [chromium,webkit]){
+  const fallback=engine===chromium
+  const browser=await engine.launch(fallback?{args:['--disable-webgl']}:{})
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'})
+    page.setDefaultTimeout(15000)
+    const errors=[]
+    page.on('pageerror',err=>errors.push(err.message))
+    const tap=id=>page.tap('#'+id)
+    const text=id=>page.textContent('#'+id)
+    const route=id=>page.tap(`#panel [data-id="${id}"]`)
+    await page.goto(new URL('?place=17',base).href)
+    await tap('sheet')
+    assert.equal(await page.getAttribute('#sheet','aria-expanded'),'true')
+    await tap('sheet')
+    await tap('read')
+    await tap('next')
+    await tap('next')
+    assert.equal(await text('stop'),'Back to Water 7')
+    assert.equal(await page.locator('#dock.start').count(),0)
+    assert.equal(await page.getAttribute('#read','aria-pressed'),'true')
+    assert.equal(new URL(page.url()).searchParams.get('place'),'19')
+    await page.reload()
+    await page.waitForSelector('#panel.story')
+    assert.equal(await text('stop'),'Back to Water 7')
+    assert.match(await text('tripSummary'),/Franky.*Sunny/)
+    await tap('search')
+    await page.fill('#query','Wano Country')
+    await route(32)
+    assert.equal(await text('action'),'Resume')
+    assert.equal(await text('stop'),'Back to Water 7')
+    await page.goBack()
+    await page.waitForSelector('#panel.story')
+    assert.equal(await page.innerText('#panel h2'),'Back to Water 7')
+    await tap('close')
+    await tap('layers')
+    await page.tap('[data-key=safe]')
+    await tap('close')
+    await tap('list')
+    assert.equal(await page.locator('#panel [data-id]').count(),20)
+    await tap('close')
+    await tap('next')
+    await page.waitForSelector('#chapters:not(:empty)')
+    await tap('revealStop')
+    assert.equal(await text('stop'),'Thriller Bark')
+    await tap('close')
+    await tap('layers')
+    await page.tap('[data-key=safe]')
+    await tap('close')
+    await tap('list')
+    await route(34)
+    assert.equal(await text('play'),'Replay from Foosha')
+    await tap('play')
+    assert.equal(await text('stop'),'Foosha Village')
+    if(!fallback){
+      await page.waitForSelector('#local:not([hidden])')
+      assert.equal(await text('placeName'),'Foosha Village')
+      await page.waitForFunction(()=>document.querySelector('#placeName').textContent==='Shells Town')
+      assert.equal(await text('stop'),'Shells Town')
+    }
+    await tap('close')
+    assert.equal(await text('play'),'Watch route')
+    if(fallback){
+      await page.waitForTimeout(7400)
+      assert.equal(await page.isVisible('#panel'),false)
+      await tap('play')
+      await page.waitForFunction(()=>document.querySelector('#progress').textContent.startsWith('02'))
+      assert.equal(new URL(page.url()).searchParams.get('place'),'1')
+      await tap('play')
+    }
+    await page.setViewportSize({width:320,height:680})
+    await page.goto(new URL('?lang=it&place=19',base).href)
+    await page.waitForSelector('#panel.story')
+    assert.equal(await text('action'),'Riprendi')
+    for(const id of ['next','prev','log','list','play','ship']){
+      const box=await page.locator('#'+id).boundingBox()
+      assert(box.width>=44&&box.height>=44&&box.x>=0&&box.x+box.width<=320,id)
+    }
+    assert.deepEqual(errors,[])
+    console.log(engine.name(),'return visit, detour, spoiler gate, replay, dismissal and narrow Italian controls OK')
+  }finally{await browser.close()}
+}

@@ -11,7 +11,7 @@ import {createCharacter,disposeCharacter} from './characters/index.js'
 import {time} from './tide.js'
 
 import {miniatureScale} from '../data/character-heights.js'
-import {crewAt,sunnyStart,vesselName} from '../data/crew.js'
+import {crewAt,merryStart,sunnyStart,vesselName} from '../data/crew.js'
 const figures=new Map()
 const paint=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})
 
@@ -120,7 +120,8 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
 const ships=new Map()
 function ship(stop){
   const sunny=stop>=sunnyStart
-  if(ships.has(sunny))return ships.get(sunny).clone()
+  const name=vesselName(stop)
+  if(ships.has(name))return ships.get(name).clone()
   const root=new T.Group()
   root.name=vesselName(stop)
   const cream=0xfff1cf,gold=0xffb526,wood=0x713720,red=0xc43223,ink=0x18202d
@@ -159,6 +160,19 @@ function ship(stop){
   band(.245,1.015,.273,1,wood)
   band(.273,1,.273,0,sunny?0x83bc52:0xecad66,false)
   band(.273,1,.273,1,wood,true,false)
+  if(stop<merryStart){
+    for(const side of [-1,1]){
+      beam([.18,.39,side*.13],[-.65,.06,side*.83],.022,wood)
+      const blade=bar(-.67,.05,side*.85,.35,.035,.115,0xdb9149)
+      blade.rotation.set(0,side*.7,.35)
+    }
+    for(const x of [-.7,-.32])bar(x,.3,0,.15,.06,.71,0x965328)
+    const boat=new T.Mesh(bake(root),paint)
+    boat.name=name
+    root.children.forEach(m=>{m.geometry.dispose();m.material.dispose()})
+    ships.set(name,boat)
+    return boat.clone()
+  }
   for(const side of [-1,1]){
     let last
     for(const [x,z,h] of stations.slice(0,-1)){
@@ -301,13 +315,14 @@ function ship(stop){
   vessel.add(banner,sail)
   vessel.name=root.name
   root.children.forEach(m=>{m.geometry.dispose();m.material.dispose()})
-  ships.set(sunny,vessel)
+  ships.set(name,vessel)
   return vessel.clone()
 }
 
 // The viewer shares this geometry with the map. Keep each voyage independent
 // of the cached ship and deform the cloth and its insignia together.
 function windCloth(flag,main=false){
+  if(!flag)return ()=>{}
   const rest=flag.geometry.attributes.position
   const geometry=flag.geometry=flag.geometry.clone()
   const pos=geometry.attributes.position.setUsage(T.DynamicDrawUsage)
@@ -408,5 +423,5 @@ export function voyage(stop,progress=()=>1,launch=false,members=crewAt(stop)){
   }
   tick(true,1)
   return {root,tick,crew,title:vessel.name,
-    dispose(){flag.geometry.dispose();sail.geometry.dispose();burst?.dispose()}}
+    dispose(){flag?.geometry.dispose();sail?.geometry.dispose();burst?.dispose()}}
 }

@@ -10,6 +10,7 @@
     "test:depth": "node tests/depth.cjs",
     "test:motion": "node tests/motion.cjs && node tests/ui-motion.mjs",
     "test:navigation": "node tests/navigation.mjs",
+    "test:journey": "node tests/journey.mjs",
     "test:travel": "node tests/voyage.mjs && node tests/travel.mjs",
     "test:sections": "node tests/sections.mjs",
     "test:wildlife": "node tests/wildlife.mjs",

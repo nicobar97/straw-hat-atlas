@@ -28,7 +28,7 @@ h1,h2 { font:600 clamp(38px,4vw,58px)/1 var(--serif); letter-spacing:-.045em; ma
 #filters svg { width:17px; height:17px }
 #filters span { font-size:12px; opacity:.8; font-variant-numeric:tabular-nums }
 #grid {
-  --cols:6;
+  --default-cols:6; --cols:var(--default-cols);
   display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr));
   gap:clamp(22px,2.4vw,36px) clamp(10px,1.4vw,22px);
 }
@@ -56,11 +56,11 @@ h1,h2 { font:600 clamp(38px,4vw,58px)/1 var(--serif); letter-spacing:-.045em; ma
 .character h2 span { display:block; font-size:clamp(16px,9.6cqi,1em) }
 .character .card { padding-bottom:14px }
 .card.match { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) }
-@media(max-width:1300px){ #grid { --cols:5 } }
-@media(max-width:1070px){ #grid { --cols:4 } }
-@media(max-width:840px){ #grid { --cols:3 } }
+@media(max-width:1300px){ #grid { --default-cols:5 } }
+@media(max-width:1070px){ #grid { --default-cols:4 } }
+@media(max-width:840px){ #grid { --default-cols:3 } }
 @media(max-width:580px){
-  #grid { --cols:2 }
+  #grid { --default-cols:2 }
   .character, .variants { row-gap:10px }
   .character h2 { font-size:clamp(17px,4.8vw,21px) }
 }
@@ -101,8 +101,8 @@ small { color:var(--subtle); font-size:13px; font-weight:500; margin-top:4px }
 @media(max-width:580px){
   .toolbar { position:sticky }
   .toolbar .heading { flex-wrap:wrap }
-  .toolbar .search { order:2; width:auto; flex:1; height:44px }
-  .toolbar h1 { width:100% }
+  .toolbar .search { order:2; width:auto; flex:1 1 calc(100% - 54px); height:44px }
+  .toolbar h1 { max-width:calc(100% - 158px); overflow-wrap:anywhere }
   .toolbar #animate { order:3; width:44px; height:44px }
   #filters #wardrobe { flex:1 1 100%; height:44px }
   .summary { gap:2px }
@@ -165,7 +165,7 @@ canvas,#preview { display:block; width:100%; height:100% }
 }
 @media(max-height:520px){ .toolbar { position:static } }
 #animate {
-  margin-left:auto; border:1px solid var(--hairline); background:var(--surface);
+  border:1px solid var(--hairline); background:var(--surface);
   color:var(--accent); display:grid; place-items:center; flex:none;
   width:44px; height:44px; border-radius:14px;
 }
@@ -176,4 +176,30 @@ canvas,#preview { display:block; width:100%; height:100% }
   #animate { width:38px; height:38px; border-radius:var(--radius-control) }
   .search { min-width:0 }
   h1 { font-size:clamp(27px,8vw,38px) }
+}
+
+#grid-zoom {
+  display:flex; flex:none; margin-left:auto; align-items:center;
+  border:1px solid var(--hairline); background:var(--surface); border-radius:14px;
+}
+#grid-zoom button {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  min-width:var(--touch); height:var(--touch); padding:0 6px;
+  color:var(--accent); font-size:14px; font-weight:650; font-variant-numeric:tabular-nums;
+  border-radius:12px;
+}
+#grid-zoom button:enabled:hover { background:var(--soft) }
+#grid-zoom #grid-reset { color:var(--sea); border-inline:1px solid var(--hairline); border-radius:0 }
+#grid-reset svg { width:15px }
+#grid.dense { gap:16px 6px }
+#grid.dense :is(.character,.variants) { row-gap:7px }
+#grid.dense .card { padding-bottom:7px; border-radius:10px }
+#grid.dense .tile { margin-bottom:7px }
+#grid.dense .card :is(strong,small) { font-size:12px; padding-inline:5px; line-height:1.2 }
+#grid.dense .character h2 { font-size:17px }
+#grid.dense .character h2 span { font-size:clamp(13px,10cqi,17px) }
+#grid.dense .character h2 button { font-size:12px; text-align:left; overflow-wrap:anywhere; max-width:100% }
+@media(min-width:581px) and (max-width:840px){
+  .toolbar .search { flex:1; max-width:280px }
+  .toolbar h1 { font-size:32px }
 }

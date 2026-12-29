@@ -1,8 +1,9 @@
 import {reveal} from '../src/ui/motion.js'
-import {createElement,createIcons,Map as MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Play,Pause,Crown} from 'lucide'
+import {createElement,createIcons,Map as MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown} from 'lucide'
 import {localizedHref,localizePage,t} from '../src/i18n/index.js'
 import {categories} from '../src/catalog/models.js'
 import {filterModels} from '../src/features/models/filter.js'
+import {connectGridZoom} from '../src/features/models/grid-zoom.js'
 import {createGrid} from '../src/features/models/grid.js'
 import {readFilters,saveFilters} from '../src/features/models/route.js'
 import {connectDialog} from '../src/features/models/dialog.js'
@@ -46,8 +47,9 @@ export function mount(){
     filter()
   }
   $('#filters').append(wardrobe)
-  createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Play,Pause,Crown}})
+  createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown}})
 
+  connectGridZoom(grid,$('#grid-zoom'))
   const compact=$('#compact')
   const {cards,render,reveal:revealItem}=createGrid(grid,()=>filter(false))
   let results=[],gridURL
