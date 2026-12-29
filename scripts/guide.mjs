@@ -1,4 +1,5 @@
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {creatorLinks} from '../src/ui/creator.js'
 import {places,journey} from '../src/data/places.js'
 import {lore} from '../src/data/lore.js'
 import {cast,memberships} from '../src/catalog/index.js'
@@ -36,11 +37,11 @@ function page(path,title,summary,content){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · One Piece | Straw Hat Atlas</title>
 ${canonical(path)}${description(summary)}
-<link rel="icon" href="/icons/flag.svg"><link rel="stylesheet" href="/guide.css"></head>
+<link rel="icon" href="/icons/flag.svg"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/creator.css"></head>
 <body><header><a href="/"><img src="/icons/flag.svg" width="36" height="36" alt="">Straw Hat Atlas</a>
 <nav><a href="/guide/">Guide</a> <a href="/reference/">References</a> <a href="/models/">Models</a></nav></header>
 <main><h1>${escape(title)}</h1>${content}</main>
-<footer>Unofficial One Piece fan atlas · Contains spoilers · <a href="/">Explore the map</a></footer></body></html>`)
+<footer>${creatorLinks}Unofficial One Piece fan atlas · Contains spoilers · <a href="/">Explore the map</a></footer></body></html>`)
 }
 
 const people=[...cast.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'))
@@ -90,6 +91,7 @@ for(const path of urls){
     if(!urls.has(href)||!existsSync('dist'+href+'index.html'))throw Error('Missing page '+href)
   }
 }
+writeFileSync('dist/creator.css',readFileSync('src/ui/creator.css'))
 writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
