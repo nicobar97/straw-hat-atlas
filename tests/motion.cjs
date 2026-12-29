@@ -34,6 +34,8 @@ async function motion(engine){
     await click('#layers');await click(toggle);assert.equal(await p.isChecked(toggle),false);await click('#close')
     assert.equal(await changed('#globe'),false,'World paused')
     await p.reload({waitUntil:'networkidle'})
+    // Reload restores the linked Foosha story over the layer controls.
+    await click('#panel.story #close')
     await click('#layers')
     assert.equal(await p.isChecked(toggle),false)
     assert.deepEqual(errors,[])

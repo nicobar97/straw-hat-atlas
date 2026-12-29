@@ -43,6 +43,11 @@ for(const engine of [chromium,webkit]) {
     await page.waitForTimeout(300)
     assert(!moving.equals(await canvas.screenshot()))
     await page.getByRole('button',{name:'Pause animation'}).click()
+    // The overlaid play button is inside the canvas screenshot. Wait for
+    // its press transition before comparing two paused model frames.
+    await page.locator('#motion').evaluate(button=>Promise.all(
+      button.getAnimations().map(animation=>animation.finished.catch(()=>{}))
+    ))
     const front=await canvas.screenshot()
     await page.waitForTimeout(180)
     assert(front.equals(await canvas.screenshot()))
