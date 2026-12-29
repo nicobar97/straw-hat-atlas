@@ -1,3 +1,4 @@
+import {H} from '../src/data/chart.js'
 import assert from 'node:assert/strict'
 import {Euler,Vector3} from 'three'
 import {places} from '../src/data/places.js'
@@ -34,14 +35,14 @@ for(const flat of [false,true]){
     // Intersecting islands share a beach, so interior arcs can be above sea level.
     if(coasts.length!==1)continue
     const {x,z,radii}=coasts[0]
-    const rotation=new Euler(p.y*Math.PI/1550,p.x*Math.PI/1800,0,'YXZ')
+    const rotation=new Euler(p.y*Math.PI/H,p.x*Math.PI/1800,0,'YXZ')
     radii.forEach((r,i)=>{
       const angle=i*2*Math.PI/radii.length
       const east=x+r*Math.sin(angle),south=z+.92*r*Math.cos(angle)
       let u,v
       if(flat){
         u=(p.x+siteWidth(p)*east)/3600
-        v=-(p.y+siteWidth(p)*south*Math.sin(chartTilt))/1550
+        v=-(p.y+siteWidth(p)*south*Math.sin(chartTilt))/H
       }else{
         const point=new Vector3(east,-south,0).multiplyScalar(globeSite.scale.x)
         point.z=Math.sqrt(1-point.lengthSq())

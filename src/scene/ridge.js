@@ -152,7 +152,7 @@ export function ridgeGeometry(view,side=0,fine=false){
   if(local){
     for(const i of [0,M])for(let j=0;j<N;j++){
       const a=i*(N+1)+j,b=a+1,k=p.length/3
-      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100,.045);rock.push(u,q)}
+      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100,.045);rock.push(rock[u*2],rock[u*2+1])}
       if(i===0)idx.push(a,b,k,k,b,k+1);else idx.push(a,k,b,k,k+1,b)
     }
   }

@@ -32,8 +32,8 @@ export const habitats=[
   ]},
   // Ch. 654. The pod surfaces on the New World side of Fish-Man Island.
   {name:'Island Whales',waters:'New World entrance',region:'New World',place:27,chapter:654,sightings:[
-    offshore(27,230,18,'whale',1,.32),
-    offshore(27,270,43,'whale',.69,.32)
+    offshore(27,221,-36,'whale',1,.32),
+    offshore(27,264,-58,'whale',.69,.32)
   ]},
   // Ch. 705 and 710. The Green Bit crossing lies north of Dressrosa.
   {name:'Fighting Fish',waters:'Dressrosa to Green Bit',region:'New World',place:29,chapter:710,sightings:[
