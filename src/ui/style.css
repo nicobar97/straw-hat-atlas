@@ -2,19 +2,14 @@
 
 :root {
   color-scheme: dark;
-  --night: #091923;
-  --cream: #E8F1F4;
-  --gold: #F4C36D;
-  --muted: #afc7cf;
-  --border: #8eb6bf55;
-  --primary: #56C9C1;
+  --primary: var(--turquoise);
   color: var(--cream);
   --bottom: max(24px, env(safe-area-inset-bottom));
   --tools-top: calc(var(--bar) + 22px);
 }
 body { background: var(--night); overflow: hidden }
-main, canvas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden }
-canvas { pointer-events: none }
+#atlas, #atlas > canvas, #viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden }
+:where(#atlas) > canvas { pointer-events: none }
 #map:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px }
 #map { pointer-events: auto; touch-action: none; cursor: grab; outline: none }
 #atlas { background: linear-gradient(#458dbd, #b3e4f6 42%, #c9eeff 65%) }
@@ -117,11 +112,11 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
   text-align: left;
   justify-content: start;
   gap: 14px;
-  min-width: 306px;
+  min-width: 208px;
   border-radius: 8px;
   background: none;
 }
-#log img { width: 86px; margin: -35px 0 -3px -6px; filter: drop-shadow(0 3px 4px #010b1a66) }
+#ship > :is(img,.tile) { width: 86px; margin: -35px 0 -3px -6px; filter: drop-shadow(0 3px 4px #010b1a66) }
 #log small { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 10px }
 .short-label { display: none }
 #progress { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: .03em; font-variant-numeric: tabular-nums }
@@ -215,8 +210,8 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 @media (max-width: 920px) {
   #compass img { width: 72px }
   #dock { padding: 10px 14px; gap: 10px }
-  #dock #log { min-width: 275px; gap: 10px }
-  #log img { width: 70px; margin: -22px 0 -2px }
+  #dock #log { min-width: 195px; gap: 10px }
+  #ship > :is(img,.tile) { width: 70px; margin: -22px 0 -2px }
   #stop { font-size: 21px }
 }
 @media (max-width: 760px) {
@@ -236,7 +231,7 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   #dock { width: min(485px, 100% - 24px); gap: 6px; padding: 10px 9px; border-radius: 14px }
   #log > span { min-width: 0; overflow-wrap: anywhere }
   #dock #log { flex: 1; min-width: 0; gap: 7px }
-  #log img { width: 54px; margin: -12px 0 0 -3px }
+  #ship > :is(img,.tile) { width: 54px; margin: -12px 0 0 -3px }
   #log small { gap: 6px; font-size: 9px; letter-spacing: .09em }
   #progress { font-size: 10px }
   #stop { font-size: 18px; line-height: 1.05; margin-top: 5px; white-space: normal }
@@ -263,7 +258,7 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   #progress { font-size: 11px }
 }
 @media (max-width: 374px) {
-  #log img { display: none }
+  #ship > :is(img,.tile) { width: 38px; margin: -4px 0 0 }
   #modes button { padding: 0 8px; gap: 6px }
 }
 @media (max-height: 590px) and (orientation: landscape) {
@@ -271,8 +266,8 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   #compass, #zoom { bottom: 10px }
   #compass img { width: 54px }
   #dock { padding: 5px 10px; width: auto }
-  #dock #log { min-width: 155px }
-  #log img { display: none }
+  #dock #log { min-width: 135px }
+  #ship > :is(img,.tile) { width: 38px; margin: -4px 0 0 }
   #stop { font-size: 17px }
   #panel.story:not(.expanded) .top { padding: 6px 16px }
   aside { max-height: calc(100% - 135px) }

@@ -13,7 +13,7 @@ const doffy='Donquixote Doflamingo', corazon='Donquixote Rosinante', teach='Mars
 const rayleigh='Silvers Rayleigh', whitebeard='Edward Newgate', bigMom='Charlotte Linlin'
 const family=['Vinsmoke Judge','Vinsmoke Reiju','Vinsmoke Ichiji','Vinsmoke Niji','Vinsmoke Yonji']
 const cp9=['Rob Lucci','Kaku','Kalifa','Blueno','Jabra','Kumadori','Fukurou','Spandam']
-const chapter=n=>'https://onepiecewiki.org/chapters/one-piece-'+n
+export const chapter=n=>'https://onepiecewiki.org/chapters/one-piece-'+n
 const location=slug=>'https://onepiecewiki.org/locations/'+slug
 const arc=slug=>'https://onepiecewiki.org/arcs/'+slug
 const wiki=slug=>'https://one-piecewiki.com/wiki/'+slug+'/'

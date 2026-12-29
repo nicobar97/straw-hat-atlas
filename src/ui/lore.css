@@ -15,3 +15,47 @@
 .lore .cast-person button:first-child{border-radius:18px 0 0 18px;border-right:none}
 .lore .cast-person button[data-figure]{border-radius:0 18px 18px 0;color:var(--ink);font-weight:800;font-size:11px;padding:7px 10px 7px 8px;min-width:36px}
 .lore .cast-person button:hover{background:var(--line)}
+
+/* The story column and the reference page share the same local cast. */
+main .lore:has(.local-cast) .people { grid-column:1/-1 }
+main .lore:has(.local-cast):not(:has(.miniature)) .account { grid-column:1/-1 }
+.local-cast { --accent:var(--ink); --subtle:var(--muted); --brass:var(--ink) }
+#panel .local-cast { --accent:#7adecf; --brass:#f8cb7c }
+.lore .cast-header { align-items:center; justify-content:space-between; margin-bottom:13px }
+.lore .cast-header h4 { margin:0 }
+.lore .cast-header .cast-changes[aria-pressed=true] { color:var(--surface,#0b2538); background:var(--ink) }
+.lore .cast-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr)); gap:12px }
+.changes-only .island-person:not([data-since]) { display:none }
+.island-person {
+  min-width:0; border:1px solid var(--line); border-radius:15px; padding:12px;
+  display:grid; grid-template-columns:78px minmax(0,1fr); align-content:start; gap:10px 13px;
+}
+.lore .local-cast .cast-portrait {
+  position:relative; border:none; display:grid; place-items:center;
+  padding:0; border-radius:10px; min-height:94px; overflow:hidden;
+}
+.cast-portrait .tile { display:block;position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:7/6;overflow:hidden;transform:scale(1.17) }
+.cast-portrait .tile img { position:absolute;width:400%;height:400%;max-width:none;margin:0 }
+.cast-portrait svg { position:absolute;bottom:5px;right:5px;width:14px;height:14px;color:var(--ink) }
+.lore .local-cast .cast-name {
+  font:700 16px/1.2 'DM Sans',sans-serif; background:none; border:none; padding:0;
+  color:inherit; border-radius:3px; text-align:left; overflow-wrap:anywhere;
+}
+.lore .local-cast .cast-name:hover { text-decoration:underline }
+:root[data-theme] main .lore .cast .cast-name { background:transparent }
+.lore .local-cast .cast-name { justify-content:flex-start }
+.lore .cast-header .changes-note { flex-basis:100%;font-size:12px;color:var(--muted);line-height:1.45 }
+.island-person .character-stats:not([hidden]) { display:grid; margin:7px 0 0; gap:5px; font-size:12px }
+.island-person .character-stats dt { font-size:10px; margin:0 }
+.island-person .character-stats dd { gap:3px 8px }
+.island-person .character-stats svg { width:13px; height:13px }
+.cast-powers { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:5px }
+.lore .local-cast .cast-powers button { padding:5px 9px; font-size:12px; border-radius:8px }
+.local-cast .new-stat::after {
+  content:attr(data-new); font:700 9px/1.25 'DM Sans',sans-serif; text-transform:uppercase;
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent);
+  margin-left:3px; padding:2px 4px; border-radius:5px; align-self:center;
+}
+@media (max-width:440px) {
+  .island-person { grid-template-columns:64px minmax(0,1fr); gap:9px; padding:10px }
+}

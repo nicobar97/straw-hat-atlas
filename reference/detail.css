@@ -1,0 +1,29 @@
+aside { background:var(--sidebar); padding-top:24px; }
+#sections a, #filter { background:var(--surface); border-color:var(--hairline); border-radius:11px; }
+#sections a:hover, nav a:hover { background:var(--soft); }
+#sections a[aria-current], nav a[aria-current], #visits [aria-current], .angles button[aria-pressed=true] { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
+nav a { border-radius:10px; }
+#count, nav small, #controls, #details, footer, .panels h2, #connections h2, #connections small { color:var(--subtle); }
+.heading { padding:clamp(20px,3vw,40px); border:1px solid var(--hairline); border-radius:22px; background:linear-gradient(125deg,var(--surface),var(--soft)); box-shadow:var(--shadow); }
+h1 { letter-spacing:-.045em; }
+#open { background:var(--surface); border-color:var(--hairline); border-radius:var(--radius-control); }
+#open:hover { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
+#visits a { border-color:var(--hairline); }
+main .lore { --tint:var(--soft); --muted:var(--subtle); gap:24px; }
+.lore > .account, .lore > .people, #connections section, .panels > section { background:var(--surface); border:1px solid var(--hairline); border-radius:var(--radius-card); padding:clamp(16px,2.4vw,30px); box-shadow:var(--shadow); min-width:0; }
+main .lore p { line-height:1.75; }
+.stage, .miniature, .plate { border-radius:16px; }
+.miniature { border:1px solid var(--hairline); box-shadow:var(--shadow); }
+.plate, #missing, .strip button { background:var(--soft); color:var(--subtle); }
+#motion:hover,#expand:hover { background:var(--selected); }
+footer { border-color:var(--hairline); }
+#sections a[aria-current] svg, nav [aria-current] small { color: var(--selected-text); }
+#filter { background-color: var(--surface); }
+.waters svg { color: var(--brass); }
+nav { scrollbar-color:var(--hairline) transparent; }
+@media(max-width:760px) {
+  .heading { padding:18px; }
+  #open { position:static; align-self:flex-start; }
+  .waters { padding-right:0; min-height:0; }
+  .heading { flex-wrap:wrap; }
+}

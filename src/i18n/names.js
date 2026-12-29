@@ -193,6 +193,93 @@ Koushirou|コウシロウ
 Portgas D. Rouge|ポートガス・D・ルージュ
 Heracles|ヘラクレス
 Rocks D. Xebec|ロックス・D・ジーベック
+Bepo|ベポ
+Inuarashi|イヌアラシ
+Nekomamushi|ネコマムシ
+Wanda|ワンダ
+Pekoms|ペコムズ
+Sicilian|シシリアン
+Shachi|シャチ
+Penguin|ペンギン
+Trebol|トレーボル
+Dellinger|デリンジャー
+Alvida|アルビダ
+Kokoro|ココロ
+Imu|イム
+Hyogoro|ヒョウ五郎
+Shinobu|しのぶ
+Charlotte Brûlée|シャーロット・ブリュレ
+Scratchmen Apoo|スクラッチメン・アプー
+Very Good|ベリーグッド
+Mr. 3|Mr.3
+Gladius|グラディウス
+Absalom|アブサロム
+Shiryu|シリュウ
+Charlotte Oven|シャーロット・オーブン
+Prometheus|プロメテウス
+Sengoku|センゴク
+Kurozumi Orochi|黒炭オロチ
+Catarina Devon|カタリーナ・デボン
+Boa Sandersonia|ボア・サンダーソニア
+Boa Marigold|ボア・マリーゴールド
+Black Maria|ブラックマリア
+Tamago|タマゴ男爵
+Capone Bege|カポネ・ベッジ
+Basil Hawkins|バジル・ホーキンス
+Urouge|ウルージ
+Inazuma|イナズマ
+Wadatsumi|ワダツミ
+Lao G|ラオG
+Charlotte Smoothie|シャーロット・スムージー
+Charlotte Cracker|シャーロット・クラッカー
+Avalo Pizarro|アバロ・ピサロ
+Sanjuan Wolf|サンファン・ウルフ
+Pica|ピーカ
+Vergo|ヴェルゴ
+Jozu|ジョズ
+Mr. 1|Mr.1
+Miss Doublefinger|ミス・ダブルフィンガー
+Bellamy|ベラミー
+Baby 5|ベビー5
+Bon Clay|ボン・クレー
+Jaygarcia Saturn|ジェイガルシア・サターン聖
+Marcus Mars|マーカス・マーズ聖
+Topman Warcury|トップマン・ウォーキュリー聖
+Ethanbaron V. Nusjuro|イーザンバロン・V・ナス寿郎聖
+Shepherd Ju Peter|シェパード・十・ピーター聖
+Aramaki|アラマキ
+Karasu|カラス
+Zeus|ゼウス
+Napoleon|ナポレオン
+Stussy|ステューシー
+Laffitte|ラフィット
+Sheepshead|シープスヘッド
+Smiley|スマイリー
+Caribou|カリブー
+Monet|モネ
+Lassoo|ラッスー
+Funkfreed|ファンクフリード
+Stronger|ストロンガー
+Pierre|ピエール
+Hyouzou|ヒョウゾウ
+Zeo|ゼオ
+Daruma|ダルマ
+Ikaros Much|イカロス・ムッヒ
+Dosun|ドスン
+Gunko|軍子
+Marco|マルコ
+Jabra|ジャブラ
+Dalton|ドルトン
+Chaka|チャカ
+Miss Merry Christmas|ミス・メリークリスマス
+X Drake|X・ドレーク
+Jack|ジャック
+Ulti|うるティ
+Page One|ページワン
+Sasaki|ササキ
+Who’s-Who|フーズ・フー
+Loki|ロキ
+Killingham|キリンガム
 `.trim().split('\n').map(row=>row.split('|'))
 
 export const japaneseNames = new Map(japanese)

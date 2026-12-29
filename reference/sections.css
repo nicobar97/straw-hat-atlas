@@ -45,10 +45,11 @@ main > #connections:not(:empty) {
 #connections small {text-align: right; font-size: 13px; max-width: 60%; font-weight: 450; color: #526669}
 .panels:has(#connections) .stage {aspect-ratio: 1.1}
 @media(min-width: 961px) {
+  #sections [data-section="ships"] {grid-column:1 / -1}
   .panels > #connections {max-height: max(430px, 36vw); overflow: auto; padding-right: 12px; scrollbar-width: thin}
 }
 @media(max-width: 960px) {
-  #sections {grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 12px}
+  #sections {grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 12px}
   #sections a {font-size: 12px; min-height: 34px}
 }
 @media(max-width: 500px) {

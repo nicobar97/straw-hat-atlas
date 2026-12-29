@@ -1,10 +1,12 @@
+import {emit} from './effects.js'
 import {around,pi,sides} from './shapes.js'
 
 export function equipment(parent,s,fist,d){
   const {has,parts,accent,top}=d
   const p=parts(parent)
   const prop=p.group('Equipment',...fist)
-  const {ball,ring,box,rod,drum,line,star}=parts(prop)
+  const hand=parts(prop)
+  const {ball,ring,box,rod,drum,line,star}=hand
   prop.rotation.z=-s*.193
   if(s===-1){
     if(has('bat mic candy')){
@@ -38,7 +40,8 @@ export function equipment(parent,s,fist,d){
       p.ball(c,x*1.12,1.614,0,.129,.114,.217)
       if(has('snakes'))p.ball('red',x*1.12,1.672,.187,.041)
     }
-    if(has('spheres gas'))around(9,(x,z,i)=>p.ball(has('gas')?'lilac':'purple',x*1.054,.284+.346*Math.cos(i*3),z*.7,.141+.041*(i%3)))
+    if(has('gas'))around(9,(x,z,i)=>emit(p,'smoke',x*1.054,.284+.346*Math.cos(i*3),z*.7,.284,.317,'purple','lilac'))
+    else if(has('spheres'))around(9,(x,z,i)=>p.ball('purple',x*1.054,.284+.346*Math.cos(i*3),z*.7,.141+.041*(i%3)))
     if(has('spider'))for(const j of sides)for(let i=-2;i<2;i++)p.line('ink',.07,[0,.111,0],[j*1.241,.396,i*.392],[j*1.715,-.977,i*.528])
     if(has('egg'))p.ball('white',0,-.221,0,.617,.594,.436)
     if(has('keys'))for(let i=-4;i<=4;i++){
@@ -120,10 +123,12 @@ export function equipment(parent,s,fist,d){
       for(const z of [.032,.157])box(top,0,.036,z,.387,.494,.025)
       star('gold',0,.041,.19,.12)
     }
-    if(has('flame magma ice')){
-      const c=has('ice')?'ice':d.name==='Marco'?'sky':'orange'
-      around(11,(x,z,i)=>rod(c,[x*.166,-.163,z*.167],[x*.309,.288+(i%3)*.153,z*.293],.104,.006))
-      ball(has('ice')?'sky':'yellow',0,0,.097,.199)
+    if(has('ice')){
+      around(11,(x,z,i)=>rod('ice',[x*.166,-.163,z*.167],[x*.309,.288+(i%3)*.153,z*.293],.104,.006))
+      ball('sky',0,0,.097,.199)
+    }else if(has('flame magma')){
+      const edge=d.name==='Marco'?'sky':has('magma')?'red':'orange'
+      around(9,(x,z,i)=>emit(hand,'fire',x*.178,-.172,z*.184,.159,.58+.17*(i%3),edge,'yellow'))
     }
     if(has('backpack'))p.box('blue',0,.64,-.411,.731,.747,.393)
     if(has('wings darkWings batWings swans'))for(const j of sides){

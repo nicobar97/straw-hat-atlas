@@ -86,6 +86,12 @@ function ripples(){
 // The reference turntable and atlas share the same model factories.
 export const animalModels={...seaKings,cat:seaCat,whale:islandWhale,fish:fightingFish}
 
+export function surfaceMotion(body,spray,phase){
+  body.position.y=2.3*sin(phase)
+  body.rotation.set(.06*cos(phase),0,.052*sin(phase+.6))
+  if(spray)spray.scale.setScalar(.15+.85*T.MathUtils.smoothstep(cos(phase),-.8,.6))
+}
+
 export function wildlife(world,flat){
   const models=Object.fromEntries(Object.entries(animalModels).map(([id,build])=>[id,build()]))
   const rings=ripples()
@@ -107,7 +113,7 @@ export function wildlife(world,flat){
   })
   const normal=new T.Vector3()
   return function update(view){
-    const size=view.wildlife?1-T.MathUtils.smoothstep(view.zoom,2.7,4.4):0
+    const size=view.wildlife?.6*(1-T.MathUtils.smoothstep(view.zoom,2.7,4.4)):0
     for(const [i,a] of animals.entries()){
       const {globeSite,chartSite,group,body,wake,x,y,scale,heading}=a
       const site=view.globe?globeSite:chartSite
@@ -123,9 +129,7 @@ export function wildlife(world,flat){
       const phase=time.value*.95+i*2.4
       group.scale.setScalar(fade*size*scale/(view.globe?536:1))
       group.rotation.y=heading+.085*sin(.65*phase)
-      body.position.y=2.3*sin(phase)
-      body.rotation.set(.06*cos(phase),0,.052*sin(phase+.6))
-      if(a.spray)a.spray.scale.setScalar(.15+.85*T.MathUtils.smoothstep(cos(phase),-.8,.6))
+      surfaceMotion(body,a.spray,phase)
       const pulse=1+.074*sin(phase-.9)
       wake.scale.set(a.rx*pulse,1,a.rz*pulse)
       wake.rotation.y=.07*cos(phase)

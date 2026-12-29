@@ -5,12 +5,27 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {addLife,animateModel,disposeModel} from '../scene/island-life.js'
 import {buildModel,modelId} from '../scene/models.js'
 import {placeName,t} from '../i18n/index.js'
+import {islandPicker} from './island-picker.js'
 
 export function inspector(canvas){
+  let ship,picker,fence
   let surface,renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
   const resize=new ResizeObserver(()=>frame(false))
-  function draw(){if(container&&renderer){animateModel(model);renderer.render(scene,camera)}}
+  function draw(ambient=false){
+    if(!container||!renderer)return
+    // Let input redraw immediately. Skip idle frames when the GPU is still
+    // drawing the last one alongside the globe.
+    const gl=renderer.getContext()
+    if(fence){
+      if(ambient===true&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)return
+      gl.deleteSync(fence)
+    }
+    if(ship)ship.tick()
+    else animateModel(model)
+    renderer.render(scene,camera)
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+  }
   function frame(reset){
     if(!container||!container.clientWidth)return
     const w=container.clientWidth,h=container.clientHeight
@@ -20,11 +35,14 @@ export function inspector(canvas){
     if(reset||!fit){
       const bound=new T.Box3()
       for(const obj of model.children)if(!obj.userData.life)bound.expandByObject(obj)
+      if(ship)bound.set(new T.Vector3(-1.25,0,-.55),new T.Vector3(1.25,1.75,.55))
       bound.getSize(size);bound.getCenter(center)
       fit=Math.max(Math.hypot(size.x,size.z)*.77/camera.aspect,size.y+size.z*.38,size.x*.81)*1.82
-      center.y*=.78
-      if(place.id===8)fit*=1.22
-      camera.position.copy(center).addScaledVector((place.id===8?new T.Vector3(.36,1.52,.46):new T.Vector3(.36,.61,1)).normalize(),fit)
+      // Include the front rim of the water beneath the ship in its initial framing.
+      center.y*=ship?.42:.78
+      if(ship)fit*=1.1
+      if(!ship&&place.id===8)fit*=1.22
+      camera.position.copy(center).addScaledVector((!ship&&place.id===8?new T.Vector3(.36,1.52,.46):new T.Vector3(.36,.61,1)).normalize(),fit)
       controls.target.copy(center)
       controls.minDistance=.54;controls.maxDistance=fit*2.35;controls.update()
     }
@@ -57,30 +75,42 @@ export function inspector(canvas){
     }
   }
   function detach(){
+    picker?.remove()
+    picker=null
     resize.disconnect()
     if(!renderer)return
+    if(fence){renderer.getContext().deleteSync(fence);fence=null}
     renderer.domElement.remove();container=null
     if(model){
       surface.material.uniforms.depthMap.value.dispose()
       scene.remove(model)
-      disposeModel(model)
+      if(ship)ship=null
+      else disposeModel(model)
       model=null
     }
   }
-  function mount(el,p){
+  function mount(el,p,preview){
     if(!renderer)setup()
     detach()
     container=el;place=p
-    model=buildModel(place,true)
+    ship=preview
+    model=ship?.root||buildModel(place,true)
     surface.material.uniforms.depthMap.value=poolShelf(model.userData.coasts||[])
     scene.add(model)
     el.prepend(renderer.domElement)
-    renderer.domElement.setAttribute('aria-label',t('{name} 3D model',{name:placeName(place)})+'. '+t('Drag to orbit and scroll to zoom.'))
+    renderer.domElement.setAttribute('aria-label',t('{name} 3D model',{name:ship?.title||placeName(place)})+'. '+t('Drag to orbit and scroll to zoom.'))
+    if(ship){
+      el.dataset.model=ship.title
+      delete el.dataset.triangles
+      resize.observe(el);frame(true);return
+    }
     el.dataset.model=String(modelId(place.id))
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
     resize.observe(el)
     frame(true)
-    addLife(model,modelId(place.id));draw()
+    addLife(model,modelId(place.id),place.id)
+    picker=islandPicker(renderer.domElement,model,place,controls,draw)
+    draw()
   }
-  return {mount,detach,tick:draw,reset:()=>frame(true),zoom:v=>{if(model){camera.position.sub(controls.target).multiplyScalar(v).add(controls.target);controls.update();draw()}}}
+  return {mount,detach,tick:()=>draw(true),reset(){picker?.reset();frame(true)},zoom:v=>{if(model){camera.position.sub(controls.target).multiplyScalar(v).add(controls.target);controls.update();draw()}}}
 }

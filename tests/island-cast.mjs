@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict'
+import {places,modelId} from '../src/data/places.js'
+import {lore} from '../src/data/lore.js'
+import {islandCast} from '../src/data/island-cast.js'
+import {appearancesFor} from '../src/data/wardrobe.js'
+import {buildModel} from '../src/scene/models.js'
+import {addLife,animateModel,disposeModel} from '../src/scene/island-life.js'
+import {time} from '../src/scene/tide.js'
+
+const member=(id,name='Monkey D. Luffy')=>islandCast(places[id]).find(c=>c.name===name)
+const lucci='Rob Lucci'
+assert.equal(member(18,lucci).appearance,'hybrid')
+assert.ok(!member(18,lucci).powers.some(p=>p.key==='awakened'))
+assert.deepEqual(member(18,lucci).haki.types,[])
+assert.equal(member(33,lucci).appearance,'awakened')
+assert.deepEqual(member(33,lucci).newHaki,['Observation','Armament'])
+assert.equal(member(33,lucci).changedSince.id,18)
+assert.equal(member(0).bounty.status,'unconfirmed')
+assert.deepEqual(member(0).powers,[])
+assert.equal(member(18).bounty.amount,100e6)
+assert.equal(member(19).bounty.amount,300e6)
+assert.deepEqual(member(21).newHaki,['Conqueror’s'])
+assert.deepEqual(member(26,'Roronoa Zoro').newHaki,['Observation','Armament'])
+assert.deepEqual(member(29,'Usopp').newHaki,['Observation'])
+assert.ok(member(31).newHaki.includes('Future sight'))
+assert.ok(member(32).newHaki.includes('Conqueror’s coating'))
+assert.deepEqual(member(35,'Nico Robin').powers,[])
+assert.equal(member(35,'Nico Robin').base,'look-child')
+assert.equal(member(55).bounty.status,'unconfirmed')
+assert.equal(member(55,'Curly Dadan').bounty.amount,7_800_000)
+assert.ok(member(46,'Monkey D. Garp').haki.types.includes('Conqueror’s'))
+assert.equal(member(59,'Sanji').bounty.amount,77e6)
+assert.equal(member(59,'Sabo').bounty.status,'unknown')
+assert.equal(member(7,'Monkey D. Dragon').bounty.status,'unknown')
+assert.equal(member(33,'Dorry').bounty.amount,100e6)
+assert.equal(member(34,'Dorry').bounty.amount,1800e6)
+
+let populated=0,records=0
+for(const place of places){
+  const people=islandCast(place)
+  records+=people.length
+  assert.deepEqual(people.map(c=>c.name),lore[place.name].characters??[],place.name)
+  for(const person of people){
+    const choices=appearancesFor(person.name)
+    const keys=new Set()
+    for(const power of person.powers){
+      assert.ok(power.label&&!keys.has(power.key),person.name)
+      keys.add(power.key)
+      assert.ok(choices[power.appearance],person.name)
+    }
+    assert.ok(person.base==='base'||choices[person.base],person.name)
+  }
+  const model=buildModel(place,true)
+  addLife(model,modelId(place.id),place.id)
+  const actors=model.getObjectByName('Island cast')
+  assert.equal(!!actors,!!people.length,place.name)
+  if(actors){
+    populated++
+    assert.equal(actors.children.length,Math.min(3,people.length),place.name)
+    for(const pivot of actors.children){
+      const actor=pivot.children[0]
+      assert.equal(actor.userData.appearance,member(place.id,actor.name).appearance)
+      assert.equal(pivot.position.y>0,actor.name!=='Laboon',place.name)
+    }
+    function sample(t){
+      time.value=t
+      animateModel(model)
+      model.updateMatrixWorld()
+      return actors.children.map(n=>n.children[0].matrixWorld.toArray())
+    }
+    const start=sample(0)
+    assert.notDeepEqual(sample(1.2),start)
+    assert.deepEqual(sample(0),start)
+  }
+  disposeModel(model)
+}
+console.log(records,'appearances at',populated,'stops. Roster, placement and motion OK')

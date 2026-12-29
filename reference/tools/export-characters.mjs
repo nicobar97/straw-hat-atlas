@@ -1,3 +1,5 @@
+import {appearancesFor,lookFor} from '../../src/data/wardrobe.js'
+import {formsFor,detailsFor} from '../../src/data/transformations.js'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {Box3} from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -14,9 +16,16 @@ globalThis.FileReader??=class {
   }
 }
 
-const dir='reference/.work/cast/models/'
+const variants=process.argv.includes('--forms')
+const outfits=process.argv.includes('--outfits')
+if(outfits&&variants)throw Error('Use --outfits and --forms in separate runs')
+const dir='reference/.work/cast/'+(outfits?'outfits/':variants?'forms/':'models/')
+function keysFor(name){
+  if(outfits)return Object.keys(appearancesFor(name)).filter(key=>lookFor(name,key))
+  return variants?Object.keys(formsFor(name)):['base']
+}
 const exporter=new GLTFExporter(),loader=new GLTFLoader()
-const requested=process.argv.slice(2)
+const requested=process.argv.slice(2).filter(arg=>arg!=='--forms'&&arg!=='--outfits')
 const names=requested.length?requested.map(query=>{
   const name=characterFor(query)
   if(!name)throw Error('Unknown character '+query)
@@ -24,17 +33,34 @@ const names=requested.length?requested.map(query=>{
 }):Object.keys(designs)
 await mkdir(dir,{recursive:true})
 let bytes=0
-for(const name of names){
-  const figure=createCharacter(name)
+let count=0
+for(const name of names)for(const key of keysFor(name)){
+  const figure=createCharacter(name,key)
+  if(variants){
+    const {label,description,arc}=detailsFor(name,key)
+    figure.userData.transformation={character:name,key,label,description,...(arc?{arc}:{})}
+  }
+  if(outfits){
+    const {id,stop,label,power,early}=lookFor(name,key)
+    figure.userData.wardrobe={character:name,id,stop,label,power,early}
+  }
+  count++
   const data=await exporter.parseAsync(figure,{binary:true,trs:true})
   const {scene}=await loader.parseAsync(data,'')
+  if(variants){
+    const restoredInfo=scene.children[0]?.userData.transformation
+    if(JSON.stringify(restoredInfo)!==JSON.stringify(figure.userData.transformation))
+      throw Error('Transformation data changed during export of '+name+' '+key)
+  }
+  if(outfits&&JSON.stringify(scene.children[0]?.userData.wardrobe)!==JSON.stringify(figure.userData.wardrobe))
+    throw Error('Wardrobe data changed during export of '+name+' '+key)
   const original=new Box3().setFromObject(figure,true)
   const restored=new Box3().setFromObject(scene,true)
   if(!(original.min.distanceTo(restored.min)<.0001&&original.max.distanceTo(restored.max)<.0001))
     throw Error('Geometry changed during export of '+name)
   disposeCharacter(figure)
   disposeCharacter(scene)
-  await writeFile(dir+name.replaceAll(' ','-')+'.glb',new Uint8Array(data))
+  await writeFile(dir+name.replaceAll(' ','-')+(variants||outfits?'-'+key:'')+'.glb',new Uint8Array(data))
   bytes+=data.byteLength
 }
-console.log('Exported and reloaded',names.length,'models in',dir,Math.round(bytes/1048576),'MiB')
+console.log('Exported and reloaded',count,'models in',dir,Math.round(bytes/1048576),'MiB')

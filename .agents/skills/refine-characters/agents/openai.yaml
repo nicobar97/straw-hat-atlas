@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine Characters"
+  short_description: "Refine small batches of Three.js atlas characters"
+  default_prompt: "Use $refine-characters to refine a small group of Straw Hat Atlas characters and compare their renders."

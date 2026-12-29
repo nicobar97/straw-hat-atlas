@@ -1,0 +1,289 @@
+import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
+import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
+import {crewAt,vesselName} from '../data/crew.js'
+import {normalize} from '../data/lore-search.js'
+import {journey} from '../data/places.js'
+import {chapter,lore} from '../data/lore.js'
+import {characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
+import {escapeText,readingLabel} from './lore.js'
+import {voyage} from '../scene/voyage.js'
+import {thumbnail} from '../../models/thumbnail.js'
+import {createCharacterStage} from './character-stage.js'
+import './travel.css'
+
+const number=new Intl.NumberFormat(locale)
+const date=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
+const amount=value=>`<span class="berries">${value?'฿ '+number.format(value):t('No bounty')}</span>`
+const personKey=name=>'person-'+normalize(name)
+const portraitKey=(name,key)=>personKey(name)+(key==='base'?'':'-'+key)
+const icons={ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X}
+const hakiIcons={Observation:'eye',Armament:'shield','Conqueror’s':'crown'}
+function hakiTypes(member,compact=false){
+  return member.haki.map(type=>{
+    const icon=hakiIcons[type]
+    return `<span class="haki-type ${icon}" title="${t(type)}" aria-label="${t(type)}">
+      <i data-lucide="${icon}"></i>${compact?'':t(type)}</span>`
+  }).join('')
+}
+
+function travelReferences(stop,member,key,total,appearance){
+  const {reading,sources}=lore[stop.name]
+  const link=(url,title,detail)=>`<a href="${escapeText(url)}" target="_blank" rel="noopener noreferrer">
+    <span>${escapeText(title)}<em>${escapeText(detail)}</em></span><i data-lucide="external-link"></i></a>`
+  const placeLink=(id,label)=>{
+    const place=journey[id]
+    return link(localizedHref('/reference/#'+id),placeName(place),label+' · '+readingLabel(lore[place.name].reading))
+  }
+  const ship=vesselName(stop.id)
+  const form=member?.forms.find(([id])=>id===key)
+  const formQuery=appearance&&appearance!=='base'?'?form='+encodeURIComponent(appearance):''
+  const entries=[link(localizedHref('/reference/#'+stop.id),placeName(stop),readingLabel(reading))]
+  if(member){
+    entries.push(link(localizedHref('/reference/'+formQuery+'#'+personKey(member.name)),
+      characterName(member.name),form?formName(form[1]):t(member.role)))
+    const milestones=new Map()
+    function addStop(id,label){
+      if(id==null||id===stop.id)return
+      if(!milestones.has(id))milestones.set(id,[])
+      milestones.get(id).push(label)
+    }
+    addStop(member.join,t('Joined'))
+    if(form)addStop(form[2],formName(form[1]))
+    addStop(member.posterStop,t('Bounty'))
+    for(const [id,labels] of milestones)entries.push(placeLink(id,labels.join(' · ')))
+  }else{
+    entries.push(link(localizedHref('/reference/#ship-'+ship.toLowerCase().replace(' ','-')),ship,t('Ships')))
+  }
+  const references=[
+    link(sources[0],placeName(stop),new URL(sources[0]).hostname),
+    link('https://one-piece.com/strawhatpirates/index.html',t('Straw Hats'),'ONE PIECE.com'),
+    link('https://furansujapon.com/en/one-piece-characters-age-height/',['Age','Height','Birthday'].map(label=>t(label)).join(' · '),'Furansu Japon')
+  ]
+  for(const {chapter:n,types} of member?.hakiSources??[]){
+    references.push(link(chapter(n),t('Haki')+' · '+types.map(type=>t(type)).join(' / '),t('Chapter {number}',{number:n})))
+  }
+  if(member?.bounty??total)references.push(link('https://onepiecewanted.com/en/organizations/crews/straw-hat-pirates/bounties/timeline',t('Bounty history'),'One Piece Wanted'))
+  return `<p>${t('Linked pages may reveal later events.')}</p>
+    <small>Straw Hat Atlas</small>${entries.join('')}
+    <small>${t('Sources')}</small>${references.join('')}`
+}
+
+export function openTravel(dialog,current,viewer,options){
+  const $=q=>dialog.querySelector(q)
+  const stop=journey[current],next=journey[current+1]
+  const crew=crewAt(current)
+  const total=crew.reduce((sum,member)=>sum+member.bounty,0)
+  dialog.classList.toggle('small-crew',crew.length<=5)
+  dialog.innerHTML=`
+    <div class="travel-bar">
+      <h2 id="travelTitle"><i data-lucide="ship"></i>${t('Travel summary')}</h2>
+      <button class="travel-refs" aria-controls="travelSources" aria-expanded="false">
+        <i data-lucide="book-open"></i>${t('References')}</button>
+      <button class="dismiss" autofocus aria-label="${t('Close')}"><i data-lucide="x"></i></button>
+    </div>
+    <div class="travel-body">
+      <section class="travel-preview"></section>
+      <section class="manifest">
+        <div class="manifest-head">
+          <div><small>${placeName(stop)}</small><h3>${t('Straw Hats')}</h3></div>
+          <div><small>${t('Total bounty')}</small>${amount(total)}</div>
+        </div>
+        <div class="crew-list"></div>
+      </section>
+      <section id="travelSources" aria-label="${t('References')}" hidden></section>
+    </div>`
+  const preview=$('.travel-preview'),list=$('.crew-list')
+  const canvas=document.createElement('canvas')
+  const toggle=$('.travel-refs'),sources=$('#travelSources')
+  let trip,stage,selected
+  function updateReferences(){
+    if(sources.hidden)return
+    const {form,appearance}=$('.travel-stage').dataset
+    sources.innerHTML=travelReferences(stop,selected,form,total,appearance)
+    sources.scrollTop=0
+    createIcons({icons,root:sources})
+  }
+  function showReferences(open){
+    toggle.setAttribute('aria-expanded',open)
+    sources.hidden=!open
+    $('.manifest').hidden=open
+    updateReferences()
+  }
+  toggle.onclick=()=>showReferences(sources.hidden)
+  dialog.oncancel=e=>{
+    if(sources.hidden)return
+    e.preventDefault()
+    showReferences(false)
+    toggle.focus()
+  }
+  function clearPreview(keepStage=false){
+    if(trip){
+      viewer.detach()
+      trip.dispose()
+      trip=null
+    }
+    if(!keepStage){
+      stage?.dispose()
+      stage=null
+    }
+    preview.replaceChildren()
+  }
+  function showShip(){
+    clearPreview()
+    selected=null
+    showReferences(false)
+    dialog.classList.remove('profile')
+    for(const row of list.children)row.setAttribute('aria-pressed','false')
+    const name=vesselName(current)
+    preview.innerHTML=`
+      <div class="travel-heading">
+        <small><i data-lucide="users"></i>${t('{n} aboard',{n:crew.length})}</small>
+        <h3>${name}</h3>
+      </div>
+      <div class="travel-stage"></div>
+      <div class="travel-route">
+        <small><i data-lucide="map-pin"></i>${t(stop.region)} <b>${current+1} / ${journey.length}</b></small>
+        <h4>${placeName(stop)}</h4>
+        <progress value="${current+1}" max="${journey.length}" aria-label="${t('Journey')}"></progress>
+        <span>${next?t('Next stop')+' · '+placeName(next):t('Final stop')}</span>
+      </div>`
+    const host=$('.travel-stage')
+    if(viewer){
+      trip=voyage(current)
+      viewer.mount(host,stop,{root:trip.root,title:name,tick:()=>trip.tick(options.motion)})
+      resetControl(host,viewer.reset)
+    }else{
+      // The catalog's ship thumbnails include later recruits.
+      host.classList.add('deck-portraits')
+      for(const member of crew)host.append(thumbnail({key:portraitKey(member.name,member.appearance)}))
+    }
+    createIcons({icons,root:dialog})
+  }
+  function resetControl(host,reset){
+    const button=document.createElement('button')
+    button.className='stage-reset'
+    button.setAttribute('aria-label',t('Reset model'))
+    button.innerHTML='<i data-lucide="rotate-ccw"></i>'
+    button.onclick=reset
+    host.append(button)
+  }
+  function showMember(member,row){
+    clearPreview(true)
+    selected=member
+    dialog.classList.add('profile')
+    for(const button of list.children)button.setAttribute('aria-pressed',button===row)
+    const {name,role,age,height,birthday,join,bounty}=member
+    const forms=member.forms.map(([key,label])=>[key,formName(label)])
+    const training=member.haki.length&&current<=25?t(current===25?'In training':'Instinctive'):''
+    const stats=[
+      ['Age',age],['Height',height+' cm'],['Birthday',date.format(new Date('2000-'+birthday))],
+      ['Joined',placeName(journey[join])]
+    ]
+    preview.innerHTML=`
+      <button class="back-ship"><i data-lucide="arrow-left"></i>${vesselName(current)}</button>
+      <div class="travel-heading">
+        <small>${t(role)} · ${placeName(stop)}</small>
+        <h3>${characterName(name)}</h3>${amount(bounty)}
+      </div>
+      <div class="travel-stage"></div>
+      <dl>${stats.map(([label,value])=>`<div><dt>${t(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <div class="crew-haki">
+        <small>${t('Haki')}${training?' · '+training:''}</small>
+        ${hakiTypes(member)||t('None confirmed')}
+      </div>
+      ${forms.length?`<div class="crew-forms"><small>${t('Transformations')}</small><div></div></div>`:''}`
+    const back=$('.back-ship')
+    back.onclick=()=>{
+      showShip()
+      $('.travel-body').scrollTop=0
+      row.focus({preventScroll:true})
+    }
+    const host=$('.travel-stage')
+    if(viewer){
+      host.append(canvas)
+      stage??=createCharacterStage(canvas,options.motion)
+      if(stage)resetControl(host,()=>stage.view())
+    }
+    const crown=$('.crew-haki .crown')
+    let active=false
+    if(crown&&stage){
+      const toggle=document.createElement('button')
+      toggle.className='haki-toggle'
+      toggle.title=t('Toggle Conqueror’s Haki effect')
+      toggle.setAttribute('aria-label',toggle.title)
+      toggle.setAttribute('aria-pressed','false')
+      crown.replaceWith(toggle)
+      toggle.append(crown)
+      toggle.onclick=()=>{
+        active=!active
+        toggle.setAttribute('aria-pressed',active)
+        stage.setConquerorsHaki(active)
+      }
+    }
+    const wardrobe=document.createElement('select')
+    wardrobe.className='crew-outfit'
+    wardrobe.setAttribute('aria-label',t('Outfits'))
+    host.after(wardrobe)
+    function render(key,label,appearance=outfitAt(name,current,key)){
+      const look=lookFor(name,appearance)
+      const title=characterName(name)+' · '+(look?.label??label)
+      const choices=sceneLooks(name,current,key)
+      if(look&&!choices.includes(look))choices.unshift(look)
+      wardrobe.hidden=!choices.length
+      wardrobe.disabled=choices.length<2
+      wardrobe.replaceChildren(...choices.map(a=>new Option(a.title,a.key)))
+      wardrobe.value=appearance
+      wardrobe.onchange=()=>render(key,label,wardrobe.value)
+      host.dataset.appearance=appearance
+      if(stage){
+        stage.show(name,appearance,{conquerorsHaki:active})
+        canvas.setAttribute('aria-label',t('{name} 3D model',{name:title}))
+      }else{
+        const tile=thumbnail({key:portraitKey(name,appearance)})
+        tile.setAttribute('role','img')
+        tile.setAttribute('aria-label',title)
+        host.replaceChildren(tile)
+      }
+      host.dataset.form=key
+      updateReferences()
+      for(const button of preview.querySelectorAll('[data-key]'))
+        button.setAttribute('aria-pressed',button.dataset.key===key)
+    }
+    if(forms.length){
+      for(const [key,label] of [['base',t('Base form')],...forms]){
+        const button=document.createElement('button')
+        button.dataset.key=key
+        button.textContent=label
+        button.onclick=()=>render(key,label)
+        $('.crew-forms div').append(button)
+      }
+    }
+    render('base',t('Base form'))
+    createIcons({icons,root:preview})
+    preview.scrollTop=0
+    $('.travel-body').scrollTop=0
+    back.focus({preventScroll:true})
+  }
+  for(const member of crew){
+    const {name,role,bounty}=member
+    const row=document.createElement('button')
+    row.innerHTML=`<span>${characterName(name)}<em>${t(role)}${hakiTypes(member,true)}</em></span>
+      ${amount(bounty)}<i data-lucide="chevron-right"></i>`
+    row.prepend(thumbnail({key:portraitKey(name,member.appearance)}))
+    row.onclick=()=>row.getAttribute('aria-pressed')==='true'?showShip():showMember(member,row)
+    list.append(row)
+  }
+  $('.dismiss').onclick=()=>dialog.close()
+  dialog.onclick=e=>{
+    if(e.target!==dialog)return
+    const r=dialog.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+  }
+  dialog.onclose=()=>{
+    clearPreview()
+    dialog.replaceChildren()
+    dialog.onclose=dialog.onclick=dialog.oncancel=null
+  }
+  dialog.showModal()
+  showShip()
+}

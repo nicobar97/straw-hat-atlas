@@ -34,6 +34,7 @@ for(const [i,a] of sightings.entries()){
     assert.ok(Math.hypot(dx,dy)>siteWidth(p)+50*a.scale,model+' overlaps '+p.name)
   }
   const pos=flat.children[i].getWorldPosition(new Vector3())
+  assert.equal(flat.children[i].children[0].scale.x,.6*a.scale)
   assert.equal(pos.x,(x-view.x+5400)%3600-1800)
   assert.equal(pos.y,view.y-y)
 }
@@ -46,6 +47,7 @@ for(const [i,{x,y}] of sightings.entries()){
   draw(view)
   const site=world.children[i]
   assert.ok(site.visible&&site.children.length)
+  assert.ok(Math.abs(site.children[0].scale.x*536-.6*sightings[i].scale)<1e-6)
   assert.ok(site.getWorldPosition(new Vector3()).distanceTo(new Vector3(0,0,1.001))<1e-6)
 }
 draw({...view,zoom:5})

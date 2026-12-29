@@ -1,13 +1,6 @@
-import {characterGroups} from '../data/character-groups.js'
+import {categories,subgroups} from '../catalog/groups.js'
 import {t} from '../i18n/index.js'
-
-export const categories=Object.entries(characterGroups)
-export const subgroups=new Map()
-for(const [category,groups] of categories){
-  for(const [label,names] of Object.entries(groups)){
-    subgroups.set(label,{category,label,names})
-  }
-}
+export {categories,subgroups}
 
 export function groupOptions(select,category='',selection=''){
   select.replaceChildren(new Option(t('All groups'),''))

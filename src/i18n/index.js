@@ -23,6 +23,10 @@ export function count(n,singular,plural){
 
 export const placeName=place=>placeNames.get(place.name)?.[index]||place.name
 export const characterName=name=>locale==='ja'?japaneseNames.get(name)??name:locale==='de'&&name==='Monkey D. Luffy'?'Monkey D. Ruffy':name
+export function formName(label){
+  const hybrid=label.match(/^(.+) hybrid$/)
+  return hybrid?t('{animal} hybrid',{animal:t(hybrid[1])}):t(label)
+}
 
 const catalogs={
   it:()=>import('./content/it.json'),
@@ -60,13 +64,19 @@ export function localizePage(switchUrl=()=>new URL(location.href)){
     try{localStorage.setItem(storageKey,locale)}catch{}
   }
   const select=document.querySelector('#language')
+  const current=document.createElement('span')
+  current.lang=locale
+  current.textContent=languages[locale]
+  current.dataset.code=locale.toUpperCase()
+  current.setAttribute('aria-hidden','true')
+  select.before(current)
   for(const [code,label] of Object.entries(languages)){
     const option=new Option(label,code,false,code===locale)
     option.lang=code
     select.add(option)
   }
   select.setAttribute('aria-label',t('Language'))
-  select.title=t('Language')
+  select.title=t('Language')+' · '+languages[locale]
   select.onchange=()=>{
     try{localStorage.setItem(storageKey,select.value)}catch{}
     const url=switchUrl()

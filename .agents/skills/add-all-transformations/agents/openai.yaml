@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add All Character Transformations"
+  short_description: "Audit the atlas roster and model missing forms in batches"
+  default_prompt: "Use $add-all-transformations to resume the full roster and model every confirmed missing transformation."

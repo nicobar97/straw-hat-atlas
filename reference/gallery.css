@@ -1,13 +1,5 @@
 @import '../src/ui/base.css';
 
-:root {
-  --sea: #102b3c;
-  --accent: #09686b;
-  --brass: #925822;
-  --hairline: #ded8c9;
-  color: var(--sea);
-  background: #fbf9f3;
-}
 body {
   display: grid;
   grid-template-columns: clamp(256px, 21vw, 332px) minmax(0, 1fr);
@@ -98,16 +90,20 @@ h1 {
 }
 .miniature { aspect-ratio: 1.24 }
 .miniature canvas { display: block; width: 100%; height: 100%; cursor: grab }
-.stage canvas{width:100%;height:100%;cursor:grab}
-.stage canvas:active{cursor:grabbing}
-#expand,#motion{transition:none;position:absolute;top:10px;height:36px;border-radius:8px;color:white;background:#102d3bc9}
+.portrait-preview {width:100%;height:100%;display:grid;place-items:center;container-type:size}
+.portrait-preview .tile {position:relative;overflow:hidden;width:min(100%,116cqh);aspect-ratio:7/6}
+.portrait-preview img {position:absolute;width:400%;height:400%}
+.stage > canvas{width:100%;height:100%;cursor:grab}
+.stage > canvas:active{cursor:grabbing}
+#expand,#motion,#burst{transition:none;position:absolute;top:10px;height:36px;border-radius:8px;color:white;background:#102d3bc9}
 #expand{right:10px;display:grid;place-items:center;width:36px}
+#burst{bottom:10px;top:auto;right:10px;padding:0 12px;font-size:13px;font-weight:650}
 #motion{left:10px;padding:0 12px;font-size:13px;font-weight:650}
 #motion:hover,#expand:hover{background:var(--sea)}
 #controls{margin:-6px 0 12px;color:var(--subtle);font-size:13px}
 .plate{background:var(--soft)}
 #missing{padding:12%;color:var(--subtle);background:var(--soft);margin:0;cursor:auto}
-.stage img:not([hidden]),.plate img,.strip img{display:block;width:100%;height:100%;object-fit:contain}
+.stage > img:not([hidden]),.plate img,.strip img{display:block;width:100%;height:100%;object-fit:contain}
 .angles{display:flex;gap:4px;flex-wrap:wrap;margin:15px 0}
 .angles button{border-radius:7px;font-size:13px;font-weight:650;padding:8px 11px}
 .angles button[aria-pressed=true]{color:var(--selected-text);background:var(--selected)}
@@ -227,3 +223,12 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
 :root[data-theme] main .lore .cast button { background: var(--soft); color: var(--sea); border-color: var(--hairline); }
 :root[data-theme] main .lore .cast button[data-figure] { color: var(--accent); }
 :root[data-theme] main .lore .cast button:hover { background: var(--surface); border-color: var(--accent); }
+
+#full-list { display:none }
+@media(max-width:960px){
+  .list-summary { display:flex; align-items:center; justify-content:space-between }
+  #full-list { display:block; min-height:44px; padding-inline:var(--space-2); color:var(--accent); font-weight:650; font-size:var(--text-small) }
+  #entries.expanded { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); max-height:45dvh; overscroll-behavior:contain }
+  #entries.expanded a { white-space:normal; overflow-wrap:anywhere }
+  #entries a { min-height:44px }
+}

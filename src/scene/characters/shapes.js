@@ -35,7 +35,7 @@ function celShading(shader){
 }
 
 // Cache primitives per figure so the whole figure can be disposed independently.
-export function workshop(){
+export function workshop(miniature=false){
   const mats=new Map(), geometries=new Map()
   function material(c){
     const hex=color(c).getHex()
@@ -69,22 +69,24 @@ export function workshop(){
     }
     function ball(c,x,y,z,w,h=w,d=w){
       const large=Math.max(w,h,d)>.27
+      if(miniature)return mesh(geometry(large?'large':'small',()=>new SphereGeometry(1,large?14:8,large?10:6)),c,x,y,z,w,h,d)
       return mesh(geometry(large?'large':'small',()=>new SphereGeometry(1,large?40:18,large?28:12)),c,x,y,z,w,h,d)
     }
     function box(c,x,y,z,w,h,d){
       return mesh(geometry('box',()=>new BoxGeometry()),c,x,y,z,w,h,d)
     }
     function drum(c,x,y,z,top,bottom,h,depth=1,n=36){
+      if(miniature)n=Math.min(12,n)
       return mesh(geometry([top,bottom,n].join(),()=>new CylinderGeometry(top,bottom,1,n)),c,x,y,z,1,h,depth)
     }
     function ring(c,x,y,z,r,t,flat=false){
-      const m=mesh(geometry('ring'+[r,t],()=>new TorusGeometry(r,t,10,40)),c,x,y,z)
+      const m=mesh(geometry('ring'+[r,t],()=>new TorusGeometry(r,t,miniature?5:10,miniature?16:40)),c,x,y,z)
       if(flat)m.rotation.x=pi/2
       return m
     }
     function line(c,r,...points){
       const curve=new CatmullRomCurve3(points.map(p=>new Vector3(...p)))
-      return mesh(new TubeGeometry(curve,points.length*5,r,8),c,0,0,0)
+      return mesh(new TubeGeometry(curve,points.length*(miniature?2:5),r,miniature?4:8),c,0,0,0)
     }
     function rod(c,a,b,r,end=r,n=16){
       const v=new Vector3(...b).sub(new Vector3(...a))
@@ -94,7 +96,7 @@ export function workshop(){
     }
     // A surface of revolution from bottom to top, with an elliptical footprint.
     function profile(c,depth,...rows){
-      return mesh(new LatheGeometry(rows.map(([y,r])=>new Vector2(r,y)),48),c,0,0,0,1,1,depth)
+      return mesh(new LatheGeometry(rows.map(([y,r])=>new Vector2(r,y)),miniature?16:48),c,0,0,0,1,1,depth)
     }
     function star(c,x,y,z,r){
       for(let i=0;i<5;i++){
@@ -102,7 +104,7 @@ export function workshop(){
         drum(c,x+Math.sin(a)*r*.46,y+Math.cos(a)*r*.46,z,0,r*.39,r*1.1,.24,5).rotation.z=-a
       }
     }
-    return {mesh,group,ball,box,drum,rod,line,ring,profile,star}
+    return {parent,miniature,mesh,group,ball,box,drum,rod,line,ring,profile,star}
   }
   return parts
 }

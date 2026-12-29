@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Atlas Character"
+  short_description: "Build and verify a detailed Three.js atlas character"
+  default_prompt: "Use $create-character to build one detailed anime-style Three.js figure for Straw Hat Atlas, inspect the renders, and verify its GLB."

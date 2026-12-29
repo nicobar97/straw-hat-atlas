@@ -6,11 +6,24 @@ import {wildlife} from './wildlife.js'
 import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
+import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
 export const W=3600,H=1550
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
-export function makeWorld(canvas){
+const shipScale=17
+
+// Keep the ship out of the label below each island. Use the north or west
+// shore where a neighbouring island or sea creature occupies the east side.
+function offshore(p){
+  const distance=siteWidth(p)+40
+  if([3,4,22,23].includes(p.id))return {id:p.id,x:p.x,y:p.y-distance}
+  const side=[13,15,25].includes(p.id)?-1:1
+  const dx=distance/Math.cos(p.y*pi/H)
+  return {id:p.id,x:p.x+side*dx,y:p.y+10}
+}
+
+export function makeWorld(canvas,shipButton){
   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return null
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
   // Limit the offscreen pixel budget for the animated layer. HTML and type retain full device resolution.
@@ -21,6 +34,44 @@ export function makeWorld(canvas){
   const world=new T.Group(),flat=new T.Group()
   const orbit=new T.Group()
   orbit.add(world);scene.add(orbit,flat)
+  const berth=new T.Group(),deck=new T.Group()
+  berth.add(deck)
+  let trip,port,origin,departure
+  function sail(p){
+    if(port?.id===p.id)return trip
+    trip?.dispose()
+    deck.clear()
+    const destination=offshore(p)
+    origin=port||destination
+    port=destination
+    trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id))
+    departure=performance.now()
+    deck.add(trip.root)
+    return trip
+  }
+  function sailingProgress(){
+    return view.motion&&origin!==port&&departure!==undefined
+      ?T.MathUtils.smoothstep(performance.now()-departure,0,usesBurst(origin.id,port.id)?1450:650):1
+  }
+  function positionShip(){
+    if(!trip)return
+    const progress=sailingProgress()
+    const x=origin.x+wrap(port.x-origin.x)*progress
+    const y=T.MathUtils.lerp(origin.y,port.y,progress)
+    if(view.globe){
+      if(berth.parent!==world)world.add(berth)
+      berth.rotation.set(y*pi/H,x*pi/1800,0,'YXZ')
+      berth.position.set(0,0,1.003).applyQuaternion(berth.quaternion)
+      berth.scale.setScalar(shipScale/536)
+    }else{
+      if(berth.parent!==flat)flat.add(berth)
+      berth.rotation.set(0,0,0)
+      berth.position.set(wrap(x-view.x),view.y-y,4)
+      berth.scale.setScalar(shipScale)
+    }
+    deck.rotation.set(view.globe?.76:chartTilt,-.32,0)
+    trip.tick(view.motion,progress)
+  }
   const traffic=passages(world,flat)
   const seaLife=wildlife(world,flat)
   const view={x:0,y:0,zoom:1,globe:true}
@@ -57,8 +108,8 @@ export function makeWorld(canvas){
     return m
   })
   let focused=null
-  function highResolution(id){
-    if(focused?.p.id===id)return
+  function highResolution(visit){
+    if(focused?.visit===visit)return
     if(focused){
       const site=focused.globeSite
       const old=site.children[1]
@@ -66,9 +117,10 @@ export function makeWorld(canvas){
       disposeModel(old)
       focused=null
     }
-    const next=models.find(m=>m.p.id===id)
+    const next=models.find(m=>m.p.id===modelId(visit))
     if(!next)return
-    const mesh=buildModel(next.p,true);addLife(mesh,next.p.id);mesh.rotation.x=pi/2
+    const mesh=buildModel(next.p,true);addLife(mesh,next.p.id,visit);mesh.rotation.x=pi/2
+    next.visit=visit
     next.globeSite.children[0].visible=false
     next.globeSite.add(mesh);focused=next
   }
@@ -89,6 +141,29 @@ export function makeWorld(canvas){
   }))
   scene.add(halo)
   const ray=new T.Raycaster(),pointer=new T.Vector2()
+  const shipCenter=new T.Vector3(),normal=new T.Vector3()
+  let width,height
+  function projectShip(){
+    if(!shipButton||!trip)return
+    // Project the moving deck with the same camera as the globe or flat chart.
+    shipCenter.set(0,.68,0).applyMatrix4(trip.root.matrixWorld)
+    normal.set(0,0,1).transformDirection(berth.matrixWorld)
+    const facing=camera.isPerspectiveCamera?normal.dot(camera.position)-normal.dot(shipCenter):normal.z
+    shipCenter.project(camera)
+    const {x,y,z}=shipCenter
+    shipButton.hidden=facing<=0||Math.abs(x)>1||Math.abs(y)>1||Math.abs(z)>1
+    if(shipButton.hidden)return
+    const radius=view.globe?view.radius*shipScale/536:view.scale*shipScale
+    const diameter=Math.max(30,Math.min(96,Math.round(radius*2.7)))
+    shipButton.style.width=diameter+'px'
+    shipButton.style.transform=`translate(${Math.round((1+x)*width/2)}px,${Math.round((1-y)*height/2)}px) translate(-50%,-50%)`
+  }
+  function onShip(px,py){
+    if(!trip||shipButton?.hidden)return false
+    pointer.set(px*2/width-1,1-py*2/height)
+    ray.setFromCamera(pointer,camera)
+    return ray.intersectObjects([trip.root.children[0],trip.crew],true).length>0
+  }
   const clickable=[]
   function pick(px,py){
     pointer.set(px*2/canvas.clientWidth-1,1-py*2/canvas.clientHeight)
@@ -107,6 +182,7 @@ export function makeWorld(canvas){
       if(ambient&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)return
       gl.deleteSync(fence)
     }
+    positionShip()
     traffic(view)
     seaLife(view)
     for(const {globeSite,chartSite} of models){
@@ -114,15 +190,18 @@ export function makeWorld(canvas){
       if(site.visible)animateModel(site.children.at(-1))
     }
     renderer.render(scene,camera)
+    projectShip()
     fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
   }
   return {
-    pick,
+    pick,sail,onShip,
+    get port(){return port},
     tick:()=>render(true),
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
     resize(w,h,dpr){renderer.setPixelRatio(Math.min(dpr,Math.max(1,Math.sqrt(2950000/(w*h)))));renderer.setSize(w,h,false)},
     draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav){
-      Object.assign(view,{x,y,zoom:globe?nav.zoom:1,globe,wildlife:options.wildlife})
+      width=w;height=h
+      Object.assign(view,{x,y,radius:r,scale,zoom:globe?nav.zoom:1,globe,motion:options.motion,wildlife:options.wildlife})
       const chosen=places[selected]
       // A searched location stays visible even when the optional layer is off.
       const showSelected=!options.extra&&chosen?.extra
@@ -135,7 +214,7 @@ export function makeWorld(canvas){
       water.material.uniforms.submerged.value=submerged
       canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
-      highResolution(close?site:-1)
+      highResolution(close?nav.target:-1)
       if(renderer.shadowMap.enabled!==close){
         renderer.shadowMap.enabled=close
         water.material.needsUpdate=true

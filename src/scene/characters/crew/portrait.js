@@ -1,21 +1,24 @@
+import {headwear} from './outfits.js'
 import {face} from './faces.js'
 import {pi,sides,shade,around} from '../shapes.js'
 import {form,ink,strip,sweep} from './sculpt.js'
 
 // The front surface is flatter than the cranium. Keep the ink strokes just above
 // that surface even at the outer corners of the eyes and along the jaw.
-export function portrait(p,parts,who,c,at,scale=1){
+export function portrait(p,parts,who,c,at,scale=1,gear,look){
   const g=p.group('Portrait',...at),q=parts(g)
   g.scale.setScalar(scale)
   g.scale.y*=g.parent.scale.x
-  const hair=who==='Zoro'?0x51af62:who==='Sanji'?0xffd352:who==='Nami'?0xff781c:0x171420
-  if(who==='Usopp')usoppFace(q,c)
-  else face(q,who,c)
-  hairSculpt(q,who,hair,parts)
+  const hair=who==='Franky'?0x5dd8ec:gear==='g5'?0xfafaff:who==='Zoro'?0x51af62:who==='Sanji'?0xffd352:who==='Nami'?0xff781c:0x171420
+  if(who==='Usopp')usoppFace(q,c,look?.early)
+  else face(q,who,c,undefined,gear,look?.early,look?.has('child'))
+  if(look?.early&&who==='Sanji')g.scale.x*=-1
+  hairSculpt(q,who,hair,parts,look)
+  if(look)headwear(q,look)
   return g
 }
 
-function usoppFace(q,c){
+function usoppFace(q,c,early){
   const rows=[[-.507,.008,.01,0,.259],[-.47,.113,.156,0,.169],[-.342,.289,.312,0,.062],
     [-.192,.371,.384,0,.016],[.012,.394,.409],[.237,.406,.409],[.398,.338,.331],[.518,.157,.171],[.545,0,0]]
   form(q,c,rows,{distort:([x,y,z],a)=>[x,y,z+(z>0?.06*Math.sin(a)**2*Math.cos(a):0)]})
@@ -38,7 +41,7 @@ function usoppFace(q,c){
     q.ball('white',ex-.011,ey+.017,.427,.008)
     const brow=[[.043,.034],[.139,.083],[.278,.14],[.342,.114]]
     stroke(ink,.012,brow.map(([x,y])=>[x*s,y]),.022)
-    for(let i=0;i<5;i++){
+    if(!early)for(let i=0;i<5;i++){
       const x=s*(.024+i*.023),y=-.424+.006*i
       stroke(ink,.005,[[x,y],[x*.86,y-.031]])
     }
@@ -55,7 +58,7 @@ function usoppFace(q,c){
   for(const a of [0,1])q.line(ink,.008,...edge(a))
 }
 
-function hairSculpt(p,who,hair,parts){
+function hairSculpt(p,who,hair,parts,look){
   const nami=who==='Nami',robin=who==='Robin',sanji=who==='Sanji',zoro=who==='Zoro',usopp=who==='Usopp'
   const long=nami||robin
   const tint=i=>shade(hair,1+.173*Math.sin(i*12.74))
@@ -81,14 +84,19 @@ function hairSculpt(p,who,hair,parts){
     })
     return
   }
-  if(long)for(let i=-11;i<=11;i++){
+  if(long&&look?.early){
+    for(let i=-10;i<=10;i++){
+      const a=i*.162,x=Math.sin(a),z=-Math.cos(a),end=(nami?-.536:-.932)+.068*Math.sin(i*4)
+      sweep(p,tint(i),[[x*.291,.311,z*.316,.104],[x*.426,-.074,z*.46-.03,.101],[x*.46,end+.11,z*.502-.072,.086],[x*.475,end,z*.541-.09,.003]])
+    }
+  }else if(long&&!look?.has('bun'))for(let i=-11;i<=11;i++){
     const a=i*(robin?.136:.159),x=Math.sin(a),z=-Math.cos(a),l=(robin?1.77:1.946)+.179*Math.cos(i*6.79)
     const w=nami?.154:.122
     sweep(p,tint(i),[[x*.175,.427,z*.151,.052],[x*.399,.132,z*.418-.042,w],[x*.465,-.412,z*.468-.106,w*.918],
       [x*.524,-.812,z*.417-.261,w],[x*(robin?.593:.76),-1.232,z*.359-.36,w*1.074],
       [x*.704+.087*Math.sin(i),-l+.178,z*.224-.524,.078],[x*.768,-l,z*.216-.55,.002]])
   }
-  if(nami)for(const s of sides){
+  if(nami&&!look?.early&&!look?.has('bun'))for(const s of sides){
     sweep(p,hair,[[s*.277,.358,.213,.086],[s*.39,.061,.16,.09],[s*.352,-.325,.138,.074],[s*.474,-.595,.34,.06],[s*.366,-.847,.453,.045],[s*.476,-1.041,.411,.001]])
   }
   if(long){
@@ -98,6 +106,14 @@ function hairSculpt(p,who,hair,parts){
       sweep(p,tint(i),[[s*.064,.469,.165,.058],[s*.204,.468,.196-.143*a,.095],[s*.341,.344,.202-.183*a,.105],[s*.401,.194,.147-.186*a,.087],[s*.416,robin?-.03:-.149,.068-.214*a,.032]])
     }
   }
+  if(robin&&(look?.early||look?.has('bangs'))){
+    for(let i=-5;i<=5;i++){
+      const x=i*.064,z=.462-x*x*.91
+      sweep(p,hair,[[x*.68,.427,.244,.065],[x,.244,z-.033,.062],[x,.106,z,.042],[x,.079,z,.007]])
+    }
+    return
+  }
+  if(robin&&look)return
   if(robin){
     for(const s of sides)sweep(p,hair,[[s*.291,.346,.235,.054],[s*.348,.067,.216,.041],[s*.329,-.184,.239,.023],[s*.267,-.361,.243,.015],[s*.317,-.589,.181,.001]])
     for(const s of sides){

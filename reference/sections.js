@@ -1,37 +1,12 @@
-import {createIcons,MapPin,Users,PawPrint,Compass} from 'lucide'
-import {places,modelId} from '../src/data/places.js'
+import {createIcons,MapPin,Users,PawPrint,Compass,Ship} from 'lucide'
+import {groups,memberships,cast,namedAnimals,regions,wildlife} from './catalog.js'
+import {places} from '../src/data/places.js'
 import {categories,subgroups,groupOptions} from '../src/ui/character-groups.js'
 import {lore} from '../src/data/lore.js'
 import {characterFor,normalize} from '../src/data/lore-search.js'
-import {seaLife} from '../src/data/wildlife.js'
-import {designs} from '../src/scene/characters/designs.js'
-import {characterName,locale,placeCopy,placeName,t} from '../src/i18n/index.js'
+import {placeCopy,placeName,t} from '../src/i18n/index.js'
 
 const $=selector=>document.querySelector(selector)
-const species=new Set('sea dog lion cow whale duck otter vulture horse bird snake rabbit frog elephant spider star panther shark owl'.split(' '))
-const cast=new Map()
-for(const place of places){
-  const {characters=[],connections=[]}=lore[place.name]
-  for(const name of [...characters,...connections]){
-    if(!cast.has(name)){
-      const animal=species.has(designs[name]?.split(' ')[0])
-      cast.set(name,{
-        id:(animal?'animal-':'person-')+normalize(name),name,label:characterName(name),
-        character:designs[name]?name:null,animal,appearances:[],related:[],refs:[]
-      })
-    }
-    const entry=cast.get(name)
-    if(characters.includes(name))entry.appearances.push(place)
-    else entry.related.push(place)
-  }
-}
-const byName=(a,b)=>a.label.localeCompare(b.label,locale)
-const people=[...cast.values()].filter(p=>!p.animal).sort(byName)
-const memberships=new Map(people.map(person=>[person.name,[]]))
-for(const group of subgroups.values()){
-  for(const name of group.names)memberships.get(name).push(group)
-}
-
 function showMemberships(entry){
   for(const {category,label} of memberships.get(entry.name)){
     const button=document.createElement('button')
@@ -51,17 +26,6 @@ function showMemberships(entry){
   }
 }
 
-const namedAnimals=[...cast.values()].filter(p=>p.animal).sort(byName)
-const regions=Array.from(new Set(places.map(p=>p.region)),name=>({
-  id:'region-'+normalize(name),name,label:t(name),
-  locations:places.filter(p=>p.region===name&&modelId(p.id)===p.id)
-}))
-const wildlife=seaLife.map(a=>({...a,label:t(a.name),refs:[]}))
-const groups={
-  people:{title:'People',start:cast.get('Monkey D. Luffy'),items:people},
-  animals:{title:'Animals',start:wildlife[0],items:[...wildlife,...namedAnimals]},
-  regions:{title:'Regions',start:regions[0],items:regions}
-}
 const entries=new Map()
 for(const [key,group] of Object.entries(groups)){
   entries.set(key,group.start)
@@ -85,8 +49,8 @@ export function sectionLinks(){
     }
   }
   locationFilters=Array.from($('#filter').options)
-  const icons={places:'map-pin',people:'users',animals:'paw-print',regions:'compass'}
-  for(const [key,title] of Object.entries({places:'Places',people:'People',animals:'Animals',regions:'Regions'})){
+  const icons={places:'map-pin',people:'users',animals:'paw-print',regions:'compass',ships:'ship'}
+  for(const [key,title] of Object.entries({places:'Places',people:'People',animals:'Animals',regions:'Regions',ships:'Ships'})){
     const a=document.createElement('a')
     a.href='#'+key
     a.textContent=t(title)
@@ -96,7 +60,7 @@ export function sectionLinks(){
     a.dataset.section=key
     $('#sections').append(a)
   }
-  createIcons({icons:{MapPin,Users,PawPrint,Compass}})
+  createIcons({icons:{MapPin,Users,PawPrint,Compass,Ship}})
 }
 export function selectSection(key){
   const isPlace=key==='places'
@@ -116,7 +80,7 @@ export function selectSection(key){
     $('#category').value=''
     groupOptions($('#subgroup'),'')
   }
-  filter.hidden=key==='regions'
+  filter.hidden=key==='regions'||key==='ships'
   filter.ariaLabel=t(isPlace?'Filter locations':key==='people'?'All locations':groups[key].title)
   if(isPlace)filter.replaceChildren(...locationFilters)
   else if(key==='animals')filter.replaceChildren(new Option(t('Animals'),''),new Option(t('Sea life'),'sea'),new Option(t('Sea Kings'),'kings'),new Option(t('Named animals'),'named'))

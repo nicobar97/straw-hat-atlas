@@ -7,112 +7,12 @@
   <link rel="icon" href="/icons/flag.svg">
   <link rel="stylesheet" href="gallery.css">
 
-  <style>
-    :root {
-      color-scheme: light;
-      --night: #091923; --gold: #F4C36D; --cream: #E8F1F4;
-      --sea: #183747; --accent: #087E83; --brass: #946124;
-      --hairline: #d9e2df; --surface: #FFFFFF; --sidebar: #ECEFE8;
-      --canvas: #F5F4ED; --subtle: #526975; --selected: #087E83;
-      --selected-text: #fff; --soft: #E5F0EC; --shadow: 0 12px 32px #1837470a;
-      background: var(--canvas);
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --sea: #E8F1F4; --accent: #56C9C1; --brass: #F4C36D;
-      --hairline: #304A55; --surface: #142C38; --sidebar: #10232D;
-      --canvas: #091923; --subtle: #a9bdc8; --selected: #56C9C1;
-      --selected-text: #091923; --soft: #203D48; --shadow: 0 12px 32px #0003;
-    }
-    body { background: var(--canvas); color: var(--sea); }
-    .masthead { box-shadow: 0 4px 20px #0002; }
-    #theme-toggle { display:grid; place-items:center; flex:none; width:40px; height:40px; border:1px solid var(--border); border-radius:12px; color:var(--cream); }
-    #theme-toggle:hover { background:#ffffff15; color:var(--gold); }
-    #theme-toggle .sun, [data-theme="dark"] #theme-toggle .moon { display:none; }
-    [data-theme="dark"] #theme-toggle .sun { display:block; }
-    aside { background:var(--sidebar); padding-top:24px; }
-    #sections a, #filter { background:var(--surface); border-color:var(--hairline); border-radius:11px; }
-    #sections a:hover, nav a:hover { background:var(--soft); }
-    #sections a[aria-current], nav a[aria-current], #visits [aria-current], .angles button[aria-pressed=true] { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
-    nav a { border-radius:10px; }
-    #count, nav small, #controls, #details, footer, .panels h2, #connections h2, #connections small { color:var(--subtle); }
-    .heading { padding:clamp(20px,3vw,40px); border:1px solid var(--hairline); border-radius:22px; background:linear-gradient(125deg,var(--surface),var(--soft)); box-shadow:var(--shadow); }
-    h1 { letter-spacing:-.045em; }
-    #open { background:var(--surface); border-color:var(--hairline); border-radius:12px; }
-    #open:hover { background:var(--selected); color:var(--selected-text); border-color:var(--selected); }
-    #visits a { border-color:var(--hairline); }
-    main .lore { --tint:var(--soft); --muted:var(--subtle); gap:24px; }
-    .lore > .account, .lore > .people, #connections section, .panels > section { background:var(--surface); border:1px solid var(--hairline); border-radius:18px; padding:clamp(16px,2.4vw,30px); box-shadow:var(--shadow); min-width:0; }
-    main .lore p { line-height:1.75; }
-    .stage, .miniature, .plate { border-radius:16px; }
-    .miniature { border:1px solid var(--hairline); box-shadow:var(--shadow); }
-    .plate, #missing, .strip button { background:var(--soft); color:var(--subtle); }
-    #motion:hover,#expand:hover { background:var(--selected); }
-    footer { border-color:var(--hairline); }
-    #sections a[aria-current] svg, nav [aria-current] small { color: var(--selected-text); }
-    #filter { background-color: var(--surface); }
-    .waters svg { color: var(--brass); }
-    nav { scrollbar-color:var(--hairline) transparent; }
-    @media(max-width:760px) {
-      .heading { padding:18px; }
-      #open { position:static; align-self:flex-start; }
-      .waters { padding-right:0; min-height:0; }
-      .heading { flex-wrap:wrap; }
-      #theme-toggle { width:36px; height:36px; }
-    }
-  </style>
-  <script>
-    (() => {
-      const media = matchMedia('(prefers-color-scheme: dark)');
-      let preference;
-      try { preference = localStorage.getItem('atlas-reference-theme'); } catch {}
-      const apply = () => {
-        const dark = preference === 'dark' || (preference !== 'light' && media.matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        const button = document.getElementById('theme-toggle');
-        if (button) {
-          button.setAttribute('aria-pressed', String(dark));
-          button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-        }
-      };
-      apply();
-      media.addEventListener('change', apply);
-      document.addEventListener('DOMContentLoaded', () => {
-        apply();
-        document.getElementById('theme-toggle').addEventListener('click', () => {
-          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-          try { localStorage.setItem('atlas-reference-theme', preference); } catch {}
-          apply();
-        });
-      });
-    })();
-  </script>
+  <link rel="stylesheet" href="./detail.css">
+  <link rel="stylesheet" href="/src/ui/catalog-theme.css">
+  <script type="module" src="/src/ui/catalog-theme.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="brand" href="/" aria-label="Straw Hat Atlas">
-      <img src="/icons/flag.svg" alt=""><span>Straw Hat Atlas</span>
-    </a>
-    <div class="pages" role="navigation" aria-label="Main navigation" data-i18n-attrs="aria-label">
-      <a id="atlas-link" href="/"><i data-lucide="map"></i><span data-i18n>Atlas</span></a>
-      <a href="/reference/" aria-current="page"><i data-lucide="book-open"></i><span data-i18n>References</span></a>
-    </div>
-    <div class="actions">
-      <label class="lookup">
-        <i data-lucide="search"></i>
-        <input id="query" type="search" aria-label="Search locations, characters and subjects" placeholder="Islands or characters" data-i18n-attrs="aria-label placeholder">
-        <kbd>/</kbd>
-      </label>
-      <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
-      </button>
-      <label class="locale">
-        <i data-lucide="languages"></i>
-        <select id="language" aria-label="Language"></select>
-      </label>
-    </div>
-  </header>
+  <header data-masthead="references"></header>
   <aside>
     <div id="sections" role="group" aria-label="Reference sections" data-i18n-attrs="aria-label"></div>
     <div class="filters">
@@ -123,14 +23,18 @@
       <select id="category" aria-label="All categories" data-i18n-attrs="aria-label"></select>
       <select id="subgroup" aria-label="All groups" data-i18n-attrs="aria-label"></select>
     </div>
-    <div id="count" aria-live="polite"></div>
-    <nav aria-label="Locations" data-i18n-attrs="aria-label"></nav>
+    <div class="list-summary">
+      <div id="count" aria-live="polite"></div>
+      <button id="full-list" aria-expanded="false" aria-controls="entries" data-i18n>Full list</button>
+    </div>
+    <nav id="entries" aria-label="Locations" data-i18n-attrs="aria-label"></nav>
   </aside>
   <main>
     <div class="heading">
       <div>
         <div class="waters"><i data-lucide="waves"></i><span id="region"></span></div>
         <h1></h1>
+        <dl class="character-stats" hidden></dl>
       </div>
       <a id="open" href="/" data-i18n>Open atlas ↗</a>
     </div>
@@ -144,6 +48,7 @@
           <canvas hidden></canvas>
           <img id="model" alt="" hidden>
           <button id="motion" hidden></button>
+          <button id="burst" hidden>Coup de Burst</button>
           <button id="expand" aria-label="Enlarge model" title="Enlarge model" data-i18n-attrs="aria-label title">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
@@ -154,6 +59,7 @@
           <button data-view="front" data-i18n>Front</button><button data-view="overhead" data-i18n>Top</button><button data-view="back" data-i18n>Back</button><button data-view="overview" data-i18n>Globe mesh</button>
         </div>
         <p id="controls"></p>
+        <a hidden id="transformation-catalog" target="_blank" rel="noopener" data-i18n>Transformation catalog ↗</a>
       </section>
       <section id="sources">
         <h2 id="refs"></h2>

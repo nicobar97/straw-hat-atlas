@@ -11,11 +11,21 @@
   font-display: swap;
 }
 :root {
-  --night: #071622;
-  --cream: #fff6e2;
-  --gold: #f9cc79;
-  --muted: #afc1cb;
-  --border: #a4bfce38;
+  --night: #091923;
+  --cream: #E8F1F4;
+  --gold: #F4C36D;
+  --turquoise: #56C9C1;
+  --muted: #afc7cf;
+  --border: #8eb6bf55;
+  --focus: var(--gold);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --text-small: 14px;
+  --touch: 44px;
   --gutter: clamp(20px, 2.6vw, 48px);
   --bar: 74px;
   --serif: Newsreader, Georgia, serif;
@@ -35,9 +45,10 @@ button, select, input {
 button, select { cursor: pointer }
 button, a { transition: background-color .18s, color .18s, border-color .18s }
 button:disabled { opacity: .38; cursor: default }
-:focus-visible { outline: 2px solid #e29b38; outline-offset: 3px }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
 svg { width: 19px; height: 19px; stroke-width: 1.75; flex: none }
 .masthead {
+  --focus: var(--gold);
   position: relative;
   z-index: 3;
   display: grid;
@@ -96,11 +107,16 @@ kbd {
   border: 1px solid var(--border);
   border-radius: 4px;
 }
-@media (min-width: 761px) and (max-width: 1040px) {
-  .lookup { width: 194px }
+@media (min-width: 761px) and (max-width: 1120px) {
+  .masthead { display: flex; justify-content: space-between }
+  .pages { gap: 10px }
+  .pages > * { gap: 6px; padding-inline: 3px; font-size: 14px }
+  .masthead .actions { gap: 5px }
+  .lookup { width: 190px }
   .lookup kbd { display: none }
 }
 @media (max-width: 920px) {
+  .brand span { display: none }
   :root { --bar: 64px }
   .brand { font-size: 22px; gap: 8px }
   .brand img { width: 36px }
@@ -112,7 +128,6 @@ kbd {
 @media (max-width: 760px) {
   :root { --gutter: 14px; --bar: 60px }
   .masthead { gap: 6px }
-  .brand span { display: none }
   .lookup { width: 40px; justify-content: center; padding: 0 }
   .lookup span { display: none }
   .lookup input { font-size: 16px }
@@ -122,22 +137,95 @@ kbd {
 }
 .actions { justify-self: end; display: flex; align-items: center; gap: 12px }
 .locale {
+  overflow: clip;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
   height: 40px;
-  width: 40px;
-  border-radius: 9px;
-  color: var(--muted);
+  padding: 0 13px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--cream);
+  background: #0e2b3a80;
+  font-size: 14px;
+  font-weight: 600;
+}
+.locale::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
 }
 .locale:hover, .locale:focus-within { color: var(--gold); background: #ffffff10 }
-.locale:focus-within { outline: 2px solid currentColor }
-#language { position: absolute; inset: 0; width: 100%; opacity: 0; color-scheme: dark }
+.locale:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px }
+#language { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; color-scheme: dark; font-size:16px }
+@supports (appearance: base-select) {
+  #language, #language::picker(select) { appearance: base-select }
+  #language::picker(select) {
+    inset: auto;
+    top: calc(anchor(bottom) + 8px);
+    right: anchor(right);
+    min-width: 194px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #102b3b;
+    color: var(--cream);
+    box-shadow: 0 12px 32px #0004;
+  }
+  #language option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font: 550 15px 'DM Sans',sans-serif;
+  }
+  #language option::before {
+    content: attr(lang);
+    text-transform: uppercase;
+    width: 23px;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--muted);
+  }
+  #language option:checked { background:#235062; color:var(--gold) }
+  #language option:checked::before { color:inherit }
+  #language option::checkmark { order:1; margin-left:auto }
+  #language option:hover, #language option:focus-visible { background:#316073; outline:none }
+}
+@media (max-width: 1300px) {
+  .locale span { font-size: 0 }
+  .locale span::before { content:attr(data-code); font-size:13px }
+}
+@media (max-width: 355px) {
+  .locale { padding:0; justify-content:center; width:36px }
+  .locale::after { display:none }
+}
 @media (max-width: 760px) {
+  .locale { height:36px; gap:5px }
+  .locale svg { display:none }
   .actions { gap: 4px }
   .pages { gap: 8px }
   .pages > * { padding-inline: 3px }
 }
-@media (max-width: 430px) {
+@media (max-width: 510px) {
   .pages svg { display: none }
+  .pages { gap: 4px }
+  .pages > * { font-size: 13px }
+}
+@media (max-width: 390px) {
+  .masthead { padding-inline: 7px; gap: 2px }
+  .pages > * { font-size: 12px; padding-inline: 2px }
+  .brand img { width: 29px }
+}
+
+:where(.lookup,.search):has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px }
+@media(prefers-reduced-motion:reduce){
+  button, a { transition:none }
 }

@@ -19,6 +19,14 @@ The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `s
 - Keep spelling consistent between entries and add alternative names to `src/data/lore-search.js`. Update the local data and source links together. Browsing the atlas makes no requests to external wikis.
 - Run `npm run test:lore` with Vite running to check coverage, sources, search and navigation. The production build includes the wiki. Private images and study tools are available only in development.
 
+## Models
+
+Open [Models](http://localhost:4187/models/) to browse all figures, transformations, ships, animals and locations. Characters are grouped by name with Standard first and transformations below the same heading. The Straw Hats lead in joining order, followed by characters ranked by appearances and related stops. Search by name, alias, transformation or group, then open a card and step through the results with the arrow keys. The URL includes the active filters and model.
+
+Visible cards share a preview renderer that runs in a worker where supported. The gallery pauses while the viewer is open or the tab is hidden. Use the pause button next to search to stop previews. Reduced-motion mode starts with still images. The gallery and viewer use the same animation setup in `reference/model-scene.js`, including character idle clips, ship motion, wildlife and island effects.
+
+With Vite running, use `npm run capture:models` after adding or changing models. This refreshes the WebP preview sheets and their key index in `models/previews/`. Run `npm run test:models` to check preview coverage, filtering, deep links and the viewer on Chromium and WebKit.
+
 ## Character models
 
 Browse [People](http://localhost:4187/reference/#people) or [named animals](http://localhost:4187/reference/#animal-laboon). In a location story, the **3D** button beside each name opens a searchable viewer. Drag to orbit, scroll or pinch to zoom, and use the arrow keys to change figures.
@@ -32,6 +40,8 @@ The ten Straw Hats have dedicated post-timeskip builders in `src/scene/character
 Run `npm run test:characters` with Vite running to check cast coverage and exercise the viewer in Chromium and WebKit. Run `node reference/tools/character-sheets.mjs` to render labeled contact sheets under `reference/.work/cast/`. The local research portraits and their `sources.json` index live in the same ignored directory. The models work without those files.
 
 Run `npm run export:characters` to generate one standalone GLB per character in `reference/.work/cast/models/`. To rebuild selected models, pass names or aliases, for example `npm run export:characters -- Luffy "Nico Robin" Laboon`. The exporter loads each result back into Three.js and compares the bounds with the source model before writing it.
+
+Character steam, flames, electrical arcs and other temporary effects render in the live viewer. Standalone GLBs contain the physical model only. The crown button in Models toggles Conqueror’s Haki for characters with that ability in their atlas record. It stays active across forms of the same character and resets when you close the model or switch characters.
 
 ## Repository layout
 

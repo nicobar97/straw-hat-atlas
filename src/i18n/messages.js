@@ -1,11 +1,86 @@
+import {formNames} from './form-names.js'
+
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Dark mode|Modalità scura|Mode sombre|Modo oscuro|Dunkelmodus|ダークモード
+Switch to dark mode|Passa alla modalità scura|Passer en mode sombre|Cambiar al modo oscuro|Dunkelmodus aktivieren|ダークモードに切り替え
+Switch to light mode|Passa alla modalità chiara|Passer en mode clair|Cambiar al modo claro|Hellmodus aktivieren|ライトモードに切り替え
+Compact view|Vista compatta|Vue compacte|Vista compacta|Kompaktansicht|コンパクト表示
+Show all appearances|Mostra tutti gli aspetti|Afficher toutes les apparences|Ver todas las apariencias|Alle Varianten anzeigen|すべての姿を表示
+Collapse|Riduci|Réduire|Contraer|Einklappen|折りたたむ
+Full list|Elenco completo|Liste complète|Lista completa|Gesamtliste|一覧
+Groups|Gruppi|Groupes|Grupos|Gruppen|グループ
+Appearances|Aspetti|Apparences|Apariencias|Varianten|姿
 About Straw Hat Atlas|Informazioni su Straw Hat Atlas|À propos de Straw Hat Atlas|Acerca de Straw Hat Atlas|Über Straw Hat Atlas|Straw Hat Atlasについて
 Main navigation|Navigazione principale|Navigation principale|Navegación principal|Hauptnavigation|メインナビゲーション
 Map projection|Proiezione della mappa|Projection cartographique|Proyección del mapa|Kartenprojektion|地図の投影法
 Atlas|Atlante|Atlas|Atlas|Atlas|地図
+Models|Modelli|Modèles|Modelos|Modelle|モデル
+Search models|Cerca modelli|Rechercher un modèle|Buscar modelos|Modelle suchen|モデルを検索
+Standard|Standard|Standard|Estándar|Standard|通常形態
+Characters|Personaggi|Personnages|Personajes|Figuren|キャラクター
+Preview|Anteprima|Aperçu|Vista previa|Vorschau|プレビュー
+Apply|Applica|Appliquer|Aplicar|Übernehmen|適用
+Pre-timeskip|Prima del salto|Avant l’ellipse|Antes del salto|Vor dem Zeitsprung|2年前
+Post-timeskip|Dopo il salto|Après l’ellipse|Después del salto|Nach dem Zeitsprung|2年後
+Use standard outfit|Usa abito standard|Utiliser la tenue standard|Usar atuendo estándar|Standardoutfit verwenden|標準衣装に戻す
+Outfits|Abiti|Tenues|Atuendos|Outfits|衣装
+All appearances|Tutti gli aspetti|Toutes les apparences|Todas las apariencias|Alle Varianten|すべての姿
+Pre-timeskip outfits|Abiti prima del salto temporale|Tenues avant l’ellipse|Atuendos antes del salto temporal|Outfits vor dem Zeitsprung|2年前の衣装
+Post-timeskip outfits|Abiti dopo il salto temporale|Tenues après l’ellipse|Atuendos después del salto temporal|Outfits nach dem Zeitsprung|2年後の衣装
+Transformed outfits|Abiti delle trasformazioni|Tenues des transformations|Atuendos de transformaciones|Outfits mit Verwandlung|変身時の衣装
+Transformations|Trasformazioni|Transformations|Transformaciones|Verwandlungen|変身
+Transformation catalog ↗|Catalogo delle trasformazioni ↗|Catalogue des transformations ↗|Catálogo de transformaciones ↗|Verwandlungskatalog ↗|変身カタログ ↗
+Base form|Forma base|Forme de base|Forma base|Grundform|基本形態
+Previous form|Forma precedente|Forme précédente|Forma anterior|Vorherige Form|前の形態
+Next form|Forma successiva|Forme suivante|Forma siguiente|Nächste Form|次の形態
+Previous outfit|Abito precedente|Tenue précédente|Atuendo anterior|Vorheriges Outfit|前の衣装
+Next outfit|Abito successivo|Tenue suivante|Atuendo siguiente|Nächstes Outfit|次の衣装
+All|Tutti|Tout|Todos|Alle|すべて
+Previous model|Modello precedente|Modèle précédent|Modelo anterior|Vorheriges Modell|前のモデル
+Next model|Modello successivo|Modèle suivant|Modelo siguiente|Nächstes Modell|次のモデル
+Clear filters|Cancella filtri|Effacer les filtres|Borrar filtros|Filter löschen|絞り込みを解除
 Layers|Livelli|Couches|Capas|Ebenen|レイヤー
 Journey|Viaggio|Voyage|Viaje|Reise|航海
+Travel summary|Riepilogo del viaggio|Résumé du voyage|Resumen del viaje|Reiseübersicht|航海の記録
+No bounty|Nessuna taglia|Aucune prime|Sin recompensa|Kein Kopfgeld|懸賞金なし
+Haki|Haki|Fluide|Haki|Haki|覇気
+Toggle Conqueror’s Haki effect|Attiva o disattiva l’effetto dell’Haki del Re conquistatore|Activer ou désactiver l’effet du Fluide des Rois|Activar o desactivar el efecto del Haki del Conquistador|Effekt des Königshakis ein- oder ausschalten|覇王色の覇気のエフェクトを切り替える
+Observation|Osservazione|Observation|Observación|Observation|見聞色
+Armament|Armatura|Armement|Armadura|Rüstung|武装色
+Conqueror’s|Re conquistatore|Rois|Conquistador|König|覇王色
+None confirmed|Nessun tipo confermato|Aucun type confirmé|Ningún tipo confirmado|Kein Typ bestätigt|未確認
+Instinctive|Istintivo|Instinctif|Instintivo|Instinktiv|無意識
+In training|In allenamento|En entraînement|En entrenamiento|Im Training|修行中
+Bounty|Taglia|Prime|Recompensa|Kopfgeld|懸賞金
+Last known bounty|Ultima taglia nota|Dernière prime connue|Última recompensa conocida|Zuletzt bekanntes Kopfgeld|最後に判明した懸賞金
+Amount unknown|Importo sconosciuto|Montant inconnu|Importe desconocido|Betrag unbekannt|金額不明
+None on record|Nessuna registrata|Aucune recensée|Ninguna registrada|Keines verzeichnet|記録なし
+Type unknown|Tipo sconosciuto|Type inconnu|Tipo desconocido|Typ unbekannt|種類不明
+Shared with {name}|Condivisa con {name}|Partagée avec {name}|Compartida con {name}|Gemeinsam mit {name}|{name}と共同
+Cross Guild bounty|Taglia della Cross Guild|Prime de la Cross Guild|Recompensa de Cross Guild|Kopfgeld der Cross Guild|クロスギルドの懸賞金
+By rank|Per grado|Selon le grade|Por rango|Nach Dienstgrad|階級別
+Bounty history|Storico delle taglie|Historique des primes|Historial de recompensas|Kopfgeldverlauf|懸賞金の変遷
+Sources|Fonti|Sources|Fuentes|Quellenangaben|出典
+Linked pages may reveal later events.|Le pagine collegate possono anticipare eventi successivi.|Les pages liées peuvent révéler la suite de l’histoire.|Las páginas enlazadas pueden revelar sucesos posteriores.|Verlinkte Seiten können spätere Ereignisse verraten.|リンク先には今後の展開に関する情報が含まれる場合があります。
+Total bounty|Taglia totale|Prime totale|Recompensa total|Gesamtkopfgeld|懸賞金総額
+{n} aboard|{n} a bordo|{n} à bord|{n} a bordo|{n} an Bord|乗船中 {n}人
+Next stop|Prossima tappa|Prochaine escale|Próxima parada|Nächste Station|次の寄港地
+Final stop|Ultima tappa|Dernière escale|Última parada|Letzte Station|最後の寄港地
+Age|Età|Âge|Edad|Alter|年齢
+Height|Altezza|Taille|Altura|Größe|身長
+Birthday|Compleanno|Anniversaire|Cumpleaños|Geburtstag|誕生日
+Joined|Imbarco|Recrutement|Se unió en|Beitritt|加入地
+Captain|Capitano|Capitaine|Capitán|Kapitän|船長
+Swordsman|Spadaccino|Sabreur|Espadachín|Schwertkämpfer|剣士
+Navigator|Navigatrice|Navigatrice|Navegante|Navigatorin|航海士
+Sniper|Cecchino|Tireur d’élite|Tirador|Scharfschütze|狙撃手
+Cook|Cuoco|Cuisinier|Cocinero|Koch|コック
+Doctor|Medico|Médecin|Médico|Schiffsarzt|船医
+Archaeologist|Archeologa|Archéologue|Arqueóloga|Archäologin|考古学者
+Shipwright|Carpentiere|Charpentier|Carpintero|Schiffszimmermann|船大工
+Musician|Musicista|Musicien|Músico|Musiker|音楽家
+Helmsman|Timoniere|Timonier|Timonel|Steuermann|操舵手
 View current stop|Vedi la tappa attuale|Voir l’étape actuelle|Ver parada actual|Aktuelle Etappe ansehen|現在の寄港地を見る
 Language|Lingua|Langue|Idioma|Sprache|言語
 Search characters|Cerca personaggi|Rechercher un personnage|Buscar personajes|Figuren suchen|キャラクターを検索
@@ -123,6 +198,17 @@ Plan|Pianta|Plan|Plano|Grundriss|平面図
 Context|Contesto|Contexte|Contexto|Kontext|背景資料
 Spoilers|Anticipazioni|Révélations|Spoilers|Spoiler|ネタバレ
 Key appearances|Personaggi presenti|Personnages présents|Personajes que aparecen|Auftretende Figuren|主な登場人物
+Show on island|Mostra sull’isola|Afficher sur l’île|Mostrar en la isla|Auf der Insel zeigen|島に表示
+Character close-up|Primo piano del personaggio|Gros plan du personnage|Primer plano del personaje|Nahaufnahme der Figur|キャラクターを拡大
+This visit|Questa visita|Cette visite|Esta visita|Dieser Besuch|今回の訪問
+New|Novità|Nouveau|Nuevo|Neu|新規
+Changes|Cambiamenti|Changements|Cambios|Änderungen|変化
+Future sight|Visione del futuro|Vision du futur|Visión del futuro|Zukunftssicht|未来予知
+Advanced Armament|Armatura avanzata|Armement avancé|Armadura avanzada|Fortgeschrittenes Rüstungshaki|武装色の応用
+Conqueror’s coating|Rivestimento del Re conquistatore|Enrobage du Fluide des Rois|Recubrimiento del Conquistador|Königshaki-Ummantelung|覇王色の纏い
+New marks changes since a character’s previous stop.|«Novità» indica i cambiamenti dall’ultima tappa del personaggio.|« Nouveau » indique les changements depuis la précédente escale du personnage.|«Nuevo» indica cambios desde la parada anterior del personaje.|„Neu“ zeigt Änderungen seit dem letzten Halt der Figur.|「新規」はその人物の前の寄港地からの変化を示します。
+Since {place}|Da {place}|Depuis {place}|Desde {place}|Seit {place}|{place}以降
+Changes since the previous appearance|Cambiamenti dall’ultima apparizione|Changements depuis la dernière apparition|Cambios desde la aparición anterior|Änderungen seit dem letzten Auftritt|前回の登場からの変化
 Related characters|Personaggi collegati|Personnages associés|Personajes relacionados|Verknüpfte Figuren|関連人物
 Find locations for {name}|Trova i luoghi legati a {name}|Trouver les lieux liés à {name}|Buscar lugares relacionados con {name}|Orte zu {name} finden|{name}に関連する場所を探す
 Includes local flashbacks and nearby waters.|Include i flashback ambientati sul posto e le acque vicine.|Inclut les flashbacks sur place et les eaux voisines.|Incluye escenas del pasado en el lugar y las aguas cercanas.|Umfasst Rückblenden vor Ort und die umliegenden Gewässer.|現地の回想や周辺海域での登場を含みます。
@@ -170,6 +256,7 @@ Fighting Fish|Pesci combattenti|Poissons combattants|Peces luchadores|Kampffisch
 Dressrosa to Green Bit|Da Dressrosa a Green Bit|De Dressrosa à Green Bit|De Dressrosa a Green Bit|Dressrosa bis Green Bit|ドレスローザからグリーンビット
 Places|Luoghi|Lieux|Lugares|Orte|場所
 People|Persone|Personnages|Personas|Personen|人物
+Ships|Navi|Navires|Barcos|Schiffe|船
 Animals|Animali|Animaux|Animales|Tiere|動物
 Regions|Regioni|Régions|Regiones|Regionen|地域
 Named animals|Animali con nome|Animaux nommés|Animales con nombre|Tiere mit Namen|名前のある動物
@@ -192,4 +279,4 @@ All Blue|All Blue|All Blue|All Blue|All Blue|オールブルー
 Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|ラフテル
 `.trim().split('\n').map(row=>row.split('|'))
 
-export const messages = new Map(rows.map(([english,...localized])=>[english,localized]))
+export const messages = new Map([...rows,...formNames].map(([english,...localized])=>[english,localized]))

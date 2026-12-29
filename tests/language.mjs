@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict'
+import {chromium,webkit} from 'playwright'
+import {transformationNames,formsFor} from '../src/data/transformations.js'
+import {messages} from '../src/i18n/messages.js'
+import {japaneseNames} from '../src/i18n/names.js'
+
+const labels=new Set(transformationNames.flatMap(name=>Object.values(formsFor(name))))
+for(const label of labels){
+  const translations=messages.get(label.replace(/ hybrid$/,''))
+  assert.equal(translations?.length,5,label)
+  assert(translations.every(Boolean),label)
+}
+assert(messages.get('{animal} hybrid').every(text=>text.includes('{animal}')))
+for(const name of transformationNames)assert(japaneseNames.has(name),name)
+
+const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
+const tankman={
+  it:'a pancia piena',fr:'repu',es:'atiborrado',de:'pappsatt',ja:'満腹バージョン',en:'Stuffed'
+}
+for(const [engine,width] of [[chromium,1440],[webkit,390]]){
+  const browser=await engine.launch()
+  try{
+    const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'})
+    page.setDefaultTimeout(15000)
+    const errors=[]
+    page.on('pageerror',error=>errors.push(error.message))
+    const $=selector=>page.locator(selector)
+    await page.goto(new URL('/reference/?lang=en#person-monkeydluffy',base).href)
+    await $('.form-picker').selectOption('tankman')
+    for(const [lang,word] of Object.entries(tankman)){
+      const switching=page.waitForURL(url=>url.searchParams.get('lang')===lang)
+      if(engine===chromium&&lang==='it'){
+        await $('#language').click()
+        await $('#language option[lang=it]').click()
+      }else await $('#language').selectOption(lang)
+      await switching
+      await $('.stage > canvas[data-form=tankman]').waitFor()
+      assert.equal(await $('html').getAttribute('lang'),lang)
+      assert.equal(await $('.locale span').getAttribute('lang'),lang)
+      assert.equal(await $('#language').inputValue(),lang)
+      assert.equal(await page.evaluate(()=>localStorage.getItem('atlas-language')),lang)
+      const title=await $('.form-heading .picker-value span').innerText()
+      assert(title.includes(word),title)
+      assert.equal(await $('.form-track [aria-pressed=true]').getAttribute('aria-label'),title)
+      assert.equal(await $('.form-picker option:checked').innerText(),title)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    await $('.form-picker').selectOption('base')
+    await $('#language').selectOption('it')
+    await page.waitForURL(url=>url.searchParams.get('lang')==='it'&&!url.searchParams.has('form'))
+    await $('.stage > canvas[data-form=base]').waitFor()
+    await $('#models-link').click()
+    const card=$('[href="#person-monkeydluffy-tankman"]')
+    await card.waitFor()
+    for(const query of ['pancia piena','Stuffed']){
+      await $('#query').fill(query)
+      await page.waitForSelector('[href="#person-monkeydluffy-tankman"].match')
+      assert((await card.innerText()).includes(tankman.it))
+    }
+    await card.click()
+    assert((await $('#name').innerText()).includes(tankman.it))
+    assert.deepEqual(errors,[])
+    console.log(engine.name(),labels.size,'distinct form names, language switching and search OK')
+  }finally{await browser.close()}
+}

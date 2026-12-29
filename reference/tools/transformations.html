@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformations · Straw Hat Atlas</title>
+<style>
+body{background:#102e3c;color:#ffedcd;font:16px/1.5 system-ui;margin:3rem auto;width:min(94%,1060px)}
+h1,h2{font-family:Georgia,serif;margin:0}h1{font-size:clamp(2rem,6vw,4rem)}h2{font-size:1.25rem}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:1.5rem}
+input,select,a{border-radius:8px;font:inherit;padding:.45em .7em;border:0}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+article{border-radius:12px;padding:20px;background:#1a4355}
+a{display:inline-block;background:#ffdc91;color:#142e39;margin:8px 6px 0 0;text-decoration:none;font-weight:600;font-size:.88rem}
+a:hover,a:focus{background:white}article p{color:#c3d6df;font-size:.9rem;margin-bottom:0}
+.source{background:transparent;color:#a6e2eb;padding:0;font-size:.81rem}.source:hover,.source:focus{background:none;text-decoration:underline}
+</style>
+<h1>Transformations</h1>
+<p id="summary"></p>
+<header><input type="search" aria-label="Character or form" placeholder="Character or form">
+<select aria-label="Status"><option>All known forms</option><option>Ready in 3D</option><option>Pending</option><option>No models</option><option>Needs research</option></select></header>
+<main></main>
+<script type="module">
+import {profileFor,notes,research} from './form-review.js'
+import {detailsFor,formsFor,pendingFor,transformationNames} from '../../src/data/transformations.js'
+import {designs} from '../../src/scene/characters/designs.js'
+import {normalize} from '../../src/data/lore-search.js'
+import {referenceEntry} from '../sections.js'
+import {characterName,formName,localizedHref,t} from '../../src/i18n/index.js'
+document.querySelector('h1').textContent=t('Transformations')
+document.title=t('Transformations')+' · Straw Hat Atlas'
+const input=document.querySelector('input'),status=document.querySelector('select'),main=document.querySelector('main')
+const names=Object.keys(designs)
+const ready=transformationNames.reduce((n,name)=>n+Object.keys(formsFor(name)).length,0)
+document.querySelector('#summary').textContent=ready+' 3D model variants across a catalog of '+transformationNames.length+' characters. Includes combat states and equipment. The profile screen flags uncertain cases for research.'
+function draw(){
+  main.replaceChildren()
+  for(const name of names){
+    const forms=Object.entries(formsFor(name)),pending=pendingFor(name)
+    if(![forms.length+pending.length,forms.length,pending.length,!forms.length&&!pending.length,research.has(name)][status.selectedIndex])continue
+    if(!normalize([name,characterName(name),...forms.flatMap(([k,v])=>[k,v,formName(v)]),...pending].join(' ')).includes(normalize(input.value)))continue
+    const card=document.createElement('article'),title=document.createElement('h2')
+    title.textContent=characterName(name)
+    card.append(title)
+    const slug=normalize(name),entry=referenceEntry('person-'+slug)??referenceEntry('animal-'+slug)
+    for(const [key,label] of forms){
+      const a=document.createElement('a')
+      a.href=localizedHref('/reference/?form='+key+'#'+entry.id)
+      a.target='_blank'
+      a.rel='noopener'
+      a.textContent=formName(label)
+      const {arc,description}=detailsFor(name,key)
+      const detail=document.createElement('p')
+      detail.textContent=[arc,description].filter(Boolean).join(' · ')
+      card.append(a,detail)
+    }
+    if(pending.length){
+      const note=document.createElement('p')
+      note.textContent='Pending · '+pending.join(' · ')
+      card.append(note)
+    }
+    const note=document.createElement('p')
+    note.textContent=notes[name]??(!forms.length&&!pending.length?'No additional form identified in the profile screen.':'')
+    if(note.textContent)card.append(note)
+    const source=profileFor(name)
+    if(source){
+      const citation=document.createElement('a')
+      citation.href=source
+      citation.target='_blank'
+      citation.rel='noopener'
+      citation.textContent='Character source ↗'
+      citation.className='source'
+      card.append(citation)
+    }
+    main.append(card)
+  }
+  if(!main.children.length)main.textContent='No matches'
+}
+input.value=new URLSearchParams(location.search).get('character')??''
+input.oninput=status.onchange=draw
+draw()
+</script></html>

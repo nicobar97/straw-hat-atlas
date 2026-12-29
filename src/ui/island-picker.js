@@ -1,0 +1,76 @@
+import {islandCast} from '../data/island-cast.js'
+import {characterName,formName,t} from '../i18n/index.js'
+import {createElement,ScanSearch} from 'lucide'
+import {Vector3} from 'three'
+import './island-picker.css'
+
+// A native select keeps every local model reachable by keyboard and touch,
+// even when the island has more characters than will fit on its terrain.
+export function islandPicker(canvas,model,place,controls,draw){
+  const actors=model.getObjectByName('Island cast')
+  if(!actors?.children.length)return
+  const bar=document.createElement('div')
+  bar.className='island-picker'
+  const picker=document.createElement('select')
+  picker.setAttribute('aria-label',t('Show on island'))
+  picker.title=t('Show on island')
+  const lead=actors.children[0].children[0]
+  for(const member of islandCast(place)){
+    const name=characterName(member.name)
+    const group=member.powers.length?document.createElement('optgroup'):picker
+    if(group!==picker){
+      group.label=name
+      picker.append(group)
+    }
+    function option(key,label){
+      const item=new Option(label,member.name+'|'+key)
+      item.selected=lead.name===member.name&&lead.userData.appearance===key
+      group.append(item)
+    }
+    option(member.base,name)
+    for(const power of member.powers)option(power.appearance,name+' · '+formName(power.label))
+  }
+  const focus=document.createElement('button')
+  focus.type='button'
+  focus.append(createElement(ScanSearch))
+  focus.title=t('Character close-up')
+  focus.setAttribute('aria-label',focus.title)
+  focus.setAttribute('aria-pressed','false')
+  const camera=controls.object
+  let previous
+  function closeUp(){
+    previous??={target:controls.target.clone(),position:camera.position.clone(),zoom:camera.zoom}
+    controls.autoRotate=false
+    const actor=actors.children[0]
+    controls.target.copy(actor.position)
+    controls.target.y+=.17
+    // Look across the bridge, clear of the two gate towers.
+    const direction=new Vector3(place.id===18?1.15:.35,.32,1).normalize()
+    camera.position.copy(controls.target).addScaledVector(direction,camera.isPerspectiveCamera?1.12:10)
+    if(camera.isOrthographicCamera)camera.zoom=Math.min(controls.maxZoom,camera.top/.42)
+    camera.updateProjectionMatrix()
+    controls.update()
+    focus.setAttribute('aria-pressed','true')
+    draw()
+  }
+  function reset(){
+    if(!previous)return
+    controls.target.copy(previous.target)
+    camera.position.copy(previous.position)
+    camera.zoom=previous.zoom
+    camera.updateProjectionMatrix()
+    previous=null
+    controls.update()
+    focus.setAttribute('aria-pressed','false')
+    draw()
+  }
+  focus.onclick=()=>previous?reset():closeUp()
+  picker.onchange=()=>{
+    const [name,appearance]=picker.value.split('|')
+    actors.userData.select(name,appearance)
+    closeUp()
+  }
+  bar.append(picker,focus)
+  canvas.after(bar)
+  return {remove:()=>bar.remove(),reset}
+}

@@ -1,3 +1,4 @@
+import {emit} from '../effects.js'
 import {head} from '../head.js'
 import {chest} from './east-blue.js'
 import {stance,form,sweep,fist,shoe,sash,ink,tan,brass,mix} from './sculpt.js'
@@ -149,7 +150,7 @@ function linlin(legs,p,d,width,scale){
       q.ball('orange',0,0,0,.373,.53,.344)
       for(let i=-3;i<=3;i++){
         const x=i*.094
-        sweep(q,i%2?'orange':'yellow',[[x,-.139,.114,.084],[x,.271,.138,.117],[x-.057,.513,.126,.066],[x+.103,.97-.128*(i%3),0,0]])
+        emit(q,'fire',x,.105,.114,.159,.961-.136*Math.abs(i),'orange','yellow')
       }
       for(const j of sides)q.ball(ink,j*.113,.077,.329,.064,.043,.027).rotation.z=j*.41
       q.line(ink,.017,[-.14,-.098,.315],[0,-.191,.323],[.14,-.098,.315])

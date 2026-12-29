@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Character Transformation"
+  short_description: "Model and verify new forms for one atlas character"
+  default_prompt: "Use $add-transformation to build Marco’s Phoenix form and show its local preview."

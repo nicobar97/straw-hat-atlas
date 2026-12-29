@@ -1,13 +1,18 @@
+import {islandCast} from '../data/island-cast.js'
+import {places} from '../data/places.js'
+import {cast} from '../catalog/index.js'
+import {formPicker} from './form-picker.js'
 import {characterFor,normalize} from '../data/lore-search.js'
-import {characterName,t} from '../i18n/index.js'
+import {characterName,placeName,t} from '../i18n/index.js'
 import {groupOptions,subgroups} from './character-groups.js'
 import {designs} from '../scene/characters/designs.js'
 import {createCharacterStage} from './character-stage.js'
+import {renderCharacterStats} from './character-stats.js'
 import './character-viewer.css'
 
 const allCharacters=Object.keys(designs)
 
-export function openCharacter(initial,search){
+export function openCharacter(initial,search,place,initialForm){
   if(document.querySelector('.figure-viewer[open]'))return
   let roster=allCharacters
   const dialog=document.createElement('dialog')
@@ -37,6 +42,8 @@ export function openCharacter(initial,search){
       <button class="figure-prev" aria-label="${t('Previous character')}">‹</button>
       <div aria-live="polite">
         <div id="figure-title"></div>
+        <select class="figure-visit" aria-label="${t('Key appearances')}"></select>
+        <dl class="character-stats"></dl>
         <button class="figure-places"></button>
       </div>
       <button class="figure-next" aria-label="${t('Next character')}">›</button>
@@ -55,6 +62,7 @@ export function openCharacter(initial,search){
   canvas.addEventListener('webglcontextrestored',()=>available(true))
   canvas.title=t('Drag to rotate · Scroll or pinch to zoom')
   let index
+  const visits=$('.figure-visit')
   function select(name){
     results.hidden=true
     input.value=''
@@ -64,7 +72,21 @@ export function openCharacter(initial,search){
     $('.figure-places').textContent=t('Find locations for {name}',{name:display})+' ↗'
     $('.figure-number').textContent=String(index+1).padStart(3,'0')+' / '+roster.length
     canvas.setAttribute('aria-label',t('{name} 3D model',{name:display}))
-    stage?.show(name)
+    const {appearances:stops,stats}=cast.get(name)
+    visits.replaceChildren(new Option(t('All appearances'),''),...stops.map(p=>new Option(placeName(p),p.id)))
+    visits.hidden=!stops.length
+    visits.value=stops.includes(place)?String(place.id):''
+    function displayVisit(requested){
+      const visit=places[visits.value]
+      const local=visit&&islandCast(visit).find(c=>c.name===name)
+      const appearance=requested??local?.appearance??'base'
+      const localKeys=local&&new Set([local.base,...local.powers.map(p=>p.appearance)])
+      renderCharacterStats($('.character-stats'),local??stats)
+      if(stage)formPicker(canvas,name,form=>stage.show(name,form),appearance,localKeys)
+      stage?.show(name,appearance)
+    }
+    visits.onchange=()=>displayVisit()
+    displayVisit(name===initial&&visits.value?initialForm:undefined)
   }
   const group=$('.figure-groups')
   groupOptions(group)
@@ -113,7 +135,7 @@ export function openCharacter(initial,search){
       if(e.key==='ArrowUp')(e.target.previousElementSibling??input).focus()
       return
     }
-    if(e.target===group)return
+    if(e.target.matches('select'))return
     if(e.key==='ArrowLeft')step(-1)
     if(e.key==='ArrowRight')step(1)
   }

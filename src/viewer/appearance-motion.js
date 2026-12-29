@@ -1,0 +1,118 @@
+import {createElement,Play,Pause} from 'lucide'
+import {thumbnail} from './thumbnail.js'
+import {previewRenderer} from './render.js'
+import {t} from '../i18n/index.js'
+
+// One WebGL surface serves the rail, the open picker and the preview gallery.
+// A selected card and the large portrait can share a single rendered pose.
+export function createAppearanceMotion(track){
+  const models=new WeakMap()
+  const visible=new Set()
+  const targets=new Map()
+  let render,last=0,overlay,playing,control
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting)visible.add(entry.target)
+      else visible.delete(entry.target)
+    }
+    if(!visible.size)render?.([])
+  })
+
+  function picture(id,character,appearance){
+    const form=appearance==='base'?undefined:appearance
+    const key=form?id+'-'+form:id
+    const tile=thumbnail({key},'eager')
+    models.set(tile,{key,id,character,form})
+    return tile
+  }
+  function refresh(){
+    observer.disconnect()
+    observer.takeRecords()
+    visible.clear()
+    targets.clear()
+    for(const tile of (overlay??track).querySelectorAll('.tile'))observer.observe(tile)
+  }
+  function present(key,surface,width,height){
+    for(const tile of targets.get(key).tiles){
+      let frame=tile.querySelector('canvas')
+      if(!frame){
+        frame=document.createElement('canvas')
+        frame.setAttribute('aria-hidden','true')
+        tile.append(frame)
+      }
+      const w=tile.closest('.ap-portrait')?width:Math.min(width,252)
+      if(frame.width!==w){frame.width=w;frame.height=w*6/7}
+      const ctx=frame.getContext('2d')
+      ctx.globalCompositeOperation='copy'
+      ctx.drawImage(surface,0,surface.height-height,width,height,0,0,frame.width,frame.height)
+    }
+  }
+  function draw(now){
+    if(!visible.size||now-last<(overlay?32:65))return
+    last=now
+    if(render===undefined)render=previewRenderer(document.createElement('canvas'),present,560)
+    if(!render){
+      if(control)control.hidden=true
+      return
+    }
+    targets.clear()
+    for(const tile of visible){
+      const model=models.get(tile)
+      if(!model||!tile.isConnected)continue
+      let item=targets.get(model.key)
+      if(!item){
+        item={...model,tiles:[],previewWidth:overlay?252:168}
+        targets.set(model.key,item)
+      }
+      item.tiles.push(tile)
+      if(tile.closest('.ap-portrait')){
+        item.priority=true
+        item.previewWidth=560
+      }
+    }
+    render([...targets.values()])
+  }
+  function reset(){
+    observer.disconnect()
+    observer.takeRecords()
+    visible.clear()
+    targets.clear()
+    render?.([])
+  }
+  function detach(){
+    if(!overlay)return
+    overlay=null
+    control=null
+    reset()
+    refresh()
+    motion.sync?.()
+  }
+  function attach(dialog,button){
+    reset()
+    overlay=dialog
+    control=button
+    button.hidden=!motion.sync||render===null
+    playing=motion.playing
+    function update(){
+      const action=t(playing?'Pause animation':'Play animation')
+      button.setAttribute('aria-label',action)
+      button.title=action
+      button.replaceChildren(createElement(playing?Pause:Play))
+      motion.sync?.()
+    }
+    button.onclick=()=>{playing=!playing;update()}
+    dialog.addEventListener('close',()=>{if(dialog===overlay)detach()},{once:true})
+    refresh()
+    update()
+  }
+  const motion={picture,attach,refresh,draw,
+    get overlay(){return overlay},
+    get animating(){return playing},
+    clear(){
+      overlay?.close()
+      detach()
+      reset()
+    }
+  }
+  return motion
+}

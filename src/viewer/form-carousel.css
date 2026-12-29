@@ -1,0 +1,171 @@
+.stage:has(.form-carousel) {
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
+  background:radial-gradient(ellipse at 50% 37%,#28657d,#0d293e 80%);
+}
+#studies .stage:has(.form-carousel) {
+  aspect-ratio:1 / 1.07;
+  min-height:390px;
+}
+.stage > canvas[data-form] {min-height:0;min-width:0}
+.form-carousel {
+  container-type:inline-size;
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) 38px;
+  align-items:center;
+  gap:6px;
+  padding:8px 10px 10px;
+  color:#fff6e2;
+  background:#071b2b99;
+  border-top:1px solid #ffffff20;
+}
+.appearance-fields {
+  grid-column:1 / -1;
+  display:flex;
+  gap:8px;
+}
+.appearance-fields > div {
+  min-width:0;
+  flex:1 1 0;
+  background:#ffffff09;
+  border:1px solid #ffffff24;
+  border-radius:9px;
+}
+.appearance-fields .outfit-heading {flex-grow:1.28}
+.appearance-fields > div:has([aria-pressed=true]) {border-color:#f4c36d99;background:#ffdd9910}
+.appearance-fields button, .appearance-fields .picker-value {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  width:100%;
+  padding:0 10px;
+}
+.appearance-fields button:where(:not(.picker-value)) {
+  color:#bed1dc;
+  font:700 11px/1.2 'DM Sans',sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  min-height:26px;
+  padding-top:4px;
+  overflow-wrap:anywhere;
+}
+.appearance-fields button[aria-pressed=true],.appearance-fields button:enabled:hover {color:var(--gold)}
+.appearance-fields small {
+  color:inherit;
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+  white-space:nowrap;
+  margin:0;
+}
+.appearance-fields .picker-value {
+  text-align:left;
+  font:700 15px/1.3 'DM Sans',sans-serif;
+  min-height:30px;
+  padding-bottom:5px;
+}
+.appearance-fields .picker-value span {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.appearance-fields svg {flex:none;width:16px;height:16px}
+.appearance-fields select {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.appearance-fields button:disabled {opacity:.72}
+.appearance-fields .picker-value:disabled svg {visibility:hidden}
+.appearance-fields :disabled {cursor:default}
+.appearance-fields button:focus-visible {outline:2px solid white;border-radius:6px}
+@container (max-width:525px) {
+  .appearance-fields .picker-value {min-height:44px;font-size:14px}
+}
+@container (max-width:415px) {
+  .appearance-fields .outfit-heading {flex-grow:1}
+  .appearance-fields button,.appearance-fields .picker-value {padding-inline:7px}
+  .appearance-fields button:where(:not(.picker-value)) {font-size:10px;letter-spacing:0}
+  .appearance-fields .picker-value {font-size:13px}
+}
+.form-carousel > button {
+  display:grid;
+  place-items:center;
+  height:42px;
+  border-radius:10px;
+  background:#ffffff0d;
+  border:1px solid #ffffff24;
+}
+.form-carousel > button:hover {background:#ffffff20}
+.form-track {
+  --slots:3;
+  position:relative;
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  padding:3px;
+}
+@container (min-width:370px) { .form-track {--slots:5} }
+@container (min-width:526px) { .form-track {--slots:7} }
+@container (min-width:670px) { .form-track {--slots:9} }
+.form-track button {
+  position:relative;
+  flex:0 0 min(82px,calc((100% + 6px) / var(--slots) - 6px));
+  min-width:44px;
+  min-height:44px;
+  scroll-snap-align:center;
+  border:2px solid transparent;
+  border-radius:10px;
+  background:#ffffff0e;
+  padding:1px;
+}
+.form-track button:first-child {margin-left:auto}
+.form-track button:last-child {margin-right:auto}
+.form-track button:hover {background:#ffffff22}
+.form-track button[aria-pressed=true] {
+  background:linear-gradient(150deg,#ffdf9940,#ffcc7714);
+  border-color:var(--gold);
+}
+.form-track button:focus-visible {outline:2px solid white;outline-offset:1px}
+.form-track .tile {display:block;position:relative;overflow:hidden;aspect-ratio:7/6}
+.form-track img {position:absolute;width:400%;height:400%}
+.form-track canvas {position:absolute;inset:0;width:100%;height:100%}
+.form-track .tile:has(canvas) img {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .form-track {scroll-behavior:smooth}
+}
+.appearance-fields .open-preview {
+  width:auto;
+  flex:none;
+  flex-direction:column;
+  justify-content:center;
+  padding:6px 12px;
+  background:var(--gold);
+  color:var(--night);
+  border-radius:9px;
+  text-transform:none;
+  font-size:13px;
+  letter-spacing:0;
+}
+.appearance-fields .open-preview:enabled:hover {background:#ffdf9f;color:var(--night)}
+.appearance-fields .open-preview svg {width:20px;height:20px}
+@container (max-width:455px) {
+  .appearance-fields .open-preview {padding:5px;font-size:11px;max-width:62px}
+  .appearance-fields small {display:none}
+}
+@container (max-width:330px) {
+  .appearance-fields {gap:5px}
+  .appearance-fields button,.appearance-fields .picker-value {padding-inline:5px}
+  .appearance-fields button:where(:not(.picker-value)) {font-size:9px}
+}
+@container (max-width:275px) {
+  .appearance-fields .open-preview {font-size:0;gap:0;min-width:36px}
+  .appearance-fields .form-heading {flex-grow:1.15}
+  .appearance-fields .picker-value {font-size:12px}
+}
+.appearance-fields .picker-value[aria-expanded=true] svg {transform:rotate(180deg)}
+.appearance-fields .picker-value {color:#fff6e2}

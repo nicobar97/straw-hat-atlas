@@ -7,6 +7,10 @@ export const mix=(a,b,t)=>vec(a).lerp(vec(b),t).toArray()
 
 // Grids wrap across the longitudinal seam. Open grids form collars, cuffs and hems.
 export function surface(p,c,cols,rows,point,open=false){
+  if(p.miniature){
+    cols=Math.min(32,cols>12?Math.ceil(cols/2):cols)
+    rows=Math.min(24,rows>8?Math.ceil(rows/2):rows)
+  }
   const pos=[],idx=[],stride=cols+Number(open)
   for(let j=0;j<=rows;j++)for(let i=0;i<stride;i++){
     pos.push(...point(i/cols,j/rows))

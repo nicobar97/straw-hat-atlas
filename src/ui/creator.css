@@ -1,0 +1,27 @@
+.creator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 15px;
+}
+.detail .creator strong { width: 100% }
+.creator a, .detail .creator a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 5px;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.creator a.coffee {
+  background: #ffdd57;
+  color: #24201a;
+  border-radius: 9px;
+  padding: 0 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.creator a:hover { text-decoration: underline }
+footer .creator { margin-bottom: 12px }

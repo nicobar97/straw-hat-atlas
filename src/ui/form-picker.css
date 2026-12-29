@@ -1,0 +1,8 @@
+.figure-stage .form-picker{
+  position:absolute;z-index:2;top:10px;left:50%;transform:translateX(-50%);
+  max-width:calc(100% - 24px);padding:7px 10px;
+  font:600 14px system-ui;color:#ffedc5;background:#102d40;
+  border:1px solid #e8c788;border-radius:10px;cursor:pointer
+}
+.form-picker:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.figure-stage canvas[data-form]{height:calc(100% - 48px);top:48px}

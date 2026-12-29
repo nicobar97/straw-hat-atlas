@@ -1,0 +1,122 @@
+import {AnimationClip,Group,NumberKeyframeTrack,Vector3} from 'three'
+
+const periods={base:5,g2:2.4,g3:4,g4:1.15,tankman:3.2,snakeman:3.6,g5:2.8,giant:6,nightmare:4.8}
+const wave=t=>Math.sin(2*Math.PI*t)
+const lift=t=>.5-.5*Math.cos(2*Math.PI*t)
+const pulse=(t,start,length)=>t<start||t>start+length?0:lift((t-start)/length)
+
+export function luffyIdle(root,form){
+  const duration=periods[form],tracks=[]
+  const body=root.getObjectByName('Upper body')
+  const head=root.getObjectByName('Portrait')
+  const left=root.getObjectByName('Left shoulder')
+  const right=root.getObjectByName('Right shoulder')
+  const legs=root.getObjectByName('Lower body')
+  // Fourth Gear already pivots at the hips. Other poses use model coordinates.
+  let waist=body
+  if(legs){
+    waist=new Group()
+    waist.name='Waist'
+    waist.position.copy(new Vector3(0,3.89,0).applyQuaternion(body.quaternion)).add(body.position)
+    body.position.sub(waist.position)
+    root.add(waist)
+    waist.add(body)
+  }
+  const times=Array.from({length:121},(_,i)=>duration*i/120)
+  function track(node,property,axis,curve){
+    const rest=node[property][axis]
+    const values=times.map((_,i)=>rest+curve(i/120))
+    tracks.push(new NumberKeyframeTrack(node.uuid+'.'+property+'['+axis+']',times,values))
+  }
+  const turn=(node,axis,curve)=>track(node,'rotation',axis,curve)
+  const hop=curve=>{
+    for(const node of [waist,legs??root.getObjectByName('Fourth Gear legs')])if(node)track(node,'position','y',curve)
+  }
+  // On deck each crew member is baked into a single mesh.
+  if(root.isMesh){
+    turn(root,'z',t=>.035*wave(t))
+    turn(root,'y',t=>.12*wave(t))
+    turn(root,'x',t=>.09*pulse(t,.27,.32))
+    return new AnimationClip('Idle',duration,tracks)
+  }
+  switch(form){
+    case 'base': {
+      const tip=t=>pulse(t,.27,.32)
+      turn(head,'y',t=>.17*wave(t))
+      turn(head,'x',t=>.11*tip(t))
+      turn(root.getObjectByName('Straw hat'),'x',t=>.14*tip(t))
+      turn(left,'z',t=>-.105*tip(t))
+      turn(waist,'z',t=>.035*wave(t))
+      break
+    }
+    case 'g2':
+      turn(waist,'x',t=>.055*lift(2*t))
+      turn(left,'x',t=>-.055*lift(2*t))
+      turn(right,'x',t=>-.19*lift(2*t))
+      turn(head,'x',t=>-.09*lift(2*t))
+      break
+    case 'g3': {
+      const arm=root.getObjectByName('Elephant Gun')
+      const sleeve=arm.getObjectByName('Sleeve'),fist=arm.getObjectByName('Armament')
+      const reach=fist.position.z
+      waist.rotation.set(.16,.27,.15)
+      // Slow draw, quick release and a short recoil. Frame zero keeps the
+      // fully extended silhouette for stills and reduced-motion viewers.
+      const draw=t=>lift(.5*Math.max(0,Math.min(t/.55,(.625-t)/.075)))
+      const recoil=t=>pulse(t,.625,.18)+.24*pulse(t,.805,.195)
+      const pull=t=>draw(t)+.115*recoil(t)
+      const stretch=t=>-.68*pull(t)
+      turn(waist,'y',t=>-.39*pull(t))
+      turn(waist,'x',t=>-.21*draw(t))
+      turn(waist,'z',t=>-.214*pull(t))
+      turn(arm,'y',t=>.125*draw(t))
+      turn(arm,'x',t=>.34*draw(t)-.027*recoil(t))
+      turn(arm,'z',t=>.57*draw(t))
+      track(sleeve,'scale','z',stretch)
+      track(fist,'position','z',t=>reach*stretch(t))
+      turn(right,'y',t=>-.86*pull(t))
+      turn(right,'z',t=>.43*draw(t))
+      turn(head,'y',t=>.38*pull(t))
+      turn(head,'x',t=>.173*draw(t)+.05*recoil(t))
+      break
+    }
+    case 'g4':
+      hop(t=>.43*lift(t))
+      track(waist,'scale','y',t=>-.055*wave(t+.25))
+      turn(left,'x',t=>.12*wave(t))
+      turn(right,'x',t=>-.12*wave(t))
+      break
+    case 'tankman':
+      for(const axis of ['x','z'])track(waist,'scale',axis,t=>.055*lift(t))
+      track(waist,'scale','y',t=>-.036*lift(t))
+      turn(head,'x',t=>-.13*lift(t))
+      break
+    case 'snakeman': {
+      const jab=t=>pulse(t,.34,.14)+.73*pulse(t,.51,.12)
+      turn(waist,'y',t=>.23*jab(t)-.065*wave(t))
+      turn(left,'y',t=>.36*jab(t))
+      track(left,'scale','z',t=>.46*jab(t))
+      turn(right,'x',t=>-.21*jab(t))
+      break
+    }
+    case 'g5':
+      hop(t=>.34*lift(2*t))
+      turn(waist,'z',t=>.12*wave(t))
+      turn(head,'x',t=>-.17*lift(4*t))
+      turn(right,'z',t=>.38*lift(2*t))
+      break
+    case 'giant':
+      turn(waist,'y',t=>.16*wave(t))
+      turn(head,'x',t=>.18*lift(t))
+      turn(head,'y',t=>.24*wave(t))
+      for(const [arm,side] of [[left,-1],[right,1]])turn(arm,'z',t=>side*.14*lift(t))
+      break
+    case 'nightmare':
+      turn(waist,'y',t=>-.14*lift(t))
+      turn(right,'x',t=>-.32*lift(t))
+      turn(right,'z',t=>.18*lift(t))
+      turn(head,'y',t=>.19*lift(t))
+      break
+  }
+  return new AnimationClip('Idle',duration,tracks)
+}

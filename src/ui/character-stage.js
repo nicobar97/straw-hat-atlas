@@ -3,9 +3,12 @@ import {
   CircleGeometry, Mesh, MeshBasicMaterial
 } from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {mountEffects} from '../scene/characters/effects.js'
+import {playIdle} from './character-playback.js'
+import {createConquerorsHaki} from '../scene/conquerors-haki.js'
 import {createCharacter,disposeCharacter} from '../scene/characters/index.js'
 
-export function createCharacterStage(canvas){
+export function createCharacterStage(canvas,motion=true){
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
   if(!context)return null
   const renderer=new WebGLRenderer({canvas,context})
@@ -34,15 +37,29 @@ export function createCharacterStage(canvas){
     shadows.push(disk)
     scene.add(disk)
   }
-  let figure,size
-  const draw=()=>{if(figure&&!context.isContextLost())renderer.render(scene,camera)}
+  let figure,fx,size,padding,haki,seconds=null
+  function draw(){
+    if(!figure||context.isContextLost())return
+    fx?.update(seconds)
+    if(haki?.root.visible)haki.update(seconds,camera,camera.right/camera.top)
+    renderer.render(scene,camera)
+  }
+  function setConquerorsHaki(enabled){
+    if(enabled&&!haki){
+      haki=createConquerorsHaki()
+      scene.add(haki.root)
+    }
+    if(!haki)return
+    haki.root.visible=enabled
+    if(size)haki.root.scale.setScalar(size.y)
+  }
   function fit(){
     const {clientWidth:w,clientHeight:h}=canvas
     if(!size||!w||!h)return
     if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio()))
       renderer.setSize(w,h,false)
     const aspect=w/h
-    const radius=.56*Math.max(size.y,Math.max(size.x,size.z)/aspect)
+    const radius=padding*Math.max(size.y,Math.max(size.x,size.z)/aspect)
     camera.left=-radius*aspect
     camera.right=-camera.left
     camera.top=radius
@@ -56,17 +73,27 @@ export function createCharacterStage(canvas){
     camera.updateProjectionMatrix()
     if(!controls.update())draw()
   }
-  function show(name){
+  let stopIdle
+  function show(name,form,{conquerorsHaki=false}={}){
+    stopIdle?.()
+    seconds=null
+    fx?.dispose()
     if(figure)disposeCharacter(figure)
-    figure=createCharacter(name)
+    figure=createCharacter(name,form)
+    // Leave room for the wide backswing and keep the lead foot clear of the controls.
+    padding=figure.getObjectByName('Elephant Gun')?.63:.56
     scene.add(figure)
     const bounds=new Box3().setFromObject(figure,true)
     size=bounds.getSize(new Vector3())
     const center=bounds.getCenter(new Vector3())
     figure.position.set(-center.x,-bounds.min.y,-center.z)
+    fx=mountEffects(scene,figure)
+    size.x=Math.max(size.x,fx.width(new Vector3(0,size.y/2,0)))
+    setConquerorsHaki(conquerorsHaki)
     for(const disk of shadows)disk.position.set(-center.x,0,-center.z)
     fit()
     view()
+    if(motion)stopIdle=playIdle(figure,time=>{seconds=time;draw()})
   }
   function zoom(factor){
     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,camera.zoom*factor))
@@ -77,10 +104,13 @@ export function createCharacterStage(canvas){
   observer.observe(canvas)
   controls.addEventListener('change',draw)
   canvas.addEventListener('webglcontextrestored',draw)
-  return {show,view,zoom,dispose(){
+  return {show,view,zoom,setConquerorsHaki(enabled){setConquerorsHaki(enabled);draw()},dispose(){
+    stopIdle?.()
     observer.disconnect()
     controls.dispose()
     canvas.removeEventListener('webglcontextrestored',draw)
+    haki?.dispose()
+    fx?.dispose()
     if(figure)disposeCharacter(figure)
     disposeCharacter(scene)
     renderer.dispose()

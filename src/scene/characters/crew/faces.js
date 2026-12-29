@@ -3,7 +3,7 @@ import {surface,sample,sweep,ink} from './sculpt.js'
 
 // Eyelids, irises and lip shapes follow the sculpt. Get height along the same
 // cubic used for the head so a smile cannot detach from the cheek in profile.
-export function face(q,who,c,features){
+export function face(q,who,c,features,gear,early,child){
   const luffy=who==='Luffy',robin=who==='Robin',nami=who==='Nami'
   const zoro=who==='Zoro',sanji=who==='Sanji',angular=zoro||sanji
   const guided=zoro||robin
@@ -70,21 +70,36 @@ export function face(q,who,c,features){
   }
   if(features)return features({pen,oval,fill,project,eyeLine,noseBase,mouth})
   if(guided){
-    guidedFace(q,c,zoro,{pen,oval,fill},{eyeLine,noseBase,tip,mouth})
+    guidedFace(q,c,zoro,{pen,oval,fill},{eyeLine,noseBase,tip,mouth},early,child)
     return
   }
   if(sanji){
-    cookFace(q,c,{project,pen,oval,fill})
+    cookFace(q,c,{project,pen,oval,fill},early,child)
     return
   }
   for(const s of sides){
     const mirror=pts=>pts.map(([x,y])=>[x*s,y])
     if(luffy){
-      const x=s*.175
-      oval(ink,x,-.045,.106,.096,.006)
-      oval(0xfffcf6,x,-.045,.101,.091,.009)
-      oval(ink,s*.168,-.041,.029,.033,.014)
-      pen(ink,.009,mirror([[.045,.003],[.119,.038],[.238,.08],[.314,.091]]))
+      const fierce=gear&&gear!=='base'&&gear!=='g5'
+      const mask=['g4','snakeman','tankman'].includes(gear)
+      if(fierce){
+        const lid=(u,t)=>[s*(.049+.239*u),-.088+.103*u+.067*Math.sin(Math.PI*u)*(2*t-1)]
+        if(mask)oval(ink,s*.178,-.036,.143,.098,.005)
+        fill('white',lid,.011)
+        oval(mask?0xb31632:ink,s*.158,-.039,.028,.041,.016)
+        oval(ink,s*.158,-.039,.016,.029,.019)
+        pen(ink,.014,[0,.28,.61,1].map(u=>lid(u,1)),.021)
+        pen(ink,.017,mirror([[.039,-.021],[.129,.048],[.261,.113],[.326,.124]]),.021)
+        pen(ink,.005,mirror([[.083,-.113],[.185,-.133],[.279,-.061]]))
+      }else{
+        const x=s*.175
+        oval(ink,x,-.045,.106,.096,.006)
+        oval(0xfffcf6,x,-.045,.101,.091,.009)
+        if(gear==='g5')oval(0xc4375d,s*.168,-.041,.051,.055,.012)
+        oval(ink,s*.168,-.041,.029,.033,.014)
+        const brow=gear==='g5'?[[.041,.069],[.112,.108],[.212,.12],[.267,.087],[.23,.066],[.216,.084]]:[[.045,.003],[.119,.038],[.238,.08],[.314,.091]]
+        pen(ink,.009,mirror(brow))
+      }
     }else{
       const top=[[.077,-.063],[.114,.002],[.19,.042],[.267,.034],[.296,.008]]
       const bottom=[[.077,-.063],[.114,-.103],[.19,-.12],[.267,-.09],[.296,.008]]
@@ -134,6 +149,34 @@ export function face(q,who,c,features){
       [[-.1,-.321],[-.041,-.358],[.029,-.364],[.093,-.31]],.014)
     pen(ink,.005,top,.015)
     pen(ink,.005,bottom,.015)
+  }else if(luffy&&['g5','base','nightmare'].includes(gear)){
+    const grin=(u,t)=>{
+      const x=u*2-1
+      const laugh=gear==='g5'
+      return [(laugh?.254:.211)*x,-.214-(1-x*x)*(.029+(laugh?.137:.083)*t)]
+    }
+    fill(ink,grin)
+    if(gear==='g5'){
+      fill(0x612333,(u,t)=>grin(u,.049+.89*t),.01)
+      fill('white',(u,t)=>grin(u,.047+.327*t),.015)
+      fill('white',(u,t)=>grin(u,.807+.128*t),.015)
+      oval(0xff7985,0,-.333,.074,.019,.016)
+    }else{
+      fill('white',(u,t)=>grin(u,.069+.84*t),.013)
+      pen(ink,.003,[grin(.035,.46),grin(.5,.46),grin(.965,.46)],.016)
+    }
+  }else if(gear==='g3'||gear==='g4'||gear==='tankman'||gear==='snakeman'){
+    const shout=gear==='g3'||gear==='g4',tight=gear==='tankman'
+    const lip=(u,t)=>{
+      const x=u*2-1
+      return [(tight?.123:.194)*x,-.291+.043*(1-x*x)-(shout?.122:tight?.036:.067)*Math.sin(pi*u)*t]
+    }
+    fill(ink,lip)
+    fill('cream',(u,t)=>lip(u,.094+t*(shout?.239:.766)),.012)
+    if(shout)fill(0xe4666b,(u,t)=>lip(.181+.638*u,.726+t*.176),.013)
+    pen(ink,.006,[[.036,-.207],[.065,-.211],[.087,-.227]])
+  }else if(luffy){
+    pen(ink,.008,[[-.146,-.272],[-.077,-.254],[.046,-.258],[.146,-.277]])
   }else{
     pen(0x532a21,.0065,[[-.207,-.232],[-.111,-.266],[.014,-.274],[.121,-.265],[.186,-.246]])
     pen(shade(c,.51),.004,[[-.061,-.313],[0,-.32],[.052,-.311]])
@@ -144,7 +187,7 @@ export function face(q,who,c,features){
   }
 }
 
-function cookFace(q,c,{project,pen,oval,fill}){
+function cookFace(q,c,{project,pen,oval,fill},early,child){
   const fold=shade(c,.42)
   for(const s of sides){
     q.ball(c,s*.388,-.096,.007,.084,.144,.069).rotation.z=-s*.237
@@ -173,13 +216,14 @@ function cookFace(q,c,{project,pen,oval,fill}){
   pen(ink,.008,[[.073,.092],[.064,.108],[.043,.098],[.049,.069],[.086,.066],[.107,.097],[.087,.133],[.041,.124]])
   pen(ink,.008,[[.058,.064],[.114,.061],[.21,.087],[.292,.088],[.337,.068]])
   pen(ink,.006,[[-.131,-.249],[-.056,-.273],[.079,-.27],[.18,-.226]])
+  if(child)return
   for(let i=-5;i<=5;i++){
     const x=i*.021,y=-.229+.012*Math.abs(i/5)
-    pen(0x542a22,.0034,[[x,y],[x+.005,y-.017]])
+    if(!early)pen(0x542a22,.0034,[[x,y],[x+.005,y-.017]])
     const h=-.433+.037*Math.abs(i/5)
     pen(ink,.005,[[x*.743,h],[x*.69,h-.045]])
   }
-  for(let i=-4;i<=4;i++){
+  if(!early)for(let i=-4;i<=4;i++){
     const x=i*.014
     sweep(q,ink,[[...project(x,-.471),.009],[x*.73,-.505,.248,.01],[x*.61,-.537+.009*Math.abs(i),.241,.001]])
   }
@@ -191,7 +235,7 @@ function cookFace(q,c,{project,pen,oval,fill}){
 
 // The halfway mark locates the top lid. Leave room below it for the
 // iris, and attach the ear between that line and the base of the nose.
-function guidedFace(q,c,zoro,{pen,oval,fill},{eyeLine,noseBase,tip,mouth}){
+function guidedFace(q,c,zoro,{pen,oval,fill},{eyeLine,noseBase,tip,mouth},early,child){
   const fold=shade(c,.46)
   const earY=(eyeLine+noseBase)/2
   for(const s of sides){
@@ -199,17 +243,20 @@ function guidedFace(q,c,zoro,{pen,oval,fill},{eyeLine,noseBase,tip,mouth}){
     const earX=zoro?.384:.378,earZ=zoro?.019:.105
     q.ball(c,s*earX,earY,earZ,.082,(eyeLine-noseBase)/2,.072).rotation.z=-s*.32
     q.line(fold,.006,[s*.376,earY-.066,earZ+.068],[s*.414,earY+.04,earZ+.064],[s*.442,earY+.05,earZ+.048],[s*.429,earY-.024,earZ+.056])
-    if(zoro&&s===1){
+    if(zoro&&s===1&&!early){
       pen(0x872f24,.011,[[.212,.267],[.192,.076],[.183,-.052],[.165,-.243]],.004)
       pen(0xffbe88,.003,[[.206,.113],[.194,-.052],[.175,-.201]],.006)
       pen(ink,.01,local([[.077,-.087],[.167,-.074],[.251,-.053],[.317,-.025]]),.009)
       pen(fold,.004,local([[.12,-.101],[.224,-.08],[.284,-.061]]),.004)
+    }
+    if(zoro&&s===1&&!child){
       for(let j=0;j<3;j++){
         const x=.361+j*.032
         q.ring('gold',x,noseBase+.007,.067,.041,.009).rotation.y=.678
         q.rod('gold',[x,noseBase-.028,.068],[x,noseBase-.151,.074],.014,.011)
       }
-    }else{
+    }
+    if(!zoro||s!==1||early){
       const top=zoro?[[.071,-.081],[.141,-.046],[.219,-.018],[.301,-.004]]:
         [[.073,-.055],[.134,-.031],[.21,-.027],[.264,-.041],[.307,-.075]]
       const bottom=zoro?[[.071,-.081],[.141,-.1],[.219,-.083],[.301,-.004]]:

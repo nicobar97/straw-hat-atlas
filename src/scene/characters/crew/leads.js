@@ -153,7 +153,6 @@ export const featured={
       p.drum(ink,-.683,6.072,.095,.156,.154,.031)
       p.drum(ink,-.683,6.148,.095,.114,.111,.144)
     }},
-  'Jewelry Bonney':{court:true,width:1.021,leg:.875,pose:[[-.741,4.889,.519],[.382,4.104,.348]],dress:'white',trim:'wine',turn:.271},
   'Bartholomew Kuma':{width:1.946,leg:.567,spread:.438,pose:[[-1.126,4.987,.685],[.717,4.194,.512]],shirt:ink,cuff:'white',size:.734,skin:tan,
     finish(p){
       form(p,ink,[[3.485,.521,.378],[4.438,.846,.572],[5.396,.892,.49],[5.64,.306,.242]])
@@ -346,6 +345,7 @@ export const featured={
 }
 
 export function buildLead(parent,d){
+  if(d.name==='Trafalgar Law'&&d.form==='disease')return winnerIslandLaw(parent,d)
   const {name,parts,top,bottom,has,accent,hair}=d
   const spec=featured[name],{width,leg,spread,pose}=spec,c=spec.skin??skin
   if(spec.silhouette)return throne(parent)
@@ -394,22 +394,17 @@ export function buildLead(parent,d){
 
 function court(legs,p,d,spec){
   const {parts,hair,name}=d,{dress,trim,pose,width}=spec
-  const bonney=name==='Jewelry Bonney'
   const yamato=name==='Yamato',boa=name==='Boa Hancock',c=0xffceac
   for(const s of sides){
     const x=s*.252,z=s*.147
-    shoe(legs,parts,x,z,s,bonney?ink:dress,'heel',.937)
-    if(bonney){
-      legs.rod(ink,[x,.211,z],[x,1.66,z],.121,.158)
-      legs.rod('wine',[x,2.994,z*.238],[s*.165,3.911,0],.209,.234)
-    }
+    shoe(legs,parts,x,z,s,dress,'heel',.937)
     sweep(legs,c,[[x,.226,z,.089],[x,1.176,z,.137],[x,1.871,z,.114],[s*.21,3.372,0,.197],[s*.166,3.912,0,.169]])
     const hand=pose[s<0?0:1]
     sweep(p,c,[[s*.358,5.331,0,.122],[s*.456,5.212,0,.133],[s*.683,4.603,.057,.091],[...hand,.061]])
     fist(p,parts,hand,c,.648)
     p.ball(dress,s*.412,5.31,0,.189,.169,.196)
   }
-  if(!bonney)form(legs,yamato?'red':dress,[[.324,1.041,.749,0,-.093,boa?.713:0],[1.827,.691,.57,0,-.078,boa?.565:0],[3.702,.473,.331,0,0,.001],[3.96,.392,.314,0,0,.001]],{folds:16,ripple:.043})
+  form(legs,yamato?'red':dress,[[.324,1.041,.749,0,-.093,boa?.713:0],[1.827,.691,.57,0,-.078,boa?.565:0],[3.702,.473,.331,0,0,.001],[3.96,.392,.314,0,0,.001]],{folds:16,ripple:.043})
   form(p,dress,[[3.733,.457,.33],[4.042,.388,.292],[4.46,.267,.211],[4.781,.346,.27],[5.104,.458,.339],[5.361,.439,.244],[5.542,.161,.132]])
   p.drum(c,0,5.721,0,.126,.136,.461)
   sash(p,trim,4.119,.396,.311,-1)
@@ -425,13 +420,7 @@ function court(legs,p,d,spec){
     sweep(q,hair,[[s*.043,.502,.123,.114],[s*.256,.378,.251,.128],[s*.37,.109,.221,.079],[s*.348,-.53,.184,.076],[s*.398,-1.333,.215,0]])
   }
   q.ball(hair,0,.039,-.251,.433,.471,.262)
-  if(bonney){
-    q.ball('wine',0,.383,-.097,.487,.306,.479)
-    q.ball('brown',0,.317,.364,.396,.048,.29)
-    q.ring(brass,0,.448,.386,.092,.02)
-    p.rod('cream',[-.866,4.684,.489],[-.471,5.544,.551],.054)
-    p.ball('brown',-.568,5.272,.547,.224,.267,.218)
-  }else if(yamato){
+  if(yamato){
     for(const s of sides){
       sweep(q,'red',[[s*.272,.315,.207,.112],[s*.436,.498,.121,.092],[s*.512,.81,.068,0]])
       q.rod(brass,[s*.394,-.227,.179],[s*.403,-.509,.164],.031)
@@ -481,5 +470,77 @@ function throne(p){
   for(let i=0;i<8;i++){
     const a=i*.7854
     p.rod(shadow,[.289*Math.sin(a),6.152,.289*Math.cos(a)],[.539*Math.sin(a),7.56+.491*(i%2),.539*Math.cos(a)],.156,0)
+  }
+}
+
+// Doc Q's effect changes the figure beneath Law's familiar hat and clothes.
+function winnerIslandLaw(parent,d){
+  const {parts,bottom,top}=d
+  const [legs,p]=stance(parent,parts,3.8,.95,1)
+  const c=0xffc399
+  form(legs,bottom,[[3.41,.331,.236],[3.58,.489,.327],[3.77,.468,.321],[4.01,.336,.246]])
+  for(const s of sides){
+    const x=s*.375,z=s*.112
+    shoe(legs,parts,x,z,s,ink,'shoe',.874)
+    sweep(legs,bottom,[[s*.21,3.684,0,.231],[s*.243,3.267,0,.236],
+      [s*.306,2.482,z,.177],[s*.324,1.97,z+.056,.132],
+      [s*.352,1.322,z,.16],[x,.442,z,.103],[x,.224,z,.121]],22)
+    for(let i=0;i<5;i++){
+      const y=.51+.145*i
+      legs.ball(ink,x+s*.041*Math.sin(i*4),y,z+.111+i*.011,.049,.043,.018)
+    }
+  }
+  p.drum(ink,0,3.878,0,.417,.454,.131,.72)
+  p.box(brass,0,3.876,.315,.176,.102,.034)
+  p.drum(c,0,5.691,0,.139,.149,.432)
+  // Shape the front of the shirt continuously across the bust and waist.
+  form(p,top,[[3.91,.427,.309],[4.33,.291,.229],[4.69,.351,.246],
+    [4.93,.44,.302],[5.104,.479,.341],[5.313,.451,.302],
+    [5.427,.463,.237],[5.562,.191,.16]],{
+    segments:72,distort:([x,y,z])=>{
+      const fullness=Math.exp(-(((y-5.072)/.214)**2+((Math.abs(x)-.212)/.211)**2))
+      return [x,y,z+.189*fullness*Math.max(0,z/.327)]
+    }
+  })
+  p.ring(ink,0,4.421,.246,.137,.018)
+  p.line(ink,.013,[-.089,4.411,.251],[0,4.36,.253],[.089,4.411,.251])
+  for(const s of sides){
+    p.ball(ink,s*.047,4.458,.249,.018)
+    const hand=s<0?[-.866,4.934,.473]:[.465,3.975,.412]
+    const elbow=[s*.712,4.61,.083]
+    sweep(p,top,[[s*.334,5.363,0,.119],[s*.485,5.292,0,.163],
+      [s*.62,4.963,.046,.138],[...elbow,.116],[...mix(elbow,hand,.36),.138],[...hand,.081]])
+    p.rod(ink,mix(elbow,hand,.745),mix(elbow,hand,.94),.115,.096)
+    fist(p,parts,hand,c,.815,s*.124)
+    if(s===-1)equipment(p.group('Sword'),s,hand,d)
+    sweep(p,ink,[[s*.14,5.52,.012,.074],[s*.335,5.531,-.01,.128],
+      [s*.406,5.645,-.255,.153],[s*.218,5.654,-.382,.144],[0,5.632,-.381,.147]])
+  }
+  const g=p.group('Portrait',0,6.037,.031),q=parts(g)
+  g.rotation.y=-.116
+  face(q,'Robin',c)
+  q.ball(ink,0,.114,-.142,.404,.431,.351)
+  sweep(q,ink,[[0,.106,-.262,.187],[0,-.331,-.36,.213],[0,-.886,-.51,.207],
+    [0,-1.47,-.534,.184],[.034,-1.942,-.513,0]])
+  const hat=q.group('Spotted cap',0,.024,0)
+  hat.scale.setScalar(.668)
+  headwear(parts(hat),{...d,skin:c,accent:'white'})
+  for(let i=0;i<17;i++){
+    const a=2.4*i
+    q.ball(ink,.391*Math.cos(a),.561+.028*Math.sin(i),.391*Math.sin(a),.042)
+  }
+  for(const s of sides){
+    q.ring(brass,s*.356,-.213,.068,.058,.013)
+    sweep(q,ink,[[s*.212,.299,.247,.057],[s*.276,.201,.221,.053],
+      [s*.3,.126,.213,.035],[s*.28,.061,.215,0]])
+    for(let i=0;i<6;i++){
+      const u=i/5,x=s*(.098+.285*u),z=-.368+.221*u
+      sweep(q,i%2?ink:0x232034,[[x,.214,z,.122],[x*1.14,-.232,z-.061,.138],
+        [x*1.43,-.698,z-.264,.148],[x*1.63,-1.215,z-.332,.138],
+        [x*1.4,-1.71+.21*u,z-.297,.092],[x*1.78,-2.14+.33*u+.131*Math.sin(i*4),z-.168,0]])
+    }
+    sweep(q,ink,[[s*.278,.226,.139,.085],[s*.363,-.05,.112,.066],
+      [s*.357,-.405,.16,.069],[s*.464,-.737,.223,.071],
+      [s*.386,-1.078,.327,.055],[s*.417,-1.395,.309,0]])
   }
 }

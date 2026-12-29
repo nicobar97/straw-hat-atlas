@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {time} from './tide.js'
+import {places} from '../data/places.js'
+import {addIslandActors} from './island-actors.js'
 
 const {sin,cos,PI}=Math
 const TAU=2*PI
@@ -20,7 +22,8 @@ function wing(side){
 }
 
 // One instanced draw per particle family, independent of the number of flakes or bubbles.
-export function addLife(model,id){
+export function addLife(model,id,visit=id){
+  addIslandActors(model,places[visit])
   const weatherMat=weather.get(id)
   if(weatherMat){
     const geometry=weatherMat===petals?new T.SphereGeometry(1,6,4).scale(1,.17,.5):new T.SphereGeometry(1,8,6)
@@ -62,6 +65,7 @@ export function animateModel(model){
   const t=time.value
   for(const node of model.children){
     const {motion,life}=node.userData
+    if(life==='cast')node.userData.animate(t)
     if(motion){
       const {x,y,z,rate,kind}=motion
       const phase=t*1.72+x*5+z
@@ -118,5 +122,7 @@ export function animateModel(model){
   }
 }
 export function disposeModel(obj){
+  // The voyage geometry cache owns the figures, including copies still on deck.
+  obj.children.find(node=>node.userData.life==='cast')?.removeFromParent()
   obj.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose()})
 }
