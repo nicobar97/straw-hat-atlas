@@ -304,7 +304,7 @@ export const paradise={
     }
   },
   // Enies Lobby
-  18({detail,box,ball,rim,circle,isle,town,tower,castle,arch}){
+  18({detail,add,box,ball,drum,rim,circle,isle,town,tower,castle,arch}){
     // A narrow span bridges the sea gap between the gate and the court.
     isle(0,-.077,.577,.233,0x96a861,0x634d48,0x745946)
     town(14,.421,.235,0xb66858,chalk,.683)
@@ -317,13 +317,30 @@ export const paradise={
     box(0,.213,-1.031,.636,.041,.19,0x8c9ca1)
     arch(0,.227,-1.031,.574,.619,.11,0x758989)
     for(const i of [-1,1])tower(i*.123,1.016,.226,.237,.065,0x3d9254)
-    rim(0,.008,0,.853,.026,0x90eeff)
+    // The bright lip surrounds a dark shaft. Keep the two spans on
+    // the same axis above the overhanging court and taper its underside.
+    drum(0,-.449,-.077,.129,.474,0x513f42,.536,17)
+    circle(17,.386,(x,z,a,j)=>{
+      const h=.294+.103*Math.cos(4*a)
+      drum(x,-h,z-.077,.035,h+.12,j%2?0x735242:0x634d48,.136,7)
+    })
+    add(new T.RingGeometry(.414,.844,64),0x0b3451,0,.008,0,-pi/2)
+    add(new T.CylinderGeometry(.856,.775,.49,64,1,true),0x2b83a6,0,-.233,0)
+    circle(detail?96:40,.847,(x,z,a,j)=>{
+      const h=.367+.115*Math.sin(j*3.49)
+      drum(x,-h,z,detail?.009:.019,h+.011,j%4?0x63c7e5:snow,.02,5)
+    })
+    rim(0,.018,0,.853,.026,0x90eeff)
     if(detail)circle(54,.841,(x,z,a,j)=>ball(x,.014,z,.038,.018+(j%3)*.008,.039,snow))
   },
   // Marineford
   24({detail,box,drum,isle,house,tower,pagoda,windows,flag,arch}){
     isle(0,-.356,.622,.172,chalk,0x798692)
-    pagoda(0,-.373,.18,1.051,4,chalk,ink)
+    pagoda(0,-.373,.18,.924,4,chalk,ink)
+    for(let i=-3;i<=3;i++){
+      const x=i*.132
+      house(x,-.743+.58*x*x,.646,.173,blue)
+    }
     for(const i of [-1,1]){
       for(let j=0;j<6;j++){
         const a=j*.228-.103,x=i*(.72*Math.cos(a)),z=.091+.712*Math.sin(a)
@@ -332,9 +349,10 @@ export const paradise={
         if(j%2===0)tower(x,z,.221,.106,.066,ink)
         if(detail)windows(x,.105,z,.153,9,.044,.052)
       }
-      drum(i*.624,.01,-.36,.222,.692,0x9c8179,.048,8)
+      drum(i*.624,.01,-.36,.151,.692,0x9c8179,.048,8)
       flag(i*.624,.694,-.36,.189,snow)
       for(let j=0;j<3;j++)house(i*(.178+j*.132),.012,.669,.17,blue)
+      for(let j=0;j<4;j++)house(i*.477,-.598+j*.137,.617,.171,j%2?ink:blue)
     }
     box(0,.373,.027,.598,.246,.077,snow)
     arch(0,.169,.073,.202,.232,.039,ink)
@@ -362,16 +380,38 @@ export const paradise={
       ball(i*.046,1.62,-.478,.028,.03,.008,ink)
       box(i*.239,1.6,-.502,.26,.061,.012,0xbca99c,0,i*.352)
     }
-    arch(0,.018,1.01,.471,.273,.069,0x842849)
+    circle(27,.597,(x,z,a,j)=>{
+      if(Math.abs(x)<.221&&z>0)return
+      const h=.232+.131*Math.sin(5*a)**2
+      drum(x,.176,z,.021,h,wood)
+      ball(x,h+.161,z,.109,.132,.092,j%2?0x303947:0x374544)
+    })
+    box(0,.142,.987,.464,.224,.041,0x180f24)
+    arch(0,.018,1.01,.521,.32,.073,0x9b3550)
+    for(let j=-3;j<=3;j++){
+      const x=j*.052,h=.246-.008*j*j
+      drum(x,h-.084,1.026,.004,.087,0xe5d6b7,.028,5)
+      drum(x,.018,1.026,.029,.064,0xe5d6b7,.004,5)
+    }
   },
   // Sabaody Archipelago
   21({detail,box,ball,drum,rim,bend,bubble,circle,isle,beam}){
+    isle(.033,-.074,.243,.108)
+    drum(.033,.107,-.074,.129,1.147,wood,.077)
+    ball(.033,1.253,-.074,.344,.273,.376,0x509f58)
     circle(6,.56,(x,z,a,i)=>{
       const h=.68+.334*Math.sin(i*1.55)
       isle(x,z,.385,.116);drum(x,.119,z,.104,h,wood,.053)
       circle(4,.192,(u,v)=>bend([[x+u,.083,z+v],[x+u*.58,.327,z+v*.58],[x,.41,z]],.03,wood))
       ball(x,h+.172,z,.33,.255,.318,leaf)
+      for(const side of [-1,1]){
+        const u=x+side*.176*Math.cos(a),v=z-side*.176*Math.sin(a)
+        const height=h*(side>0?.72:.87)
+        bend([[u,.123,v],[u*.902,height*.52+.06,v*.91],[u*1.14,height+.09,v*1.14]],.043,wood)
+        ball(u*1.14,height+.127,v*1.14,.152,.168,.157,side>0?0x429151:0x5ca94c)
+      }
       bubble(x+.168,h+.344,z,.132)
+      if(detail)bubble(x*1.31,h+.254,z*1.33,.092)
     });rim(.2,.52,.711,.256,.022,gold,true);
     // Sabaody Park's wheel stands on the near pair of roots.
     for(const i of [-1,1])beam([.2,.52,.71],[.2+i*.143,.113,.639],.021,wood)
@@ -387,18 +427,18 @@ export const paradise={
   22({detail,ball,drum,rim,bend,isle,woods,house,pagoda}){
     isle();woods(16,.71);ball(0,.441,-.28,.477,.514,.264,0x739055)
     for(const i of [-1,1]){
-      bend([[i*.45,.185,-.17],[i*.369,.66,.09],[i*.18,.97,.107],[i*.467,1.113,-.012]],.074,stone)
-      ball(i*.467,1.113,-.012,.12,.092,.096,stone)
+      bend([[i*.45,.185,-.17],[i*.369,.66,.09],[i*.18,1.133,.107],[i*.467,1.276,-.012]],.074,stone)
+      ball(i*.467,1.276,-.012,.12,.092,.096,stone)
     }
     pagoda(0,.339,.17,.82,3);
     for(const i of [-1,1]){
       for(let j=0;j<4;j++){
-        const x=i*(.266+j*.115),h=.731-j*.093
+        const x=i*(.266+j*.115),h=.828-j*.101+.082*Math.cos(j*2.7)
         drum(x,.164,-.286,.147,h,0xc58263,.055,7)
         ball(x,h+.166,-.286,.079,.062,.088,leaf)
       }
-      ball(i*.48,1.094,.036,.067,.041,.09,0x736158)
-      for(const k of [-1,1])ball(i*.47+k*.057,1.132,.059,.014,.014,.014,ink)
+      ball(i*.48,1.257,.036,.067,.041,.09,0x736158)
+      for(const k of [-1,1])ball(i*.47+k*.057,1.295,.059,.014,.014,.014,ink)
       if(detail)for(let j=0;j<5;j++)house(i*(.267+j*.041),.08+j*.096,.519,.181,0x762c30)
     }
     drum(.478,.17,-.021,.17,.088,chalk)
@@ -408,6 +448,18 @@ export const paradise={
   23({detail,box,drum,rim,circle,tower,windows,flag,arch}){
     // Water-level gatehouse dominates the exposed prison. Lower tiers are submerged.
     drum(0,-.123,0,.757,.313,0x788898)
+    // The gallery shows the submerged levels in section. The atlas
+    // ocean naturally occludes them when viewed from above.
+    const widths=[.484,.509,.691,.691,.819,.986]
+    for(const [j,r] of widths.entries()){
+      const y=-.123-(j+1)*.243
+      drum(0,y,0,r,.244,j%2?0x385970:0x48677f,r-.008,32)
+      if(j!==3){
+        drum(0,y+.213,0,r+.038,.032,0x263e59,r+.038,32)
+        circle(24,r+.017,(x,z,a)=>box(x,y+.266,z,.062,.047,.049,0x324f6b,a))
+      }
+      if(detail)windows(0,y+.127,0,r,18+2*j,.034,.063,0x14293d)
+    }
     for(let j=0;j<3;j++){
       const y=.18+.173*j,r=.589-.137*j
       drum(0,y,0,r,.183,0x71879a)
@@ -432,8 +484,15 @@ export const paradise={
     drum(0,.17,0,.366,.891,stone,.086)
     for(const i of [-1,1])ball(i*.313,.35,-.229,.171,.35,.226,0x64785b)
     circle(8,.551,(x,z,a,i)=>{
-      const h=.326+.123*Math.cos(3*a)
+      x*=.94+.134*Math.cos(3*a)
+      z*=.94+.118*Math.sin(2*a)
+      const h=.384+.149*Math.cos(3*a)
       drum(x,.174,z,.222,h,0x685e48,.192,8)
+      for(let k=0;k<3;k++){
+        const u=x+.129*Math.cos(k*2),v=z+.133*Math.sin(k*2)
+        drum(u,.165,v,.105,h*.84,0x817356,.124,7)
+        ball(u,.165+h*.84,v,.125,.043,.123,0x518747)
+      }
       drum(x,h+.153,z,.212,.061,i%2?0x53813a:0x6da042,.19,9)
       if(detail)circle(5,.124,(u,v)=>tree(x+u,z+v,.38,h+.191,leaf))
     })
