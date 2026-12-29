@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {chromium,webkit} from 'playwright'
+import {ships} from '../src/catalog/ships.js'
 import {seaLife} from '../src/data/wildlife.js'
 import {characterGroups} from '../src/data/character-groups.js'
 import {lore} from '../src/data/lore.js'
@@ -95,13 +96,19 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await section('ships')
     await model('ship-going-merry')
     assert.ok(await stats.isHidden())
-    assert.equal(await count(),2)
+    assert.equal(await count(),ships.length)
     assert.equal(await title(),'Going Merry')
     await p.fill('#query','sunny')
     assert.equal(await count(),1)
     await entry('ship-thousand-sunny')
     await model('ship-thousand-sunny')
     assert.equal(await title(),'Thousand Sunny')
+    await p.fill('#query','Bepo')
+    assert.equal(await count(),1)
+    await entry('ship-polar-tang')
+    await model('ship-polar-tang')
+    assert.equal(await p.locator('#connections [href="#person-bepo"]').count(),1)
+    assert.equal(await p.locator('#connections [href="#65"]').count(),1)
     assert.ok(await fits())
     await section('regions')
     assert.equal(await count(),new Set(places.map(p=>p.region)).size)
@@ -127,7 +134,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
       assert.match(await p.getAttribute('#model','src'),new RegExp('animal-striped-'+angle))
     }
     await section('ships')
-    for(const id of ['ship-going-merry','ship-thousand-sunny']){
+    for(const id of ['ship-going-merry','ship-thousand-sunny','ship-polar-tang','ship-pluton']){
       await entry(id)
       await p.locator('#model').evaluate(img=>img.decode())
       assert.match(await p.getAttribute('#model','src'),new RegExp(id+'-front'))

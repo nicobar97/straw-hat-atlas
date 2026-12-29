@@ -108,6 +108,7 @@ export function listEntries(entry){
       if(filter==='sea'&&!item.model||filter==='named'&&!item.animal||filter==='kings'&&!item.seaKing)continue
     }
     const names=[item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
+    if(item.deck)names.push(item.alias,...item.deck)
     if(term&&affiliations){
       for(const {label,category} of affiliations)names.push(label,t(label),category,t(category))
     }
@@ -152,6 +153,10 @@ export function describe(entry){
   const group=groups[entry.section]
   $('h1').textContent=entry.label
   $('#region').textContent=t(group.title)+(entry.model?'   /   '+t(entry.waters):'')
+  if(entry.study)$('#region').textContent+=' / '+t(entry.study)
+  if(entry.deck){
+    groupLinks('Deck crew',entry.deck.map(name=>cast.get(name)).filter(Boolean),p=>p.label,()=>entry.name)
+  }
   if(entry.section==='people')showMemberships(entry)
   const destination=entry.appearances?.[0]??entry.related?.[0]??entry.locations?.[0]
   if(entry.model){
@@ -166,7 +171,7 @@ export function describe(entry){
     const local=namedAnimals.filter(a=>a.appearances.some(p=>p.region===entry.name))
     groupLinks('Named animals',local,a=>a.label,a=>placeName(a.appearances.find(p=>p.region===entry.name)))
   }else{
-    groupLinks('Key appearances',entry.appearances,placeName,storyTitle)
+    groupLinks(entry.study||entry.key==='oro-jackson'?'Related places':'Key appearances',entry.appearances,placeName,storyTitle)
     groupLinks('Related places',entry.related,placeName,storyTitle)
   }
   return '/?place='+destination.id

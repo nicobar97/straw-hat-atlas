@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {createCharacter,disposeCharacter} from '../scene/characters/index.js'
+import {fleetModel} from '../scene/ships/index.js'
 import {voyage} from '../scene/voyage.js'
 import {animalModels,surfaceMotion} from '../scene/wildlife.js'
 import {buildModel} from '../scene/models.js'
@@ -68,7 +69,7 @@ export function modelScene(){
       clear()
       form=place.form
       character=place.character
-      if(place.crewStop!=null)trip=voyage(place.crewStop)
+      trip=place.crewStop!=null?voyage(place.crewStop):fleetModel(place.id)
       mesh=trip?trip.root:character?createCharacter(character,form):place.model?animalStudy(place.model):buildModel(place,detail)
       scene.add(mesh)
       if(character&&!trip)fx=mountEffects(scene,mesh)
@@ -77,7 +78,7 @@ export function modelScene(){
       detailed=detail
     }
     const direction=trip
-      ? ({front:[.54,.36,1],dock:[1,.43,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
+      ? ({front:place.crewStop!=null?[.54,.36,1]:[.78,.44,1],dock:[1,.43,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
       : character
       ? ({front:[0,.09,1],overhead:[0,1,.001],back:[0,.09,-1],overview:[1,.1,0]})[angle]
       : place.model

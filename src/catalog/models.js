@@ -9,7 +9,7 @@ export const collections=[]
 
 function add(item,type){
   const base={...item,type,key:String(item.id),title:item.label,
-    subtitle:item.region?t(item.region):t(categories[type]),
+    subtitle:item.study?t(item.study):item.region?t(item.region):t(categories[type]),
     affiliations:memberships.get(item.name)??[]}
   const entries=[base]
   for(const [form,originalTitle] of Object.entries(appearancesFor(item.character))){

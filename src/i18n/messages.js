@@ -2,6 +2,10 @@ import {formNames} from './form-names.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Concept|Concept|Concept|Concepto|Konzept|コンセプト
+Interpretation|Interpretazione|Interprétation|Interpretación|Interpretation|独自解釈
+Reconstruction|Ricostruzione|Reconstitution|Reconstrucción|Rekonstruktion|復元
+Deck crew|Equipaggio a bordo|Équipage à bord|Tripulación a bordo|Besatzung an Deck|甲板の仲間
 Dark mode|Modalità scura|Mode sombre|Modo oscuro|Dunkelmodus|ダークモード
 Switch to dark mode|Passa alla modalità scura|Passer en mode sombre|Cambiar al modo oscuro|Dunkelmodus aktivieren|ダークモードに切り替え
 Switch to light mode|Passa alla modalità chiara|Passer en mode clair|Cambiar al modo claro|Hellmodus aktivieren|ライトモードに切り替え
