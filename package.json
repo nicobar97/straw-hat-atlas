@@ -6,7 +6,7 @@
     "test": "node tests/atlas.cjs",
     "start": "npm run dev",
     "dev": "vite --host 127.0.0.1 --port 4187 --strictPort",
-    "build": "vite build",
+    "build": "vite build && node scripts/guide.mjs",
     "test:depth": "node tests/depth.cjs",
     "test:motion": "node tests/motion.cjs && node tests/ui-motion.mjs",
     "test:navigation": "node tests/navigation.mjs",

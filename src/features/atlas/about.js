@@ -11,6 +11,7 @@ export function showAbout(show){
   <h3>${t('Navigation')}</h3><p>${t('Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.')}</p>
   <small class="sep">${t('References')}</small>
   <a href="${localizedHref('/reference/')}">${t('Island wiki · Stories and characters')}</a>
+  <a href="/guide/" lang="en">Atlas guide · Islands, characters and transformations</a>
   <a href="https://one-piece.com/story/index.html" target="_blank" rel="noopener">${t('Official story archive')}</a>
   <a href="https://one-piece.com/comics/73357/index.html" target="_blank" rel="noopener">${t('One Piece, volume 111')}</a>
   <a href="https://one-piecewiki.com/wiki/list-of-locations/" target="_blank" rel="noopener">${t('Location index')}</a>
