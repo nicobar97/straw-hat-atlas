@@ -2,9 +2,10 @@ import {createHeader} from './ui/masthead.js'
 import {setThemeControl} from './ui/catalog-theme.js'
 import {localizedHref} from './i18n/index.js'
 import {reveal} from './ui/motion.js'
-import {inject} from '@vercel/analytics'
+import {inject,pageview} from '@vercel/analytics'
 
-inject()
+// This app performs client-side section swaps; page views are emitted in swap().
+inject({disableAutoTrack:true})
 import atlasCSS from './ui/style.css?inline'
 import catalogCSS from './ui/catalog-theme.css?inline'
 import galleryCSS from '../reference/gallery.css?inline'
@@ -79,7 +80,7 @@ function swap(route,url,push){
   active=route
   document.title=route.title
   // The generic Vercel injector tracks the initial load; report SPA section changes explicitly.
-  window.va?.('pageview',{route:route.page,path:location.pathname})
+  pageview({route:route.page,path:location.pathname})
   header.firstElementChild.replaceWith(route.brand)
   header.lastElementChild.replaceWith(route.actions)
   document.body.append(route.body)
