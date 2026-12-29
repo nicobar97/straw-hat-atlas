@@ -6,6 +6,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {addLife,animateModel,disposeModel} from '../scene/island-life.js'
 import {buildModel,modelId} from '../scene/models.js'
 import {placeName,t} from '../i18n/index.js'
+import {addHarbor} from '../scene/ships/harbor.js'
 import {islandPicker} from './island-picker.js'
 
 export function inspector(canvas){
@@ -42,6 +43,8 @@ export function inspector(canvas){
       // Include the front rim of the water beneath the ship in its initial framing.
       center.y*=ship?.42:.78
       if(ship)fit*=1.1
+      // Frame the near edge of the harbor above the viewer controls.
+      if(model.getObjectByName('Harbor'))fit=Math.max(fit,4.52,4.54/camera.aspect)
       if(!ship&&place.id===8)fit*=1.22
       camera.position.copy(center).addScaledVector((!ship&&place.id===8?new T.Vector3(.36,1.52,.46):new T.Vector3(.36,.61,1)).normalize(),fit)
       controls.target.copy(center)
@@ -111,8 +114,9 @@ export function inspector(canvas){
     el.dataset.model=String(modelId(place.id))
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
     resize.observe(el)
-    frame(true)
     addLife(model,modelId(place.id),place.id)
+    addHarbor(model,place.id)
+    frame(true)
     picker=islandPicker(renderer.domElement,model,place,controls,draw)
     draw()
   }

@@ -1,0 +1,132 @@
+import {BufferAttribute,BufferGeometry,Group} from 'three'
+import {shipsAt} from '../../catalog/island-ships.js'
+import {islandCast} from '../../data/island-cast.js'
+import {places} from '../../data/places.js'
+import {voyage} from '../voyage.js'
+import {fleetModel} from './index.js'
+
+// The location models already include the Baratie and Thriller Bark hulls.
+// Keep historical ships out of later scenes. God Valley itself is a flashback.
+function onWater({ship,note},visit){
+  if(note==='Flashback')return visit===46
+  if(note&&note!=='Wreck')return false
+  return !(visit===5&&ship.key==='baratie'||visit===20&&ship.key==='thriller-bark')
+}
+
+// Local coordinates [east, south, heading]. Keep the bay entrance, waterfall,
+// elephant trunk and the actors along the south beach clear.
+const moorings={
+  5:[[-.67,.88,-.36],[.06,1.04,-.7],[.86,.8,.36]],
+  8:[[1.25,0,-.32]],
+  9:[[-.75,.95,-.35]],
+  14:[[-.67,1.07,-.38],[.78,1.03,.22]],
+  15:[[-.78,.98,-.38],[1.04,.45,.32]],
+  17:[[-.58,1.15,-.44]],
+  19:[[-.58,1.15,-.44]],
+  24:[[0,.54,1.45],[.39,1.16,-.18],[-.54,1.08,-.57],[-1.14,.36,-1.2],[1.19,.04,1.1],[1,.85,.58]],
+  27:[[1.18,.56,.63],[-1.2,.51,-.85],[-1.23,-.38,-1.37]],
+  30:[[-.75,.93,-.33],[.74,.94,.46],[-.94,.04,-1.1],[1.2,.04,.68]],
+  63:[[-.87,.94,-.58]],
+  65:[[-.64,1.05,-.28]]
+}
+const sizes={
+  'coffin-boat':.38,'mini-merry-ii':.39,'polar-tang':.64,
+  'moby-dick':.67,'great-eirik':.86,'thriller-bark':.97,noah:.92
+}
+function berth(visit,i,count){
+  if(moorings[visit])return moorings[visit][i]
+  // Spread the remaining berths around the outside of the beach, leaving
+  // room in front of the buildings for the initial camera's sight line.
+  const angle=count===1?.93:(i%2?-1:1)*(.78+Math.floor(i/2)*.79)
+  const a=count%2&&count>1&&i===count-1?.04:angle
+  return [1.31*Math.sin(a),1.31*Math.cos(a),a-.13]
+}
+
+// Voyage figures are normalized to unit height. On an island each occupies
+// only a few dozen pixels. Snap to a shared grid and discard collapsed faces,
+// retaining the original colors and normals without editing the figure cache.
+function deckGeometry(source){
+  const {position,normal,color}=source.attributes
+  const indices=source.index.array
+  const cells=new Int32Array(position.count)
+  const snapped=new Float32Array(position.array.length)
+  for(let i=0;i<position.count;i++){
+    const x=Math.round(position.getX(i)*32),y=Math.round(position.getY(i)*32),z=Math.round(position.getZ(i)*32)
+    cells[i]=x+1024*(y+1024*z)
+    snapped[3*i]=x/32
+    snapped[3*i+1]=y/32
+    snapped[3*i+2]=z/32
+  }
+  const keep=[]
+  for(let i=0;i<indices.length;i+=3){
+    const a=indices[i],b=indices[i+1],c=indices[i+2]
+    if(cells[a]!==cells[b]&&cells[b]!==cells[c]&&cells[c]!==cells[a])keep.push(a,b,c)
+  }
+  const result=new BufferGeometry()
+  for(const [name,data] of [['position',snapped],['normal',normal.array],['color',color.array]]){
+    const out=new Float32Array(keep.length*3)
+    for(let i=0;i<keep.length;i++){
+      const j=keep[i]*3
+      out[3*i]=data[j]
+      out[3*i+1]=data[j+1]
+      out[3*i+2]=data[j+2]
+    }
+    result.setAttribute(name,new BufferAttribute(out,3))
+  }
+  return result
+}
+
+// Only focused islands own a harbor. Keep its transforms outside the ship's
+// animation root so bobbing never overwrites the local waterline or heading.
+export function addHarbor(model,visit,globeScale=0){
+  const entries=shipsAt(visit).filter(entry=>onWater(entry,visit))
+  if(!entries.length)return
+  const harbor=new Group()
+  harbor.name='Harbor'
+  harbor.userData.life='harbor'
+  const cast=new Set(islandCast(places[visit]).map(member=>member.name))
+  const vessels=[],figures=[]
+  // Globe sites with beaches are lowered by one radius of spherical curvature.
+  const shore=model.userData.coasts?.length?Math.sqrt(1-globeScale**2):1
+  function sea(x,z){
+    if(!globeScale)return 0
+    return (Math.sqrt(1-globeScale**2*(x*x+z*z))-shore)/globeScale
+  }
+  for(const [i,{ship,note}] of entries.entries()){
+    const [x,z,yaw]=berth(visit,i,entries.length)
+    const vessel=ship.crewStop!=null?voyage(visit):fleetModel(ship.id,cast)
+    const crew=vessel.crew??vessel.root.getObjectByName('Deck crew')
+    for(const actor of crew.children){
+      actor.geometry=deckGeometry(actor.geometry)
+      figures.push(actor.geometry)
+    }
+    const hull=vessel.root.children[0]
+    hull.geometry.computeBoundingBox()
+    const {min,max}=hull.geometry.boundingBox
+    const width=visit===8?.5:sizes[ship.key]??.72
+    const scale=width/(max.x-min.x)
+    const mount=new Group()
+    mount.name=ship.id
+    mount.rotation.y=yaw
+    mount.scale.setScalar(scale)
+    mount.add(vessel.root)
+    const draft=ship.crewStop!=null?0:ship.key==='polar-tang'?.39:ship.key==='coffin-boat'?.18:.31
+    const altitude=ship.key==='maxim'?.72:visit===27?.38:0
+    mount.position.set(x,sea(x,z)+draft*scale+altitude,z)
+    if(note==='Wreck'){
+      mount.rotation.z=-.49
+      mount.position.y-=.14
+    }
+    harbor.add(mount)
+    vessels.push(vessel)
+    if(ship.crewStop!=null)harbor.userData.voyage=vessel
+  }
+  harbor.userData.animate=()=>{for(const ship of vessels)ship.tick(true)}
+  harbor.userData.dispose=()=>{
+    harbor.removeFromParent()
+    for(const ship of vessels)ship.dispose()
+    for(const figure of figures)figure.dispose()
+  }
+  model.add(harbor)
+  return harbor
+}

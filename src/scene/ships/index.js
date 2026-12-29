@@ -8,7 +8,7 @@ import {specialShips} from './special.js'
 
 const vessels=new Map(fleet.map(ship=>[ship.id,ship]))
 // Resolve by ID even for the stripped-down records sent to preview workers.
-export function fleetModel(id){
+export function fleetModel(id,localCast){
   const ship=vessels.get(id)
   if(!ship)return
   const root=new Group(),yard=shipyard()
@@ -21,6 +21,7 @@ export function fleetModel(id){
   crew.name='Deck crew'
   root.add(crew)
   ship.deck.forEach((name,i)=>{
+    if(localCast&&!localCast.has(name))return
     const [x,z,height,y=0,yaw=.65]=positions[i]
     placeCharacter(crew,name,x,y,z,height,yaw)
   })

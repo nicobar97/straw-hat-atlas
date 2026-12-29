@@ -6,6 +6,7 @@ import {wildlife} from './wildlife.js'
 import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
+import {addHarbor} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
 export const W=3600,H=1550
@@ -55,6 +56,9 @@ export function makeWorld(canvas,shipButton){
   }
   function positionShip(){
     if(!trip)return
+    // The local group has its own correctly scaled ship for this visit.
+    berth.visible=!focused
+    if(focused)return
     const progress=sailingProgress()
     const x=origin.x+wrap(port.x-origin.x)*progress
     const y=T.MathUtils.lerp(origin.y,port.y,progress)
@@ -121,22 +125,35 @@ export function makeWorld(canvas,shipButton){
       return m
     })
   }
+  // Reverse Mountain is part of the continuous Red Line. Give the channel
+  // a local frame for its ship even when wheel zoom leaves the voyage elsewhere.
+  const channel=new T.Group()
+  channel.rotation.x=places[8].y*pi/H
+  channel.position.set(0,0,1).applyQuaternion(channel.quaternion)
+  channel.scale.setScalar(.165)
+  world.add(channel)
   let focused=null
   function highResolution(visit){
     if(focused?.visit===visit)return
     if(focused){
-      const site=focused.globeSite
-      const old=site.children[1]
-      site.remove(old);site.children[0].visible=true
-      disposeModel(old)
+      focused.mesh.removeFromParent()
+      if(focused.overview)focused.overview.visible=true
+      disposeModel(focused.mesh)
       focused=null
     }
     const next=models.find(m=>m.p.id===modelId(visit))
-    if(!next)return
-    const mesh=buildModel(next.p,true);addLife(mesh,next.p.id,visit);mesh.rotation.x=pi/2
-    next.visit=visit
-    next.globeSite.children[0].visible=false
-    next.globeSite.add(mesh);focused=next
+    if(!next&&visit!==8)return
+    const globeSite=next?.globeSite??channel
+    const overview=next?.globeSite.children[0]
+    const mesh=next?buildModel(next.p,true):new T.Group()
+    if(next){
+      addLife(mesh,next.p.id,visit)
+      overview.visible=false
+    }
+    mesh.rotation.x=pi/2
+    const harbor=addHarbor(mesh,visit,globeSite.scale.x)
+    globeSite.add(mesh)
+    focused={visit,mesh,globeSite,overview,localVoyage:harbor?.userData.voyage}
   }
   const light=new T.DirectionalLight(0xffeed9,2.38)
   light.position.set(-2,4,3)
@@ -157,26 +174,34 @@ export function makeWorld(canvas,shipButton){
   const ray=new T.Raycaster(),pointer=new T.Vector2()
   const shipCenter=new T.Vector3(),normal=new T.Vector3()
   let width,height
+  function visibleVoyage(){
+    if(!focused)return trip
+    return focused.visit===port?.id?focused.localVoyage:null
+  }
   function projectShip(){
-    if(!shipButton||!trip)return
+    if(!shipButton)return
+    const active=visibleVoyage()
+    if(!active){shipButton.hidden=true;return}
     // Project the moving deck with the same camera as the globe or flat chart.
-    shipCenter.set(0,.68,0).applyMatrix4(trip.root.matrixWorld)
-    normal.set(0,0,1).transformDirection(berth.matrixWorld)
+    shipCenter.set(0,.68,0).applyMatrix4(active.root.matrixWorld)
+    normal.set(0,0,1).transformDirection(focused?.globeSite.matrixWorld??berth.matrixWorld)
     const facing=camera.isPerspectiveCamera?normal.dot(camera.position)-normal.dot(shipCenter):normal.z
     shipCenter.project(camera)
     const {x,y,z}=shipCenter
     shipButton.hidden=facing<=0||Math.abs(x)>1||Math.abs(y)>1||Math.abs(z)>1
     if(shipButton.hidden)return
-    const radius=view.globe?view.radius*shipScale/536:view.scale*shipScale
+    const radius=focused?view.radius*focused.globeSite.scale.x*active.root.parent.scale.x
+      :view.globe?view.radius*shipScale/536:view.scale*shipScale
     const diameter=Math.max(30,Math.min(96,Math.round(radius*2.7)))
     shipButton.style.width=diameter+'px'
     shipButton.style.transform=`translate(${Math.round((1+x)*width/2)}px,${Math.round((1-y)*height/2)}px) translate(-50%,-50%)`
   }
   function onShip(px,py){
-    if(!trip||shipButton?.hidden)return false
+    const active=visibleVoyage()
+    if(!active||shipButton?.hidden)return false
     pointer.set(px*2/width-1,1-py*2/height)
     ray.setFromCamera(pointer,camera)
-    return ray.intersectObjects([trip.root.children[0],trip.crew],true).length>0
+    return ray.intersectObjects([active.root.children[0],active.crew],true).length>0
   }
   const clickable=[]
   function pick(px,py){
@@ -203,6 +228,7 @@ export function makeWorld(canvas,shipButton){
       const site=world.visible?globeSite:chartSite
       if(site.visible)animateModel(site.children.at(-1))
     }
+    if(focused?.globeSite===channel)animateModel(focused.mesh)
     renderer.render(scene,camera)
     projectShip()
     fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)

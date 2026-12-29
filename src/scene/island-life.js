@@ -65,7 +65,7 @@ export function animateModel(model){
   const t=time.value
   for(const node of model.children){
     const {motion,life}=node.userData
-    if(life==='cast')node.userData.animate(t)
+    if(life==='cast'||life==='harbor')node.userData.animate(t)
     if(motion){
       const {x,y,z,rate,kind}=motion
       const phase=t*1.72+x*5+z
@@ -122,6 +122,7 @@ export function animateModel(model){
   }
 }
 export function disposeModel(obj){
+  obj.children.find(node=>node.userData.life==='harbor')?.userData.dispose()
   // The voyage geometry cache owns the figures, including copies still on deck.
   obj.children.find(node=>node.userData.life==='cast')?.removeFromParent()
   obj.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose()})
