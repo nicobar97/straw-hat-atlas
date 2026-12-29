@@ -212,6 +212,7 @@ const guildRanks=[
 ]
 
 export const characterStats=new Map(Object.keys(designs).map(name=>[name,{
+  name,
   haki:{status:'unconfirmed',types:[]},
   bounty:{status:'unconfirmed',amount:null},
   crossGuild:null

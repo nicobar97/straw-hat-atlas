@@ -16,6 +16,11 @@ const roster=[
   [32,'Jinbe','Helmsman',46,301,301,'04-02']
 ].map(([join,name,role,age,before,height,birthday],slot)=>({join,name,role,age,before,height,birthday,slot}))
 
+export function crewHeight(name,stop){
+  const member=roster.find(c=>c.name===name)
+  return stop>=26?member?.height:member?.before
+}
+
 export const sunnyStart=19
 export const vesselName=stop=>stop>=sunnyStart?'Thousand Sunny':'Going Merry'
 

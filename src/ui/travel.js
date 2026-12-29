@@ -3,6 +3,7 @@ import {mainAppearance} from '../data/shapes.js'
 import {cascade,dismiss,reveal,refreshView} from './motion.js'
 import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
 import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
+import {characterHeight} from '../data/character-heights.js'
 import {crewAt,vesselName} from '../data/crew.js'
 import {normalize} from '../data/lore-search.js'
 import {journey} from '../data/places.js'
@@ -169,7 +170,7 @@ export function openTravel(dialog,current,viewer,options){
         if(stage){
           list.querySelector('.tile').append(canvas)
           canvas.removeAttribute('aria-label')
-          stage.show(name,appearance)
+          stage.show(name,appearance,{compare:false})
         }
       }
     }else{
@@ -206,7 +207,7 @@ export function openTravel(dialog,current,viewer,options){
         <h3>${characterName(name)}</h3>${amount(bounty)}
       </div>
       <div class="travel-stage"></div>
-      <dl>${stats.map(([label,value])=>`<div><dt>${t(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>
+      <dl>${stats.map(([label,value])=>`<div${label==='Height'?' class="profile-height"':''}><dt>${t(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>
       <div class="crew-haki">
         <small>${t('Haki')}${training?' · '+training:''}</small>
         ${hakiTypes(member)||t('None confirmed')}
@@ -264,8 +265,11 @@ export function openTravel(dialog,current,viewer,options){
       if(choices.length)picker.sync(wardrobe)
       wardrobe.onchange=()=>render(key,label,wardrobe.value)
       host.dataset.appearance=appearance
+      const {cm,estimated}=characterHeight(name,appearance,current)
+      $('.profile-height dt').textContent=t(estimated?'Estimated height':'Height')
+      $('.profile-height dd').textContent=number.format(cm)+' cm'
       if(stage){
-        stage.show(name,appearance,{conquerorsHaki:active})
+        stage.show(name,appearance,{conquerorsHaki:active,stop:current})
         canvas.setAttribute('aria-label',t('{name} 3D model',{name:title}))
       }else{
         const tile=thumbnail({key:portraitKey(name,appearance)})

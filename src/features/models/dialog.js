@@ -26,7 +26,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     navigation=results.includes(item)?results:[item,...results]
     $('#name').textContent=item.title
     $('#subtitle').textContent=item.subtitle
-    renderCharacterStats($('dialog .character-stats'),item.stats)
+    renderCharacterStats($('dialog .character-stats'),item.stats,item.form)
     $('#position').textContent=(navigation.indexOf(item)+1)+' / '+navigation.length
     $('#prev').disabled=$('#next').disabled=navigation.length<2
     const form=item.form?'?form='+encodeURIComponent(item.form):''

@@ -184,7 +184,7 @@ function record(place,name){
     const shapes=group?.options.filter(option=>option.key===key||featured.includes(option.key))??[]
     return {key,label:formsFor(name)[key],appearance,shapes}
   })
-  return {name,base,powers,appearance:powers[0]?.appearance??base,
+  return {name,stop,base,powers,appearance:powers[0]?.appearance??base,
     haki:{types,status,techniques:techniques[id]?.[name]??[]},
     bounty:localBounty(name,id,stop,crew,latest),crossGuild:stop>=32?latest.crossGuild:null}
 }

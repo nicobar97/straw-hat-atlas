@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {cast} from '../reference/catalog.js'
 import {models} from '../models/catalog.js'
 import {characterStats} from '../src/data/character-stats.js'
+import {characterHeight} from '../src/data/character-heights.js'
 import {crewAt} from '../src/data/crew.js'
 import {journey} from '../src/data/places.js'
 
@@ -9,6 +10,9 @@ const stats=name=>characterStats.get(name)
 assert.deepEqual(new Set(characterStats.keys()),new Set(cast.keys()))
 for(const [name,entry] of cast){
   assert.equal(entry.stats,stats(name))
+  assert.equal(entry.stats.name,name)
+  const {cm,posedCm}=characterHeight(name)
+  assert.ok(cm>0&&posedCm>0&&Number.isFinite(cm+posedCm),name)
   const {haki,bounty,crossGuild}=entry.stats
   for(const record of [haki,bounty])assert.ok(['known','unknown','unconfirmed'].includes(record.status),name)
   assert.equal(haki.status==='known',haki.types.length>0,name)
@@ -45,3 +49,12 @@ for(const member of crewAt(journey.length-1)){
 assert.equal(crewAt(0)[0].bounty,0)
 assert.deepEqual(crewAt(0)[0].haki,[])
 console.log(characterStats.size,'character records and all model variants OK')
+
+assert.equal(characterHeight('Edward Newgate').cm,666)
+assert.equal(characterHeight('Portgas D. Ace').cm,185)
+assert.equal(characterHeight('Monkey D. Luffy','look-ford-g2').cm,172)
+assert.equal(characterHeight('Monkey D. Luffy').cm,174)
+assert.equal(characterHeight('Monkey D. Luffy','look-child').estimated,true)
+assert.equal(characterHeight('Tony Tony Chopper','monster').estimated,true)
+assert.equal(characterHeight('Tony Tony Chopper').estimated,false)
+assert.equal(characterHeight('Rika').estimated,true)

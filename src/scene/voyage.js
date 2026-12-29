@@ -5,6 +5,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {createCharacter,disposeCharacter} from './characters/index.js'
 import {time} from './tide.js'
 
+import {miniatureScale} from '../data/character-heights.js'
 import {crewAt,sunnyStart,vesselName} from '../data/crew.js'
 const figures=new Map()
 const paint=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})
@@ -71,10 +72,10 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
       for(const part of old.parts)part.geometry.dispose()
       figures.delete(oldest)
     }
-    figures.set(key,{geometry,parts})
+    figures.set(key,{geometry,parts,span:Math.max(box.max.x-box.min.x,box.max.z-box.min.z)*s})
     disposeCharacter(source)
   }
-  const {geometry,parts}=figures.get(key)
+  const {geometry,parts,span}=figures.get(key)
   const actor=new T.Mesh(geometry,paint)
   for(const part of parts){
     const joint=new T.Mesh(part.geometry,paint)
@@ -83,6 +84,7 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
     joint.castShadow=true
     actor.add(joint)
   }
+  actor.userData.span=span
   actor.userData.appearance=appearance
   actor.name=name;actor.position.set(x,y,z);actor.rotation.y=yaw;actor.scale.setScalar(height)
   if(name==='Monkey D. Luffy')actor.animations.push(luffyIdle(actor,'base'))
@@ -352,9 +354,9 @@ export function voyage(stop,progress=()=>1,launch=false){
   const vessel=ship(stop)
   root.add(vessel,crew)
   const slots=[[.67,.17],[.37,.28],[.1,.29],[-.18,.29],[-.47,.24],[.54,.28],[-.72,.17],[.26,-.04],[-.66,-.09],[-.4,-.23]]
-  for(const {name,slot:i,appearance} of crewAt(stop)){
+  for(const {name,slot:i,appearance,height} of crewAt(stop)){
     const [x,z]=slots[i]
-    placeCharacter(crew,name,x,x<-.6?.54:.273,z,[.36,.38,.35,.36,.38,.23,.38,.48,.5,.43][i],.28-x*.36,appearance)
+    placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance)
   }
   const idles=crew.children.map((actor,i)=>characterIdle(actor,i*2.4))
   const flag=vessel.getObjectByName('Jolly Roger')

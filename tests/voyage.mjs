@@ -13,6 +13,11 @@ for(const {id} of journey){
   const trip=voyage(id),crew=crewAt(id)
   assert.deepEqual(trip.crew.children.map(o=>o.name),crew.map(c=>c.name))
   assert.deepEqual(trip.crew.children.map(o=>o.userData.appearance),crew.map(c=>c.appearance))
+  // Compare resting heights without the breathing animation.
+  trip.tick(false)
+  for(const a of crew)for(const b of crew){
+    if(a.height>b.height)assert.ok(trip.crew.getObjectByName(a.name).scale.y>trip.crew.getObjectByName(b.name).scale.y)
+  }
   for(const {name,join,forms} of crew){
     assert.ok(join<=id)
     if(!catalog.has(name))catalog.set(name,new Set())

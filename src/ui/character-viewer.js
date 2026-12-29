@@ -84,9 +84,12 @@ export function openCharacter(initial,search,place,initialForm){
       const visit=places[visits.value]
       const local=visit&&islandCast(visit).find(c=>c.name===name)
       const appearance=requested??local?.appearance??'base'
-      renderCharacterStats($('.character-stats'),local??stats)
-      formPicker($('.appearance-fields'),canvas,name,form=>stage?.show(name,form),appearance,local,visit)
-      stage?.show(name,appearance)
+      function showForm(form){
+        renderCharacterStats($('.character-stats'),local??stats,form)
+        stage?.show(name,form,{stop:local?.stop})
+      }
+      formPicker($('.appearance-fields'),canvas,name,showForm,appearance,local,visit)
+      showForm(appearance)
     }
     visits.onchange=()=>displayVisit()
     displayVisit(name===initial&&visits.value?initialForm:undefined)

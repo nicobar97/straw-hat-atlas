@@ -46,11 +46,21 @@ export function islandPicker(canvas,model,place,controls,draw){
     controls.autoRotate=false
     const actor=actors.children[0]
     controls.target.copy(actor.position)
-    controls.target.y+=.17
+    // Include nearby castmates without chasing distant rooftops or the sea.
+    let low=0,high=0
+    for(const pivot of actors.children){
+      const rise=pivot.position.y-actor.position.y
+      if(Math.abs(rise)>.4)continue
+      low=Math.min(low,rise)
+      high=Math.max(high,rise+pivot.children[0].scale.y)
+    }
+    const height=high-low
+    controls.target.y+=low+height*.48
+    const distance=Math.max(.98,height*2.06)
     // Look across the bridge, clear of the two gate towers.
     const direction=new Vector3(place.id===18?1.15:.35,.32,1).normalize()
-    camera.position.copy(controls.target).addScaledVector(direction,camera.isPerspectiveCamera?1.12:10)
-    if(camera.isOrthographicCamera)camera.zoom=Math.min(controls.maxZoom,camera.top/.42)
+    camera.position.copy(controls.target).addScaledVector(direction,camera.isPerspectiveCamera?distance:10)
+    if(camera.isOrthographicCamera)camera.zoom=Math.min(controls.maxZoom,camera.top/(distance*.38))
     camera.updateProjectionMatrix()
     controls.update()
     refreshView(canvas)

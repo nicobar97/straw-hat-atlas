@@ -1,5 +1,6 @@
 import {Group,Vector3} from 'three'
-import {mainAppearance,shapeKey} from '../data/shapes.js'
+import {miniatureHeight,miniatureScale} from '../data/character-heights.js'
+import {mainAppearance} from '../data/shapes.js'
 import {islandCast} from '../data/island-cast.js'
 import {placeCharacter} from './voyage.js'
 import {characterIdle} from './characters/idle.js'
@@ -120,13 +121,12 @@ export function addIslandActors(model,place){
       else pivot.position.set(x,y-.002,z)
       pivot.rotation.y=.35-side*1.12
       group.add(pivot)
-      const height=whale?.44:i===0?.39:.30
       const pose=i===0&&appearance?appearance:member.appearance
+      const cm=miniatureHeight(member.name,pose,member.stop)
+      const height=whale?.44:.26*miniatureScale(cm)
       const actor=placeCharacter(pivot,member.name,0,0,0,height,0,pose,true)
-      const {max,min}=actor.geometry.boundingBox
-      actor.scale.multiplyScalar(Math.min(1,1.22/Math.max(max.x-min.x,max.z-min.z)))
-      // placeCharacter normalizes every model to the same height.
-      if(member.name==='Monkey D. Luffy'&&shapeKey(member.name,pose)==='small')actor.scale.multiplyScalar(.44)
+      // Budget for wide poses, including articulated parts, independently of billing.
+      actor.scale.setScalar(Math.min(height,(whale?.54:.59)/actor.userData.span))
       actor.castShadow=true
       const idle=characterIdle(actor,i*2.35)
       const fighter=member.powers.some(p=>p.appearance===mainAppearance(member.name,pose))

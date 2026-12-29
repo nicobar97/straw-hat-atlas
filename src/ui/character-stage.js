@@ -1,3 +1,4 @@
+import {heightGuide} from './height-guide.js'
 import {refreshView,zoomSteps} from './motion.js'
 import {
   Box3, DirectionalLight, HemisphereLight, OrthographicCamera, Scene, Vector3, WebGLRenderer,
@@ -38,12 +39,14 @@ export function createCharacterStage(canvas,motion=true){
     shadows.push(disk)
     scene.add(disk)
   }
+  const guide=heightGuide(canvas,camera,()=>{fit();draw()})
   let figure,fx,size,padding,haki,seconds=null
   function draw(){
     if(!figure||context.isContextLost())return
     fx?.update(seconds)
     if(haki?.root.visible)haki.update(seconds,camera,camera.right/camera.top)
     renderer.render(scene,camera)
+    guide.draw()
   }
   function setConquerorsHaki(enabled){
     if(enabled&&!haki){
@@ -66,6 +69,7 @@ export function createCharacterStage(canvas,motion=true){
     camera.top=radius
     camera.bottom=-radius
     camera.updateProjectionMatrix()
+    guide.fit()
   }
   function view(angle='default'){
     zoom.cancel()
@@ -78,7 +82,7 @@ export function createCharacterStage(canvas,motion=true){
     if(!controls.update())draw()
   }
   let stopIdle
-  function show(name,form,{conquerorsHaki=false}={}){
+  function show(name,form,{conquerorsHaki=false,stop,compare=true}={}){
     stopIdle?.()
     seconds=null
     fx?.dispose()
@@ -91,6 +95,7 @@ export function createCharacterStage(canvas,motion=true){
     size=bounds.getSize(new Vector3())
     const center=bounds.getCenter(new Vector3())
     figure.position.set(-center.x,-bounds.min.y,-center.z)
+    guide.show(figure,compare?name:null,form,stop)
     fx=mountEffects(scene,figure)
     size.x=Math.max(size.x,fx.width(new Vector3(0,size.y/2,0)))
     setConquerorsHaki(conquerorsHaki)
@@ -113,6 +118,7 @@ export function createCharacterStage(canvas,motion=true){
     stopIdle?.()
     zoom.cancel()
     observer.disconnect()
+    guide.dispose()
     controls.dispose()
     canvas.removeEventListener('webglcontextrestored',draw)
     haki?.dispose()

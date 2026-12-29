@@ -1,3 +1,4 @@
+import {renderCharacterStats} from '../src/ui/character-stats.js'
 import {dismiss,enableDismiss,refreshView} from '../src/ui/motion.js'
 import {formsFor,pendingFor} from '../src/data/transformations.js'
 import {thumbnail} from '../models/thumbnail.js'
@@ -31,6 +32,7 @@ function createStudies(){
   const setText = (selector,text)=>{$(selector).textContent=text}
   function view(){
     if(!site)return
+    if(site.character)renderCharacterStats($('.heading .character-stats'),site.stats,site.form)
     const live=showModel?.(site,angle)
     const saved=!live&&!!site.character
     portraitPreview.hidden=!saved

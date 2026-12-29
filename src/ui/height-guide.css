@@ -1,0 +1,16 @@
+body button.height-toggle.height-toggle {
+  position:absolute; left:10px; bottom:auto; display:flex; align-items:center;
+  gap:4px; padding:0 10px; min-height:34px; height:34px; border-radius:9px;
+  background:#102d3be6; color:white; border:1px solid #ffffff40;
+  font:600 13px/1 'DM Sans',sans-serif; cursor:pointer;
+}
+body button.height-toggle svg { width:18px; height:18px }
+body button.height-toggle.height-toggle:is(:hover,[aria-pressed=true]) {
+  color:#112d3e; background:#ffda8b; border-color:#ffda8b;
+}
+.height-guide {
+  position:absolute; left:13%; transform:translateX(-50%); pointer-events:none;
+  color:#ffda8b; opacity:.85; filter:drop-shadow(0 1px 2px #102d3b88);
+}
+.height-guide svg { display:block; height:100%; width:auto }
+.figure-stage,.travel-stage:has(.height-guide) { overflow:hidden }

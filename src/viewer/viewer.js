@@ -1,3 +1,4 @@
+import {heightGuide} from '../ui/height-guide.js'
 import {refreshView} from '../ui/motion.js'
 import {createConquerorsHaki} from '../scene/conquerors-haki.js'
 import {Box3,WebGLRenderer} from 'three'
@@ -14,6 +15,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
   const renderer=new WebGLRenderer({canvas,context})
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   const study=modelScene()
+  const guide=heightGuide(canvas,study.camera,resize)
   const controls=new OrbitControls(study.camera,canvas)
   controls.enablePan=false
   controls.minZoom=.5
@@ -75,12 +77,14 @@ export function createViewer(canvas,motion,previews,hakiButton){
   function draw(){
     haki?.update(time.value,study.camera,study.camera.right/study.camera.top)
     renderer.render(study.scene,study.camera)
+    guide.draw()
   }
   function resize(){
     const {clientWidth:w,clientHeight:h}=canvas
     if(!w || !h) return
     renderer.setSize(w,h,false)
     study.fit(w/h,.57)
+    guide.fit()
     draw()
   }
   function tick(now){
@@ -134,6 +138,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     if(next.userData.fixedBackdrop)controls.autoRotate=false
     if(next!==model){
       model=next
+      guide.show(model,place.character,place.form)
       idle=study.playback()
       picker?.remove()
       picker=islandPicker(canvas,model,place.visit??place,controls,()=>{idle();draw()})
@@ -169,6 +174,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     if(previews)previews.sync=null
     picker?.remove()
     clearHaki()
+    guide.dispose()
     study.clear()
     controls.dispose()
     renderer.dispose()

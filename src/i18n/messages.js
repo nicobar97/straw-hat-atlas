@@ -89,6 +89,8 @@ Total bounty|Taglia totale|Prime totale|Recompensa total|Gesamtkopfgeld|懸賞�
 Next stop|Prossima tappa|Prochaine escale|Próxima parada|Nächste Station|次の寄港地
 Final stop|Ultima tappa|Dernière escale|Última parada|Letzte Station|最後の寄港地
 Age|Età|Âge|Edad|Alter|年齢
+Estimated height|Altezza stimata|Taille estimée|Altura estimada|Geschätzte Größe|推定身長
+Compare with a 180 cm person|Confronta con una persona di 180 cm|Comparer avec une personne de 180 cm|Comparar con una persona de 180 cm|Mit einer 180 cm großen Person vergleichen|身長180cmの人と比較
 Height|Altezza|Taille|Altura|Größe|身長
 Birthday|Compleanno|Anniversaire|Cumpleaños|Geburtstag|誕生日
 Joined|Imbarco|Recrutement|Se unió en|Beitritt|加入地

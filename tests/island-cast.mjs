@@ -87,6 +87,23 @@ for(const place of places){
       assert.equal(actor.userData.appearance,member(place.id,actor.name).appearance)
       assert.equal(pivot.position.y>0,actor.name!=='Laboon',place.name)
     }
+    const size=name=>actors.getObjectByName(name).scale.y
+    if(place.id===24){
+      const ace='Portgas D. Ace',whitebeard='Edward Newgate'
+      const heights=[size(ace),size(whitebeard)]
+      assert.ok(heights[1]>2.5*heights[0])
+      assert.ok(size(ace)>size('Monkey D. Luffy'))
+      actors.userData.select(whitebeard)
+      assert.deepEqual([size(ace),size(whitebeard)],heights)
+      actors.userData.select(ace,'base')
+      assert.equal(size(ace),heights[0])
+    }
+    if(place.id===11)for(const giant of ['Dorry','Brogy'])assert.ok(size(giant)>2*size('Usopp'))
+    if(place.id===12){
+      const doctor='Tony Tony Chopper',heavy=size(doctor)
+      actors.userData.select(doctor,member(12,doctor).base)
+      assert.ok(size(doctor)<heavy)
+    }
     function sample(t){
       time.value=t
       animateModel(model)

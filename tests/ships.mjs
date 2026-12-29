@@ -50,6 +50,10 @@ for(const {id,name,deck,stops} of fleet){
     study.fit(7/6)
     assert.ok(study.camera.projectionMatrix.elements.every(Number.isFinite),name)
     assert.equal(root.children[0].name,name)
+    if(id==='ship-moby-dick'){
+      const size=person=>root.getObjectByName(person).scale.y
+      assert.ok(size('Edward Newgate')>size('Jozu')&&size('Jozu')>size('Marco'))
+    }
     assert.deepEqual(root.getObjectByName('Deck crew').children.map(c=>c.name),deck)
     assert.ok(statSync(new URL('../reference/models/'+id+'-'+angle+'.png',import.meta.url)).size>1000)
   }

@@ -39,6 +39,10 @@ The ten Straw Hats have dedicated post-timeskip builders in `src/scene/character
 
 Run `npm run test:characters` with Vite running to check cast coverage and exercise the viewer in Chromium and WebKit. Run `node reference/tools/character-sheets.mjs` to render labeled contact sheets under `reference/.work/cast/`. The local research portraits and their `sources.json` index live in the same ignored directory. The models work without those files.
 
+Character profiles show height in centimetres. Select **180 cm** in a live viewer to compare the current figure with a person of that height. The atlas labels estimated heights and uses a compressed scale on islands and decks so small figures remain visible.
+
+Standalone GLBs use metres and share a ground plane at Y = 0. The viewer and exporter measure to the head when available, falling back to the full silhouette. Each exported root stores `height` in its extras with the standing height (`cm`), pose-adjusted height (`posedCm`) and an `estimated` flag.
+
 Run `npm run export:characters` to generate one standalone GLB per character in `reference/.work/cast/models/`. To rebuild selected models, pass names or aliases, for example `npm run export:characters -- Luffy "Nico Robin" Laboon`. The exporter loads each result back into Three.js and compares the bounds with the source model before writing it.
 
 Character steam, flames, electrical arcs and other temporary effects render in the live viewer. Standalone GLBs contain the physical model only. The crown button in Models toggles Conqueror’s Haki for characters with that ability in their atlas record. It stays active across forms of the same character and resets when you close the model or switch characters.

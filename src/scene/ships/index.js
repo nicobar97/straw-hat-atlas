@@ -1,5 +1,6 @@
 import {Group} from 'three'
 import {time} from '../tide.js'
+import {miniatureHeight,miniatureScale} from '../../data/character-heights.js'
 import {fleet} from '../../catalog/ships.js'
 import {placeCharacter} from '../voyage.js'
 import {shipyard} from './yard.js'
@@ -20,10 +21,13 @@ export function fleetModel(id,localCast){
   const crew=new Group()
   crew.name='Deck crew'
   root.add(crew)
+  // Fit the whole crew to the tallest available slot on this hull.
+  const scales=ship.deck.map(name=>miniatureScale(miniatureHeight(name,'base',ship.stops[0])))
+  const unit=scales.length?Math.max(...positions.map(p=>p[2]))/Math.max(...scales):0
   ship.deck.forEach((name,i)=>{
     if(localCast&&!localCast.has(name))return
-    const [x,z,height,y=0,yaw=.65]=positions[i]
-    placeCharacter(crew,name,x,y,z,height,yaw)
+    const [x,z,,y=0,yaw=.65]=positions[i]
+    placeCharacter(crew,name,x,y,z,unit*scales[i],yaw)
   })
   // Deck figures share the existing voyage cache. Only the hull is owned here.
   const flying=ship.key==='maxim'

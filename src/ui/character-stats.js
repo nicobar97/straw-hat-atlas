@@ -1,5 +1,6 @@
 import {createElement,Crown,Eye,Shield} from 'lucide'
 import {characterName,locale,t} from '../i18n/index.js'
+import {characterHeight} from '../data/character-heights.js'
 import './character-stats.css'
 
 const number=new Intl.NumberFormat(locale)
@@ -7,7 +8,7 @@ const berries=amount=>'฿ '+number.format(amount)
 const icons={Observation:Eye,Armament:Shield,'Conqueror’s':Crown,
   'Future sight':Eye,'Advanced Armament':Shield,'Conqueror’s coating':Crown}
 
-export function renderCharacterStats(list,stats){
+export function renderCharacterStats(list,stats,appearance=stats?.base){
   list.replaceChildren()
   list.hidden=!stats
   if(!stats)return
@@ -39,6 +40,11 @@ export function renderCharacterStats(list,stats){
     value.textContent=berries(crossGuild.amount)
     if(crossGuild.rankBased)value.append(' · '+t('By rank'))
   }
+
+  const {cm,estimated}=characterHeight(stats.name,appearance,stats.stop)
+  const height=field(estimated?'Estimated height':'Height')
+  height.className='character-height'
+  height.textContent=number.format(cm)+' cm'
 
   const types=field('Haki')
   if(haki.status!=='known'){
