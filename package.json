@@ -1,7 +1,7 @@
 {
   "name": "straw-hat-atlas",
   "version": "1.0.0",
-  "description": "An illustrated Three.js atlas of the Straw Hats\u2019 voyage",
+  "description": "An illustrated Three.js atlas of the Straw Hats’ voyage",
   "scripts": {
     "test": "node tests/atlas.cjs",
     "start": "npm run dev",
@@ -33,6 +33,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide": "^1.96.0",
     "three": "^0.188.0"
   },
