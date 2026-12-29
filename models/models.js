@@ -47,7 +47,7 @@ $('#filters').append(wardrobe)
 createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Play,Pause,Crown}})
 
 const compact=$('#compact')
-const {cards,render}=createGrid(grid,()=>filter(false))
+const {cards,render,reveal}=createGrid(grid,()=>filter(false))
 let results=[]
 function filter(reset=true){
   const q=query.value.trim(),mode=wardrobe.value
@@ -63,7 +63,8 @@ function filter(reset=true){
   compact.closest('label').hidden=!canCollapse
   results=render(data,compact.checked&&canCollapse)
   const label=type==='people'?'Characters':'Groups'
-  $('#result-count').textContent=t(label)+' '+data.groups.length+' · '+t('Appearances')+' '+data.total
+  const summary=t(label)+' '+data.groups.length
+  $('#result-count').textContent=summary+' · '+t('Appearances')+' '+data.total
   $('#clear-outfits').hidden=!mode
   $('#empty').hidden=!!results.length
   if(reset)window.scrollTo(0,0)
@@ -82,7 +83,7 @@ $('#empty button').onclick=()=>{
 }
 
 filter(false)
-connectDialog({grid,query,dialog,getResults:()=>results})
+connectDialog({grid,query,dialog,getResults:()=>results,reveal:item=>{if(compact.checked)reveal(item)}})
 
 const animate=$('#animate')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')

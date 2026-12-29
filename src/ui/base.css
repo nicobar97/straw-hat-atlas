@@ -226,6 +226,3 @@ kbd {
 }
 
 :where(.lookup,.search):has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px }
-@media(prefers-reduced-motion:reduce){
-  button, a { transition:none }
-}

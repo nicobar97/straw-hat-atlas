@@ -44,12 +44,13 @@ export function connectFullList(){
     toggle.textContent=t(open?'Collapse':'Full list')
     const selected=list.querySelector('[aria-current]')??list.firstElementChild
     if(selected)selected.scrollIntoView({block:'nearest',inline:'nearest'})
+    if(open)selected?.focus({preventScroll:true})
   }
   toggle.onclick=()=>expand(!list.classList.contains('expanded'))
   list.addEventListener('click',event=>{
     if(event.target.closest('a')&&list.classList.contains('expanded'))expand(false)
   })
-  list.addEventListener('keydown',event=>{
+  toggle.closest('aside').addEventListener('keydown',event=>{
     if(event.key==='Escape'&&list.classList.contains('expanded')){
       expand(false)
       toggle.focus()

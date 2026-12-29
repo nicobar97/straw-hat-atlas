@@ -23,7 +23,7 @@ The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `s
 
 Open [Models](http://localhost:4187/models/) to browse all figures, transformations, ships, animals and locations. Characters are grouped by name with Standard first and transformations below the same heading. The Straw Hats lead in joining order, followed by characters ranked by appearances and related stops. Search by name, alias, transformation or group, then open a card and step through the results with the arrow keys. The URL includes the active filters and model.
 
-Visible cards share a preview renderer that runs in a worker where supported. The gallery pauses while the viewer is open or the tab is hidden. Use the pause button next to search to stop previews. Reduced-motion mode starts with still images. The gallery and viewer use the same animation setup in `reference/model-scene.js`, including character idle clips, ship motion, wildlife and island effects.
+Visible cards share a preview renderer that runs in a worker where supported. The gallery pauses while the viewer is open or the tab is hidden. Use the pause button next to search to stop previews. Reduced-motion mode starts with still images. The gallery and viewer use the same animation setup in `src/viewer/model-scene.js`, including character idle clips, ship motion, wildlife and island effects.
 
 With Vite running, use `npm run capture:models` after adding or changing models. This refreshes the WebP preview sheets and their key index in `models/previews/`. Run `npm run test:models` to check preview coverage, filtering, deep links and the viewer on Chromium and WebKit.
 
@@ -47,12 +47,17 @@ Character steam, flames, electrical arcs and other temporary effects render in t
 
 - `src/main.js` connects the camera, journey, map controls and preferences.
 - `src/data/` contains locations, routes and story notes.
+- `src/catalog/` builds shared cast, group and model indexes without a DOM.
+- `src/features/` contains Atlas panels and map gestures, References lists and routes, and Models filtering, cards and dialog behavior.
+- `src/viewer/` owns shared model scenes, appearance controls, rendering and thumbnails. Existing imports under `reference/` and `models/` forward to these modules.
+- `src/scene/islands/` contains the construction helpers and island builders keyed by physical location ID. `src/scene/models.js` dispatches to them.
+- [UI conventions](docs/ui.md) cover shared controls, themes and interaction checks.
 - `src/scene/` contains Three.js models, the globe, Red Line, ocean and animation.
 - `src/ui/` contains the chart overlay, model viewer and styles.
 - `public/` contains the public font files, licenses and icons.
 - `tests/` contains Playwright checks.
 - `reference/` contains the [image catalog, model previews and local tools](reference/README.md). Open [Island studies](http://localhost:4187/reference/) while Vite is running.
-- `.agents/skills/` contains two project skills. Open Codex at the repository root to use them.
+- `.agents/skills/` contains project skills. Open Codex at the repository root to use them.
 
 ## Modeling workflows
 

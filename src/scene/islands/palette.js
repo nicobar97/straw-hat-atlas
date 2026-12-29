@@ -1,0 +1,4 @@
+export const pi=Math.PI, tau=2*pi
+export const chalk=0xfff1cc,tile=0xcc4632,ink=0x20344c,sea=0x32d4e5,gold=0xffba39,wood=0x985230,
+  grass=0x88bf44,leaf=0x259454,stone=0xaf8667,blue=0x2875b3,pink=0xff96c2,snow=0xf5fbff
+export const cliff=0xb54730

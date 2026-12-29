@@ -4,7 +4,7 @@ import {thumbnail} from '../../viewer/thumbnail.js'
 import {localizedHref,t} from '../../i18n/index.js'
 
 const $=selector=>document.querySelector(selector)
-export function connectDialog({grid,query,dialog,getResults}){
+export function connectDialog({grid,query,dialog,getResults,reveal}){
   const byKey=new Map(models.map(item=>[item.key,item]))
   const canvas=$('.stage > canvas')
   let viewer,current,carousel,navigation
@@ -19,6 +19,7 @@ export function connectDialog({grid,query,dialog,getResults}){
     }
     // An outfit can fall outside the grid's filters. Keep those filters intact
     // and include the open model in the dialog's navigation until we leave it.
+    reveal(item)
     const results=getResults()
     navigation=results.includes(item)?results:[item,...results]
     $('#name').textContent=item.title
@@ -81,6 +82,7 @@ export function connectDialog({grid,query,dialog,getResults}){
   $('#prev').onclick=()=>step(-1)
   $('#next').onclick=()=>step(1)
   document.addEventListener('keydown',e=>{
+    if(document.querySelector('dialog[open]:not([aria-labelledby="name"])'))return
     if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
     if(dialog.open){
       if(e.defaultPrevented||e.target.closest?.('.form-carousel'))return

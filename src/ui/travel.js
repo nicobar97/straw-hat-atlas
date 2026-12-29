@@ -7,7 +7,7 @@ import {chapter,lore} from '../data/lore.js'
 import {characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
 import {escapeText,readingLabel} from './lore.js'
 import {voyage} from '../scene/voyage.js'
-import {thumbnail} from '../../models/thumbnail.js'
+import {thumbnail} from '../viewer/thumbnail.js'
 import {createCharacterStage} from './character-stage.js'
 import './travel.css'
 

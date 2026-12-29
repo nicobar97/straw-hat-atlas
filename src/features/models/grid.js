@@ -72,10 +72,13 @@ export function createGrid(grid,onChange){
         const toggle=document.createElement('button')
         toggle.textContent=open?t('Collapse'):t('Show all appearances')+' ('+entries.length+')'
         toggle.setAttribute('aria-expanded',open)
+        toggle.setAttribute('aria-label',base.label+' · '+toggle.textContent)
         toggle.onclick=()=>{
+          const top=heading.getBoundingClientRect().top
           if(open)expanded.delete(base)
           else expanded.add(base)
           onChange()
+          window.scrollBy(0,heading.getBoundingClientRect().top-top)
           heading.querySelector('button')?.focus({preventScroll:true})
         }
         heading.append(toggle)
@@ -85,5 +88,11 @@ export function createGrid(grid,onChange){
     grid.replaceChildren(...nodes)
     return results
   }
-  return {cards,render}
+  function reveal(item){
+    const base=collections.find(group=>group.entries.includes(item))?.base
+    if(!base||expanded.has(base)||cards.get(item).card.isConnected)return
+    expanded.add(base)
+    onChange()
+  }
+  return {cards,render,reveal}
 }

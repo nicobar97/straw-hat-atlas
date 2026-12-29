@@ -23,7 +23,7 @@
     "capture": "node reference/tools/capture.mjs",
     "capture:models": "node reference/tools/model-previews.mjs",
     "test:models": "node tests/model-motion.mjs && node tests/models.mjs",
-    "test:catalog": "node tests/catalog.mjs",
+    "test:catalog": "node tests/catalog-filters.mjs && node tests/catalog.mjs",
     "test:lore": "node tests/island-cast.mjs && node tests/lore.mjs"
   },
   "type": "module",

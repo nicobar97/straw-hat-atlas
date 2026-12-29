@@ -36,6 +36,12 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
       await switching
       await $('.stage > canvas[data-form=tankman]').waitFor()
       assert.equal(await $('html').getAttribute('lang'),lang)
+      if(lang==='it'){
+        assert.equal(await $('#theme-toggle').getAttribute('aria-label'),'Modalità scura')
+        await $('#theme-toggle').click()
+        assert.equal(await $('#theme-toggle').getAttribute('title'),'Passa alla modalità chiara')
+        await $('#theme-toggle').click()
+      }
       assert.equal(await $('.locale span').getAttribute('lang'),lang)
       assert.equal(await $('#language').inputValue(),lang)
       assert.equal(await page.evaluate(()=>localStorage.getItem('atlas-language')),lang)

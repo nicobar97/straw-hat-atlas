@@ -4,7 +4,7 @@ import {t} from '../../i18n/index.js'
 import {collections,models} from '../../catalog/models.js'
 
 const index=new Map(models.map(item=>{
-  const terms=[item.name,item.label,item.subtitle,item.form?item.title:t('Standard'),item.originalTitle,item.form,item.region,item.waters,
+  const terms=[item.name,item.label,item.subtitle,!item.form&&['people','animals'].includes(item.type)?t('Standard'):item.title,item.originalTitle,item.form,item.region,item.waters,
     ...item.affiliations.flatMap(g=>[g.label,t(g.label),g.category,t(g.category)])]
   const look=lookFor(item.character,item.form)
   if(look){

@@ -64,7 +64,7 @@
   padding:4px 10px; background:#10374a; color:var(--gold); font:600 14px system-ui;
 }
 .crew-outfit:disabled { appearance:none; border:0; background:transparent; opacity:1; text-align:center }
-.travel-stage canvas { pointer-events:auto; cursor:grab }
+.travel-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:auto; cursor:grab }
 .travel-stage canvas:active { cursor:grabbing }
 .stage-reset { position:absolute; right:0; bottom:6px; color:var(--muted) }
 .stage-reset svg { width:16px }

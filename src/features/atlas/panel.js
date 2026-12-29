@@ -4,7 +4,7 @@ import {t} from '../../i18n/index.js'
 export function createPanel(panel,viewer,icons){
   let opener
   function hide(){
-    const restore=panel.contains(document.activeElement)
+    const restore=panel.contains(document.activeElement)||document.activeElement===document.body&&opener
     viewer.detach()
     panel.hidden=true
     panel.className=''

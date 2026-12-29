@@ -25,7 +25,7 @@ import {loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.j
 await loadContent()
 localizePage(()=>{
   const url=new URL(location.href)
-  if(panel.classList[0]==='story'||places[selected].extra)url.searchParams.set('place',selected)
+  if(panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',selected)
   else url.searchParams.delete('place')
   return url
 })
@@ -200,18 +200,18 @@ $('#flat').onclick=()=>{pause();hide();mode(false)}
 $('#sphere').onclick=()=>{pause();hide();mode(true)}
 function directory(route,initial=''){
   pause()
-  if(panel.classList[0]===(route?'route':'search'))return hide()
+  if(panel.classList.contains(route?'route':'search'))return hide()
   showDirectory(route,initial,{panel,show,selected,pad,icons,choose})
 }
 $('#search').onclick=()=>directory(false)
 $('#list').onclick=()=>directory(true)
 $('#layers').onclick=()=>{
-  if(panel.classList[0]==='layers')return hide()
+  if(panel.classList.contains('layers'))return hide()
   pause()
   showLayers({world,panel,show,options,findAnimal,onChange(){save();draw();syncClock()},about:()=>$('#brand').click()})
 }
 $('#brand').onclick=()=>{
-  if(panel.classList[0]==='about')return hide()
+  if(panel.classList.contains('about'))return hide()
   pause()
   showAbout(show)
 }
@@ -238,7 +238,7 @@ function zoomBy(n,idUnderPointer=-1){
       selected=lock;if(!p.extra)current=lock
       update()
     }
-    if(z>3&&panel.classList[0]==='story')hide()
+    if(z>3&&panel.classList.contains('story'))hide()
   }
   if(n<1&&z<2.6)resetOrbit()
   if(z<3.1||n>1&&old<3.1){nav.panX=nav.panY=0}
@@ -285,7 +285,7 @@ bindGestures(map,mapShip,{
   }
 })
 document.onkeydown=e=>{
-  if(e.isComposing||travel.open)return
+  if(e.isComposing||document.querySelector('dialog[open]'))return
   if(e.key==='Escape'){if(panel.hidden&&globe&&z>3){leave();return}if(panel.classList.contains('expanded'))$('#expand').click();else hide();pause();return}
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='/'){e.preventDefault();directory(false)}

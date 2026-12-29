@@ -4,7 +4,7 @@ import {characterName,formName,placeCopy,placeName,t} from '../i18n/index.js'
 import {islandCast} from '../data/island-cast.js'
 import {cast as charactersByName} from '../catalog/index.js'
 import {renderCharacterStats} from './character-stats.js'
-import {thumbnail} from '../../models/thumbnail.js'
+import {thumbnail} from '../viewer/thumbnail.js'
 import {createElement,Box} from 'lucide'
 import './lore.css'
 
