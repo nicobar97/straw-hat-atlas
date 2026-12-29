@@ -4,13 +4,20 @@ import {color} from './shapes.js'
 // Keep emitters outside userData and the geometry tree. Neither exporting the
 // figure nor measuring its bounds should require constructing a renderer.
 const emitters=new WeakMap()
-const types=['steam','fire','smoke','bolt','cloud','flake','spark','glint','dust']
+const types=['steam','fire','smoke','bolt','cloud','flake','spark','glint','dust','haki']
 
 export function emit(p,kind,x,y,z,width,height,tint,core=tint,target){
   if(!types.includes(kind))throw Error('Unknown effect '+kind)
   const node=p.parent
   if(!emitters.has(node))emitters.set(node,[])
   emitters.get(node).push({kind,x,y,z,width,height,tint,core,target})
+}
+
+// A tight spray at the contact point, independent of the optional aura.
+// Width reserves the full spread for camera fitting. Height is the inner radius.
+export function hakiSparks(p,at,radius=.4,count=11){
+  const reach=radius+Math.min(radius*.75+.41,1.26)
+  for(let i=0;i<count;i++)emit(p,'haki',...at,reach,radius,0xff123c,0xffedb5)
 }
 
 export function effectSources(root){
@@ -69,6 +76,18 @@ const vertexShader=`
       float pulse=.5+.5*sin(4.*seconds+phase);
       offset*=.61+.56*pulse;
       fade=.55+.45*pulse;
+    }else if(kind==9.){
+      // Stagger the streaks so a paused frame still has a full burst.
+      float age=fract(seconds*1.83+phase*.618);
+      float angle=phase+.13*sin(t*4.1);
+      vec2 ray=vec2(cos(angle),sin(angle));
+      float pulse=sin(age*3.14159);
+      float spread=spec.x-spec.y;
+      float lengthScale=.26+.19*sin(phase*3.7)+.39*pulse;
+      float along=spec.y*.92+spread*(.17*age+lengthScale*(.5+.5*coord.y));
+      offset=ray*along+vec2(ray.y,-ray.x)*coord.x*spread*.19;
+      center.z+=scale*spec.y*.38;
+      fade=.42+.58*pulse;
     }else if(kind==8.){
       if(destination.w>0.){
         float age=fract(seconds*1.64+phase);
@@ -141,13 +160,26 @@ const fragmentShader=`
       float ray=min(abs(coord.x),abs(coord.y));
       alpha=(1.-smoothstep(.0,.13,ray))*(1.-smoothstep(.11,1.,d))+.54*max(0.,1.-d*1.4);
       alpha=min(1.,alpha);
+    }else if(kind>8.5){
+      // Two sharp bends, a dark rim and a hot sliver that tapers to a point.
+      float kink=abs(h-.37)-1.48*abs(h-.6);
+      float bend=(kink-mix(-.518,.038,h))*sign(cos(phase))*.94;
+      float gap=abs(coord.x-bend);
+      float width=.33*(1.-h)+.035;
+      float aa=clamp(fwidth(gap)*.57,.025,.26);
+      float edge=1.-smoothstep(width-aa,width+aa,gap);
+      float halo=exp(-gap*3.9);
+      light=1.-smoothstep(.0,width*.7+aa,gap);
+      alpha=min(1.,edge+.8*halo)*smoothstep(0.,.22,h)*(1.-smoothstep(.8,1.,h));
     }else if(kind>7.5){
       alpha=.78*(1.-smoothstep(.26,1.,d));
     }else{
       alpha=1.-smoothstep(.38,1.,d);
     }
     if(alpha*fade<.005)discard;
-    gl_FragColor=vec4(mix(edgeColor,innerColor,clamp(light,0.,1.)),alpha*fade);
+    vec3 paint=mix(edgeColor,innerColor,clamp(light,0.,1.));
+    if(kind>8.5)paint*=1.-.91*smoothstep(.72,.99,alpha)*(1.-smoothstep(.01,.17,light));
+    gl_FragColor=vec4(paint,alpha*fade);
     #include <colorspace_fragment>
   }
 `
@@ -191,15 +223,17 @@ export function mountEffects(scene,figure){
   }
   // Reserve room for wide plumes on narrow screens without moving the orbit
   // target or using transient particle positions to measure the figure.
-  function width(center,camera){
+  function diameter(center,camera,vertical=false){
     let extent=0
     const point=new Vector3(),rotation=camera?.quaternion.clone().invert()
     for(const {mesh,sources} of layers){
       const scale=mesh.matrix.getMaxScaleOnAxis()
       for(const source of sources){
         const {x,y,z,kind,width,height}=source
+        if(vertical&&kind!=='haki')continue
         point.set(x,y,z).applyMatrix4(mesh.matrix).sub(center)
-        const offset=rotation?Math.abs(point.applyQuaternion(rotation).x):Math.hypot(point.x,point.z)
+        if(rotation)point.applyQuaternion(rotation)
+        const offset=vertical?Math.abs(point.y):rotation?Math.abs(point.x):Math.hypot(point.x,point.z)
         const radius=kind==='dust'?width+height:width
         extent=Math.max(extent,offset+radius*scale)
       }
@@ -207,7 +241,7 @@ export function mountEffects(scene,figure){
     return extent*2
   }
   update(0)
-  return {update,width,dispose(){
+  return {update,width:diameter,sparkHeight:(center,camera)=>diameter(center,camera,true),dispose(){
     for(const {mesh} of layers){
       mesh.removeFromParent()
       mesh.geometry.dispose()

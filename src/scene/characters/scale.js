@@ -8,7 +8,7 @@ export function characterScale(model,name,form,stop){
   const head=model.getObjectByName('Head')??model.getObjectByName('Portrait')
   const crown=head&&new Box3().setFromObject(head,true).max.y
   const body=bounds.max.y-bounds.min.y
-  const stature=crown>bounds.min.y+.45*body?crown-bounds.min.y:body
+  const stature=model.userData.moveStature??(crown>bounds.min.y+.45*body?crown-bounds.min.y:body)
   const height=characterHeight(name,form,stop)
   const metersPerUnit=height.posedCm/(100*stature)
   return {bounds,body,height,metersPerUnit}

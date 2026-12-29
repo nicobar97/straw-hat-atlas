@@ -1,6 +1,7 @@
 import {designs} from '../scene/characters/designs.js'
 import {crewHeight} from './crew.js'
 import {gearByKey} from './gear-shapes.js'
+import {moveFor} from './shapes.js'
 import {lookFor} from './wardrobe.js'
 
 // Heights in cm, keyed by atlas name. The Straw Hats use the visit's crew data.
@@ -373,6 +374,7 @@ function modelHeight(name,appearance,stop){
 
 // A pose changes the space occupied by the model, not the person's stature.
 export function characterHeight(name,appearance='base',stop){
+  appearance=moveFor(name,appearance)?.source??appearance
   const look=lookFor(name,appearance)
   const era=stop??look?.stop??26
   const cm=modelHeight(name,appearance,era)

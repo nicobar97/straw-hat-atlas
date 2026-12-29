@@ -16,13 +16,15 @@ export function createAppearanceMotion(track){
       else visible.delete(entry.target)
     }
     if(!visible.size)render?.([])
+    else queueStills()
     if(!track&&motion.playing==null&&!playing)motion.sync()
   })
 
   function picture(id,character,appearance){
     const form=appearance==='base'?undefined:appearance
     const key=form?id+'-'+form:id
-    const tile=thumbnail({key},'eager')
+    const parent=key.split('~')[0].replace(/-base$/,'')
+    const tile=thumbnail({key:parent},'eager')
     models.set(tile,{key,id,character,form})
     return tile
   }
@@ -49,7 +51,23 @@ export function createAppearanceMotion(track){
       ctx.drawImage(surface,0,surface.height-height,width,height,0,0,frame.width,frame.height)
     }
   }
-  function draw(now){
+  // Move thumbnails have no baked sprite. In paused galleries draw just
+  // those tiles once, even when a menu opens after playback has stopped.
+  let pending
+  function queueStills(){
+    if(!track||pending||render===null||(overlay?playing:motion.playing))return
+    if(![...visible].some(needsStill))return
+    pending=requestAnimationFrame(now=>{
+      pending=null
+      if(overlay?playing:motion.playing)return
+      draw(now,true)
+      queueStills()
+    })
+  }
+  function needsStill(tile){
+    return tile.isConnected&&models.get(tile)?.form?.includes('~')&&!tile.querySelector('canvas')
+  }
+  function draw(now,stills=false){
     if(!visible.size||now-last<(overlay?32:65))return
     last=now
     if(render===undefined)render=previewRenderer(document.createElement('canvas'),present,560)
@@ -59,6 +77,7 @@ export function createAppearanceMotion(track){
     }
     targets.clear()
     for(const tile of visible){
+      if(stills&&!needsStill(tile))continue
       const model=models.get(tile)
       if(!model||!tile.isConnected)continue
       if(!track&&!playing&&tile.querySelector('canvas'))continue
@@ -76,6 +95,8 @@ export function createAppearanceMotion(track){
     render([...targets.values()],track||motion.sharedClock||!playing?undefined:now)
   }
   function reset(){
+    cancelAnimationFrame(pending)
+    pending=null
     observer.disconnect()
     observer.takeRecords()
     visible.clear()
@@ -102,13 +123,14 @@ export function createAppearanceMotion(track){
       button.title=action
       button.replaceChildren(createElement(playing?Pause:Play))
       motion.sync?.()
+      queueStills()
     }
     button.onclick=()=>{playing=!playing;update()}
     dialog.addEventListener('close',()=>{if(dialog===overlay)detach()},{once:true})
     refresh()
     update()
   }
-  const motion={picture,attach,refresh,draw,
+  const motion={picture,attach,refresh,draw,queueStills,
     get overlay(){return overlay},
     get animating(){return playing},
     clear(){

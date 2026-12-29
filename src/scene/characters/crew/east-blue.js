@@ -1,6 +1,6 @@
 import {lookFor} from '../../../data/wardrobe.js'
 import {goldenRifle} from './golden-rifle.js'
-import {emit} from '../effects.js'
+import {emit,hakiSparks} from '../effects.js'
 import {gearByKey} from '../../../data/gear-shapes.js'
 import {feral} from './feral.js'
 import {technique,specialLeg,tired} from './techniques.js'
@@ -410,6 +410,7 @@ export function sanji(parent,parts,key,look){
       const hip=p.group('Kick',.221,4.047,0)
       hip.rotation.set(blue?-.24:-.39,-.32,blue?2.16:1.28,'YZX')
       leg=parts(parts(hip).group('Striking leg',-.221,-4.047,0))
+      if(blue)hakiSparks(leg,[.51,.25,.24],.43)
       for(let j=0;j<20;j++){
         const a=j*2.39,y=.041+j*.094
         const x=.509-.062*y+.154*Math.sin(a),z=.179*Math.cos(a)+(j<4?.236:.032)

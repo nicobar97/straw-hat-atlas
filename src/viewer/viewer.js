@@ -106,6 +106,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     motion.textContent=playing?'Ⅱ  '+t('Pause'):'▶  '+t('Play')
     motion.setAttribute('aria-label',t(playing?'Pause animation':'Play animation'))
     if(previews)previews.playing=playing
+    previews?.queueStills?.()
     const active=previews?.overlay?previews.animating:playing&&visible
     if(active && !document.hidden && !context.isContextLost())
       frame=requestAnimationFrame(tick)

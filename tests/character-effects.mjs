@@ -57,3 +57,23 @@ for(const form of ['base','ifrit','diable','look-raid-ifrit']){
   disposeCharacter(figure)
 }
 aura.dispose()
+
+// The strike itself supplies these sparks. No Conqueror's aura is mounted.
+for(const [name,forms,enabled] of [
+  ['Monkey D. Luffy',['g3','redhawk','star','grizzly','hawkgatling','bajrang','partial','kingkong','blackmamba','kingcobra','kongorgan','rhino','culverin','g4~move-kong-gun'],true],
+  ['Monkey D. Luffy',['base','look-lobby-g3','jetpistol','small','spent','aged','base~move-gum-gum-pistol'],false],
+  ['Shanks',['base~move-divine-departure'],true],
+  ['Shanks',['base'],false],
+  ['Kaido',['base~move-thunder-bagua'],true],
+  ['Sanji',['look-raid-ifrit','ifrit~move-ifrit-jambe-boeuf-burst'],true],
+  ['Roronoa Zoro',['base~move-enma-test-cut'],true],
+  ['Roronoa Zoro',['base~move-enma-drain'],false],
+  ['Nami',['base~move-thunderbolt-tempo'],false]
+])for(const form of forms){
+  const figure=createCharacter(name,form,true)
+  const sparks=effectSources(figure).flatMap(layer=>layer.sources).filter(e=>e.kind==='haki')
+  assert.equal(sparks.length>0,enabled,name+' '+form)
+  for(const e of sparks)assert(e.width>e.height&&e.height>0)
+  disposeCharacter(figure)
+}
+console.log('Move Haki sparks, outfit compatibility and exclusions OK')

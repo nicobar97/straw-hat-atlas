@@ -1,4 +1,4 @@
-import {emit} from '../effects.js'
+import {emit,hakiSparks} from '../effects.js'
 import {Color,Float32BufferAttribute,Vector3} from 'three'
 import {sides,shade,around,workshop} from '../shapes.js'
 import {form,sweep,fist,ink,mix,brass,sample} from './sculpt.js'
@@ -91,6 +91,7 @@ function elephantGun(p,parts,a,jacket,bare){
     q.ball(0xffcba7,.119,-.749,3.187,.175,.146,.039).rotation.z=-.16
     return
   }
+  hakiSparks(q,[0,0,2.49],1.22)
   lacquer(palm,0x191729)
   lacquer(thumb,0x272235)
 }

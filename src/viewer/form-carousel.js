@@ -1,5 +1,5 @@
 import {shapePicker} from '../ui/shape-picker.js'
-import {mainAppearance,shapedAppearance,shapeKey} from '../data/shapes.js'
+import {shapeGroup,mainAppearance,shapedAppearance,shapeKey} from '../data/shapes.js'
 import {reveal} from '../ui/motion.js'
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid} from 'lucide'
 import {appearanceSelect} from './appearance-select.js'
@@ -78,7 +78,8 @@ export function createFormCarousel(canvas){
     let shape=shapeKey(character,initial)
     initial=mainAppearance(character,initial)
     const standard=rows[0]
-    if(rows.length===1&&standard.forms.size===1)return
+    const onlyShapes=rows.length===1&&standard.forms.size===1
+    if(onlyShapes&&!shapeGroup(character,'base'))return
     const powers=formsFor(character)
     const look=lookFor(character,initial)
     let outfit=(look&&rows.find(row=>row.forms.get(look.power)===initial))??standard
@@ -118,13 +119,13 @@ export function createFormCarousel(canvas){
         onSelect(value)
       })
       if(!shapes.box.hidden)shapes.sync(picker)
-      if(picker===shapes.select){
+      if(picker===shapes.select&&picker.length){
         const selected=picker.selectedOptions[0].parentElement.label
         for(const button of categories.children)button.setAttribute('aria-pressed',String(button.textContent===selected))
       }
       outfits.sync(picker)
       forms.sync(picker)
-      const detail=detailsFor(character,shapeKey(character,canvas.dataset.form))
+      const detail=detailsFor(character,shapeKey(character,canvas.dataset.form))??detailsFor(character,power)
       forms.trigger.title=forms.select.title=detail?[detail.arc,detail.description].filter(Boolean).join(' · '):t('Base form')
       for(const [i,button] of Array.from(track.children).entries()){
         const active=i===picker.selectedIndex
@@ -173,7 +174,7 @@ export function createFormCarousel(canvas){
           power=key
           outfits.select.value=outfit.key
           updateForms()
-          browse(dressing||outfit.forms.size===1?outfits:forms)
+          browse(onlyShapes?shapes:dressing||outfit.forms.size===1?outfits:forms)
           onSelect(canvas.dataset.form)
         }
       })
@@ -198,7 +199,8 @@ export function createFormCarousel(canvas){
     }
     updateForms()
     canvas.parentElement.append(root)
-    browse(outfit.forms.size>1?forms:outfits)
+    if(onlyShapes)sync()
+    browse(onlyShapes?shapes:outfit.forms.size>1?forms:outfits)
     resize.observe(track)
   }
   return {show,motion,clear}

@@ -106,5 +106,6 @@ export function workshop(miniature=false){
     }
     return {parent,miniature,mesh,group,ball,box,drum,rod,line,ring,profile,star}
   }
+  parts.material=material
   return parts
 }

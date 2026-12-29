@@ -1,7 +1,7 @@
 import {runningLeg,runTrail} from './runner.js'
 import {CircleGeometry} from 'three'
 import {sides,shade} from '../shapes.js'
-import {emit} from '../effects.js'
+import {emit,hakiSparks} from '../effects.js'
 import {sweep,form,limb,fist,ink,mix,shoe,brass} from './sculpt.js'
 import {vapor,shoulder} from './gears.js'
 import {thunder} from './feral.js'
@@ -236,6 +236,7 @@ export function technique(p,parts,key,gear,head,c,cloth,bare,look){
       }else if(key==='rocket'){
         b=[s*1.181,5.02,s*.273];end=[s*1.441,5.136+s*.791,s*.787]
       }
+      if(haki||key==='star'&&s<0)hakiSparks(p,end,r,barrage?6:11)
       if(key==='bajrang'&&s<0){
         // Keep the cuff short and inflate the forearm continuously from the
         // shoulder. The wrist penetrates the palm even at maximum rotation.

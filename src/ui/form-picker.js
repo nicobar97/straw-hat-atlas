@@ -1,4 +1,4 @@
-import {mainAppearance} from '../data/shapes.js'
+import {shapeGroup,mainAppearance} from '../data/shapes.js'
 import {shapePicker} from './shape-picker.js'
 import {appearancesFor,lookFor} from '../data/wardrobe.js'
 import {cast} from '../catalog/index.js'
@@ -47,9 +47,10 @@ export function formPicker(host,canvas,name,onSelect,initial,local,place){
   host.replaceChildren()
   delete canvas.dataset.form
   const forms=Object.entries(appearancesFor(name))
-  if(!forms.length)return
+  if(!forms.length&&(local||!shapeGroup(name)))return
   const wardrobe=forms.some(([key])=>lookFor(name,key))
   const field=appearanceSelect(local?'Form':wardrobe?'All appearances':'Transformations','form',motion)
+  field.box.hidden=!forms.length
   const picker=field.select
   field.tab.dataset.short=t('Form')
   field.tab.onclick=()=>field.trigger.click()
@@ -77,7 +78,7 @@ export function formPicker(host,canvas,name,onSelect,initial,local,place){
     shapes.update(name,value,choice=>{
       canvas.dataset.form=choice
       onSelect(choice)
-    },undefined,local?.powers.find(p=>p.appearance===picker.value)?.shapes)
+    },undefined,local?(local.powers.find(p=>p.appearance===picker.value)?.shapes??[]):undefined)
   }
   function choose(value){
     update(value)

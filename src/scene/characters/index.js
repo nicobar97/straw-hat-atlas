@@ -1,3 +1,5 @@
+import {moveFor} from '../../data/shapes.js'
+import {sculptMove} from './moves.js'
 import {outfitIdle} from './crew/outfit-idle.js'
 import {choreography} from './choreography.js'
 import {castIdle} from './cast-idle.js'
@@ -29,6 +31,12 @@ import { crew } from './crew/index.js'
 import { creature } from './creatures.js'
 
 export function createCharacter(name,form='base',miniature=false){
+  const move=moveFor(name,form)
+  if(move){
+    if(move.sculpt==='baby')return createCharacter(name,move.source,miniature)
+    const body=assemble(name,move.source,miniature)
+    return sculptMove(body,move,miniature)
+  }
   const root=assemble(name,form,miniature)
   if(!crew[name]){
     root.animations.push(castIdle(root,name,form))

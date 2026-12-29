@@ -1,4 +1,4 @@
-import {emit} from './effects.js'
+import {emit,hakiSparks} from './effects.js'
 import {Box3,Vector3} from 'three'
 import {workshop,sides,around,color} from './shapes.js'
 import {giantScene} from './transform.js'
@@ -425,6 +425,9 @@ export function state(root,name,key){
 function combat(root,p,key){
   const {rod,ball,box,ring}=p
   if(key==='haki'){
+    root.traverse(node=>{
+      if(node.name==='Hand')hakiSparks({parent:node},[0,0,0],.28,7)
+    })
     paint(root,0x20182e,c=>c.r>.36&&c.r>c.g*1.35&&c.g>c.b)
     return
   }

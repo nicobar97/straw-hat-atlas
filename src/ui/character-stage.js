@@ -65,7 +65,7 @@ export function createCharacterStage(canvas,motion=true){
     if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio()))
       renderer.setSize(w,h,false)
     const aspect=w/h
-    const radius=padding*Math.max(size.y,Math.max(size.x,size.z)/aspect)
+    const radius=padding*Math.max(size.y,sparkHeight,Math.max(size.x,size.z)/aspect)
     camera.left=-radius*aspect
     camera.right=-camera.left
     camera.top=radius
@@ -83,7 +83,7 @@ export function createCharacterStage(canvas,motion=true){
     camera.updateProjectionMatrix()
     if(!controls.update())draw()
   }
-  let stopIdle
+  let stopIdle,sparkHeight=0
   function show(name,form,{conquerorsHaki=false,stop,compare=true}={}){
     stopIdle?.()
     seconds=null
@@ -99,7 +99,9 @@ export function createCharacterStage(canvas,motion=true){
     figure.position.set(-center.x,-bounds.min.y,-center.z)
     guide.show(figure,compare?name:null,form,stop)
     fx=mountEffects(scene,figure)
-    size.x=Math.max(size.x,fx.width(new Vector3(0,size.y/2,0)))
+    const focus=new Vector3(0,size.y/2,0)
+    size.x=Math.max(size.x,fx.width(focus))
+    sparkHeight=fx.sparkHeight(focus)
     setConquerorsHaki(conquerorsHaki)
     for(const disk of shadows)disk.position.set(-center.x,0,-center.z)
     fit()

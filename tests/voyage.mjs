@@ -22,7 +22,8 @@ for(const {id} of journey){
     assert.ok(join<=id)
     if(!catalog.has(name))catalog.set(name,new Set())
     for(const [key] of forms){
-      const group=shapeGroup(name,key)
+      // Verify story unlocks against this stop, excluding gallery-only techniques.
+      const group=shapeGroup(name,key,id)
       if(group)assert.equal(key,group.parent,'Only the parent unlocks in the story')
       for(const option of group?.options??[{key}])catalog.get(name).add(option.key)
     }

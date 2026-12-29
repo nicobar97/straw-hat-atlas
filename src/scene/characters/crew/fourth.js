@@ -1,4 +1,4 @@
-import {emit} from '../effects.js'
+import {emit,hakiSparks} from '../effects.js'
 import {shoulder as armPivot} from './gears.js'
 import {pi,sides,around,shade} from '../shapes.js'
 import {form,sweep,skin,ink,mix,limb,sash,surface,sample} from './sculpt.js'
@@ -399,7 +399,9 @@ export function fourthGear(parent,parts,key,strawHat,look,move){
   if(move==='rhino'){
     lower.position.y=hip
     lower.rotation.x=-1.52
-    legs(parts(parts(lower).group('Leg pose',0,-hip,0)),key,hip,look)
+    const pose=parts(parts(lower).group('Leg pose',0,-hip,0))
+    legs(pose,key,hip,look)
+    for(const s of sides)hakiSparks(pose,[s*.496,.133,-.134],.3,8)
   }else legs(parts(lower),key,hip,look)
   const g=parent.group('Upper body',0,hip,0)
   g.rotation.x=lean
@@ -421,8 +423,14 @@ export function fourthGear(parent,parts,key,strawHat,look,move){
   strawHat(hat,parts)
   for(const s of sides)p.line('brown',.024,[s*.537,neck-.609,-width*.641],[s*.331,neck-.058,-.394],[s*.178,neck+.093,.074])
   const pose={g4:boundman,tankman,snakeman}[key]
-  if(move&&move!=='rhino')attack(p,parts,key,move)
-  else pose(p,parts)
+  if(move&&move!=='rhino'){
+    attack(p,parts,key,move)
+    const volley=move==='blackmamba'||move==='kongorgan'
+    p.parent.traverse(node=>{
+      if(node.name==='Clenched fist'&&(volley||node.position.x<0))
+        hakiSparks(parts(node.parent),node.position.toArray(),node.scale.x,volley?6:12)
+    })
+  }else pose(p,parts)
   const mist=move==='blackmamba'?parts(p.group('Trailing steam',0,0,-1.15)):p
   steam(mist,key,width,neck)
 }

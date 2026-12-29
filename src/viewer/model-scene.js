@@ -118,7 +118,11 @@ export function modelScene(){
     bounds.getCenter(target)
     if(turntable) target.y/=horizontal
     else target.applyMatrix4(camera.matrixWorld)
-    if(fx)size.x=Math.max(size.x,fx.width(target,turntable?null:camera))
+    if(fx){
+      const view=turntable?null:camera
+      size.x=Math.max(size.x,fx.width(target,view))
+      size.y=Math.max(size.y,fx.sparkHeight(target,view))
+    }
     // Large attacks can extend beyond the normal orbit and near plane.
     if(character){
       size.multiplyScalar(mesh.userData.motionMargin??1)
