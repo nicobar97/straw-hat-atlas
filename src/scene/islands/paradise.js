@@ -26,7 +26,19 @@ export const paradise={
     circle(8,.103,(x,z)=>drum(x-.2,.951,z,.008,.134,ink,.008,6))
     for(let j=0;j<7;j++){
       const x=-.62+.116*j
-      drum(x,.019,-.382,.149,.22+.087*Math.cos(j*2.35),0xc87669,.086,7)
+      const h=.33+.73*(1-j/7)+.081*Math.cos(j*2.35)
+      drum(x,.019,-.473,.177,h,0xb95236,.104,7)
+      ball(x,h,-.473,.107,.079,.102,0xd66f54)
+      for(let k=0;k<4;k++){
+        const w=.179-k*.024
+        ball(x-.023*k,h*(.243+k*.187),-.406,w,.212,w*.77,k%2?0xb54f39:0xd0684c)
+      }
+      if(j===1||j===4)ball(x,h*.661,-.253,.079,.043,.074,grass)
+      drum(x-.05,.018,-.376,.093,h*.72,0xd98464,.046,6)
+      if(detail)for(const d of [-1,1]){
+        const u=x+.04*d
+        drum(u,.017,-.327,.049,h*(.41+.082*d),0xc4654a,.024,5)
+      }
     }
     if(detail)for(let i=0;i<5;i++)box(.003+i*.045,.179,.124,.038,.014,.059,stone)
   },
@@ -53,6 +65,10 @@ export const paradise={
         }
       })
       for(let j=0;j<6;j++)house(i*(.177+j*.082),.317+.114*(j%2),.59,.17,wood,0xffdb9f)
+      for(let j=0;j<6;j++)house(i*.136,.118-j*.114,.435,.169,j%2?tile:wood,0xf5c686)
+      const rear=i*.223
+      add(new T.SphereGeometry(1,levels,detail?14:7,0,tau,0,pi*.506).scale(.174,i<0?.566:.928,.21),0x6e9252,rear,.17,-.569)
+      for(let j=0;j<2;j++)ball(rear+i*.142,.461+j*.141,-.57,.082,.14,.088,0x69954d)
     }
     box(0,.176,.02,.159,.02,1.58,sea)
     bend([[0,.172,.745],[0,.141,.854],[0,-.041,1.003]],.071,sea)
@@ -73,11 +89,14 @@ export const paradise={
     for(const i of [-1,1])drum(i*.129,.17,.34,.046,.179,leaf);
     // The paired jungle ridges have deep hollows between pale stone ribs.
     for(const i of [-1,1]){
-      ball(.356*i,.544,-.125,.285,.379,.457,0x345731)
-      for(let j=0;j<5;j++){
-        const z=-.49+j*.165
-        bend([[i*.677,.172,z],[i*.594,.582,z],[i*.401,.818,z],[i*.177,.641,z]],.039,0xe4ddbb)
-        ball(i*.371,.762,z,.226,.139,.148,j%2?0x69ac36:0x509632)
+      // Taper both rib cages toward the sea. Keep the outer bones
+      // clear of the jungle so daylight shows through the arches.
+      for(let j=0;j<7;j++){
+        const z=-.553+j*.161,h=.764-.027*(j-2)**2+.036*Math.cos(j)
+        const x=.369+.041*Math.sin(j)
+        bend([[i*(x+.276),.169,z+.044],[i*(x+.235),h*.84+.104,z],[i*x,h+.138,z],[i*(x-.198),h*.74+.113,z],[i*(x-.206),.193,z+.018]],.034,0xf6e8cb)
+        ball(i*x,h+.163,z,.156,.082,.13,j%2?0x69ac36:0x509632)
+        if(detail)ball(i*(x+.106),h+.163,z-.049,.084,.093,.091,leaf)
       }
     }
     if(detail)circle(22,.787,(x,z,a,j)=>ball(x,.174,z,.094,.069,.089,j%2?grass:leaf))
@@ -85,27 +104,27 @@ export const paradise={
   // Drum Island
   12({detail,box,drum,circle,isle,woods,house,castle,gable}){
     isle(0,0,1,.17,snow,0xa7cfe0);woods(13,.71,.17,0x315d62,true)
-    for(let i=-2;i<=2;i++){
-      const h=1-Math.abs(i)*.235
-      drum(i*.299,.17,Math.abs(i)*.118-.21,.157,h,0x6485a9,.131,11)
-      drum(i*.299,h+.111,Math.abs(i)*.118-.21,.163,.087,snow,.139)
-    }
-    castle(0,-.21,1.18,.49,pink,snow);
-    for(let i=-2;i<=2;i++){
-      const z=Math.abs(i)*.118-.21,h=1-Math.abs(i)*.235
-      drum(i*.299,.172,z,.269,.291,0xd4e7f2,.142,9)
-      if(detail)circle(10,.137,(x,v,a,j)=>{
+    const peaks=[[-.62,.02,.572],[-.43,-.35,.692],[-.208,-.539,.616],
+      [0,-.179,1.014],[.27,-.461,.732],[.52,-.274,.558],[.622,.043,.645]]
+    for(const [x,z,h] of peaks){
+      const r=x===0?.178:.102
+      drum(x,.17,z,r,h,0x6485a9,r*.847,13)
+      drum(x,h+.124,z,r*1.04,.071,snow,r*.916)
+      drum(x,.166,z,r*1.81,h*.39,0xd4e7f2,r*.91,9)
+      if(detail)circle(10,r*.919,(u,v,a,j)=>{
         const l=.03+(j%4)*.027
-        drum(i*.299+x,h+.15-l,z+v,.005,l,snow,.024,6)
+        drum(x+u,h+.15-l,z+v,.005,l,snow,.024,6)
       })
     }
+    castle(0,-.179,1.193,.49,pink,snow)
     gable(0,1.386,-.05,.158,.099,.103,snow,0x6786a8)
     for(let i=-1;i<=1;i++)house(.241*i,.426+.06*i,.692,.174,0x89b6ce,0x98a0bd)
     if(detail)for(let j=0;j<4;j++)box(0,1.237+j*.033,-.049,.101,.01,.02,0x86b9d1)
   },
   // Alabasta
-  13({detail,box,ball,drum,circle,isle,tower}){
+  13({parts,detail,box,ball,drum,bend,circle,isle,tower}){
     isle(0,0,1,.17,0xf6c66e,0xd38951)
+    const city=parts.length
     drum(0,.17,-.053,.717,.238,0xbb7449,.708,36)
     drum(0,.401,-.053,.717,.026,0xffd698,.717,36)
     if(detail)circle(64,.689,(x,z,a,j)=>drum(x,.161,z-.053,.043,.228+.018*Math.sin(j),0xcc8854,.027,6))
@@ -122,20 +141,36 @@ export const paradise={
     tower(.115,.269,.426,.29,.068,0x40947e)
     ball(.115,.664,.337,.044,.044,.008,snow)
     if(detail)box(.115,.678,.346,.007,.035,.01,ink)
+    // Keep the capital on the eastern bank and expose a broad desert
+    // around it. The river empties into the southern bay.
+    for(const part of parts.slice(city))part.scale(.66,.84,.66).translate(.239,.027,-.116)
+    bend([[-.358,.174,-.689],[-.415,.173,-.43],[-.301,.174,-.167],[-.396,.172,.181],[-.271,.172,.48],[-.19,.166,.822],[-.192,0,.958]],.036,0x439cac)
+    for(let j=0;j<6;j++){
+      const x=-.592+.056*Math.sin(2*j),z=-.384+.158*j
+      ball(x,.176,z,.118,.043,.089,0xe8a451,.04,j*.27)
+    }
+    for(let j=0;j<5;j++)box(.027+j*.084,.219,.651-.088*j/4,.061,.092,.069,j%2?chalk:0xd19a68)
   },
   // Jaya
   14({detail,ball,isle,tree,house,dock,ship,flag}){
     // The post-split bay is open to the south between two toothed shores.
     for(const i of [-1,1]){
-      isle(i*.526,-.068,.417,.17)
-      isle(i*.509,.414,.269,.159)
-      isle(i*.269,-.529,.332,.17)
+      isle(i*.549,-.103,i<0?.408:.421,.17)
+      isle(i*.496,i<0?.427:.339,i<0?.287:.254,.159)
+      isle(i*.269,-.529,i<0?.354:.329,.17)
+      isle(i*.241,i<0?.568:.407,.118,.121)
+      isle(i*.807,.261,.096,.088)
+      isle(i*.728,-.526,.084,.086)
       ball(i*.535,.19,-.144,.251,.254,.298,0x559d44)
+      for(let k=0;k<4;k++){
+        const x=i*(.135+.104*k)
+        tree(x,-.573+.063*Math.sin(k),.511+.11*k,.165,k%2?leaf:0x478e3b)
+      }
       for(let j=0;j<5;j++)tree(i*(.636+.061*Math.cos(j)),j*.154-.301,.733,.169)
       for(let j=0;j<3;j++)house(i*(.331+.123*j),.264+.102*(j%2),.681,.17,tile)
       dock(i*.451,.664,.148,.623)
     }
-    ship(.013,.263,.589)
+    ship(.013,.303,.427)
     if(detail)for(const i of [-1,1])flag(i*.411,.168,.553,.2,tile)
   },
   // Skypiea and Weatheria
@@ -143,6 +178,15 @@ export const paradise={
     circle(14,.672,(x,z,a,i)=>ball(x,.128+rand()*.21,z,.387,.212,.363,i%2?snow:0xd9eeff))
     drum(0,.18,0,.74,.15,snow)
     if(id===15){
+      // Upper Yard is real soil on the White-White Sea. Separate it
+      // from the town on the cloud bank and leave the inlet open.
+      for(let j=0;j<13;j++){
+        const a=(j-6)*.347,x=.524*Math.sin(a),z=-.526*Math.cos(a)-.083
+        const y=.475+.038*Math.cos(j*3.23)
+        drum(x,.239,z,.186,y-.239,0x926d4a,.177,9)
+        ball(x,y,z,.189,.071,.191,0x6db342)
+        if(detail)for(const k of [-1,1])ball(x+k*.057,y+.072,z+.048*k,.074,.094,.084,k>0?leaf:0x347439)
+      }
       bend([[0,.32,0],[.263,.655,0],[-.115,1,0],[0,1.51,0]],.081,leaf)
       for(const i of [-1,1])box(i*.284,.66,.29,.076,.647,.085,stone)
       box(0,1,.29,.74,.08,.113,gold)
