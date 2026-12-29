@@ -1,12 +1,13 @@
+import {sweep,form,mix} from './crew/sculpt.js'
 import {around,pi,shade,sides} from './shapes.js'
 import {head} from './head.js'
 import {equipment} from './props.js'
 
 // Length of leg, shoulder width, waist, head scale.
 export const builds={
-  regular:[1,1.04,1.04,1], slim:[1.075,.93,.9,1], tall:[1.205,1,1,.98],
-  strong:[.971,1.34,1.17,.99], round:[.79,1.42,1.73,1.06], giant:[1.09,1.62,1.42,1.02],
-  elder:[.98,.97,1.04,1.04], kid:[.76,.81,.81,1.11], tiny:[.52,.72,.72,1.22]
+  regular:[1.49,.918,.886,.512], slim:[1.59,.801,.731,.491], tall:[1.775,.914,.803,.501],
+  strong:[1.405,1.187,.956,.524], round:[1.097,1.369,1.652,.636], giant:[1.327,1.682,1.343,.571],
+  elder:[1.212,.948,.992,.575], kid:[.859,.748,.731,.744], tiny:[.596,.696,.683,.852]
 }
 function complexion({has,name,build,hair}){
   if(has('shadow'))return 'ink'
@@ -32,16 +33,20 @@ export function figure(root,d){
   const base=parts(root)
   const upper=base.group('Jacket and arms',0,leg)
   const torso=base.group('Tailoring',0,leg)
+  const height=build==='kid'||build==='tiny'?1:1.168
+  upper.scale.y=torso.scale.y=height
   torso.scale.x=width
   const waistR=.334*waist/width
   const p=parts(torso)
   const {ball,box,profile,rod,drum,line}=p
   if(has('mermaid')){
-    base.line(bottom,.275,[0,leg+.03,0],[.116,.591,.11],[.436,.328,0],[.679,.311,-.41])
-    for(const s of sides)base.ball(accent,.71+s*.18,.215,-.671,.193,.112,.436).rotation.y=-s*.55
+    sweep(base,bottom,[[0,leg+.03,0,.311],[.04,leg*.674,.051,.297],[.116,.591,.11,.257],
+      [.436,.267,0,.199],[.679,.195,-.41,.138],[.706,.187,-.641,.077]],28)
+    for(const s of sides)sweep(base,bottom,[[.68,.199,-.455,.08],[.709+s*.138,.174,-.659,.152,.079],
+      [.719+s*.294,.228,-.887,.168,.069],[.739+s*.463,.413,-1.166,0]])
     for(let i=0;i<5;i++){
       const t=(i+1)/6
-      base.ring(accent,.116*t,leg+.03+(.591-leg-.03)*t,.11*t,.275,.013,true).rotation.z=.125
+      base.ring(accent,.116*t,leg+.03+(.591-leg-.03)*t,.11*t,.313-.052*t,.013,true).rotation.z=.125
     }
   }else if(has('barrel chestBox')){
     if(has('barrel'))base.drum('brown',0,.647,0,.813,.681,1.293)
@@ -54,13 +59,18 @@ export function figure(root,d){
   }else{
     for(const s of sides){
       const x=s*waist*.194
-      const end=has('robe dress')?x*.78:x+s*(has('grin open')?.135:.066)
-      const r=waist*.174
+      const end=has('robe dress')?x*.83:x+s*(has('grin open armor sword')?.178:.1)
+      const r=waist*.153
       const short=has('shorts skirt sandals cyborg reindeer')
       const peg=has('peg')&&s===1
       const pantEnd=short||peg?leg*.434:.178
       if(short||peg)base.rod(peg?'brown':skin,[end,.098,0],[end,pantEnd+.042,0],peg?.056:r*.591,r*.737)
-      base.rod(bottom,[end,pantEnd,0],[x,leg+.082,0],r*.865,r*1.151)
+      const knee=(leg+pantEnd)*.5
+      sweep(base,bottom,[[end,pantEnd,0,r*.868],[end,pantEnd+.071,0,r*.938],
+        [end*.96,pantEnd+(leg-pantEnd)*.249,.026,r*.803],[(x+end)*.5,knee,.051,r*.846],
+        [x,leg-.119,0,r*1.203],[x,leg+.082,0,r*1.121]],20)
+      for(const j of sides)base.line(shade(bottom,.783),.008,
+        [end+j*r*.71,pantEnd+.069,r*.61],[end,pantEnd+.118,r*.901],[end-j*r*.524,pantEnd+.142,r*.745])
       base.drum(has('shorts')?'cream':shade(bottom),end,pantEnd+.023,0,r*.986,r*.959,.105)
       if(peg)continue
       const foot=base.group('Foot',end,0,.043)
@@ -77,10 +87,14 @@ export function figure(root,d){
       }
     }
   }
-  profile(top,.765,[-.018,0],[-.016,waistR],[.112,waistR+.021],[.325,waistR],[.686,.448],[.822,.441],[.906,.383],[.982,.187],[.986,0])
-  drum(skin,0,1,0,.192,.197,.271)
+  const rib=build==='round'?.492:d.slim?.369:.447
+  const hips=waistR+.023
+  form(p,top,[[-.024,0,0],[-.019,hips,hips*.773],[.114,hips,hips*.773],
+    [.334,waistR,waistR*.785],[.681,rib,.331],[.814,.439,.321],[.898,.371,.259],
+    [.989,.155,.137],[.992,0,0]],{folds:12,ripple:top==='skin'?0:.017})
+  drum(skin,0,1,0,.125,.153,.283)
   if(has('dress robe skirt coat')){
-    const h=leg*(has('skirt')?.286:has('coat')?.516:.768)
+    const h=leg/height*(has('skirt')?.286:has('coat')?.516:.768)
     const c=has('skirt')?bottom:top
     profile(c,.81,[-h,0],[-h,.584],[-h+.078,.611],[-h*.452,.469],[.142,waistR+.01],[.142,0])
     drum(accent,0,-h+.065,0,.615,.591,.061,.814)
@@ -129,7 +143,12 @@ export function figure(root,d){
   }
   if(has('apron braces')){
     for(const s of sides)line(bottom,.046,[s*.311,.888,.14],[s*.237,.705,.313],[s*.159,.151,.285])
-    if(has('apron'))ball(bottom,0,.345,.258,.304,.486,.106)
+    if(has('apron')){
+      const hem=-.532*leg/height
+      form(p,bottom,[[hem,.522,.417],[hem+.047,.516,.411],[-.016,.387,.336],[.157,.371,.31]],{folds:14,ripple:.032})
+      ball(bottom,0,.399,.261,.287,.409,.111)
+      line(accent,.013,[-.226,.319,.336],[0,.261,.366],[.226,.319,.336])
+    }
   }
   if(has('armor cyborg'))for(const s of sides){
     const c=has('cyborg')?'red':'gold'
@@ -139,10 +158,13 @@ export function figure(root,d){
   }
   if(has('marine cape cloak')){
     const c=has('marine')?'white':has('cloak')?'ink':accent
-    ball(c,0,.181,-.39,.731,.931,.166)
+    const hem=(.173-leg)/height
+    form(p,c,[[hem,.966,.54,0,-.496,1.173],[hem+.141,.939,.526,0,-.471,1.192],
+      [.071,.739,.459,0,-.288,1.141],[.728,.618,.453,0,-.112,1.111],[.914,.513,.339,0,-.061,.687],
+      [1.029,.208,.228,0,0,.612]],{folds:14,ripple:.054,segments:72})
     for(const s of sides){
-      ball(c,s*.447,.353,-.231,.319,.797,.211).rotation.z=s*.276
-      line('gold',.021,[s*.316,.914,.127],[s*.535,.629,.03],[s*.716,.01,-.115],[s*.686,-.469,-.31])
+
+      line('gold',.021,[s*.316,.914,.127],[s*.535,.629,.03],[s*.681,.071,-.084],[s*.883,hem,-.28])
       ball('gold',s*.396,.905,.129,.081)
       if(has('marine pirate')){
         drum('gold',s*.501,.936,0,.186,.202,.086)
@@ -188,21 +210,24 @@ export function figure(root,d){
     const a=parts(upper), arm=s*width
     const start=[arm*.383,.794,.011],elbow=[arm*.558,.472,.072]
     const raised=s===1&&has('stitch flame fists grin')&&!has('paws')
-    const fist=raised?[arm*.618,.674,.412]:[arm*.598,.18,s===1?.338:.201]
+    const fist=raised?[arm*.618,.674,.412]:[arm*.598,.077,s===1?.338:.201]
     const bare=has('vest open sandals bracelet')||top==='skin'
     const mech=has('cyborg')||has('metalArm diamond')&&s===-1
-    const r=width*.14
-    a.rod(bare?skin:top,start,elbow,r*1.132,r*.88)
+    const r=width*.129
+    const sleeve=bare?skin:top
+    sweep(a,sleeve,[[...start,r*1.117],[...mix(start,elbow,.364),r*1.087],
+      [...mix(start,elbow,.714),r*.962],[...elbow,r*.846]],18)
     a.ball(bare?skin:top,...start,r*1.113)
     a.ball(bare?skin:top,...elbow,r*.92)
     const cuff=mech?has('cyborg')?'red':'silver':bare?skin:top
-    a.rod(cuff,elbow,fist,r*(mech?1.332:.911),r*(mech?1.246:.741))
+    sweep(a,cuff,[[...elbow,r*(mech?1.332:.836)],[...mix(elbow,fist,.33),r*(mech?1.454:.959)],
+      [...mix(elbow,fist,.81),r*(mech?1.283:.706)],[...fist,r*(mech?1.246:.609)]],18)
     if(has('cyborg'))a.star('sky',arm*.589,.389,.405,.137)
-    if(!bare||mech||has('bracelet'))a.drum(mech?'silver':accent,fist[0],raised?.636:.246,fist[2]-.051,r*(mech?1.386:1),r*(mech?1.35:1),.072).rotation.x=raised?1.04:-.59
+    if(!bare||mech||has('bracelet'))a.drum(mech?'silver':accent,fist[0],raised?.636:.153,fist[2]-.051,r*(mech?1.386:1),r*(mech?1.35:1),.072).rotation.x=raised?1.04:-.59
     const hand=a.group('Hand',...fist),f=parts(hand)
     if(has('hook')&&s===1){f.line('gold',.044,[0,0,0],[0,-.224,.216],[.157,-.213,.26],[.177,-.041,.235]);continue}
     const glove=mech?'silver':has('gloves fists paws')?accent:skin
-    hand.scale.setScalar((mech||has('paws fists')?1.49:1)*Math.sqrt(width))
+    hand.scale.setScalar((mech||has('paws fists')?1.31:.821)*Math.sqrt(width))
     f.ball(glove,0,0,0,.119,.149,.124)
     for(let i=0;i<4;i++)f.ball(glove,-s*.032,.079-i*.058,.076,.078,.039,.061)
     f.ball(glove,-s*.084,.054,.073,.064,.074,.066)
@@ -218,14 +243,14 @@ export function figure(root,d){
     if(has('tattoo')&&s===1){a.ring('navy',arm*.463,.655,.19,.068,.015);a.line('navy',.016,[arm*.449,.71,.188],[arm*.51,.771,.145],[arm*.42,.799,.15])}
     equipment(upper,s,fist,d)
   }
-  const face=base.group('Head',0,leg+.968+.607*size,.017)
+  const face=base.group('Head',0,leg+.968*height+.607*size,.017)
   face.scale.setScalar(size)
   head(face,d)
   if(has('threeHeads'))for(const s of sides){
     const side=face.clone()
-    side.position.x=s*.947
+    side.position.x=s*size*1.193
     side.rotation.y=s*.433
-    side.scale.setScalar(.696)
+    side.scale.setScalar(size*.812)
     root.add(side)
   }
 }

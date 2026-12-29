@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast review · Straw Hat Atlas</title>
+<style>
+  body{margin:2rem auto;width:min(94%,1260px);background:#102e3c;color:#ffedcd;font:16px system-ui}
+  header{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+  h1{font:600 1.8rem Georgia;margin:.4em auto .4em 0}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,46%),1fr));gap:10px}
+  a{background:#214456;color:inherit;text-decoration:none;text-align:center;padding:0 0 .8rem;border-radius:.6em}
+  a:hover,a:focus{outline:2px solid #edb34f}
+  img{width:100%;aspect-ratio:196/228;display:block}
+  select,input{font:inherit;background:#f9f0d9;color:#102e3c;border-radius:.3em;border:0;padding:.4em}
+</style>
+<header><h1>Cast review</h1><input type="search" placeholder="Find a character" aria-label="Find a character"><select aria-label="Batch"></select></header>
+<p>Choose a portrait to open the interactive model in a new tab.</p>
+<main></main>
+<script type="module">
+import {referenceEntry} from '../sections.js'
+import {designs} from '../../src/scene/characters/designs.js'
+import {normalize} from '../../src/data/lore-search.js'
+import {createCharacterStage} from '../../src/ui/character-stage.js'
+const canvas=document.createElement('canvas')
+canvas.width=196
+canvas.height=228
+canvas.style.cssText='position:fixed;left:-500px;width:196px;height:228px'
+document.body.append(canvas)
+const stage=createCharacterStage(canvas)
+const main=document.querySelector('main'),select=document.querySelector('select'),input=document.querySelector('input')
+const names=Object.keys(designs)
+let pass=0
+function draw(){
+  const id=++pass
+  main.replaceChildren()
+  const start=Number(select.value)*24
+  const list=names.filter(name=>normalize(name).includes(normalize(input.value))).slice(start,start+24)
+  function next(){
+    if(id!==pass||!list.length)return
+    const name=list.shift(),link=document.createElement('a'),img=document.createElement('img')
+    link.target='_blank'
+    link.rel='noopener'
+    const slug=normalize(name)
+    const entry=referenceEntry('person-'+slug)??referenceEntry('animal-'+slug)
+    link.href='/reference/#'+entry.id
+    if(stage){
+      stage.show(name)
+      img.src=canvas.toDataURL()
+      img.alt=''
+      link.append(img)
+    }
+    link.append(name)
+    main.append(link)
+    requestAnimationFrame(next)
+  }
+  next()
+}
+function batches(){
+  select.replaceChildren()
+  const count=names.filter(name=>normalize(name).includes(normalize(input.value))).length
+  for(let i=0;i<count;i+=24)select.add(new Option((i+1)+'–'+Math.min(count,i+24)+' of '+count,i/24))
+  draw()
+}
+select.onchange=draw
+input.oninput=batches
+batches()
+</script>
+</html>

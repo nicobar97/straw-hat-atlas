@@ -1,3 +1,4 @@
+import {castFace} from './crew/cast-face.js'
 import {emperorPortrait} from './crew/emperors.js'
 import {around,pi,shade,sides} from './shapes.js'
 
@@ -41,8 +42,22 @@ export function head(parent,d){
     }
     return
   }
+  if(d.name==='Killer'){
+    hairdo(p,d)
+    ball('sky',0,-.045,.076,.747,.807,.711)
+    for(let i=-3;i<=3;i++){
+      const x=i*.141,z=.791-.789*x*x
+      line('navy',.028,[x,.584,z-.269],[x,.13,z-.019],[x,-.321,z-.06],[x,-.643,z-.25])
+      for(let j=0;j<3;j++)ball('ink',x,.128-j*.142,z-.013,.039)
+    }
+    return
+  }
   const face=skull?'cream':skin
-  ball(face,0,0,0,.679,.682,.624)
+  const sculpted=!skull&&!animal&&!has('shadow robot mask beak bird trunk')
+  if(sculpted){
+    castFace(p,d)
+    if(style!=='bald')ball(hair,0,.396,-.085,.675,.479,.637)
+  }else ball(face,0,0,0,.679,.682,.624)
   if(!has('shadow')){
     for(const s of sides){
       ball(face,s*.646,-.136,0,.106,.157,.102)
@@ -55,7 +70,7 @@ export function head(parent,d){
         }
       }
     }
-    eyes(p,d,skull)
+    eyes(p,d,skull,sculpted)
     if(animal){
       ball('cream',0,-.278,.552,.279,.177,.135)
       ball(has('reindeer')?'blue':'ink',0,-.213,.677,.082,.062,.047)
@@ -66,7 +81,7 @@ export function head(parent,d){
       line('ink',.012,[-.3,-.388,.446],[0,-.438,.519],[.3,-.388,.446])
       for(let i=-3;i<=3;i++)box('ink',i*.077,-.435,.51-.006*i*i,.012,.142,.014)
     }else{
-      ball(face,0,-.17,.588,.055,.049,.054)
+      if(!sculpted)ball(face,0,-.17,.588,.055,.049,.054)
       if(has('clown')) ball('red',0,-.18,.647,.144)
       if(has('squareNose'))box(face,0,-.17,.9,.122,.132,.7)
       if(has('saw longNose')){
@@ -76,7 +91,7 @@ export function head(parent,d){
       }
       if(has('beak bird'))rod(has('bird')?'yellow':'ink',[0,-.15,.55],[0,-.377,1.03],.151,.009)
       if(has('trunk'))line(face,.114,[0,-.16,.54],[0,-.52,.79],[.23,-.83,.81],[.32,-.7,.83])
-      mouth(p,d)
+      mouth(p,d,sculpted)
     }
     if(has('scars scarEye scar faceMark stitches')){
       const n=has('scars')?3:1
@@ -91,7 +106,7 @@ export function head(parent,d){
       for(const a of [-.047,.047])line('brown',.011,[x+a,-.315,.574-x*(.241+a)],[x+a+.011,-.24,.592-x*(.235+a)])
       if(!x)for(const s of sides)line('wine',.013,[s*.11,-.25,.573],[s*.38,-.22,.479],[s*.56,-.18,.31])
     }
-    if(has('freckles blush whiskers'))for(const s of sides){
+    if(has('whiskers')||!sculpted&&has('freckles blush'))for(const s of sides){
       if(has('blush'))ball('pink',s*.355,-.241,.471,.079,.031,.017).rotation.y=s*.56
       else for(let j=0;j<3;j++){
         const x=.274+j*.046
@@ -132,31 +147,33 @@ export function head(parent,d){
   headwear(p,d)
 }
 
-function eyes({ball,line,ring,box,rod},d,skull){
+function eyes({ball,line,ring,box,rod},d,skull,sculpted){
   const {has,style,slim,hair}=d
   const fierce=has('stern scarEye scars sword cape armor open')&&!has('grin')&&!slim
   for(const s of sides){
     const x=s*.252
     const lens=(c,z,w,h,depth)=>{const o=ball(c,x,-.058,z,w,h,depth);o.rotation.y=s*.36;return o}
-    if(skull)lens('ink',.551,.182,.194,.079)
-    else if(has('blind')||has('scarEye eyePatch')&&s===1){
-      line('ink',.022,[s*.11,-.076,.618],[x,-.055,.592],[s*.39,-.073,.507])
-      if(has('eyePatch'))lens('ink',.6,.18,.151,.064)
-    }else{
-      const height=fierce?.109:slim?.155:.145
-      lens('white',.558,.157,height,.067)
-      const r=slim?.096:has('grin')?.059:.078
-      lens(slim?'brown':'ink',.615,r,height*.75,.034)
-      lens('ink',.634,r*.72,height*.62,.025)
-      ball('white',x-.028,-.013,.661,.023)
-      if(slim||fierce||has('lashes')){
-        line('ink',.016,[s*.111,fierce?.001:.013,.619],[x,height-.064,.609],[s*.413,.045,.507])
-        if(slim)rod('ink',[s*.36,.038,.548],[s*.46,.094,.49],.023,0)
+    if(!sculpted){
+      if(skull)lens('ink',.551,.182,.194,.079)
+      else if(has('blind')||has('scarEye eyePatch')&&s===1){
+        line('ink',.022,[s*.11,-.076,.618],[x,-.055,.592],[s*.39,-.073,.507])
+        if(has('eyePatch'))lens('ink',.6,.18,.151,.064)
+      }else{
+        const height=fierce?.109:slim?.155:.145
+        lens('white',.558,.157,height,.067)
+        const r=slim?.096:has('grin')?.059:.078
+        lens(slim?'brown':'ink',.615,r,height*.75,.034)
+        lens('ink',.634,r*.72,height*.62,.025)
+        ball('white',x-.028,-.013,.661,.023)
+        if(slim||fierce||has('lashes')){
+          line('ink',.016,[s*.111,fierce?.001:.013,.619],[x,height-.064,.609],[s*.413,.045,.507])
+          if(slim)rod('ink',[s*.36,.038,.548],[s*.46,.094,.49],.023,0)
+        }
       }
+      const brow=style==='bald'?'ink':shade(hair,.36)
+      line(brow,slim?.015:.023,[s*.104,fierce?.052:.132,.617],[x,fierce?.121:.172,.571],[s*.409,.143,.482])
+      if(has('curl'))ring('ochre',s*.109,.133,.614,.048,.014)
     }
-    const brow=style==='bald'?'ink':shade(hair,.36)
-    line(brow,slim?.015:.023,[s*.104,fierce?.052:.132,.617],[x,fierce?.121:.172,.571],[s*.409,.143,.482])
-    if(has('curl'))ring('ochre',s*.109,.133,.614,.048,.014)
     if(has('glasses specs shades scope')&&(!has('scope')||s===1)){
       ring('gold',x,-.061,.683,.185,.018).rotation.y=s*.19
       if(has('shades scope'))lens('ink',.667,.193,.18,.063)
@@ -168,15 +185,17 @@ function eyes({ball,line,ring,box,rod},d,skull){
   if(has('visor')){ball('ink',0,-.049,.463,.607,.158,.246);box('sky',0,-.044,.714,.38,.027,.02)}
 }
 
-function mouth({ball,line,rod,ring},d){
+function mouth({ball,line,rod,ring},d,sculpted){
   const {has,accent}=d
-  if(has('grin shark teeth vampire')){
-    const smile=(c,r,y,z)=>line(c,r,[-.31,-.282,.485+z],[-.18,y+.023,.531+z],[0,y,.542+z],[.18,y+.023,.531+z],[.31,-.282,.485+z])
-    smile('ink',.086,-.365,0)
-    smile('white',.064,-.359,.036)
-    if(has('shark vampire teeth'))for(let i=-3;i<=3;i++)rod('ink',[i*.075,-.407,.601],[i*.075+.031,-.316,.616],.009)
-  }else{
-    line(has('lips')?'rose':'brown',has('lips')?.036:.015,[-.137,-.339,.536],[0,has('stern')?-.31:has('smile sly')?-.405:-.37,.563],[.137,-.324,.55])
+  if(!sculpted){
+    if(has('grin shark teeth vampire')){
+      const smile=(c,r,y,z)=>line(c,r,[-.31,-.282,.485+z],[-.18,y+.023,.531+z],[0,y,.542+z],[.18,y+.023,.531+z],[.31,-.282,.485+z])
+      smile('ink',.086,-.365,0)
+      smile('white',.064,-.359,.036)
+      if(has('shark vampire teeth'))for(let i=-3;i<=3;i++)rod('ink',[i*.075,-.407,.601],[i*.075+.031,-.316,.616],.009)
+    }else{
+      line(has('lips')?'rose':'brown',has('lips')?.036:.015,[-.137,-.339,.536],[0,has('stern')?-.31:has('smile sly')?-.405:-.37,.563],[.137,-.324,.55])
+    }
   }
   if(has('tongue'))ball('rose',0,-.54,.552,.099,.228,.077)
   if(has('pacifier'))ring(accent,0,-.445,.605,.083,.027)
@@ -304,7 +323,7 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
   if(has('band kerchief headband turban')){
     const c=has('turban')?'cream':accent
     for(let i=0;i<(has('turban')?4:1);i++)drum(c,0,.318+i*.13,0,.725-i*.025,.752-i*.025,.195).rotation.z=i%2?.09:-.06
-    if(has('kerchief'))ball(c,0,.451,-.028,.727,.393,.692)
+    if(has('kerchief'))ball(c,0,.451,-.028,.727,d.emperor?.393:.472,.692)
   }
   if(has('viking helmet')){
     ball('silver',0,.406,0,.767,.516,.745)
