@@ -130,6 +130,7 @@ async function navigate(url,push){
 configure(active)
 active.controller=(await active.load()).mount()
 active.url=location.href
+pageview({route:active.page,path:location.pathname})
 header.inert=false
 document.documentElement.dataset.ready=''
 history.scrollRestoration='manual'
