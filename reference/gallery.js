@@ -110,6 +110,7 @@ function render(){
   $('#studies').after($('#connections'))
   $('.lore').hidden=!!entry
   $('#visits').replaceChildren()
+  $('#memberships').replaceChildren()
   if(entry){
     preview?.detach()
     site=entry
@@ -154,5 +155,10 @@ document.addEventListener('keydown',event=>{
 $('#query').oninput=list
 $('#query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('nav a')?.click()}
 $('#filter').onchange=list
+$('#people-filters').onchange=()=>{
+  list()
+  $('nav').scrollTo(0,0)
+  if(!$('nav [aria-current]'))$('nav a')?.click()
+}
 window.addEventListener('hashchange',render)
 render()

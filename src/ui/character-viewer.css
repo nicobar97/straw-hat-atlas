@@ -34,3 +34,12 @@ dialog.figure-viewer{
 }
 .figure-stage canvas:focus{outline:none}
 .figure-stage canvas:focus-visible{outline:2px solid #ffdc8a;outline-offset:-2px}
+.figure-viewer .figure-groups{
+  background:#142f40;color:inherit;border:1px solid #ffffff36;
+  border-radius:10px;font-size:14px;min-height:40px;padding:0 10px;
+  min-width:0;width:32%;text-overflow:ellipsis
+}
+@media(max-width:600px){
+  .figure-bar{flex-wrap:wrap}
+  .figure-viewer .figure-groups{width:100%;order:1}
+}

@@ -4,8 +4,8 @@ import {equipment} from './props.js'
 
 // Length of leg, shoulder width, waist, head scale.
 export const builds={
-  regular:[1.08,1,1,1], slim:[1.22,.87,.82,1], tall:[1.42,.95,.94,.96],
-  strong:[1.02,1.31,1.14,.99], round:[.79,1.42,1.73,1.06], giant:[1.09,1.62,1.42,1.02],
+  regular:[1,1.04,1.04,1], slim:[1.075,.93,.9,1], tall:[1.205,1,1,.98],
+  strong:[.971,1.34,1.17,.99], round:[.79,1.42,1.73,1.06], giant:[1.09,1.62,1.42,1.02],
   elder:[.98,.97,1.04,1.04], kid:[.76,.81,.81,1.11], tiny:[.52,.72,.72,1.22]
 }
 function complexion({has,name,build,hair}){

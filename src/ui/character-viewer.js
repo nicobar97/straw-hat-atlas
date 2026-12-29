@@ -1,13 +1,15 @@
 import {characterFor,normalize} from '../data/lore-search.js'
 import {characterName,t} from '../i18n/index.js'
+import {groupOptions,subgroups} from './character-groups.js'
 import {designs} from '../scene/characters/designs.js'
 import {createCharacterStage} from './character-stage.js'
 import './character-viewer.css'
 
-const roster=Object.keys(designs)
+const allCharacters=Object.keys(designs)
 
 export function openCharacter(initial,search){
   if(document.querySelector('.figure-viewer[open]'))return
+  let roster=allCharacters
   const dialog=document.createElement('dialog')
   dialog.className='figure-viewer'
   dialog.setAttribute('aria-labelledby','figure-title')
@@ -17,6 +19,7 @@ export function openCharacter(initial,search){
         <input type="search" autocomplete="off" placeholder="${t('Search characters')}" aria-label="${t('Search characters')}">
         <div class="figure-results" hidden></div>
       </div>
+      <select class="figure-groups" aria-label="${t('Character groups')}"></select>
       <span class="figure-number"></span>
       <button class="figure-close" aria-label="${t('Close')}" autofocus>×</button>
     </div>
@@ -63,6 +66,13 @@ export function openCharacter(initial,search){
     canvas.setAttribute('aria-label',t('{name} 3D model',{name:display}))
     stage?.show(name)
   }
+  const group=$('.figure-groups')
+  groupOptions(group)
+  group.onchange=()=>{
+    const current=roster[index]
+    roster=subgroups.get(group.value)?.names??allCharacters
+    select(roster.includes(current)?current:roster[0])
+  }
   const step=dir=>select(roster[(index+dir+roster.length)%roster.length])
   function filter(){
     const q=normalize(input.value), exact=characterFor(input.value)
@@ -103,6 +113,7 @@ export function openCharacter(initial,search){
       if(e.key==='ArrowUp')(e.target.previousElementSibling??input).focus()
       return
     }
+    if(e.target===group)return
     if(e.key==='ArrowLeft')step(-1)
     if(e.key==='ArrowRight')step(1)
   }

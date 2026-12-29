@@ -27,7 +27,7 @@ aside {
 .filters { margin: 0 8px }
 .filters h2 { display: flex; align-items: center; gap: 9px; font: 600 25px var(--serif); margin: 0 0 18px }
 .filters svg { color: var(--brass); margin-top: -5px }
-#filter {
+:is(#filter,#category,#subgroup) {
   background: var(--surface);
   width: 100%;
   min-height: 40px;
@@ -165,7 +165,7 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
   aside { height: auto; position: static; padding: 15px var(--gutter) 0; border: 0; border-bottom: 1px solid var(--hairline) }
   .filters { display: flex; align-items: center; justify-content: space-between; margin: 0; gap: 12px }
   .filters h2 { font-size: 20px; margin: 4px 0 0 }
-  #filter { width: 45%; max-width: 250px; padding: 7px }
+  :is(#filter,#category,#subgroup) { width: 45%; max-width: 250px; padding: 7px }
   #count { margin: 8px 0 6px }
   nav { display: flex; gap: 4px; padding-bottom: 8px }
   nav a { white-space: nowrap; padding: 9px 11px }
@@ -200,7 +200,7 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
 }
 
 /* Replace the platform-dependent select arrow with an inset, theme-aware chevron. */
-:root #filter {
+:root :is(#filter,#category,#subgroup) {
   appearance: none;
   -webkit-appearance: none;
   padding-inline-end: 40px;
@@ -209,16 +209,16 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
   background-position: right 13px center;
   background-size: 20px;
 }
-:root[data-theme="dark"] #filter {
+:root[data-theme="dark"] :is(#filter,#category,#subgroup) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a9bdc8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
 }
-#filter:hover { border-color: var(--accent); }
-#filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:is(#filter,#category,#subgroup):hover { border-color: var(--accent); }
+:is(#filter,#category,#subgroup):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Explicit theme scope wins over styles injected by Vite after the HTML. */
 :root[data-theme] aside { background: var(--sidebar); color: var(--sea); }
-:root[data-theme] #filter { background-color: var(--surface); color: var(--sea); border-color: var(--hairline); }
-:root[data-theme] #filter option { background: var(--surface); color: var(--sea); }
+:root[data-theme] :is(#filter,#category,#subgroup) { background-color: var(--surface); color: var(--sea); border-color: var(--hairline); }
+:root[data-theme] :is(#filter,#category,#subgroup) option { background: var(--surface); color: var(--sea); }
 :root[data-theme] aside nav a { color: var(--sea); }
 :root[data-theme] aside nav a:hover { background: var(--soft); }
 :root[data-theme] aside nav a[aria-current] { background: var(--selected); color: var(--selected-text); }

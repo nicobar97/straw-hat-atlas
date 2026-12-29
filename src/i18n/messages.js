@@ -175,6 +175,18 @@ Regions|Regioni|Régions|Regiones|Regionen|地域
 Named animals|Animali con nome|Animaux nommés|Animales con nombre|Tiere mit Namen|名前のある動物
 Side|Lato|Profil|Perfil|Seite|側面
 Related places|Luoghi collegati|Lieux associés|Lugares relacionados|Verwandte Orte|関連する場所
+All categories|Tutte le categorie|Toutes les catégories|Todas las categorías|Alle Kategorien|すべての分類
+All groups|Tutti i gruppi|Tous les groupes|Todos los grupos|Alle Gruppen|すべてのグループ
+Character groups|Gruppi di personaggi|Groupes de personnages|Grupos de personajes|Figurengruppen|キャラクターのグループ
+Pirates|Pirati|Pirates|Piratas|Piraten|海賊
+Straw Hats|Ciurma di Cappello di Paglia|Équipage du Chapeau de paille|Sombreros de Paja|Strohhutbande|麦わらの一味
+Generations|Generazioni|Générations|Generaciones|Generationen|世代
+Old Generation|Vecchia generazione|Ancienne génération|Vieja generación|Alte Generation|旧世代
+Worst Generation|Peggiore generazione|Pire génération|Peor generación|Schlimmste Generation|最悪の世代
+Marines|Marina|Marine|Marina|Marine|海軍
+World Government|Governo mondiale|Gouvernement mondial|Gobierno Mundial|Weltregierung|世界政府
+Organizations|Organizzazioni|Organisations|Organizaciones|Organisationen|組織
+Other lands|Altre terre|Autres contrées|Otras tierras|Andere Länder|その他の地域
 No results|Nessun risultato|Aucun résultat|Sin resultados|Keine Ergebnisse|該当なし
 All Blue|All Blue|All Blue|All Blue|All Blue|オールブルー
 Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|ラフテル

@@ -1,9 +1,16 @@
+import {emperorPortrait} from './crew/emperors.js'
 import {around,pi,shade,sides} from './shapes.js'
 
 export function head(parent,d){
   const {parts,has,hair,style,skin,accent,top}=d
   const p=parts(parent)
   const {ball,ring,rod,line,box,drum}=p
+  if(d.emperor){
+    emperorPortrait(p,d)
+    hairdo(p,d)
+    headwear(p,d.name==='Marshall D. Teach'?{...d,top:'ink'}:d)
+    return
+  }
   const skull=has('skull skullMask'), animal=has('bear reindeer cat dog lion rabbit sheep wolf mouse monkey goat jackal')&&d.name!=='Atlas'
   if(d.name==='Shaka'||d.name==='Edison'||d.name==='Emet'){
     const edison=d.name==='Edison', emet=d.name==='Emet'
@@ -175,7 +182,7 @@ function mouth({ball,line,rod,ring},d){
   if(has('pacifier'))ring(accent,0,-.445,.605,.083,.027)
 }
 
-function hairdo({ball,rod,drum,box},d){
+export function hairdo({ball,rod,drum,box},d){
   const {style,hair,has}=d
   if(style==='bald')return
   const long=['long','mane','locs','braid','pony','bob'].includes(style)
@@ -240,7 +247,7 @@ function hairdo({ball,rod,drum,box},d){
     for(const s of sides)rod(hair,[s*.41,.423,0],[s*.765,1.002,-.145],.266,.006)
 }
 
-function headwear({ball,box,rod,line,drum,ring,profile,star},d){
+export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
   const {has,accent,top,hair,skin}=d
   if(has('wheel')){
     ring('brown',0,.742,0,.313,.051)

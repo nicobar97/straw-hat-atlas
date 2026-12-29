@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face study · Straw Hat Atlas</title>
+<link rel="icon" href="/icons/flag.svg">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;color:#122f3b;background:#f6f4ec;font:15px system-ui,sans-serif}
+  header{background:#0b202e;color:#ffe8b7;padding:15px 5%;display:flex;align-items:center;gap:12px;font:600 22px Georgia,serif}
+  main{width:min(94%,1140px,calc(135vh - 340px));min-width:min(94%,620px);margin:clamp(18px,4vh,40px) auto}
+  h1,h2{font-family:Georgia,serif;margin:0}
+  h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.03em}
+  h2{font-size:clamp(19px,2vw,27px)}
+  .bar,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .controls,nav{display:flex;gap:6px;flex-wrap:wrap}
+  button{font:600 14px system-ui;cursor:pointer;color:inherit;background:#fffdf9;border:1px solid #c8d3cd;border-radius:10px;padding:10px 15px}
+  button:hover{border-color:#097275}
+  button[aria-pressed=true]{color:white;background:#09686b;border-color:#09686b}
+  #guides{margin-left:8px}
+  #pair{margin:22px 0 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  article{overflow:hidden;background:#fffdf9;border:1px solid #d5dad3;border-radius:18px;box-shadow:0 6px 16px #163a4710}
+  section{position:relative;background:radial-gradient(ellipse at 38% 38%,#e0eced,#acc4d0);aspect-ratio:1.04}
+  canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  footer{padding:16px 21px}
+  a{font-size:14px;color:#09686b;font-weight:650;text-decoration:none}
+  a:hover{text-decoration:underline}
+  p{margin:10px 0;color:#45616c;line-height:1.5}
+  .ruler{position:absolute;inset:0;pointer-events:none}
+  .line{position:absolute;width:100%;border-top:1px dashed #0869a38a}
+  .line span{position:absolute;left:2%;transform:translateY(-50%);font:600 13px system-ui;color:#044c71;background:#f9fcffeb;border-radius:6px;padding:2px 6px}
+  @media(max-width:680px){
+    #pair{grid-template-columns:1fr}
+    button{padding:8px 10px;font-size:13px}
+    #guides{margin:0}
+    footer{padding:12px 15px}
+  }
+</style>
+<header><img alt="" src="/icons/flag.svg" height="32"> Straw Hat Atlas</header>
+<main>
+  <div class="bar">
+    <h1>Face study</h1>
+    <div class="controls">
+      <nav aria-label="View angle">
+        <button data-angle="0">Front</button>
+        <button data-angle="35">¾ view</button>
+        <button data-angle="90">Profile</button>
+      </nav>
+      <button id="guides" aria-pressed="false">Guides</button>
+    </div>
+  </div>
+  <div id="pair"></div>
+  <p>Drag either portrait to turn both heads. The close-ups align the heads upright.</p>
+  <p id="key" hidden>Measure from crown to chin. The upper eyelids sit near ½ and the nose base near ¾. The mouth sits just above ⅞.</p>
+</main>
+<script type="module">
+import {WebGLRenderer,Vector3} from 'three'
+import {modelScene} from '../model-scene.js'
+import {createCharacter} from '../../src/scene/characters/index.js'
+import {characterFor,normalize} from '../../src/data/lore-search.js'
+
+const pair=document.querySelector('#pair'),guides=document.querySelector('#guides')
+const params=new URLSearchParams(location.search)
+let angle=0
+const views=[]
+const buttons=document.querySelectorAll('[data-angle]')
+function turn(value){
+  angle=value
+  for(const view of views)view(angle*Math.PI/180)
+  for(const button of buttons)button.setAttribute('aria-pressed',String(angle===Number(button.dataset.angle)))
+}
+function addView(query){
+  const name=characterFor(query)
+  const card=document.createElement('article')
+  pair.append(card)
+  const {scene,camera}=modelScene()
+  const model=name&&createCharacter(name)
+  const skin=model?.getObjectByName('Face surface')
+  if(!skin){
+    card.textContent='Select a model with a named Face surface mesh.'
+    return
+  }
+  // Inspect the portrait alone. Moving it here also removes the body pose.
+  const head=model.getObjectByName('Portrait')
+  head.position.set(0,0,0)
+  head.rotation.set(0,0,0)
+  head.scale.setScalar(1)
+  scene.add(head)
+  skin.geometry.computeBoundingBox()
+  const {min,max}=skin.geometry.boundingBox
+  const height=max.y-min.y,mid=(max.y+min.y)/2
+  const extent=height*.675
+  card.innerHTML='<section><canvas></canvas><div class="ruler" hidden></div></section><footer><h2></h2><a>Full model ↗</a></footer>'
+  card.querySelector('h2').textContent=name
+  card.querySelector('a').href='/reference/#person-'+normalize(name)
+  const canvas=card.querySelector('canvas'),ruler=card.querySelector('.ruler')
+  canvas.setAttribute('aria-label',name+' portrait')
+  const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true})
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+  for(const [t,label] of [[0,'Crown'],[.5,'½'],[.75,'¾'],[.875,'⅞'],[1,'Chin']]){
+    const line=document.createElement('div')
+    line.className='line'
+    line.style.top=(.5+(t-.5)*height/(2*extent))*100+'%'
+    line.innerHTML='<span>'+label+'</span>'
+    ruler.append(line)
+  }
+  const center=new Vector3(0,mid,0)
+  function draw(yaw){
+    camera.position.set(8*Math.sin(yaw),mid,8*Math.cos(yaw))
+    camera.lookAt(center)
+    renderer.render(scene,camera)
+  }
+  new ResizeObserver(()=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    if(!w||!h)return
+    renderer.setSize(w,h,false)
+    Object.assign(camera,{top:extent,bottom:-extent,left:-extent*w/h,right:extent*w/h})
+    camera.updateProjectionMatrix()
+    draw(angle*Math.PI/180)
+  }).observe(canvas)
+  views.push(draw)
+  let start
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId)
+    start={x:e.clientX,angle}
+  }
+  canvas.onpointermove=e=>{
+    if(canvas.hasPointerCapture(e.pointerId))turn(start.angle+(start.x-e.clientX)*240/canvas.clientWidth)
+  }
+}
+for(const button of buttons)button.onclick=()=>turn(Number(button.dataset.angle))
+guides.onclick=()=>{
+  const hide=guides.getAttribute('aria-pressed')==='true'
+  guides.setAttribute('aria-pressed',String(!hide))
+  for(const element of document.querySelectorAll('.ruler,#key'))element.hidden=hide
+}
+addView(params.get('left')||'Robin')
+addView(params.get('right')||'Zoro')
+turn(0)
+</script>
+</html>

@@ -12,6 +12,7 @@
     "test:sections": "node tests/sections.mjs",
     "test:wildlife": "node tests/wildlife.mjs",
     "test:characters": "node tests/characters.mjs && node tests/character-viewer.mjs",
+    "export:characters": "node reference/tools/export-characters.mjs",
     "catalog": "node reference/tools/catalog.mjs",
     "capture": "node reference/tools/capture.mjs",
     "test:catalog": "node tests/catalog.mjs",

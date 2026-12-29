@@ -23,9 +23,15 @@ The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `s
 
 Browse [People](http://localhost:4187/reference/#people) or [named animals](http://localhost:4187/reference/#animal-laboon). In a location story, the **3D** button beside each name opens a searchable viewer. Drag to orbit, scroll or pinch to zoom, and use the arrow keys to change figures.
 
+In **People**, combine the category, group and location filters or click a character’s group buttons. Try **Pirates → Straw Hats → Monkey D. Luffy** or **Generations → Old Generation**. The location story viewer also lets you step through one group at a time. Memberships in `src/data/character-groups.js` can overlap and include former affiliations. Old Generation is a curated selection from Roger’s era.
+
 Each name in the cast has one stylized, static figurine across all visits. In `src/scene/characters/`, `designs.js` specifies the individual builds, colors and details. `createCharacter(name)` returns a Three.js group in local Y-up space. Call `disposeCharacter(group)` when done. The figures share construction techniques and use illustrative proportions and costumes. They have no skeletal rigs.
 
+The ten Straw Hats have dedicated post-timeskip builders in `src/scene/characters/crew/`. Use the repository skill [`$refine-characters`](.agents/skills/refine-characters/SKILL.md) for small batches. With Vite running, use `PASS=study-01 node reference/tools/character-study.mjs Zoro Sanji` for four views in `reference/.work/cast/study-01/`. Add `FACE=1` and use a different pass name for close-ups. The viewers apply cel shading and fine outlines. GLB files use standard materials for portability.
+
 Run `npm run test:characters` with Vite running to check cast coverage and exercise the viewer in Chromium and WebKit. Run `node reference/tools/character-sheets.mjs` to render labeled contact sheets under `reference/.work/cast/`. The local research portraits and their `sources.json` index live in the same ignored directory. The models work without those files.
+
+Run `npm run export:characters` to generate one standalone GLB per character in `reference/.work/cast/models/`. To rebuild selected models, pass names or aliases, for example `npm run export:characters -- Luffy "Nico Robin" Laboon`. The exporter loads each result back into Three.js and compares the bounds with the source model before writing it.
 
 ## Repository layout
 

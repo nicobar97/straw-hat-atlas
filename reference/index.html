@@ -119,6 +119,10 @@
       <h2><i data-lucide="map-pin"></i><span data-i18n>Locations</span></h2>
       <select id="filter" aria-label="Filter locations" data-i18n-attrs="aria-label"><option value="" data-i18n>All locations</option></select>
     </div>
+    <div id="people-filters" hidden>
+      <select id="category" aria-label="All categories" data-i18n-attrs="aria-label"></select>
+      <select id="subgroup" aria-label="All groups" data-i18n-attrs="aria-label"></select>
+    </div>
     <div id="count" aria-live="polite"></div>
     <nav aria-label="Locations" data-i18n-attrs="aria-label"></nav>
   </aside>
@@ -131,6 +135,7 @@
       <a id="open" href="/" data-i18n>Open atlas ↗</a>
     </div>
     <div id="visits" aria-label="Story visits" data-i18n-attrs="aria-label"></div>
+    <div id="memberships" role="group" aria-label="Character groups" data-i18n-attrs="aria-label"></div>
     <div id="studies" hidden>
     <div class="panels">
       <section>

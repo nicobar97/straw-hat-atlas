@@ -19,6 +19,21 @@ export function around(n,fn){
   for(let i=0;i<n;i++)fn(Math.sin(2*pi*i/n),Math.cos(2*pi*i/n),i)
 }
 
+// Two hard shadow bands and a narrow ink rim, evaluated in camera space.
+// Keep the standard material and its base color for portable GLB exports.
+function celShading(shader){
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>', `
+    float key = dot(normal, normalize(vec3(-0.49, 0.78, 0.58)));
+    float lightBand = smoothstep(0.055, 0.105, key);
+    float darkBand = smoothstep(-0.55, -0.5, key);
+    vec3 shadeColor = mix(vec3(0.36, 0.28, 0.37), vec3(0.69, 0.55, 0.60), darkBand);
+    vec3 paint = diffuseColor.rgb * mix(shadeColor, vec3(1.05, 1.02, 1.0), lightBand);
+    float inkEdge = 1.0 - smoothstep(0.13, 0.24, abs(normal.z));
+    outgoingLight = mix(paint * 0.93 + outgoingLight * 0.12, vec3(0.012, 0.006, 0.02), inkEdge * 0.9);
+    #include <opaque_fragment>
+  `)
+}
+
 // Cache primitives per figure so the whole figure can be disposed independently.
 export function workshop(){
   const mats=new Map(), geometries=new Map()
@@ -26,7 +41,9 @@ export function workshop(){
     const hex=color(c).getHex()
     if(!mats.has(hex)){
       const metal=hex===palette.gold||hex===palette.silver
-      mats.set(hex,new MeshStandardMaterial({color:hex,metalness:metal?.53:0,roughness:metal?.3:.65}))
+      const paint=new MeshStandardMaterial({color:hex,metalness:metal?.53:0,roughness:metal?.3:.65})
+      paint.onBeforeCompile=celShading
+      mats.set(hex,paint)
     }
     return mats.get(hex)
   }
@@ -85,7 +102,7 @@ export function workshop(){
         drum(c,x+Math.sin(a)*r*.46,y+Math.cos(a)*r*.46,z,0,r*.39,r*1.1,.24,5).rotation.z=-a
       }
     }
-    return {group,ball,box,drum,rod,line,ring,profile,star}
+    return {mesh,group,ball,box,drum,rod,line,ring,profile,star}
   }
   return parts
 }
