@@ -82,18 +82,24 @@ export const eastBlue={
     }
   },
   // Shells Town
-  1({detail,drum,bend,circle,isle,tree,house,windows,flag,gallery}){
+  1({detail,box,drum,bend,circle,isle,tree,house,windows,flag,gallery}){
     isle(0,0,1,.17,0x88af69)
     for(let j=0;j<3;j++){
       const r=.8-j*.15,y=.17+j*.15
       drum(0,y,-.04,r,.15,0xc6c7a2,r-.034,18)
       drum(0,y+.142,-.04,r-.027,.014,0x97b675)
-      circle(16-j*3,r-.094,(x,z,a,i)=>{
-        if(i%5!==0)house(x,z-.04,.53,y+.152,i%3?0x9ca99e:tile,chalk,a)
+      circle(26-j*6,r-.089,(x,z,a,i)=>{
+        if(i%9!==0)house(x,z-.04,.56+.114*Math.cos(i*4),y+.152,i%3?0x799498:tile,chalk,a)
+        if(detail&&i%3===0)box(x*1.1,y+.072,z*1.1-.04,.087,.148,.056,0x879889,a)
       },j*.18)
     }
+    drum(0,.61,-.04,.343,.142,0xc0cfcb,.328,16)
+    circle(16,.32,(x,z,a,j)=>{
+      box(x,.765,z-.04,.083,.061,.043,0xdbe3e1,a)
+      if(detail&&j)box(x*1.054,.695,z*1.054-.04,.021,.047,.009,ink,a)
+    })
     for(const [x,z,h] of [[-.129,-.134,.51],[.157,.034,.351]]){
-      drum(x,.62,z,.181,h,0x7fbad9,.156)
+      drum(x,.62,z,.181,h,0x99bcca,.156)
       gallery(x,.61+h,z,.17,.036,blue)
       for(let j=0;j<3;j++)windows(x,.682+j*.092,z,.179-j*.006,10,.03,.044)
       if(detail)for(let i=0;i<3;i++){
@@ -114,13 +120,21 @@ export const eastBlue={
     box(.045,.176,0,.148,.016,1.45,0xd1c4ad)
     for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++){
       if(!i||!j||i*i+j*j>10||(j===-1&&i===-1))continue
-      const x=i*.194,z=j*.247,h=.12+.036*((i+3*j+12)%3)
+      const x=i*.194+(j===2?.042:j===-2?-.032:0)
+      const z=j*.247+.022*Math.sin(i*2.15+j),h=.118+.034*((i+2*j+12)%3)
+      const depth=.162+.026*Math.cos(i+j*3)
       const roof=[0xb77783,0x648676,0xb94929,0x825c8a,0xd28a4f][(i+j*3+10)%5]
-      box(x,.18+h/2,z,.165,h,.194,chalk)
-      gable(x,.18+h,z,.165,.062,.194,wood,roof)
+      box(x,.18+h/2,z,.165,h,depth,chalk)
+      gable(x,.18+h,z,.169,.062,depth+.011,wood,roof)
       if(detail)for(const k of [-1,1]){
-        box(x+k*.043,.18+h*.53,z+Math.sign(j)*.098,.041,.069,.009,ink)
-        box(x+k*.072,.18+h/2,z+Math.sign(j)*.099,.009,h,.009,wood)
+        box(x+k*.045,.18+h+.039,z,.03,.046,.039,chalk)
+        for(const face of [-1,1]){
+          const front=z+face*(depth*.5+.003)
+          box(x+k*.043,.18+h*.59,front,.037,.058,.009,ink)
+          box(x+k*.072,.18+h/2,front,.009,h,.009,wood)
+          box(x+k*.043,.18+h*.59,front+face*.005,.027,.046,.004,0x88afbe)
+          box(x+k*.043,.18+h*.59,front+face*.008,.005,.046,.003,chalk)
+        }
       }
     }
     tower(-.203,-.244,.17,.518,.101,0x884a6c)
@@ -130,15 +144,30 @@ export const eastBlue={
     tree(.041,.122,.74);tree(-.071,-.492,.57)
   },
   // Island of Rare Animals
-  3({detail,box,ball,drum,circle,isle,tree,woods}){
-    isle();woods(16,.67);drum(0,.17,0,.46,.49,0x927759,.33,9)
+  3({detail,box,ball,drum,circle,isle,tree}){
+    isle()
+    // Leave the seaward cliff exposed below the chests.
+    circle(21,.659,(x,z,a,j)=>{
+      if(z<.345)tree(x,z,.86+.22*Math.sin(2*j),.17,j%3?leaf:0x326e31)
+    })
+    drum(0,.17,0,.46,.49,0x927759,.33,9)
     for(let i=-1;i<=1;i++){box(.176*i,.739,0,.144,.139,.108,wood);box(i*.176,.753,0,.15,.034,.116,gold)}
-    ball(0,.265,.47,.12,.12,.16,pink);ball(.09,.399,.53,.069,.069,.082,chalk);
+    ball(0,.265,.526,.103,.096,.131,pink)
+    ball(.069,.355,.603,.078,.073,.085,chalk)
+    ball(.069,.34,.674,.055,.033,.031,pink)
+    for(const side of [-1,1]){
+      ball(.069+side*.056,.415,.591,.022,.048,.024,pink,-side*.39)
+      ball(.069+side*.032,.371,.676,.008,.01,.008,ink)
+      for(const z of [.482,.578])drum(side*.048,.17,z,.021,.063,pink)
+    }
     // Only the cliff lip and forest are visible in the departure view.
     circle(14,.366,(x,z,a,i)=>{
-      const h=.366+.06*Math.sin(i*3.2)
+      const h=.427+.056*Math.sin(i*4.18)
       drum(x,.174,z,.109,h, i%2?0xd4a37b:0xc38d6b,.073,6,a)
-      if(detail)ball(x,.174+h,z,.076,.019,.071,grass)
+      if(detail){
+        ball(x,.174+h,z,.076,.019,.071,grass)
+        drum(x*1.166,.17,z*1.166,.04,h*.84,0x9c6c56,.017,5,a)
+      }
     })
     drum(0,.65,0,.34,.024,grass)
     for(let i=-3;i<=3;i++)tree(i*.104,-.209+.01*i,.73+.22*Math.cos(i),.653,i%2?leaf:0x568f39)
@@ -157,6 +186,15 @@ export const eastBlue={
       if(detail)for(const y of [.527,.612])for(const k of [-1,1])box(x+k*.039,y,-.119,.038,.051,.011,blue)
       house(i*.46,.368,.87,.17,0xb0834d)
       tree(i*.659,.145,.97);tree(i*.564,-.465,1.23)
+    }
+    for(const [x,z,a] of [[-.295,.547,.28],[.249,.577,-.34],[.525,.134,-.5],[-.52,.092,.44]]){
+      const y=Math.max(.17,.166+.318*Math.sqrt(Math.max(0,1-((x+.06)/.681)**2-((z+.246)/.556)**2)))
+      drum(x,y-.026,z,.069,.119,0xf7dcab,.063,10)
+      drum(x,y+.089,z,.093,.092,0xb28949,.021,10)
+      if(detail){
+        drum(x,y+.125,z,.069,.022,0xd8af6a,.053,10)
+        box(x+.062*Math.sin(a),y+.031,z+.062*Math.cos(a),.029,.064,.009,wood,a)
+      }
     }
     arch(-.062,.45,-.099,.146,.168,.026,stone)
     box(-.062,.516,-.116,.104,.143,.025,ink)
@@ -255,12 +293,21 @@ export const eastBlue={
     bend([[0,.18,.879],[0,.144,.976],[0,-.021,1.035]],.065,sea)
   },
   // Loguetown
-  7({detail,box,isle,town,tower,beam,gable}){
-    isle();town(16,.708);town(10,.426,.17,0xc86a41)
-    tower(0,-.12,.17,.71,.123,0x409586)
+  7({detail,box,isle,circle,house,tower,beam,gable}){
+    isle(0,0,1,.17,0xbab39a)
+    // Keep an open approach from the harbor to the scaffold.
+    for(const [count,r] of [[25,.702],[17,.481]])circle(count,r,(x,z,a,j)=>{
+      if(z>.05&&Math.abs(x)<.343||Math.abs(x)<.46&&Math.abs(z-.078)<.195)return
+      house(x,z,.72+.154*Math.cos(j*2.11),.17,j%3?tile:0xb56737,j%2?chalk:0xd9c7aa,a)
+    })
+    tower(0,-.205,.17,.467,.105,0x409586)
     for(const i of [-1,1])box(i*.13,.43,.324,.033,.54,.049,wood)
     box(0,.51,.324,.39,.045,.24,wood);box(0,.691,.324,.39,.056,.055,wood);
-    box(0,.177,.301,.576,.018,.497,0xcebfac)
+    box(0,.177,.308,.59,.018,.617,0xcebfac)
+    if(detail)for(let k=-4;k<=4;k++){
+      box(k*.061,.187,.308,.003,.002,.615,0xb0a18d)
+      box(0,.187,.308+k*.061,.589,.002,.003,0xb0a18d)
+    }
     for(const i of [-1,1]){
       box(i*.372,.383,.078,.164,.416,.25,0x95b2bf)
       gable(i*.372,.589,.078,.176,.059,.261,chalk,0x45768b)
