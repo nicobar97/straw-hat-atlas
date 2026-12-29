@@ -13,6 +13,7 @@ export function castFace(p,d){
   const angular=has('sword stern saber armor shark'),long=build==='tall'||has('longNose')
   g.scale.set(wide?1.718:slim?1.561:1.611,young?1.376:long?1.62:elder?1.512:1.466,angular?1.534:1.49)
   const q=parts(g)
+  if(d.name==='Caesar Clown')return face(q,'Zoro',0xfffaf7,caesarPaint)
   face(q,slim?'Robin':young?'Luffy':'Zoro',skin,({pen,oval,fill,mouth})=>{
     const fold=shade(skin,.52)
     for(const s of sides){
@@ -62,4 +63,28 @@ export function castFace(p,d){
       pen(ink,.006,[[-.128,mouth+k],[0,mouth],[.128,mouth+k]])
     }
   })
+}
+
+// Keep the greasepaint on the facial surface, clear of the ears and neck.
+function caesarPaint({pen,oval,fill,mouth}){
+  for(const s of sides){
+    const lid=(u,t)=>[s*(.057+.251*u),-.046+.105*(u-.5)+Math.sin(Math.PI*u)*t]
+    fill(0x302538,(u,t)=>lid(u,.161*t-.089),.009)
+    fill('white',(u,t)=>lid(u,.093*t-.04),.012)
+    oval(ink,s*.181,-.041,.051,.056,.014)
+    oval(0xf6be26,s*.181,-.041,.038,.045,.017)
+    oval(ink,s*.181,-.041,.018,.024,.021)
+    pen(ink,.009,[[s*.039,-.026],[s*.165,.081],[s*.299,.153]])
+    pen(0x766274,.005,[[s*.034,-.094],[s*.025,-.187]])
+  }
+  const grin=(u,t)=>{
+    const x=2*u-1
+    return [.267*x,mouth+.014+.119*x*x+t*(1-x*x)]
+  }
+  fill(0x614279,(u,t)=>grin(u,.182*t-.093),.009)
+  fill(0x301c32,(u,t)=>grin(u,.156*t-.08),.012)
+  fill('white',(u,t)=>grin(u,.048*t+.012),.016)
+  fill('white',(u,t)=>grin(u,.033*t-.069),.016)
+  fill(0xd17e99,(u,t)=>grin(.25+.5*u,-.035+.035*t*Math.sin(Math.PI*u)),.017)
+  for(const u of [.2,.35,.5,.65,.8])pen(ink,.002,[grin(u,.012),grin(u,.06)],.019)
 }

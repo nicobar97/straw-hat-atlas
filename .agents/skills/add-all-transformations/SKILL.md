@@ -9,6 +9,8 @@ Work from the repository root. Read the [single-character workflow](../add-trans
 
 ## Establish coverage
 
+For shared anatomy fixes, inventory every renderer and key using the affected body parts. Include species-specific keys such as `anaconda`, `cobra`, `spider` and `gyuki` alongside `hybrid` and relevant awakenings. Apply the [anatomy and effects rules](../create-character/references/transformations.md#anatomy-and-effects) to each affected variant.
+
 Run the read-only inventory. The default prints totals. Use JSON for the complete roster or a filtered queue.
 
 ```sh

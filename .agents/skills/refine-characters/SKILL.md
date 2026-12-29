@@ -28,6 +28,8 @@ Open the four-angle JPEGs in `reference/.work/cast/<pass>/`. The face camera tar
 
 ## Sculpt and compare
 
+For anatomy changes, apply the [body replacement and effects rules](../create-character/references/transformations.md#anatomy-and-effects) and check the recorded character decisions before changing a shared builder.
+
 1. Follow `createCharacter` in `src/scene/characters/index.js`. Preserve the `designs.js` entry for roster and fallback data. Put bespoke crew builders in the appropriate module and register them by canonical name. Keep changes local unless the feedback concerns the whole cast.
 2. Start with head-to-body ratio, shoulder width, hips, leg length, stance, and negative space around props. Work in Y-up with feet at zero and the face toward positive Z. The character’s left appears on the right in front view. Use `stance` for separate leg and torso proportions. Maintain uniform portrait scale and keep feet grounded.
 3. Reuse `workshop` in `shapes.js` and the forms, sweeps, strips and limbs in `crew/sculpt.js`. Close or embed open tube ends. Align folds, layered clothing, hand contacts and scabbards in profile.

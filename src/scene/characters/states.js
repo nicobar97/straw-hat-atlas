@@ -131,12 +131,13 @@ function legs(p,key){
     }
   }
 }
-function paint(root,c,filter=()=>true){
+function paint(root,c,filter=()=>true,exclude=null){
   // The workshop shares skin and fabric materials across the entire model.
   // Local power changes must leave the face and the other hand untouched.
   const painted=new Map()
   root.traverse(o=>{
     if(!o.isMesh||!filter(o.material.color))return
+    if(exclude)for(let node=o;node;node=node.parent)if(node===exclude)return
     const base=o.material
     if(!painted.has(base)){
       const tint=base.clone()
@@ -178,7 +179,7 @@ export function state(root,name,key){
   if(key in elements){
     element(p,key,root,parts)
     if(key==='shinokuni'){
-      paint(root,'purple',c=>c.b>.63&&c.r>.68)
+      paint(root,'purple',c=>c.b>.63&&c.r>.68,head.getObjectByName('Portrait'))
       head.scale.multiplyScalar(1.34)
       for(const s of sides){
         for(let j=0;j<7;j++){

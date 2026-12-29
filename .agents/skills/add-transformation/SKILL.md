@@ -15,6 +15,8 @@ Check the local cast source index and relevant official references. Record the s
 
 ## Build and inspect
 
+For hybrids, awakenings and full-body changes, follow the [anatomy and effects rules](../create-character/references/transformations.md#anatomy-and-effects). Check the same form through every compatible outfit path.
+
 1. Keep Vite running. Open the base viewer in a fresh tab as work begins. Use `FORMS=1 PASS=marco-before-01 node reference/tools/character-study.mjs Marco` with the actual character and a unique pass name. Save full and face baselines.
 2. Trace `createCharacter(name,form)` in `src/scene/characters/index.js`. Adapt a fresh base instance where anatomy allows. For full creature changes build on a clean group. Check special dispatch for Luffy, Sulong and dragon forms. Scope any reused key to its intended characters. Avoid recursive form loading and dispose of removed resources only when no remaining mesh uses them.
 3. Build the pose and silhouette first. Use the rebuilt Straw Hats as a quality benchmark. Read the [face guide](../create-character/references/face-proportions.md) for human heads. Match the body, hair, outfit and equipment to the specific form. Keep each variant recognizable at thumbnail size and in profile. Check grip, ground contact and rear attachments.
