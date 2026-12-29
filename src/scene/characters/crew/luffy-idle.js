@@ -129,17 +129,6 @@ export function luffyIdle(root,form){
       for(const [arm,side] of [[left,-1],[right,1]])turn(arm,'z',t=>side*.14*lift(t))
       break
     case 'goldenrifle': {
-      const spin=new Group()
-      spin.name='Rifle spin'
-      spin.position.copy(waist.position)
-      waist.position.sub(spin.position)
-      // The lower sculpt starts at the soles. Swing it around the belt instead.
-      const hips=new Group()
-      hips.name='Rifle hips'
-      legs.position.sub(spin.position)
-      hips.add(legs)
-      spin.add(waist,hips)
-      root.add(spin)
       const coil=root.getObjectByName('Rolled arm')
       const wrist=root.getObjectByName('Rifle wrist')
       const reach=wrist.position.y
@@ -151,16 +140,11 @@ export function luffyIdle(root,form){
       const throwArm=t=>ease((t-.46)/.16)-ease((t-.69)/.31)
       const fire=t=>ease((t-.53)/.09)-ease((t-.65)/.18)
       const stretch=t=>-.24*wind(t)-.32*pulse(t,.32,.24)+.23*fire(t)-.38*pulse(t,.71,.26)
-      turn(spin,'y',t=>2*Math.PI*roll(t)-.34*wind(t))
-      track(spin,'position','y',t=>.74*lift(t))
-      turn(waist,'y',t=>-.21*wind(t)+1.21*throwArm(t))
-      turn(waist,'z',t=>.38*throwArm(t))
-      turn(left,'y',t=>2.08*throwArm(t))
+      // Keep the stance fixed. The shoulder sweeps the shot forward while
+      // the coil and casting rotate together around the arm's local Y axis.
+      turn(left,'y',t=>-.21*wind(t)+3.29*throwArm(t))
       turn(left,'z',t=>-.85*throwArm(t))
       turn(right,'x',t=>.38*wind(t)-.46*throwArm(t))
-      turn(head,'y',t=>-1.32*throwArm(t))
-      turn(hips,'y',t=>-.52*pulse(t,.18,.42)+.27*pulse(t,.6,.28))
-      turn(hips,'z',t=>-.35*lift(t))
       track(coil,'scale','y',stretch)
       track(wrist,'position','y',t=>reach*stretch(t))
       for(const axis of ['x','z'])track(coil,'scale',axis,t=>.19*wind(t)-.38*fire(t))

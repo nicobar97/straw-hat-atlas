@@ -55,21 +55,25 @@ assert(sample(.55).equals(drawn),'Seeking changed the pose')
 play(null)
 disposeCharacter(third)
 
-// Both versions start with the gold behind the shoulder, spin once and
-// transfer the stored twist to a forward strike without stretching the gold.
+// Both versions wind up behind the shoulder and spin the rifle through
+// the strike without rotating the torso or displacing the legs.
 for(const key of ['goldenrifle','look-sky-goldenrifle']){
   const model=createCharacter(name,key)
   const idle=characterIdle(model)
-  const spin=model.getObjectByName('Rifle spin')
   const torso=model.getObjectByName('Upper body')
   const lower=model.getObjectByName('Lower body')
   const coil=model.getObjectByName('Rolled arm')
   const wrist=model.getObjectByName('Rifle wrist')
   const ball=model.getObjectByName('Gold ball')
+  model.updateMatrixWorld(true)
+  const stance=[torso,lower].map(node=>node.matrixWorld.clone())
   const length=wrist.position.y
   function frame(t){
     idle(t*model.animations[0].duration)
     model.updateMatrixWorld(true)
+    assert(torso.matrixWorld.equals(stance[0]),key+' torso moved at '+t)
+    assert(lower.matrixWorld.equals(stance[1]),key+' legs moved at '+t)
+    assert.equal(wrist.rotation.y,coil.rotation.y)
     const belt=node=>node.localToWorld(new Vector3(0,3.89,0))
     assert(belt(torso).distanceTo(belt(lower))<1e-5,key+' hip drift at '+t)
     const end=coil.localToWorld(new Vector3(0,length,0))
@@ -83,15 +87,13 @@ for(const key of ['goldenrifle','look-sky-goldenrifle']){
   assert(behind.z < -3 && behind.y < 2,key)
   frame(.2)
   assert(coil.scale.y<.85 && coil.rotation.y < -5,key)
-  frame(.4)
-  assert(Math.abs(spin.rotation.y-Math.PI)<.1,key)
   const impact=frame(.62)
   assert(impact.z>5 && coil.scale.y>1.2,key)
-  assert(Math.abs(spin.rotation.y-2*Math.PI)<.01,key)
+  assert(Math.abs(wrist.rotation.y-4*Math.PI)<.01,key)
   for(let i=0;i<120;i++)frame(i/120)
   assert(frame(1).equals(behind),key)
   idle(null)
-  assert.equal(spin.rotation.y,0)
+  assert.equal(wrist.rotation.y,0)
   disposeCharacter(model)
 }
 
