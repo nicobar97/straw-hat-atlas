@@ -274,6 +274,11 @@ export const otherSeas={
     isle()
     ball(.06,.172,-.314,.619,.292,.372,0x91b85d)
     for(let i=-3;i<=3;i++)house(i*.151,.156+.069*Math.sin(i),.671,.17,i%2?0xd88837:tile,snow)
+    for(let j=0;j<7;j++){
+      const x=-.814+.106*j,z=.46+.384*Math.sin(.28*j)
+      drum(x,-.018,z,.114,.269,0xe3d9ba,.086,7)
+      ball(x,.254,z,.089,.027,.088,0x93bd61)
+    }
     drum(-.361,.17,.468,.108,.547,snow,.069)
     gallery(-.361,.704,.468,.095,.051,ink)
     drum(-.361,.718,.468,.053,.092,gold)
@@ -286,22 +291,37 @@ export const otherSeas={
   48({detail,ball,drum,rim,bend,circle,isle,town,beam}){
     isle(0,0,.797,.16,0x66823e)
     town(6,.504,.16,wood,chalk,.668)
-    bend([[0,.174,0],[.051,.586,.015],[-.043,.938,0],[.051,1.356,.009],[0,1.735,0]],.112,0x695a4a)
+    bend([[0,.174,0],[.051,.586,.015],[-.043,.938,0],[.051,1.356,.009],[0,1.824,0]],.112,0x695a4a)
     circle(7,.389,(x,z)=>beam([x,.137,z],[0,.49,0],.061,0x605341))
+    circle(11,.556,(x,z,a,j)=>{
+      const h=.117+.043*Math.cos(a*4)
+      drum(x,.018,z,.173,h,0x635947,.135,7)
+      ball(x,h+.014,z,.144,.057,.142,0x7d994d)
+    })
     for(let j=0;j<5;j++){
-      const y=.523+j*.301,r=.466-.041*j,x=.051*Math.cos(j*pi)
-      drum(x,y,0,r*.731,.088,0x70624a,r,12)
-      ball(x,y+.089,0,r,.051,r*.889,0x8a9b5b)
-      if(detail)circle(12,r*.88,(u,v,a,k)=>ball(x+u,y+.098,v,.059,k%2?.051:.029,.049,0xb2b773))
+      const y=[.532,.872,1.083,1.418,1.744][j],r=.422-.036*j,x=.051*Math.cos(j*pi)
+      circle(7,r*.892,(u,v,a,k)=>{
+        beam([x,y-.097,0],[x+u,y+.026,v],.024,0x695a4a)
+        ball(x+u,y+.04,v,.088,.035,.067,k%2?0x9ca36c:0x858752)
+      })
+      drum(x,y,0,r*.631,.047,0x70624a,r,12)
+      ball(x,y+.049,0,r,.029,r*.889,0x8a9b5b)
+      if(detail)circle(18,r*.88,(u,v,a,k)=>ball(x+u,y+.067,v,.043,k%2?.026:.014,.04,0xb2b773))
     }
     for(let i=0;i<3;i++)rim(.051,1.85+i*.023,0,.194+.018*i,.021,wood)
     for(const i of [-1,1])ball(.051+i*.071,1.925,0,.067,.109,.066,chalk)
   },
   // Sorbet Kingdom
   49({detail,box,isle,tree,house,tower,castle}){
-    isle(0,0,1,.17,0xe6e1ca)
+    isle(-.071,-.31,.719,.17,0xe2c688)
+    isle(.082,.356,.714,.168,0xe2c688)
+    for(let j=-3;j<=3;j++){
+      tree(.134*j-.119,-.672+.016*j*j,.644+.111*Math.cos(j),.17,0x517438)
+      house(.215+j*.094,-.384+.071*Math.sin(j),.438,.169,0xbb945e)
+    }
+    for(let j=0;j<6;j++)tree(.318+.095*Math.sin(2*j),.696+.083*Math.cos(j),.811,.17,0x416639)
     castle(-.132,-.361,.17,.571,0x99713b,snow)
-    for(let j=-3;j<=3;j++)house(j*.156,-.077+.041*Math.cos(j),.641,.17,0xa1744c)
+    for(let j=-3;j<=3;j++)house(j*.141,-.113-.038*j+.041*Math.cos(j),.641,.17,0xa1744c)
     house(-.329,.366,1.089,.17,tile)
     house(-.137,.428,.692,.17,tile)
     house(.329,.316,1.417,.17,blue,snow)
@@ -372,7 +392,15 @@ export const otherSeas={
     }
     bend([[.336,.106,1.023],[.336,.284,1.125],[.336,.414,1.228]],.066,0x8d6743)
     ball(.336,.419,1.238,.091,.086,.092,0xbd8848)
-    ball(.336,.411,1.301,.071,.04,.046,ink)
+    ball(.336,.411,1.301,.081,.055,.046,ink)
+    for(const i of [-1,1]){
+      ball(.336+i*.049,.465,1.308,.028,.016,.018,gold,-i*.312)
+      if(detail)for(let k=-2;k<=2;k++)
+        drum(.336+k*.023,.396+i*.027,1.338,i<0?.009:.001,.026,chalk,i<0?.001:.009,4)
+    }
+    if(detail)for(let j=0;j<6;j++)for(let k=-2;k<=2;k++){
+      ball(.336+k*.023,.187+j*.034,1.121+j*.027-.005*k*k,.017,.024,.012,j%2?0xe2b878:0xbe8f57)
+    }
     for(const part of parts.slice(vesselStart))part.translate(.231,0,.088)
   },
 }
