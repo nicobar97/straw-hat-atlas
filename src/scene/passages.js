@@ -1,4 +1,4 @@
-import {H} from '../data/chart.js'
+import {H,chartPoint} from '../data/chart.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {time} from './tide.js'
@@ -58,11 +58,14 @@ function sailboat(){
 }
 // Chart-space passages stay on open water and avoid the Red Line and the Calm Belts.
 const routes=[
-  [-386,-217,144,31,.051],[-555,174,205,48,-.044],[-278,517,152,82,.039],
-  [238,167,90,40,.041],[620,326,222,38,-.048],[547,-194,178,38,.061],
-  [-1147,-537,259,59,-.035],[1368,-466,199,67,.041],[-1336,366,147,51,.046],
-  [974,446,229,56,.042],[1163,45,103,23,.053],[-1371,208,187,27,.049]
-]
+  [1020,682,109,42,.051],[763,1290,112,21,-.044],[1256,1422,94,44,.039],
+  [2534,1298,79,22,.041],[3036,1371,96,39,-.048],[3010,695,102,39,.061],
+  [611,202,127,45,-.035],[3198,283,80,54,.041],[875,1351,83,32,.046],
+  [3482,1387,117,43,.042],[3315,809,98,28,.053],[438,757,130,38,.049]
+].map(([u,v,w,h,s])=>{
+  const {x,y}=chartPoint(u,v)
+  return [x,y,w,h,s]
+})
 export function passages(world,flat){
   const seaTraffic=new T.Group(),mapTraffic=new T.Group()
   world.add(seaTraffic);flat.add(mapTraffic)

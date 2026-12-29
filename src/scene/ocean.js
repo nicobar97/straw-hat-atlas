@@ -2,10 +2,45 @@ import {H} from '../data/chart.js'
 import * as T from 'three'
 import {time,swell,shelf,extraIslands,poolRadius} from './tide.js'
 
+import coastlines from '../data/coastlines.json' with {type:'json'}
+
+// Simplified shoreline coordinates measured on XADS181’s four Blues.
+// Rasterize once for both projections. The red channel marks dry land,
+// green marks beach and blue marks shallow water around the contour.
+let land
+function chartLand(){
+  if(land)return land
+  const canvas=document.createElement('canvas')
+  canvas.width=2048
+  canvas.height=1043
+  const ctx=canvas.getContext('2d')
+  ctx.scale(canvas.width/4096,canvas.height/2085)
+  ctx.lineJoin='round'
+  ctx.beginPath()
+  for(const ring of coastlines){
+    ctx.moveTo((ring.at(-2)+ring[0])/2,(ring.at(-1)+ring[1])/2)
+    for(let i=0;i<ring.length;i+=2){
+      const j=(i+2)%ring.length
+      ctx.quadraticCurveTo(ring[i],ring[i+1],(ring[i]+ring[j])/2,(ring[i+1]+ring[j+1])/2)
+    }
+    ctx.closePath()
+  }
+  ctx.strokeStyle='#0000ff'
+  ctx.lineWidth=15
+  ctx.stroke()
+  ctx.strokeStyle='#00ff00'
+  ctx.lineWidth=6
+  ctx.stroke()
+  ctx.fillStyle='#ff0000'
+  ctx.fill()
+  land=new T.CanvasTexture(canvas)
+  return land
+}
+
 function waterMaterial(defines,map){
  const mat=new T.ShaderMaterial({
    defines,lights:true,
-   uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),submerged:{value:0},clock:time,waves:{value:swell},depthMap:{value:map},extras:extraIslands},
+   uniforms:{landMap:{value:defines.POOL?null:chartLand()},...T.UniformsUtils.clone(T.UniformsLib.lights),submerged:{value:0},clock:time,waves:{value:swell},depthMap:{value:map},extras:extraIslands},
    vertexShader:`
     #include <common>
     #include <shadowmap_pars_vertex>
@@ -38,7 +73,7 @@ function waterMaterial(defines,map){
     varying float zoom;
     uniform float clock,submerged;
     uniform vec4 extras;
-    uniform sampler2D waves,depthMap;
+    uniform sampler2D waves,depthMap,landMap;
     void main(){
     #ifdef POOL
       vec2 uv=localPos.xy*vec2(.014,.028);
@@ -130,6 +165,16 @@ function waterMaterial(defines,map){
       float froth=smoothstep(.26,.73,.4*ripple.r+.2*crossSea.g+.4*spray);
       float foam=swash*(.53+.47*froth)+breaker*froth*.89;
       water=mix(water,vec3(.95,1.,.98),min(1.,foam));
+      #ifndef POOL
+        // At inspection distance the physical terrain and surf take over.
+        vec3 atlas=texture2D(landMap,uv+.5).rgb;
+        float relief=texture2D(waves,uv*vec2(34.,17.)).g;
+        vec3 forest=mix(vec3(.063,.215,.126),vec3(.25,.414,.173),.62*relief+.38*crossSea.r);
+        vec3 coastColor=atlas.r*forest+atlas.g*vec3(.68,.62,.34)+atlas.b*vec3(.06,.62,.68);
+        float coverage=dot(atlas,vec3(1.));
+        float strength=.94*(1.-zoom)*(1.-smoothstep(.05,.46,shelf));
+        water=water*(1.-coverage*strength)+coastColor*strength;
+      #endif
       water*=mix(vec3(.49,.71,.79),vec3(1.),shadow);
       if(submerged>0.){
         float caustic=1.-smoothstep(.004,.064,abs(tide.r*.72+.28*crossSea.b-.5));
