@@ -62,22 +62,26 @@ for(const {key} of gearShapes){
     }
   }
   if(key==='runner'){
-    const feet=figure.getObjectsByProperty('name','Footwear')
-    assert.equal(feet.length,2)
+    const wheel=figure.getObjectByName('Leg wheel')
     const dust=figure.getObjectByName('Road dust')
+    assert.equal(figure.getObjectsByProperty('name','Leg wheel').length,1)
+    assert.equal(figure.getObjectsByProperty('name','Footwear').length,0)
+    const hub=wheel.getWorldPosition(new Vector3())
     const fixed=dust.matrixWorld.clone()
-    const heights=[[],[]]
+    const puff=dust.getObjectByName('Dust puff')
+    const start=puff.position.z
     for(let i=0;i<48;i++){
       play(clip.duration*i/48)
       figure.updateMatrixWorld(true)
       assert(dust.matrixWorld.equals(fixed))
-      feet.forEach((foot,j)=>heights[j].push(new Box3().setFromObject(foot,true).min.y))
+      assert(dust.children.every(p=>p.position.z<0),'Dust must trail behind the wheel')
+      if(i===6)assert(Math.abs(puff.position.z-start)>.1)
+      assert(wheel.getWorldPosition(new Vector3()).distanceTo(hub)<1e-6)
+      assert(Math.abs(wheel.rotation.x-4*Math.PI*i/48)<1e-5)
+      const bounds=new Box3().setFromObject(wheel,true)
+      assert(Math.abs(bounds.min.y)<.015,'Wheel lost ground contact at '+i)
+      assert(bounds.max.y>figure.getObjectByName('Waist').getWorldPosition(new Vector3()).y)
     }
-    for(const samples of heights){
-      assert(Math.abs(Math.min(...samples))<.025,'A sandal must touch the ground without sinking')
-      assert(Math.max(...samples)>1,'The heel should lift during recovery')
-    }
-    assert(heights[0].every((y,i)=>Math.abs(y-heights[1][(i+24)%48])<.001),'Alternate feet every half cycle')
   }
   if(key==='silhouette'){
     const moon=figure.getObjectByName('Moon')

@@ -1,4 +1,4 @@
-import {runningLeg,runTrail} from './runner.js'
+import {legWheel,runTrail} from './runner.js'
 import {CircleGeometry} from 'three'
 import {sides,shade} from '../shapes.js'
 import {emit,hakiSparks} from '../effects.js'
@@ -13,7 +13,7 @@ export const tired=key=>key==='spent'||key==='aged'
 
 export function specialLeg(p,parts,key,s,c,cloth,ratio){
   if(key==='runner'){
-    runningLeg(p,parts,s,c,cloth,ratio)
+    if(s<0)legWheel(p,parts,ratio)
     return true
   }
   const kick=['giantaxe','giantwhip','whip'].includes(key)

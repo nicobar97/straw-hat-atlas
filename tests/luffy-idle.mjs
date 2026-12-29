@@ -55,8 +55,7 @@ assert(sample(.55).equals(drawn),'Seeking changed the pose')
 play(null)
 disposeCharacter(third)
 
-// Both versions wind up behind the shoulder and spin the rifle through
-// the strike without rotating the torso or displacing the legs.
+// The rifle spins in place behind Luffy for the entire loop in both outfits.
 for(const key of ['goldenrifle','look-sky-goldenrifle']){
   const model=createCharacter(name,key)
   const idle=characterIdle(model)
@@ -80,17 +79,15 @@ for(const key of ['goldenrifle','look-sky-goldenrifle']){
     assert(end.distanceTo(wrist.getWorldPosition(new Vector3()))<1e-5,key)
     assert.deepEqual(ball.scale.toArray(),[1,1,1])
     const center=ball.getWorldPosition(new Vector3())
-    assert(Math.hypot(center.x,center.z)+1.27<model.userData.motionRadius,key)
+    assert(center.z < -3 && center.y < 2,key+' rifle left the back pose at '+t)
     return center
   }
   const behind=frame(0)
-  assert(behind.z < -3 && behind.y < 2,key)
-  frame(.2)
-  assert(coil.scale.y<.85 && coil.rotation.y < -5,key)
-  const impact=frame(.62)
-  assert(impact.z>5 && coil.scale.y>1.2,key)
-  assert(Math.abs(wrist.rotation.y-4*Math.PI)<.01,key)
-  for(let i=0;i<120;i++)frame(i/120)
+  for(let i=1;i<120;i++){
+    const t=i/120
+    assert(frame(t).distanceTo(behind)<1e-5,key+' rifle drift at '+t)
+    assert(Math.abs(wrist.rotation.y-4*Math.PI*t)<1e-5,key+' spin at '+t)
+  }
   assert(frame(1).equals(behind),key)
   idle(null)
   assert.equal(wrist.rotation.y,0)

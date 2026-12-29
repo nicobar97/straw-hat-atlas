@@ -131,26 +131,10 @@ export function luffyIdle(root,form){
     case 'goldenrifle': {
       const coil=root.getObjectByName('Rolled arm')
       const wrist=root.getObjectByName('Rifle wrist')
-      const reach=wrist.position.y
       waist.rotation.set(0,-.94,-.29,'YZX')
       left.rotation.set(0,-1.31,.68,'YZX')
-      const ease=t=>lift(.5*Math.max(0,Math.min(1,t)))
-      const wind=t=>pulse(t,0,.42)
-      const roll=t=>ease((t-.18)/.44)
-      const throwArm=t=>ease((t-.46)/.16)-ease((t-.69)/.31)
-      const fire=t=>ease((t-.53)/.09)-ease((t-.65)/.18)
-      const stretch=t=>-.24*wind(t)-.32*pulse(t,.32,.24)+.23*fire(t)-.38*pulse(t,.71,.26)
-      // Keep the stance fixed. The shoulder sweeps the shot forward while
-      // the coil and casting rotate together around the arm's local Y axis.
-      turn(left,'y',t=>-.21*wind(t)+3.29*throwArm(t))
-      turn(left,'z',t=>-.85*throwArm(t))
-      turn(right,'x',t=>.38*wind(t)-.46*throwArm(t))
-      track(coil,'scale','y',stretch)
-      track(wrist,'position','y',t=>reach*stretch(t))
-      for(const axis of ['x','z'])track(coil,'scale',axis,t=>.19*wind(t)-.38*fire(t))
-      for(const node of [coil,wrist])turn(node,'y',t=>-2*Math.PI*wind(t)+4*Math.PI*roll(t))
-      // Include the rigid casting and shoulder offset in the swept radius.
-      root.userData.motionRadius=1.116*(reach*1.23+2.6)
+      // Spin around the arm's axis without moving the casting from behind the back.
+      for(const node of [coil,wrist])turn(node,'y',t=>4*Math.PI*t)
       break
     }
     case 'nightmare':

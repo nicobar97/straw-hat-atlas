@@ -1,4 +1,3 @@
-import {bounce,runningPose} from './runner.js'
 import {AnimationClip,Group,NumberKeyframeTrack,Vector3} from 'three'
 
 const wave=t=>Math.sin(t*Math.PI*2)
@@ -301,23 +300,21 @@ export function gearMotion(root,key){
       duration=.68
       const profile=new Group()
       profile.name='Sprint'
-      profile.rotation.y=-1.108
+      profile.rotation.y=.78
       root.add(profile)
-      const wheel=one('Speed trails')
-      profile.add(legs,waist,wheel,one('Road dust'))
-      turn(wheel,'x',t=>-Math.PI*4*t)
-      for(const [index,name] of ['Running thigh','Running shin','Running ankle'].entries()){
-        all(name).forEach((node,i)=>{
-          const rest=node.rotation.x
-          turn(node,'x',t=>runningPose(t+(i?0:.5))[index]-rest)
-        })
-      }
+      profile.add(legs,waist,one('Road dust'))
+      turn(one('Leg wheel'),'x',t=>Math.PI*4*t)
+      all('Dust puff').forEach((puff,i)=>{
+        const roll=t=>wave(2*t-i*.21)
+        shift(puff,'z',t=>-.112*roll(t))
+        stretch(puff,'y',t=>.17*roll(t))
+      })
       arms.forEach((arm,i)=>{
-        const swing=i?1.35:-.81
+        const swing=i?-1.03:1.55
         arm.rotation.x=swing
         turn(arm,'x',t=>swing*(Math.cos(2*Math.PI*t)-1))
       })
-      hop(t=>bounce(t)-bounce(0))
+      shift(waist,'y',t=>-.093*lift(2*t))
       turn(waist,'y',t=>.127*wave(t))
       turn(head,'x',t=>.072*wave(2*t))
       break
