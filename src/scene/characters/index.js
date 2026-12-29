@@ -1,3 +1,7 @@
+import {outfitIdle} from './crew/outfit-idle.js'
+import {choreography} from './choreography.js'
+import {castIdle} from './cast-idle.js'
+import {crewIdle} from './crew/crew-idle.js'
 export {mountEffects} from './effects.js'
 import {nidhogg,revealedImu} from './elbaf.js'
 import {bonney} from './crew/bonney.js'
@@ -25,7 +29,20 @@ import { crew } from './crew/index.js'
 import { creature } from './creatures.js'
 
 export function createCharacter(name,form='base',miniature=false){
-  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature)
+  const root=assemble(name,form,miniature)
+  if(!crew[name]){
+    root.animations.push(castIdle(root,name,form))
+  }else{
+    const look=lookFor(name,form)
+    if(name!=='Monkey D. Luffy')root.animations.push(crewIdle(root,name,look?.power??form))
+    if(look)root.animations[0]=outfitIdle(root,name,look)
+  }
+  return root
+}
+
+function assemble(name,form,miniature){
+  const kick=choreography[name]?.[form]?.split(' ').includes('kick')
+  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick)
   const look=lookFor(name,form)
   if(look){
     const power=look.power
@@ -75,6 +92,7 @@ export function createCharacter(name,form='base',miniature=false){
   if(form==='copy'||form==='mirror'){
     const copy=createCharacter('Monkey D. Luffy','base',miniature)
     if(form==='mirror')copy.scale.x=-1
+    copy.animations.length=0
     copy.name=name
     return copy
   }
@@ -91,18 +109,18 @@ export function createCharacter(name,form='base',miniature=false){
   if(form==='reversi')return state(build(designs[name],form),name,form)
   const variant=detailsFor(name,form)
   if(variant?.renderer==='study'){
-    const base=variant.design?build(variant.design,'base'):createCharacter(name,'base',miniature)
+    const base=variant.design?build(variant.design,'base'):assemble(name,'base',miniature)
     return state(base,name,form)
   }
   if(form!=='base'&&form!=='sulong'&&name!=='Monkey D. Luffy'){
-    const root=form==='dragon'?new Group():createCharacter(name,'base',miniature)
+    const root=form==='dragon'?new Group():assemble(name,'base',miniature)
     root.name=name
     return transform(root,name,form)
   }
   return build(designs[name],form)
 }
 
-function buildCharacter(name,form,design,look,miniature){
+function buildCharacter(name,form,design,look,miniature,kick){
   const [build,baseHair,style,top,bottom,accent,...details]=design.split(' ')
   const hair=form==='sulong'?'white':baseHair
   const humanoid=Object.hasOwn(builds,build)
@@ -131,7 +149,7 @@ function buildCharacter(name,form,design,look,miniature){
   }
   if(captains[name]||featured[name]){
     const sculpt=captains[name]?captain:buildLead
-    sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build})
+    sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build,kick})
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
@@ -144,7 +162,7 @@ function buildCharacter(name,form,design,look,miniature){
   if(form==='sulong')traits.delete('shades')
   const animalBase=animalBases.has(form)
   if(animalBase)traits.delete('spider')
-  model(root,{form,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  model(root,{form,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

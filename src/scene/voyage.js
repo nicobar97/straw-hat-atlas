@@ -1,3 +1,8 @@
+import {outfitIdle} from './characters/crew/outfit-idle.js'
+import {lookFor} from '../data/wardrobe.js'
+import {castIdle} from './characters/cast-idle.js'
+import {crewIdle} from './characters/crew/crew-idle.js'
+import {crew as crewModels} from './characters/crew/index.js'
 import {luffyIdle} from './characters/crew/luffy-idle.js'
 import {characterIdle} from './characters/idle.js'
 import * as T from 'three'
@@ -88,6 +93,10 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
   actor.userData.appearance=appearance
   actor.name=name;actor.position.set(x,y,z);actor.rotation.y=yaw;actor.scale.setScalar(height)
   if(name==='Monkey D. Luffy')actor.animations.push(luffyIdle(actor,'base'))
+  else if(crewModels[name])actor.animations.push(crewIdle(actor,name,'base'))
+  else actor.animations.push(castIdle(actor,name,appearance))
+  const look=lookFor(name,appearance)
+  if(look)outfitIdle(actor,name,look)
   parent.add(actor)
   return actor
 }

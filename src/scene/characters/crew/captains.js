@@ -1,7 +1,7 @@
 import {emit} from '../effects.js'
 import {head} from '../head.js'
 import {chest} from './east-blue.js'
-import {stance,form,sweep,fist,shoe,sash,ink,tan,brass,mix} from './sculpt.js'
+import {joint,stance,form,sweep,fist,shoe,sash,ink,tan,brass,mix} from './sculpt.js'
 import {sides,shade} from '../shapes.js'
 
 export const captains={
@@ -95,7 +95,9 @@ export function captain(parent,d){
     }
   }
   if(coat)mantle(p,coat,0xbd852e,leg)
+  const body=p
   for(const s of sides){
+    const p=joint(body,parts,'Shoulder',s*.46,5.387,0)
     const elbow=[s*(teach?1.104:1.024),4.62+s*.099,.116]
     const hand=buggy?[s*1.305,4.939+s*.414,.647]:teach?[s*1.249,4.114+s*.426,.677]:kaido&&s<0?[-1.11,4.98,.67]:s<0?[-1.28,4.78,.65]:[.955,3.716,.421]
     sweep(p,skin,[[s*.46,5.387,0,.212],[s*.699,5.31,0,.296],[s*.887,4.979,.04,.252],
@@ -144,10 +146,11 @@ export function captain(parent,d){
 }
 
 function linlin(legs,p,d,width,scale){
-  const {parts}=d,skin=0xffbb95,rose=0xf574a5
+  const {parts}=d,skin=0xffbb95,rose=0xf574a5,body=p
   for(const s of sides){
     shoe(legs,parts,s*.49,0,s,0xa21c48,'heel',1.45)
     legs.rod(skin,[s*.49,.247,0],[s*.414,2.4,0],.156,.289)
+    const p=joint(body,parts,'Shoulder',s*.634,5.239,0)
     const hand=[s*1.434,4.873+s*.609,.581]
     sweep(p,skin,[[s*.634,5.239,0,.312],[s*.863,5.12,.071,.283],[s*1.16,4.61,.192,.23],[s*1.272,4.71+s*.304,.417,.204],[...hand,.146]])
     fist(p,parts,hand,skin,1.51)

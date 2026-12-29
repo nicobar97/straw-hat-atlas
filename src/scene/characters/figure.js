@@ -1,5 +1,5 @@
 import {frame} from './anatomy.js'
-import {sweep,form,mix,sample} from './crew/sculpt.js'
+import {joint,sweep,form,mix,sample} from './crew/sculpt.js'
 import {around,pi,shade,sides} from './shapes.js'
 import {head} from './head.js'
 import {equipment} from './props.js'
@@ -64,21 +64,22 @@ export function figure(root,d){
   }else if(!d.animalBase){
     for(const s of sides){
       const x=s*waist*(name==='Gecko Moria'?.138:.194)
+      const legParts=d.kick&&s===1?joint(base,parts,'Kicking hip',x,leg,0):base
       const end=has('robe dress')?x*.76:x+s*(combat||beast?.232:has('grin open armor')?.181:feminine?.036:.121)
       const r=waist*(name==='Gecko Moria'?.118:broad?.167:.158)
       const short=has('shorts skirt sandals cyborg reindeer')
       const peg=has('peg')&&s===1
       const pantEnd=short||peg?leg*.434:.178
-      if(short||peg)base.rod(peg?'brown':skin,[end,.098,0],[end,pantEnd+.042,0],peg?.056:r*.591,r*.737)
+      if(short||peg)legParts.rod(peg?'brown':skin,[end,.098,0],[end,pantEnd+.042,0],peg?.056:r*.591,r*.737)
       const knee=(leg+pantEnd)*.52
-      sweep(base,bottom,[[end,pantEnd,0,r*.868],[end,pantEnd+.071,0,r*.938],
+      sweep(legParts,bottom,[[end,pantEnd,0,r*.868],[end,pantEnd+.071,0,r*.938],
         [end*.96,pantEnd+(leg-pantEnd)*.249,.026,r*.803],[(x+end)*.49,knee,.096,r*.821],[(x+end)*.48,knee+.071,.082,r*.991],
         [x,leg-.119,0,r*1.203],[x,leg+.082,0,r*1.121]],20)
-      for(const j of sides)base.line(shade(bottom,.783),.008,
+      for(const j of sides)legParts.line(shade(bottom,.783),.008,
         [end+j*r*.71,pantEnd+.069,r*.61],[end,pantEnd+.118,r*.901],[end-j*r*.524,pantEnd+.142,r*.745])
-      base.drum(has('shorts')?'cream':shade(bottom),end,pantEnd+.023,0,r*.986,r*.959,.105)
+      legParts.drum(has('shorts')?'cream':shade(bottom),end,pantEnd+.023,0,r*.986,r*.959,.105)
       if(peg)continue
-      const foot=base.group('Foot',end,0,.043)
+      const foot=legParts.group('Foot',end,0,.043)
       foot.rotation.y=s*(combat?.319:.184)
       const f=parts(foot)
       const shoe=has('sandals')?skin:has('boots')?accent:'ink'
@@ -254,8 +255,9 @@ export function figure(root,d){
   }
   for(const s of sides){
     if(s===1&&has('oneArm'))continue
-    const a=parts(upper), arm=s*width
+    const arm=s*width
     const start=[arm*.383,.794,.011]
+    const a=joint(parts(upper),parts,'Shoulder',...start)
     const elbow=[arm*(.528+reach),longArm?.246:.462+s*.063,combat?.154:-.051]
     const raised=s===1&&(beast||has('stitch flame fists grin'))&&!has('paws')
     const fist=raised?[arm*.703,.71,.481]:[arm*(.512+reach),longArm?-.612:.087+s*.056,s===1?.363:.246]
@@ -298,7 +300,7 @@ export function figure(root,d){
       a.ball(skin,...end,.141)
     }
     if(has('tattoo')&&s===1){a.ring('navy',arm*.463,.655,.19,.068,.015);a.line('navy',.016,[arm*.449,.71,.188],[arm*.51,.771,.145],[arm*.42,.799,.15])}
-    equipment(upper,s,fist,d)
+    equipment(upper,s,fist,d,a.parent)
   }
   const face=base.group('Head',0,leg+.968*height+.607*size,.017)
   face.scale.setScalar(size)

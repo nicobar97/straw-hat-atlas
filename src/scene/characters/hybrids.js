@@ -1,7 +1,7 @@
 import {lokiHead} from './elbaf.js'
 import {around,shade,sides} from './shapes.js'
 import {species,clouds} from './beasts.js'
-import {form,sweep,sample,ink,surface} from './crew/sculpt.js'
+import {joint,form,sweep,sample,ink,surface} from './crew/sculpt.js'
 import {face} from './crew/faces.js'
 import {emit} from './effects.js'
 
@@ -250,8 +250,9 @@ export function hybrid(root,parts,name,awake){
     form(p,'white',stripe)
   }
   for(const s of sides){
-    hindLeg(p,s,c,k,w,h,pants)
-    if(!bird)forelimb(parts(chest.group('Forelimb')),s,c,k,name,r)
+    const kick=name==='Kaku'&&!awake&&s>0
+    hindLeg(kick?joint(p,parts,'Kicking hip',w*.49,0,0):p,s,c,k,w,h,pants)
+    if(!bird)forelimb(joint(chest,parts,'Forelimb',s*r*.884,0,0),s,c,k,name,r)
     if(bird||name==='Loki'){
       const wing=parts(chest.group('Wing',0,0,name==='Loki'?-.28:0))
       flight(wing,c,s,r,k!=='bird',name==='Marco')

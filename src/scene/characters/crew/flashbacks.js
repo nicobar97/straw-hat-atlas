@@ -1,5 +1,5 @@
 import {around,shade,sides} from '../shapes.js'
-import {brass,fair,fist,form,ink,limb,shoe,skin,strip,sweep,tan} from './sculpt.js'
+import {joint,brass,fair,fist,form,ink,limb,shoe,skin,strip,sweep,tan} from './sculpt.js'
 import {portrait} from './portrait.js'
 
 function anchor(p){
@@ -52,14 +52,15 @@ export function childhood(p,parts,name,look){
   form(p,top,[[dress?1.103:1.689,dress?.644:.478,dress?.447:.347],[1.904,.435,.323],[2.25,.408,.312],[2.677,.446,.317],[2.908,.424,.263],[3.001,.179,.159]],{folds:dress?16:9,ripple:.018})
   if(dress)p.drum(trim,0,1.153,0,.643,.666,.085,.697)
   const head=portrait(p,parts,who,c,[0,3.572,.019],1.29,'base',look)
-  const q=parts(head)
+  const q=parts(head),arms={}
   for(const s of sides){
     const a=[s*.426,2.814,0],b=[s*.621,2.241,.063]
     const end=s<0&&has('book')?[-.318,2.134,.476]:[s*.618,1.706,.26]
-    sweep(p,c,[[...a,.137],[...b,.121],[...end,.091]])
-    limb(p,top,a,b,[[-.151,.123],[.066,.188],[.548,.177],[.656,.189]])
-    limb(p,trim,a,b,[[.577,.191],[.664,.192]])
-    fist(p,parts,end,c,.814)
+    const arm=arms[s]=joint(p,parts,'Child shoulder',...a)
+    sweep(arm,c,[[...a,.137],[...b,.121],[...end,.091]])
+    limb(arm,top,a,b,[[-.151,.123],[.066,.188],[.548,.177],[.656,.189]])
+    limb(arm,trim,a,b,[[.577,.191],[.664,.192]])
+    fist(arm,parts,end,c,.814)
     if(gi){
       strip(p,trim,[[s*.122,2.99,.179],[s*.124,2.8,.312],[-s*.251,2.174,.292]],
         [[s*.229,2.953,.191],[s*.214,2.8,.284],[-s*.177,2.174,.315]])
@@ -70,7 +71,7 @@ export function childhood(p,parts,name,look){
     for(const s of sides)p.rod(ink,[0,2.052,.343],[s*.142,1.692,.412],.052,.043)
   }
   if(swordsman)for(const s of sides){
-    const h=p.group('Practice sword',s*.619,1.706,.26),blade=parts(h)
+    const h=arms[s].group('Practice sword',s*.619,1.706,.26),blade=parts(h)
     h.rotation.z=-s*.474
     h.rotation.x=.279
     blade.drum('cream',0,.024,0,.061,.061,.628)
@@ -80,7 +81,7 @@ export function childhood(p,parts,name,look){
   }
   if(luffy)anchor(p)
   if(has('book')){
-    const book=p.group(who==='Robin'?'Archaeology':'Charts',-.113,2.309,.427)
+    const book=arms[-1].group(who==='Robin'?'Archaeology':'Charts',-.113,2.309,.427)
     book.rotation.z=.139
     const cover=parts(book)
     cover.box('cream',0,0,0,.549,.681,.097)
@@ -94,9 +95,9 @@ export function childhood(p,parts,name,look){
     else p.line('yellow',.034,[-.107,2.673,.318],[.086,2.68,.321],[.146,2.567,.311],[.006,2.49,.331],[.139,2.407,.31],[.096,2.279,.316],[-.117,2.28,.312])
   }
   if(who==='Usopp'){
-    for(const s of sides)p.rod('brown',[-.618,1.931,.266],[-.618+s*.188,2.181,.399],.036)
-    p.rod('brown',[-.618,1.498,.266],[-.618,1.932,.266],.043)
-    p.line('cream',.011,[-.806,2.181,.399],[-.618,2.106,.394],[-.43,2.181,.399])
+    for(const s of sides)arms[-1].rod('brown',[-.618,1.931,.266],[-.618+s*.188,2.181,.399],.036)
+    arms[-1].rod('brown',[-.618,1.498,.266],[-.618,1.932,.266],.043)
+    arms[-1].line('cream',.011,[-.806,2.181,.399],[-.618,2.106,.394],[-.43,2.181,.399])
   }
   if(who==='Jinbe'){
     head.scale.x*=1.245
@@ -109,8 +110,8 @@ export function childhood(p,parts,name,look){
   }
   if(shipwright){
     goggles(q)
-    p.rod('brown',[.619,1.458,.26],[.619,2.073,.28],.057)
-    p.box('gray',.619,2.092,.279,.432,.188,.169)
+    arms[1].rod('brown',[.619,1.458,.26],[.619,2.073,.28],.057)
+    arms[1].box('gray',.619,2.092,.279,.432,.188,.169)
     for(const s of sides)for(const y of [2.171,2.628]){
       p.rod('brown',[s*.246,y-.134,.273],[s*.224,y,.278],.016)
       for(let j=-2;j<=2;j++)p.rod('green',[s*.224,y,.278],[s*.224+j*.067,y+.116-.049*Math.abs(j),.318],.027,.001)

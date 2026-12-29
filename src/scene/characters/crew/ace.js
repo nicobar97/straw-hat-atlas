@@ -30,7 +30,7 @@ export const ace={
       if(j===0||j===3)stroke([0,.4],[.6,.4])
     }
   },
-  finish(p,q,d,legs){
+  finish(p,q,d,legs,{right}){
     const fire=d.form==='fire'
     const hand=(fire?ace.firePose:ace.pose)[1]
     const elbow=[.932,4.52,hand[2]*.266]
@@ -50,9 +50,9 @@ export const ace={
     p.box(brass,0,3.846,.382,.246,.191,.054)
     p.box('brown',.387,3.64,.302,.232,.36,.19)
     p.ball(brass,.391,3.716,.411,.043)
-    p.ball('orange',...elbow,.193,.19,.181)
-    for(let j=0;j<6;j++)p.rod(j%2?'white':'red',mix(elbow,hand,.5+.04*j),mix(elbow,hand,.54+.04*j),.164)
-    p.ball(brass,...mix(elbow,hand,.4),.19)
+    right.ball('orange',...elbow,.193,.19,.181)
+    for(let j=0;j<6;j++)right.rod(j%2?'white':'red',mix(elbow,hand,.5+.04*j),mix(elbow,hand,.54+.04*j),.164)
+    right.ball(brass,...mix(elbow,hand,.4),.19)
     const tattoo=0x493151
     // Crossbones and the curved moustache follow the back of the rib cage.
     const back=(x,y)=>[x,y,-(.24+.07*Math.min(1,(y-4.6)/.5))*Math.sqrt(1-(x/.61)**2)]
@@ -65,8 +65,8 @@ export const ace={
     if(!fire)return
     for(const s of sides)for(let i=0;i<9;i++){
       const [x,y,z]=mix(elbow,hand,i/8)
-      emit(p,'fire',x+s*.13,y-.19,z+.09,.31,.74+.4*Math.sin(i*3.6)**2,'orange','yellow')
-      emit(p,'spark',x,y,z,.04,1.2,'yellow')
+      emit(right,'fire',x+s*.13,y-.19,z+.09,.31,.74+.4*Math.sin(i*3.6)**2,'orange','yellow')
+      emit(right,'spark',x,y,z,.04,1.2,'yellow')
       emit(p,'fire',s*(.52+.14*Math.sin(i)),3.2+i*.15,.2*Math.cos(i),.21,.7,'orange','yellow')
     }
   }

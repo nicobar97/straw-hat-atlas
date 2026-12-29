@@ -1,6 +1,6 @@
 import {chest,jacket} from './east-blue.js'
 import {emperorPortrait} from './emperors.js'
-import {stance,form,sweep,limb,fist,shoe,sash,ink,skin,brass} from './sculpt.js'
+import {joint,stance,form,sweep,limb,fist,shoe,sash,ink,skin,brass} from './sculpt.js'
 import {sides,shade} from '../shapes.js'
 
 export function shanks(parent,parts){
@@ -21,10 +21,11 @@ export function shanks(parent,parts){
   jacket(p,linen,true)
   sash(p,0xb51d31,3.88,.554,.408,-1)
   const elbow=[-.878,4.52,.118],hand=[-.598,3.87,.558]
-  sweep(p,linen,[[-.46,5.42,0,.19],[-.649,5.31,.113,.237],[-.788,4.93,.132,.203],[...elbow,.238],[-.826,4.391,.206,.214]],24)
-  limb(p,skin,elbow,hand,[[0,.161],[.34,.174],[.82,.106],[1,.102]])
-  limb(p,linen,elbow,hand,[[.02,.224],[.1,.254],[.18,.214],[.225,.237],[.24,.17]])
-  fist(p,parts,hand,skin,1.08,-.42)
+  const arm=joint(p,parts,'Shoulder',-.46,5.42,0)
+  sweep(arm,linen,[[-.46,5.42,0,.19],[-.649,5.31,.113,.237],[-.788,4.93,.132,.203],[...elbow,.238],[-.826,4.391,.206,.214]],24)
+  limb(arm,skin,elbow,hand,[[0,.161],[.34,.174],[.82,.106],[1,.102]])
+  limb(arm,linen,elbow,hand,[[.02,.224],[.1,.254],[.18,.214],[.225,.237],[.24,.17]])
+  fist(arm,parts,hand,skin,1.08,-.42)
   form(p,cloak,[[.72,1.69,.784,0,-.653,1.11],[1.04,1.64,.8,0,-.61,1.12],
     [3.38,1.178,.664,0,-.26,1.09],[4.566,1.05,.546,0,-.073,1.1],
     [5.26,1.055,.565,0,0,.866],[5.534,.747,.446,0,0,.53],[5.737,.342,.308,0,0,.51],[5.94,.411,.321,0,0,.654]],

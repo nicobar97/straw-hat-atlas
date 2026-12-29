@@ -1,5 +1,5 @@
 import {sides,around} from '../shapes.js'
-import {form,sweep,fist,shoe,ink,brass,mix} from './sculpt.js'
+import {joint,form,sweep,fist,shoe,ink,brass,mix} from './sculpt.js'
 import {face} from './faces.js'
 import {flameHair,vapor} from './gears.js'
 
@@ -81,6 +81,7 @@ function arms(p,parts,key,s,floor){
   }else if(child)hand=[s*.377,4.961,.612]
   const r=buff?.416:child?.143:.122
   const sleeve=old?0x594968:nika?mist:buff?skin:cream
+  if(!old)p=joint(p,parts,'Shoulder',...a)
   sweep(p,old?sleeve:skin,[[...a,r],[...mix(a,b,.453),r*1.147],[...b,r*.707],
     [...mix(b,hand,.379),r*1.094],[...hand,r*.626]],24)
   p.ball(sleeve,...a,r*1.38,r*1.295,r*1.37)

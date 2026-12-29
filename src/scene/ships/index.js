@@ -1,5 +1,6 @@
 import {Group} from 'three'
 import {time} from '../tide.js'
+import {characterIdle} from '../characters/idle.js'
 import {miniatureHeight,miniatureScale} from '../../data/character-heights.js'
 import {fleet} from '../../catalog/ships.js'
 import {placeCharacter} from '../voyage.js'
@@ -31,8 +32,10 @@ export function fleetModel(id,localCast){
   })
   // Deck figures share the existing voyage cache. Only the hull is owned here.
   const flying=ship.key==='maxim'
-  function tick(){
-    const t=time.value
+  const idles=crew.children.map(actor=>characterIdle(actor))
+  function tick(motion=true){
+    const t=motion?time.value:0
+    for(const idle of idles)idle(motion?t:null)
     root.position.y=(flying?.075:.025)*Math.sin(t*1.35)
     root.rotation.x=.022*Math.sin(t*1.12)
     root.rotation.z=.014*Math.sin(t*1.6)

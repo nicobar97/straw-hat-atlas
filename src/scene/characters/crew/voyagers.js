@@ -1,6 +1,6 @@
 import {boot,trimTorso} from './outfits.js'
 import {pi,around,sides,shade} from '../shapes.js'
-import {stance,form,sweep,limb,fist,shoe,strip,mix,ink,fair,brass} from './sculpt.js'
+import {joint,stance,form,sweep,limb,fist,shoe,strip,mix,ink,fair,brass} from './sculpt.js'
 import {portrait} from './portrait.js'
 
 export function hand(p,parts,at,s,angle,c=fair){
@@ -16,11 +16,12 @@ export function hand(p,parts,at,s,angle,c=fair){
   return g
 }
 
-function arms(p,parts,nami,look,dark){
+function arms(body,parts,nami,look,dark){
   for(const s of sides){
     const high=!dark&&s===(nami?1:-1)
     const a=[s*.414,5.336,0],b=high?[s*1.01,5.012,.077]:nami?[-.803,4.59,-.163]:[s*.631,4.501,.111]
     const end=high?[s*.446,6.167,.167]:nami?[-.46,4.036,.143]:[s*.597,3.682,.177]
+    const p=high?joint(body,parts,'Raised arm',...a):body
     const long=look&&['cold','tech','kimono','zip','cowboy'].some(look.has)
     const sleeve=long||look?.has('tee')||look?.has('covered')
     p.ball(look?(sleeve?look.top:fair):nami?fair:0x26366c,...a,.163,.157,.157)
@@ -209,6 +210,7 @@ export function usopp(parent,parts,key,look){
   }
   form(p,yellow,[[3.18,.27,.198],[3.513,.603,.373],[3.96,.513,.344],[4.353,.447,.321]])
   p=upper
+  const slingshot=joint(upper,parts,'Raised arm',-.487,5.337,0)
   const round=look?.has('round')
   if(round){
     form(p,c,[[3.671,.532,.377],[3.921,.876,.671],[4.358,1.026,.837],[4.886,.939,.724],[5.304,.724,.511],[5.521,.47,.343],[5.657,.171,.149],[6.02,.148,.142]])
@@ -225,6 +227,7 @@ export function usopp(parent,parts,key,look){
   if(!round)form(p,c,[[4.19,.359,.244],[4.542,.375,.235],[5.081,.524,.308],[5.364,.534,.303],[5.506,.337,.221],[5.62,.159,.147],[6.02,.148,.142]])
   for(const s of sides){
     const a=[s*.487,5.337,0],b=s<0?[-.883,5.013,0]:[.84,4.512,.062],end=s<0?[-.847,5.977,.273]:[.503,4.093,.393]
+    const p=s<0?slingshot:upper
     if(round){
       const elbow=[s*1.173,b[1],b[2]]
       end[0]=s*1.14
@@ -235,11 +238,11 @@ export function usopp(parent,parts,key,look){
     sweep(p,c,[[s*.322,5.367,0,.15],[...a,.208],[...mix(a,b,.438),.18],[...b,.123],[...mix(b,end,.318),.15],[...end,.091]],20)
     fist(p,parts,end,c)
     if(s===1)for(let i=0;i<5;i++)limb(p,i%2?'white':'blue',b,end,[[.281+i*.126,.149],[.407+i*.126,.147]])
-    p.line(leather,.051,[s*.328,4.217,.271],[s*.378,4.891,.239],[s*.412,5.313,.217],[s*.363,5.501,0],[s*.329,5.27,-.271],[s*.321,4.256,-.214])
+    upper.line(leather,.051,[s*.328,4.217,.271],[s*.378,4.891,.239],[s*.412,5.313,.217],[s*.363,5.501,0],[s*.329,5.27,-.271],[s*.321,4.256,-.214])
     if(look)continue
-    p.ring('gold',s*.136,5.18,.335,.122,.025).scale.y=.683
-    p.ball('red',s*.136,5.18,.341,.11,.08,.028)
-    for(let j=0;j<3;j++)p.line(shade(c,.57),.009,[s*.011,4.549+.183*j,.263+j*.023],[s*.164,4.523+.183*j,.249+j*.022],[s*.262,4.557+.183*j,.212+j*.017])
+    upper.ring('gold',s*.136,5.18,.335,.122,.025).scale.y=.683
+    upper.ball('red',s*.136,5.18,.341,.11,.08,.028)
+    for(let j=0;j<3;j++)upper.line(shade(c,.57),.009,[s*.011,4.549+.183*j,.263+j*.023],[s*.164,4.523+.183*j,.249+j*.022],[s*.262,4.557+.183*j,.212+j*.017])
   }
   if(!round){
     around(32,(x,z,i)=>p.ball('cream',x*.468,4.281+.011*Math.sin(i*12),z*.336,.076))
@@ -258,11 +261,12 @@ export function usopp(parent,parts,key,look){
   }else if(!look||look.has('cold'))form(hat,'cream',[[.114,.643,.572],[.171,.694,.614],[.236,.491,.462],[.514,.447,.399],[.682,.319,.261],[.734,.001,.001]],{
     folds:9,ripple:.048,distort:([x,y,z],a,t)=>[x,y+(1-t)*.086*Math.cos(3*a),z]
   })
+  const fork=parts(slingshot.group('Slingshot',round?-.293:0,0,0))
   for(const s of sides){
     if(!look?.early)hat.ball('gold',s*.453,-.058,0,.083,.162,.151)
     const end=[-.963+s*.251,6.764,.422]
-    p.line(0x2d5536,.058,[-.813,5.621,.226],[-.872,6.341,.335],end)
-    p.rod(ink,end,[-.942,6.614,-.211],.013)
-    p.ball(brass,...end,.068)
+    fork.line(0x2d5536,.058,[-.813,5.621,.226],[-.872,6.341,.335],end)
+    fork.rod(ink,end,[-.942,6.614,-.211],.013)
+    fork.ball(brass,...end,.068)
   }
 }

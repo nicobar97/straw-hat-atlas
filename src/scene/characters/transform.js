@@ -1,7 +1,7 @@
 import {hand} from './crew/voyagers.js'
 import {emit} from './effects.js'
 import {workshop,sides,shade} from './shapes.js'
-import {sweep,ink,form,strip,surface} from './crew/sculpt.js'
+import {joint,sweep,ink,form,strip,surface} from './crew/sculpt.js'
 
 function dragon(p,pink,young){
   const c=pink?0xfa849f:0x3385bb
@@ -106,8 +106,9 @@ export function transform(root,name,key,look){
       for(let i=0;i<5;i++){
         const a=dark?i*.466-.918:i*.427-.579,x=s*(.708+(dark?1.548:1.946)*Math.cos(a)),y=5.171+1.876*Math.sin(a)
         const c=dark?0x762e49:0xffd0ad
-        sweep(q,c,[[s*.349,5.251,-.093,.138],[x*.632,(5.1+y)/2,-.394,dark?.129:.183],[x,y,-.367,dark?.079:.112]])
-        const palm=hand(q,parts,[x,y,-.367],s,s*(Math.PI/2+a),c)
+        const arm=joint(q,parts,'Fleur arm',s*.349,5.251,-.093)
+        sweep(arm,c,[[s*.349,5.251,-.093,.138],[x*.632,(5.1+y)/2,-.394,dark?.129:.183],[x,y,-.367,dark?.079:.112]])
+        const palm=hand(arm,parts,[x,y,-.367],s,s*(Math.PI/2+a),c)
         palm.scale.setScalar(dark?1.27:1.55)
       }
     }

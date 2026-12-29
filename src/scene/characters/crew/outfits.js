@@ -93,9 +93,12 @@ export function mantle(p,look,y=5.52,w=.695,d=.441,length=3.51){
   const cape=has('beasts')||has('cape')||has('desert')||has('north')||has('cold')
   const color=has('desert')||has('mask')?trim:has('north')?'brown':has('cold')?top:has('royal')?'wine':ink
   if(cape){
-    form(p,color,[[y-length,w*1.95,d*1.69,0,-d,1.563],[y-length*.6,w*1.61,d*1.45,0,-d*.76,1.465],
+    const clasp=p.group('Cape clasp',0,y,0)
+    const cloth=form(p,color,[[y-length,w*1.95,d*1.69,0,-d,1.563],[y-length*.6,w*1.61,d*1.45,0,-d*.76,1.465],
       [y-.4,w*1.12,d*1.04,0,-d*.26,1.173],[y,w,d,0,0,.779],[y+.149,w*.426,d*.661,0,0,.562]],
       {folds:15,ripple:.071,distort:([x,h,z],a,t)=>[x,h+.1*Math.cos(8*a)*(1-t),z]})
+    cloth.position.y-=y
+    clasp.add(cloth)
   }
   if(has('beasts')){
     around(27,(x,z,i)=>{

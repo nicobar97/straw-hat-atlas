@@ -69,7 +69,7 @@ export function luffyIdle(root,form){
       turn(waist,'y',t=>-.39*pull(t))
       turn(waist,'x',t=>-.21*draw(t))
       turn(waist,'z',t=>-.214*pull(t))
-      turn(arm,'y',t=>.125*draw(t))
+      turn(arm,'y',t=>.24*draw(t))
       turn(arm,'x',t=>.34*draw(t)-.027*recoil(t))
       turn(arm,'z',t=>.57*draw(t))
       track(sleeve,'scale','z',stretch)

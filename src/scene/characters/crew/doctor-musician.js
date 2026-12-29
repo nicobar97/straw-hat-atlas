@@ -1,7 +1,7 @@
 import {livingBrook} from './flashbacks.js'
 import {boot,headwear,mantle} from './outfits.js'
 import {around,pi,sides,shade} from '../shapes.js'
-import {stance,form,sweep,limb,strip,shoe,mix,ink,brass} from './sculpt.js'
+import {joint,stance,form,sweep,limb,strip,shoe,mix,ink,brass} from './sculpt.js'
 
 export {chopper} from './chopper.js'
 
@@ -50,6 +50,7 @@ export function brook(parent,parts,key,look){
   for(let i=0;i<6;i++)p.ball(bone,0,5.544+i*.108,0,.113,.067,.117)
   for(const s of sides){
     const a=[s*.515,5.391,0],b=s<0?[-.874,4.417,.401]:[1.024,4.715,.212],end=s<0?[-.132,4.111,.846]:[.906,5.482,.757]
+    const p=s<0?joint(upper,parts,'Picking arm',...a):upper
     sweep(p,coat,[[...a,.145],[...b,.084],[...end,.078]])
     p.ball(bone,...end,.081,.128,.071)
     for(let j=0;j<4;j++){
@@ -57,7 +58,7 @@ export function brook(parent,parts,key,look){
       const dy=j*.051-.084
       p.line(bone,.018,[x,y+dy,z], [x-s*.11,y+dy+.021,z+.048],[x-s*.151,y+dy-.017,z+.062],[x-s*.193,y+dy-.039,z+.036])
     }
-    p.ball(look?.trim??0x41bdea,s*.112,5.471,.236,.186,.168,.083).rotation.z=s*.592
+    upper.ball(look?.trim??0x41bdea,s*.112,5.471,.236,.186,.168,.083).rotation.z=s*.592
     if(!look)for(let i=0;i<28;i++){
       const a=i*2.4,t=i/27,x=s*(.38+.439*t),y=5.56-.286*t*t
       const dy=Math.cos(a),z=Math.sin(a)
@@ -67,12 +68,12 @@ export function brook(parent,parts,key,look){
         [x+s*(.28+.058*z),y+.407*dy-.188*t,.389*z,0]])
     }
   }
+  p=joint(upper,parts,'Portrait',0,6.35,.24)
   p.ball(ink,0,6.439,-.161,.729,.705,.576)
   for(let j=0;j<3;j++)around(22,(x,z,i)=>{
     if(z>.613&&j<2)return
     p.ball(shade(ink,1+(i%3)*.153),x*.586,6.081+j*.327+.046*(i%2),z*.399-.162,.183,.199,.196)
   })
-  p.group('Portrait',0,6.35,.24)
   if(look?.has('living'))livingBrook(p)
   else{
   p.ball(bone,0,6.418,.239,.36,.359,.281)
@@ -88,10 +89,12 @@ export function brook(parent,parts,key,look){
   p.ball(bone,0,5.736,.421,.177,.054,.096)
   }
   if(look){
+    const skull=p
+    p=upper
     if(look.id==='raid')for(const s of sides)p.line('red',.049,[s*.329,5.391,.221],[0,4.921,.326],[-s*.318,4.478,.241])
     if(look.id==='rosa')for(const s of sides)for(let j=0;j<4;j++)p.ball(brass,s*.153,4.316+j*.222,.285,.051,.051,.029)
     mantle(p,look,5.495,.654,.334)
-    const mount=p.group('Headwear',0,6.441,-.041)
+    const mount=skull.group('Headwear',0,6.441,-.041)
     mount.scale.setScalar(1.511)
     headwear(parts(mount),look)
     if(look.has('coat')||look.has('cold')){
@@ -108,8 +111,9 @@ export function brook(parent,parts,key,look){
     }
     if(look.has('ghost')){
       form(p,'white',[[1.04,1.07,.631],[3.541,.617,.337],[4.021,.441,.277]],{folds:18,ripple:.057})
-      strip(p,'white',[[-.315,6.603,.515],[0,6.976,.529]],[[.315,6.603,.515],[0,6.976,.528]])
+      strip(skull,'white',[[-.315,6.603,.515],[0,6.976,.529]],[[.315,6.603,.515],[0,6.976,.528]])
     }else if(look.early||look.has('cold')||look.id==='zou'){
+      const p=skull
       p.drum(ink,0,6.962,0,.903,.903,.084)
       p.drum(ink,0,7.355,0,.558,.462,.776)
       p.drum(look.trim,0,7.084,0,.496,.496,.133)
@@ -129,5 +133,5 @@ export function brook(parent,parts,key,look){
     p.ball('rose',s*.144,6.672,.479,.106,.104,.022)
   }
   around(10,(x,z,i)=>p.ball(i%2?'rose':'sky',x*.432,7.103,z*.432,.041,.054,.041))
-  guitar(p,parts)
+  guitar(upper,parts)
 }

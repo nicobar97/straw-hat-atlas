@@ -2,10 +2,10 @@ import {wings} from './beasts.js'
 import {emit} from './effects.js'
 import {around,pi,sides} from './shapes.js'
 
-export function equipment(parent,s,fist,d){
+export function equipment(parent,s,fist,d,grip=parent){
   const {has,parts,accent,top}=d
   const p=parts(parent)
-  const prop=p.group('Equipment',...fist)
+  const prop=parts(grip).group('Equipment',...fist)
   const hand=parts(prop)
   const {ball,ring,box,rod,drum,line,star}=hand
   prop.rotation.z=-s*.193

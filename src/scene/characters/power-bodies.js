@@ -1,6 +1,6 @@
 import {officerGear,officerHead,octopus} from './fish-officers.js'
 import {around,shade,sides} from './shapes.js'
-import {form,sweep,fist,mix} from './crew/sculpt.js'
+import {joint,form,sweep,fist,mix} from './crew/sculpt.js'
 import {head} from './head.js'
 import {equipment} from './props.js'
 import {emit} from './effects.js'
@@ -40,9 +40,9 @@ export function powerBody(root,d){
     }
     torso.ball(c,s*r*.389,t-.217,r*.378,r*.486,r*.331,r*.239).rotation.z=s*.126
     if(!belly)for(let j=0;j<3;j++)torso.ball(c,s*w*.321,t-.556-j*.224,w*.823+j*.01,w*.344,.164,.099)
-    const arm=parts(p.group('Power arm'))
     const high=s>0&&(divine||name==='Lao G'||name==='Hody Jones')
     const start=[s*r*.808,y-.025,0],elbow=[s*(r+.391),y-.627,.104]
+    const arm=key==='overdose'?parts(p.group('Power arm')):joint(p,parts,'Power arm',...start)
     const end=high?[s*(r+.234),y-.177,.868]:[s*(r+.439),y-1.305,.497]
     const a=r*.314
     arm.ball(c,...start,a*1.312,a*1.29,a*1.16)
@@ -53,7 +53,7 @@ export function powerBody(root,d){
     hand.scale.x*=-s
     if(bear)for(let j=-1;j<=1;j++)arm.rod('cream',[end[0]+j*.123,end[1]-.087,.641],[end[0]+j*.141,end[1]-.416,.788],.07,0)
     if(key==='overdose')officerGear(p,d,end,s,y,c)
-    else if(!divine&&!bear)equipment(p.parent,s,end,{...d,skin:c,has:keys=>d.has(keys)&&!keys.includes('wings')})
+    else if(!divine&&!bear)equipment(arm.parent,s,end,{...d,skin:c,has:keys=>d.has(keys)&&!keys.includes('wings')})
     if(name==='Urouge')for(let j=0;j<10;j++)sweep(p,'white',[[s*.34,y-.233,-.331,.162],[s*(.868+j*.071),y+.357,-.658,.185],[s*(1.027+j*.146),y+.671+j*.117,-.92,0]])
     if(name==='Hody Jones')for(let j=0;j<6;j++)p.ball(j%2?'purple':'wine',s*(.37+j*.148),y+.109,-.278,.234)
     if(bear)for(let j=0;j<9;j++)sweep(p,'white',[[s*.34,y+.146,-.113,.309],[s*(.826+j*.073),y+.369,-.351,.252],[s*(1.042+j*.116),y+.893-j*.152,-.538,0]])

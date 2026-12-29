@@ -1,6 +1,6 @@
 import {boot,headwear,mantle} from './outfits.js'
 import {around,sides} from '../shapes.js'
-import {brass,form,ink,limb,sample,shoe,strip,sweep,fist} from './sculpt.js'
+import {joint,brass,form,ink,limb,sample,shoe,strip,sweep,fist} from './sculpt.js'
 
 const red=0xba1b25,cyan=0x5dd8ec,steel=0x8596ad,flesh=0xf5b481
 
@@ -151,7 +151,7 @@ export function franky(p,parts,key,look){
     strip(p,fabric,[[s*.401,5.76,.41],[s*.94,5.496,.694],[s*1.052,4.525,.65]],
       [[s*.519,5.74,.406],[s*1.38,5.225,.667],[s*1.057,4.525,.655]])
     if(look?.early){
-      originalArm(p,parts,s,fabric)
+      originalArm(joint(p,parts,'Iron arm',s*1.38,5.1,0),parts,s,fabric)
       if(look.id==='water')p.star(look.trim,s*.923,5.12,.748,.153)
       if(look.id==='grove')p.line(look.trim,.037,[s*.609,5.612,.581],[s*.975,5.212,.739],[s*1.049,4.596,.674])
       if(look.id==='bark')around(5,(a,b)=>p.ball('white',s*.963+.082*a,5.144+.082*b,.749,.041,.086,.029).rotation.z=-Math.atan2(a,b))
@@ -324,11 +324,12 @@ export function jinbe(p,parts,key,look){
     for(const j of sides)q.line(ink,.034,[0,.358,.528],[j*.116,.486,.326],[j*.29,.266,.076])
     }
     const shoulder=[s*1.189,4.563,0],wrist=[s*1.918,2.619,.333]
-    limb(p,blue,shoulder,wrist,[[0,.346],[.7,.342],[.981,.198],[1,.182]])
-    if(look?.has('cuffs'))limb(p,'silver',shoulder,wrist,[[.801,.381],[.975,.299]])
-    limb(p,look?.top??linen,shoulder,wrist,[[0,.345],[.251,.481],[.637,.534],[.723,.539],[.746,.461],[.717,.022]])
-    if(!modern)for(let i=-2;i<=2;i++)sweep(p,ink,[[s*1.677,3.478,.689,.011],[s*(1.654+.093*i),3.798,.637,.043],[s*(1.527+.153*i),4.119-.128*Math.abs(i),.533,.001]])
-    fist(p,parts,wrist,blue,1.454,s*.18)
+    const arm=joint(p,parts,'Karate arm',...shoulder)
+    limb(arm,blue,shoulder,wrist,[[0,.346],[.7,.342],[.981,.198],[1,.182]])
+    if(look?.has('cuffs'))limb(arm,'silver',shoulder,wrist,[[.801,.381],[.975,.299]])
+    limb(arm,look?.top??linen,shoulder,wrist,[[0,.345],[.251,.481],[.637,.534],[.723,.539],[.746,.461],[.717,.022]])
+    if(!modern)for(let i=-2;i<=2;i++)sweep(arm,ink,[[s*1.677,3.478,.689,.011],[s*(1.654+.093*i),3.798,.637,.043],[s*(1.527+.153*i),4.119-.128*Math.abs(i),.533,.001]])
+    fist(arm,parts,wrist,blue,1.454,s*.18)
   }
   fishHead(p,parts,look)
 }

@@ -163,6 +163,13 @@ export function stance(parent,parts,hip,legRatio,width){
   const legs=parent.group('Lower body')
   legs.scale.set(width,legRatio,width)
   const upper=parent.group('Upper body',0,hip*(legRatio-1),0)
+  upper.userData.hip=hip
   upper.scale.set(width,1,width)
   return [parts(legs),parts(upper)]
+}
+
+// Keep sculpt coordinates unchanged while rotating a whole assembly at its joint.
+export function joint(p,parts,name,x,y,z){
+  const pivot=p.group(name,x,y,z)
+  return parts(parts(pivot).group('',-x,-y,-z))
 }

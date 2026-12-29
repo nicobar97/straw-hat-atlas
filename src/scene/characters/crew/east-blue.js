@@ -7,7 +7,7 @@ import {boot,trimTorso} from './outfits.js'
 import {fourthGear} from './fourth.js'
 import {shoulder,gearBody,gearArm,vapor,flameHair,joyHair,cloudMantle} from './gears.js'
 import {pi,sides,shade,around} from '../shapes.js'
-import {stance,form,sweep,limb,fist,shoe,sash,trousers,strip,mix,ink,skin,tan,brass} from './sculpt.js'
+import {joint,stance,form,sweep,limb,fist,shoe,sash,trousers,strip,mix,ink,skin,tan,brass} from './sculpt.js'
 import {portrait} from './portrait.js'
 
 function strawHat(g,parts){
@@ -369,11 +369,13 @@ export function zoro(parent,parts,key,look){
   zoroTorso(p,green,look,robe)
   if(!look?.early)sash(p,look?.has('sash')?look.trim:0x872137,3.921,.579,.398)
   const shoulder=[-.595,5.353,0],elbow=[-1.171,5.057,0],hand=[-.796,6.014,.127]
+  p=joint(upper,parts,'Sword shoulder',...shoulder)
   sweep(p,sleeve,[[...shoulder,.261],[...mix(shoulder,elbow,.614),.214],[...elbow,.206],[...mix(elbow,hand,.327),.205]],24)
   limb(p,tan,elbow,hand,[[.267,.154],[.436,.175],[.654,.146],[1,.093]])
   limb(p,sleeve,elbow,hand,[[.243,.211],[.321,.244],[.407,.229],[.418,.159]])
   katana(p,parts,[-.581,5.802,-.062],.886,ink,true)
   fist(p,parts,hand,tan,1.08,-.816)
+  p=upper
   sweep(p,sleeve,[[.489,5.395,0,.217],[.658,5.318,0,.235],[.791,4.691,0,.176],[.766,4.528,0,.226],[.757,4.402,0,.201]])
   p.drum(ink,.729,5.048,0,.237,.235,.176)
   for(const j of sides)p.rod(ink,[.869,5.042,0],[1.228,5.016+.123*j,0],.111,.006)
