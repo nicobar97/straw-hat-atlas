@@ -28,7 +28,7 @@ export const fleet=[
   ['grudge-dolph','Grudge Dolph',[24],['Basil Hawkins'],'Hawkins Pirates'],
   ['stay-tune','Stay Tune',[24],['Scratchmen Apoo'],'On-Air Pirates'],
   ['hanjomaru','Hanjomaru',[24],['Urouge'],'Fallen Monk Pirates'],
-  ['marine-battleship','Marine Battleship',[21,26],['Borsalino','Sentomaru'],'Marines Kizaru'],
+  ['marine-battleship','Marine Battleship',[21,23,24,26],['Borsalino','Sentomaru'],'Marines Kizaru'],
   ['pluton','Pluton',[32,17,13],[],'Ancient Weapon','Concept']
 ].map(([key,name,stops,deck,alias,study])=>({id:'ship-'+key,key,name,stops,deck,alias,study}))
 

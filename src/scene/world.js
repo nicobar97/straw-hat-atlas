@@ -258,6 +258,7 @@ export function makeWorld(canvas,shipButton,createButton){
   return {
     pick,sail,onShip,
     get port(){return port},
+    get inHarbor(){return !!focused},
     tick:()=>render(true),
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
     resize(w,h,dpr){renderer.setPixelRatio(Math.min(dpr,Math.max(1,Math.sqrt(2950000/(w*h)))));renderer.setSize(w,h,false)},

@@ -24,8 +24,11 @@ const sightings=[
   ['big-top',[2,7]],
   ['mini-merry-ii',[20,28]],
   ['perfume-yuda',[25,26]],
-  ['marine-battleship',[21,24,26]],
-  ['flying-dutchman',[27]],
+  // Sabaody's patrol is reconstructed. Kizaru arrives later (507).
+  ['marine-battleship',[21],'Reconstruction'],
+  // One representative of the guard fleet at Impel Down (525–526).
+  ['marine-battleship',[23,24,26]],
+  // The Dutchman takes a separate route during the eruption (607).
   ['noah',[27]],
   // Big Mom's ship arrives late at Dressrosa, Zou and Wano (730, 812, 930).
   ['queen-mama-chanter',[31]],

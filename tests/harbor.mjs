@@ -8,9 +8,9 @@ import {animateModel,disposeModel} from '../src/scene/island-life.js'
 import {time,siteWidth} from '../src/scene/tide.js'
 
 const namesAt=(id,key)=>localCrew(shipsAt(id).find(({ship})=>ship.key===key).ship,places[id]).map(m=>m.name)
-assert.deepEqual(namesAt(21,'polar-tang'),['Trafalgar Law','Bepo','Jean Bart'])
-assert.deepEqual(namesAt(30,'polar-tang'),['Trafalgar Law','Bepo','Shachi','Penguin'])
-assert.deepEqual(namesAt(21,'marine-battleship'),['Borsalino','Sentomaru'])
+assert.deepEqual(namesAt(21,'polar-tang'),['Trafalgar Law','Bepo'])
+assert.deepEqual(namesAt(30,'polar-tang'),['Trafalgar Law','Bepo','Shachi','Penguin','Jean Bart'])
+assert.deepEqual(namesAt(21,'marine-battleship'),[])
 assert.deepEqual(namesAt(26,'marine-battleship'),['Sentomaru'])
 assert.deepEqual(namesAt(27,'noah'),[])
 assert.deepEqual(namesAt(28,'mini-merry-ii'),['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin'])
@@ -19,9 +19,9 @@ const expected={
   0:[],5:['Going Merry'],
   8:['Going Merry'],17:['Going Merry'],18:[],19:[],
   20:['Thousand Sunny','Mini-Merry II'],21:['Thousand Sunny','Polar Tang','Victoria Punk','Jewelry Margherita',
-    'Nostra Castello','Liberal Hind','Grudge Dolph','Stay Tune','Hanjomaru','Marine Battleship'],23:[],
+    'Nostra Castello','Liberal Hind','Grudge Dolph','Stay Tune','Hanjomaru','Marine Battleship'],23:['Marine Battleship'],
   24:['Moby Dick','Marine Battleship'],
-  26:['Thousand Sunny','Perfume Yuda','Marine Battleship'],28:['Thousand Sunny','Mini-Merry II'],
+  26:['Thousand Sunny','Perfume Yuda','Marine Battleship'],27:['Thousand Sunny','Noah'],28:['Thousand Sunny','Mini-Merry II'],
   29:['Thousand Sunny'],30:['Thousand Sunny','Polar Tang'],
   32:['Thousand Sunny','Polar Tang'],33:['Thousand Sunny'],34:['Thousand Sunny','Great Eirik'],
   46:['Oro Jackson'],63:['Thriller Bark'],65:['Polar Tang']
@@ -40,6 +40,15 @@ for(const place of places){
     assert.ok(roster.includes(mount.name))
     const [ship]=mount.children
     const record=mount.userData.ship
+    if(record.crewStop!=null){
+      const names=ship.children[1].children.map(actor=>actor.name)
+      if(id===5)assert.deepEqual(names,['Monkey D. Luffy','Roronoa Zoro','Nami','Usopp'])
+      if(id===17)assert.equal(names.length,7)
+      if(id===20)assert.ok(!names.includes('Brook'))
+      if(id===29)assert.equal(names.length,9)
+      if(id===31)assert.ok(!names.includes('Sanji'))
+      if(id===32)assert.deepEqual(names,['Monkey D. Luffy','Nami','Sanji','Tony Tony Chopper','Brook'])
+    }
     if(record.deck)assert.equal(ship.children[1].children.length,localCrew(record,place).length)
     if(id===21){
       const origin=mount.getWorldPosition(new Vector3())

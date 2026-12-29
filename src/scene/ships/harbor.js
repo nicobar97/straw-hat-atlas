@@ -1,20 +1,28 @@
 import {BufferAttribute,BufferGeometry,Group} from 'three'
 import {shipsAt} from '../../catalog/island-ships.js'
+import {crewAt} from '../../data/crew.js'
 import {islandCast} from '../../data/island-cast.js'
 import {places} from '../../data/places.js'
 import {voyage} from '../voyage.js'
 import {fleetModel} from './index.js'
 
+// The island cast covers the full story. These decks capture the landing.
+const landingParties={
+  7:{'big-top':['Buggy','Alvida','Cabaji']},
+  // Jean Bart joins Law after the auction (505). The Marine reinforcements
+  // are not the crew of the reconstructed harbor patrol.
+  21:{'polar-tang':['Trafalgar Law','Bepo'],'marine-battleship':[]},
+  28:{'mini-merry-ii':['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin']}
+}
+
 export function localCrew(ship,place){
   const cast=islandCast(place)
-  // The landing party on Punk Hazard differs from the Thriller Bark trial.
-  const deck=ship.key==='mini-merry-ii'&&place.id===28
-    ?['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin']:ship.deck
+  const deck=landingParties[place.id]?.[ship.key]??ship.deck
   return deck.map(name=>cast.find(member=>member.name===name)).filter(Boolean)
 }
 
 export function localVessel(ship,place){
-  if(ship.crewStop!=null)return voyage(place.id)
+  if(ship.crewStop!=null)return voyage(place.id,undefined,false,crewAt(place.id,{arrival:true}))
   return fleetModel(ship.id,localCrew(ship,place).map(member=>member.name))
 }
 
@@ -52,7 +60,7 @@ const moorings={
   15:[[-.78,.98,-.38],[1.04,.45,.32]],
   17:[[-.58,1.15,-.44]],
   24:[[0,.54,1.45],[.39,1.16,-.18]],
-  27:[[1.18,.56,.63],[-1.2,.51,-.85],[-1.23,-.38,-1.37]],
+  27:[[1.18,.56,.63],[-1.23,-.38,-1.37]],
   30:[[-.75,.93,-.33],[.74,.94,.46]],
   63:[[-.87,.94,-.58]],
   65:[[-.64,1.05,-.28]]

@@ -294,7 +294,7 @@ export const lore={
   },
   'Zou': {
     title:'The secret in the whale tree', reading:'Ch. 802–824',
-    characters:[...sunny,law,'Bepo','Shachi','Penguin','Kin’emon','Kozuki Momonosuke','Kanjuro','Raizo','Inuarashi','Nekomamushi','Wanda','Carrot','Pedro','Sicilian','Tristan','Miyagi','Bariete','Zunesha','Jack','Sheepshead','Caesar Clown','Pekoms','Capone Bege','Vito',roger,'Kozuki Oden'],
+    characters:[...sunny,law,'Bepo','Shachi','Penguin','Jean Bart','Kin’emon','Kozuki Momonosuke','Kanjuro','Raizo','Inuarashi','Nekomamushi','Wanda','Carrot','Pedro','Sicilian','Tristan','Miyagi','Bariete','Zunesha','Jack','Sheepshead','Caesar Clown','Pekoms','Capone Bege','Vito',roger,'Kozuki Oden'],
     events:[
       'Jack poisons the Mink Tribe when they refuse to surrender a ninja. Chopper and Caesar neutralize the gas, and Sanji helps nurse the survivors. By the time Luffy arrives, Bege has taken Sanji away to a wedding.',
       'The samurai bow to the wounded rulers and ask after Raizo. To the crew’s astonishment, the Minks have kept him safe all along. Inside the whale tree Robin finds a red stone marking one of four points needed to locate Laugh Tale.',

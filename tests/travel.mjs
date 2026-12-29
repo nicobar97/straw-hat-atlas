@@ -180,7 +180,7 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     await $('#travel canvas').waitFor()
     assert.equal(await $('.travel-stage').getAttribute('data-model'),'Polar Tang')
     assert.deepEqual(await $('.crew-list button > span:not(.tile,.berries)').allTextContents(),
-      ['Trafalgar Law','Bepo','Jean Bart'])
+      ['Trafalgar Law','Bepo'])
     await click('.crew-list button:first-child')
     await $('.figure-viewer').waitFor()
     assert.equal(await $('.figure-visit').inputValue(),'21')

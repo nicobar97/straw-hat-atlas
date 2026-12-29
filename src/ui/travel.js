@@ -78,10 +78,10 @@ function travelReferences(stop,member,key,total,appearance){
     <small>${t('Sources')}</small>${references.join('')}`
 }
 
-export function openTravel(dialog,current,viewer,options){
+export function openTravel(dialog,current,viewer,options,arrival=false){
   const $=q=>dialog.querySelector(q)
   const stop=journey[current],next=journey[current+1]
-  const crew=crewAt(current)
+  const crew=crewAt(current,{arrival})
   const total=crew.reduce((sum,member)=>sum+member.bounty,0)
   dialog.classList.toggle('small-crew',crew.length<=5)
   dialog.innerHTML=`
@@ -162,7 +162,7 @@ export function openTravel(dialog,current,viewer,options){
       </div>`
     const host=$('.travel-stage')
     if(viewer){
-      trip=voyage(current)
+      trip=voyage(current,undefined,false,crew)
       viewer.mount(host,stop,{root:trip.root,title:name,tick:()=>trip.tick(options.motion)})
       resetControl(host,viewer.reset)
       // Share the profile stage with the single-member card.

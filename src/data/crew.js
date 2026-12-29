@@ -93,10 +93,18 @@ const away={
   31:['Roronoa Zoro','Usopp','Nico Robin','Franky']
 }
 
-export function crewAt(stop){
+// Harbor views precede mid-arc departures and new recruits. In Wano the
+// advance party arrived separately, and Jinbe rejoins during the raid.
+const offShip={
+  30:away[30],
+  31:[...away[31],'Sanji'],
+  32:away[31]
+}
+export function crewAt(stop,{arrival=false}={}){
   const trained=stop>=26
   return roster.filter(({join,name})=>{
     if(stop>=22&&stop<=25)return join===0
+    if(arrival)return join<stop&&!offShip[stop]?.includes(name)
     return join<=stop&&!away[stop]?.includes(name)
   }).map(({join,name,role,age,before,height,birthday,slot})=>{
     const catalog=formsFor(name)

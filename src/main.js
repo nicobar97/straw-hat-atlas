@@ -188,7 +188,7 @@ export function mount(){
   }
   const shipViewer=world?inspector():null
   async function selectLocal(ship,place){
-    if(ship.crewStop!=null)return selectShip()
+    if(ship.crewStop!=null)return selectShip(true)
     pause()
     const {openFleet}=await import('./ui/travel.js')
     if(!map.isConnected||travel.open||selected!==place.id)return
@@ -198,14 +198,14 @@ export function mount(){
     })
   }
   let openTravel
-  async function selectShip(){
+  async function selectShip(arrival=false){
     if(panel.contains(document.activeElement))$('#ship').focus({preventScroll:true})
     pause();hide()
     hover=-1
     if(world)focusPlace(world.port)
     const stop=current
     openTravel??=(await import('./ui/travel.js')).openTravel
-    if(map.isConnected&&current===stop&&panel.hidden&&!travel.open)openTravel(travel,stop,shipViewer,options)
+    if(map.isConnected&&current===stop&&panel.hidden&&!travel.open)openTravel(travel,stop,shipViewer,options,arrival===true)
   }
   $('#ship').onclick=selectShip
   const {show,hide,close:closePanel}=createPanel(panel,viewer,icons)
@@ -301,7 +301,7 @@ export function mount(){
     draw()
   }
   const bindShip=bindGestures(map,mapShip,{
-    selectShip,
+    selectShip:()=>selectShip(world?.inHarbor),
     zoomBy(factor,id){zoomButtons.cancel();zoomBy(factor,id)},
     target:e=>globe&&lock<0?pick(e):-1,
     onStart(){rotation.reset();zoomButtons.cancel();cancelAnimationFrame(frame);pause()},

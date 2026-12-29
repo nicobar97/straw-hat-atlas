@@ -358,12 +358,12 @@ function coupDeBurst(root){
   return {fire,dispose(){ring.dispose();air.dispose();white.dispose();blue.dispose()}}
 }
 
-export function voyage(stop,progress=()=>1,launch=false){
+export function voyage(stop,progress=()=>1,launch=false,members=crewAt(stop)){
   const root=new T.Group(),crew=new T.Group()
   const vessel=ship(stop)
   root.add(vessel,crew)
   const slots=[[.67,.17],[.37,.28],[.1,.29],[-.18,.29],[-.47,.24],[.54,.28],[-.72,.17],[.26,-.04],[-.66,-.09],[-.4,-.23]]
-  for(const {name,slot:i,appearance,height} of crewAt(stop)){
+  for(const {name,slot:i,appearance,height} of members){
     const [x,z]=slots[i]
     placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance)
   }
