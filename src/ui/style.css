@@ -116,14 +116,14 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
   border-radius: 8px;
   background: none;
 }
-#mapShip {
+:is(#mapShip,.harbor-ship) {
   position:absolute; top:0; left:0; aspect-ratio:1; border-radius:50%;
   touch-action:none; border:1px solid #ffe4a394; box-shadow:0 0 0 1px #0e324455;
 }
-#mapShip:enabled:hover, #mapShip:focus-visible {
+:is(#mapShip,.harbor-ship):enabled:hover, :is(#mapShip,.harbor-ship):focus-visible {
   border-color:var(--gold); box-shadow:0 0 12px #ffd78a; background:#ffdf8617;
 }
-#mapShip:is(:hover,:focus-visible)::before {
+:is(#mapShip,.harbor-ship):is(:hover,:focus-visible)::before {
   content:attr(aria-label); position:absolute; bottom:calc(100% + 6px);
   white-space:nowrap; padding:6px 10px; font-size:13px;
   color:var(--gold); background:var(--night); border-radius:7px; pointer-events:none;

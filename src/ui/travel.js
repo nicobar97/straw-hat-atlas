@@ -1,11 +1,13 @@
+import {Group} from 'three'
+import {localCrew,localVessel} from '../scene/ships/harbor.js'
 import {shapePicker} from './shape-picker.js'
 import {mainAppearance} from '../data/shapes.js'
-import {cascade,dismiss,reveal,refreshView} from './motion.js'
+import {cascade,dismiss,enableDismiss,reveal,refreshView} from './motion.js'
 import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
 import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
 import {characterHeight} from '../data/character-heights.js'
 import {crewAt,vesselName} from '../data/crew.js'
-import {normalize} from '../data/lore-search.js'
+import {cast} from '../catalog/index.js'
 import {journey} from '../data/places.js'
 import {chapter,lore} from '../data/lore.js'
 import {characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
@@ -22,7 +24,7 @@ let outfitMotion
 const number=new Intl.NumberFormat(locale)
 const date=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
 const amount=value=>`<span class="berries">${value?'฿ '+number.format(value):t('No bounty')}</span>`
-const personKey=name=>'person-'+normalize(name)
+const personKey=name=>cast.get(name).id
 const portraitKey=(name,key)=>personKey(name)+(key==='base'?'':'-'+key)
 const icons={ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X}
 const hakiIcons={Observation:'eye',Armament:'shield','Conqueror’s':'crown'}
@@ -180,14 +182,6 @@ export function openTravel(dialog,current,viewer,options){
     }
     createIcons({icons,root:dialog})
   }
-  function resetControl(host,reset){
-    const button=document.createElement('button')
-    button.className='stage-reset'
-    button.setAttribute('aria-label',t('Reset model'))
-    button.innerHTML='<i data-lucide="rotate-ccw"></i>'
-    button.onclick=reset
-    host.append(button)
-  }
   function showMember(member,row){
     clearPreview(true)
     selected=member
@@ -307,6 +301,22 @@ export function openTravel(dialog,current,viewer,options){
     row.onclick=()=>row.getAttribute('aria-pressed')==='true'?showShip():showMember(member,row)
     list.append(row)
   }
+  showDialog(dialog,()=>clearPreview())
+  cascade(list)
+  showShip()
+}
+
+function resetControl(host,reset){
+  const button=document.createElement('button')
+  button.className='stage-reset'
+  button.setAttribute('aria-label',t('Reset model'))
+  button.innerHTML='<i data-lucide="rotate-ccw"></i>'
+  button.onclick=reset
+  host.append(button)
+}
+
+function showDialog(dialog,cleanup){
+  const $=q=>dialog.querySelector(q)
   $('.dismiss').onclick=()=>dismiss(dialog)
   dialog.onclick=e=>{
     if(e.target!==dialog)return
@@ -314,11 +324,70 @@ export function openTravel(dialog,current,viewer,options){
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss(dialog)
   }
   dialog.onclose=()=>{
-    clearPreview()
+    cleanup()
+    dialog.classList.remove('profile','small-crew')
     dialog.replaceChildren()
     dialog.onclose=dialog.onclick=dialog.oncancel=null
   }
   dialog.showModal()
+}
+
+export function openFleet(dialog,ship,place,viewer,search){
+  const crew=localCrew(ship,place)
+  dialog.classList.toggle('small-crew',crew.length<=5)
+  dialog.innerHTML=`
+    <div class="travel-bar">
+      <h2 id="travelTitle"><i data-lucide="ship"></i>${t('Ships')}</h2>
+      <a class="travel-refs" href="${localizedHref('/reference/#'+ship.id)}" target="_blank" rel="noopener">
+        <i data-lucide="book-open"></i>${t('References')}</a>
+      <button class="dismiss" autofocus aria-label="${t('Close')}"><i data-lucide="x"></i></button>
+    </div>
+    <div class="travel-body">
+      <section class="travel-preview">
+        <div class="travel-heading">
+          <small><i data-lucide="map-pin"></i>${placeName(place)}</small>
+          <h3>${ship.name}</h3>
+        </div>
+        <div class="travel-stage"></div>
+        <a class="travel-refs" href="${localizedHref('/models/?type=ships#'+ship.id)}">${t('{name} 3D model',{name:ship.name})}<i data-lucide="chevron-right"></i></a>
+      </section>
+      <section class="manifest">
+        <div class="manifest-head"><h3>${t('Deck crew')} · ${crew.length}</h3></div>
+        <div class="crew-list"></div>
+      </section>
+    </div>`
+  const list=dialog.querySelector('.crew-list'),host=dialog.querySelector('.travel-stage')
+  for(const {name,appearance,bounty} of crew){
+    const row=document.createElement('button')
+    row.innerHTML=`<span>${characterName(name)}</span>
+      ${bounty.status==='known'?amount(bounty.amount):''}<i data-lucide="chevron-right"></i>`
+    row.prepend(thumbnail({key:portraitKey(name,appearance)}))
+    row.onclick=async()=>{
+      const {openCharacter}=await import('./character-viewer.js')
+      if(row.isConnected&&dialog.open)openCharacter(name,search,place,appearance)
+    }
+    list.append(row)
+  }
+  if(!crew.length)list.innerHTML='<p>'+t('No crew members recorded here.')+'</p>'
+  let vessel
+  enableDismiss(dialog)
+  showDialog(dialog,()=>{
+    viewer?.detach()
+    vessel?.dispose()
+  })
+  if(viewer){
+    vessel=localVessel(ship,place)
+    const root=new Group()
+    const hull=vessel.root.children[0].geometry
+    hull.computeBoundingBox()
+    const {min,max}=hull.boundingBox
+    const scale=Math.min(2.4/(max.x-min.x),1.65/(max.y-min.y*.4))
+    root.scale.setScalar(scale)
+    root.position.y=-min.y*scale*.4
+    root.add(vessel.root)
+    viewer.mount(host,place,{root,title:ship.name,tick:vessel.tick})
+    resetControl(host,viewer.reset)
+  }else host.textContent=t('Enable WebGL to explore this model.')
+  createIcons({icons,root:dialog})
   cascade(list)
-  showShip()
 }

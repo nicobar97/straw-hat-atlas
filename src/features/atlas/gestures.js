@@ -2,13 +2,13 @@ export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onRelease,onTap
   const pointers=new Map()
   let drag=false,origin,prevDistance
   const distance=()=>Math.hypot(...['clientX','clientY'].map(k=>[...pointers.values()][0][k]-[...pointers.values()][1][k]))
-  mapShip.onpointerdown=map.onpointerdown=e=>{
+  map.onpointerdown=e=>{
     onStart()
     e.currentTarget.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);origin=e
     drag=pointers.size>1
     if(drag)prevDistance=distance()
   }
-  mapShip.onpointermove=map.onpointermove=e=>{
+  map.onpointermove=e=>{
     const last=pointers.get(e.pointerId)
     if(!last){
       onHover(e)
@@ -25,19 +25,24 @@ export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onRelease,onTap
     if(!drag)return
     onDrag(e,e.clientX-last.clientX,e.clientY-last.clientY,e.timeStamp-last.timeStamp)
   }
-  mapShip.onpointerup=map.onpointerup=e=>{
+  map.onpointerup=e=>{
     if(!pointers.delete(e.pointerId))return
     map.style.cursor='grab'
     if(drag&&!pointers.size)onRelease(e)
-    if(e.currentTarget===mapShip)return
+    if(e.currentTarget!==map)return
     if(!drag)onTap(e)
   }
-  mapShip.onclick=e=>{if(!e.detail||!drag)selectShip()}
-  mapShip.onpointercancel=map.onpointercancel=e=>pointers.delete(e.pointerId)
+  map.onpointercancel=e=>pointers.delete(e.pointerId)
   map.oncontextmenu=e=>e.preventDefault()
-  mapShip.onwheel=map.onwheel=e=>{
+  map.onwheel=e=>{
     e.preventDefault()
     const n=Math.exp(Math.max(-.5,Math.min(.5,-e.deltaY*(e.ctrlKey?.009:.0022))))
     zoomBy(n,n>1?target(e):-1)
   }
+  function bindShip(button,select){
+    for(const key of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onwheel'])button[key]=map[key]
+    button.onclick=e=>{if(!e.detail||!drag)select()}
+  }
+  bindShip(mapShip,selectShip)
+  return bindShip
 }

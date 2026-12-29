@@ -122,7 +122,7 @@ function localCast(container,place){
 }
 
 // Both views use the same local records. The names double as search shortcuts.
-export function showLore(container,place,search){
+export function showLore(container,place,search,selectShip){
   const {title,reading,events,characters,connections,sources}=lore[place.name]
   const copy=placeCopy(place)
   function cast(label,people){
@@ -151,7 +151,7 @@ export function showLore(container,place,search){
       <div class="guide">${characters?t('Includes local flashbacks and nearby waters.')+' ':''}${connections?t('Related characters are linked by the story, without a scene here.')+' ':''}${t('Select a name to find locations.')}</div>
     </div>
     <div class="citations"><h4>${t('Wiki sources')}</h4>${sources.map(url=>`<a href="${url}" target="_blank" rel="noopener noreferrer" title="${new URL(url).hostname}">${escapeText(sourceLabel(url))} ↗</a>`).join('')}</div>`
-  const ships=islandShips(place)
+  const ships=islandShips(place,selectShip)
   if(ships)container.querySelector('.people').before(ships)
   localCast(container,place)
   container.onclick=async e=>{

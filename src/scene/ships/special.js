@@ -1,3 +1,4 @@
+import {sabaodyShips} from './sabaody.js'
 import {ink,gold,cream,oak,red,brass,sky,iron,sides} from './yard.js'
 
 const {sin,cos,PI}=Math
@@ -50,7 +51,7 @@ function polarTang(y){
   box(yellow,-1.6,-.36,0,.34,1.32,.093,-.31)
   propeller(y,-1.94,-.41,0,.45)
   for(const s of sides)ball(cream,1.74,-.27,s*.19,.092)
-  return [[.93,.176,.65,.3],[.388,.165,.548,.3],[.006,-.177,.47,.3],[-.766,.173,.43,.973],[-.352,.178,.565,.973]]
+  return [[.93,.176,.65,.3],[.388,.165,.548,.3],[.006,-.177,.47,.3],[-.766,.173,.43,.973],[-.352,.178,.565,.973],[.63,-.18,.48,.3]]
 }
 function coffin(y){
   const {rod,box,ball,ring}=y
@@ -133,7 +134,7 @@ function mini(y){
   y.box(oak,-1.13,.14,0,.21,.286,.632)
   y.rod(iron,[-1.18,.15,0],[-1.41,-.36,0],.066)
   propeller(y,-1.42,-.35,0,.2)
-  return [[.54,-.068,.871],[-.632,.096,.86],[-.032,.3,.566]]
+  return [[.54,-.068,.871],[-.632,.096,.86],[-.032,.3,.566],[-.04,-.29,.76]]
 }
 function noah(y){
   y.hull(0x663827,0xb96e3e,{length:2,beam:.86,depth:1.08,rail:false})
@@ -261,7 +262,7 @@ function pluton(y){
   }
   return []
 }
-export const specialShips={
+export const specialShips={...sabaodyShips,
   'polar-tang':polarTang,'coffin-boat':coffin,maxim,'mini-merry-ii':mini,noah,
   'nostra-castello':castello,baratie,'thriller-bark':thriller,pluton
 }

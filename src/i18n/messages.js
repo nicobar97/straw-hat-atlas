@@ -6,6 +6,7 @@ const rows = `
 Concept|Concept|Concept|Concepto|Konzept|コンセプト
 Interpretation|Interpretazione|Interprétation|Interpretación|Interpretation|独自解釈
 Reconstruction|Ricostruzione|Reconstitution|Reconstrucción|Rekonstruktion|復元
+No crew members recorded here.|Nessun membro dell’equipaggio registrato qui.|Aucun membre d’équipage recensé ici.|No hay tripulantes registrados aquí.|Hier sind keine Besatzungsmitglieder verzeichnet.|この場所で記録された乗組員はいません。
 Deck crew|Equipaggio a bordo|Équipage à bord|Tripulación a bordo|Besatzung an Deck|甲板の仲間
 Dark mode|Modalità scura|Mode sombre|Modo oscuro|Dunkelmodus|ダークモード
 Switch to dark mode|Passa alla modalità scura|Passer en mode sombre|Cambiar al modo oscuro|Dunkelmodus aktivieren|ダークモードに切り替え

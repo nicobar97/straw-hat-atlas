@@ -1,7 +1,7 @@
 // Stops are story links. Only the two playable ships use a voyage crewStop.
 export const fleet=[
   ['moby-dick','Moby Dick',[24],['Edward Newgate','Marco','Jozu','Vista'],'Whitebeard Pirates'],
-  ['polar-tang','Polar Tang',[24,32,65],['Trafalgar Law','Bepo','Shachi','Penguin','Jean Bart'],'Heart Pirates'],
+  ['polar-tang','Polar Tang',[24,32,65],['Trafalgar Law','Bepo','Shachi','Penguin','Jean Bart','Hakugan'],'Heart Pirates'],
   ['red-force','Red Force',[24],['Shanks','Benn Beckman','Lucky Roux','Yasopp'],'Red Hair Pirates'],
   ['coffin-boat','Coffin Boat',[5],['Dracule Mihawk'],'Hitsugibune'],
   ['maxim','Maxim',[15],['Enel'],'Ark Maxim'],
@@ -24,6 +24,11 @@ export const fleet=[
   ['oro-jackson','Oro Jackson',[17,32],['Gol D. Roger','Silvers Rayleigh','Kozuki Oden','Crocus'],'Roger Pirates'],
   ['numancia-flamingo','Numancia Flamingo',[39,40],['Donquixote Doflamingo','Trebol','Diamante','Pica','Baby 5'],'Donquixote Pirates'],
   ['saber-of-xebec','Saber of Xebec',[63,65],['Marshall D. Teach','Jesus Burgess','Van Augur','Doc Q','Laffitte'],'Blackbeard Pirates','Interpretation'],
+  ['liberal-hind','Liberal Hind',[24],['X Drake'],'Drake Pirates'],
+  ['grudge-dolph','Grudge Dolph',[24],['Basil Hawkins'],'Hawkins Pirates'],
+  ['stay-tune','Stay Tune',[24],['Scratchmen Apoo'],'On-Air Pirates'],
+  ['hanjomaru','Hanjomaru',[24],['Urouge'],'Fallen Monk Pirates'],
+  ['marine-battleship','Marine Battleship',[21,26],['Borsalino','Sentomaru'],'Marines Kizaru'],
   ['pluton','Pluton',[32,17,13],[],'Ancient Weapon','Concept']
 ].map(([key,name,stops,deck,alias,study])=>({id:'ship-'+key,key,name,stops,deck,alias,study}))
 

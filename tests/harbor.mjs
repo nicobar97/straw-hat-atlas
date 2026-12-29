@@ -1,19 +1,29 @@
 import assert from 'node:assert/strict'
+import {Raycaster,Vector3} from 'three'
 import {places} from '../src/data/places.js'
 import {shipsAt} from '../src/catalog/island-ships.js'
 import {buildModel} from '../src/scene/models.js'
-import {addHarbor} from '../src/scene/ships/harbor.js'
+import {addHarbor,localCrew,pickVessel} from '../src/scene/ships/harbor.js'
 import {animateModel,disposeModel} from '../src/scene/island-life.js'
 import {time,siteWidth} from '../src/scene/tide.js'
 
+const namesAt=(id,key)=>localCrew(shipsAt(id).find(({ship})=>ship.key===key).ship,places[id]).map(m=>m.name)
+assert.deepEqual(namesAt(21,'polar-tang'),['Trafalgar Law','Bepo','Jean Bart'])
+assert.deepEqual(namesAt(30,'polar-tang'),['Trafalgar Law','Bepo','Shachi','Penguin'])
+assert.deepEqual(namesAt(21,'marine-battleship'),['Borsalino','Sentomaru'])
+assert.deepEqual(namesAt(26,'marine-battleship'),['Sentomaru'])
+assert.deepEqual(namesAt(27,'noah'),[])
+assert.deepEqual(namesAt(28,'mini-merry-ii'),['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin'])
+
 const expected={
-  0:[],5:['Going Merry','Coffin Boat','Dreadnaught Sabre'],
-  8:['Going Merry'],17:['Going Merry'],19:['Thousand Sunny'],
-  20:['Thousand Sunny','Mini-Merry II'],21:['Thousand Sunny'],23:[],
-  24:['Moby Dick','Polar Tang','Red Force','Jewelry Margherita','Nostra Castello','Victoria Punk'],
-  26:['Thousand Sunny','Perfume Yuda'],28:['Thousand Sunny','Mini-Merry II'],
-  29:['Thousand Sunny','Queen Mama Chanter'],
-  32:['Thousand Sunny','Polar Tang','Red Force','Queen Mama Chanter','Victoria Punk'],
+  0:[],5:['Going Merry'],
+  8:['Going Merry'],17:['Going Merry'],18:[],19:[],
+  20:['Thousand Sunny','Mini-Merry II'],21:['Thousand Sunny','Polar Tang','Victoria Punk','Jewelry Margherita',
+    'Nostra Castello','Liberal Hind','Grudge Dolph','Stay Tune','Hanjomaru','Marine Battleship'],23:[],
+  24:['Moby Dick','Marine Battleship'],
+  26:['Thousand Sunny','Perfume Yuda','Marine Battleship'],28:['Thousand Sunny','Mini-Merry II'],
+  29:['Thousand Sunny'],30:['Thousand Sunny','Polar Tang'],
+  32:['Thousand Sunny','Polar Tang'],33:['Thousand Sunny'],34:['Thousand Sunny','Great Eirik'],
   46:['Oro Jackson'],63:['Thriller Bark'],65:['Polar Tang']
 }
 for(const place of places){
@@ -21,6 +31,7 @@ for(const place of places){
   if(!shipsAt(id).length&&!expected[id])continue
   const scene=buildModel(place,true)
   const harbor=addHarbor(scene,id,siteWidth(place)/536)
+  scene.updateMatrixWorld(true)
   const mounts=harbor?.children??[]
   const names=mounts.map(m=>m.children[0].children[0].name)
   if(expected[id])assert.deepEqual(names,expected[id],place.name)
@@ -28,6 +39,13 @@ for(const place of places){
   for(const mount of mounts){
     assert.ok(roster.includes(mount.name))
     const [ship]=mount.children
+    const record=mount.userData.ship
+    if(record.deck)assert.equal(ship.children[1].children.length,localCrew(record,place).length)
+    if(id===21){
+      const origin=mount.getWorldPosition(new Vector3())
+      origin.y+=2
+      assert.equal(pickVessel(new Raycaster(origin,new Vector3(0,-1,0)),harbor),record)
+    }
     for(const figure of ship.children[1].children){
       assert.ok(figure.geometry.attributes.position.count>0)
       assert.ok(figure.geometry.attributes.position.count<150000,'Oversized deck figure '+figure.name)

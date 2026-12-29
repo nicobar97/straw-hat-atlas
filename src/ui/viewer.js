@@ -6,11 +6,12 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {addLife,animateModel,disposeModel} from '../scene/island-life.js'
 import {buildModel,modelId} from '../scene/models.js'
 import {placeName,t} from '../i18n/index.js'
-import {addHarbor} from '../scene/ships/harbor.js'
+import {addHarbor,pickVessel} from '../scene/ships/harbor.js'
 import {islandPicker} from './island-picker.js'
 
 export function inspector(canvas){
-  let ship,picker,fence
+  let ship,picker,fence,harbor
+  const ray=new T.Raycaster()
   let surface,renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
   const resize=new ResizeObserver(()=>frame(false))
@@ -83,6 +84,8 @@ export function inspector(canvas){
     zoom.cancel()
     picker?.remove()
     picker=null
+    harbor=null
+    if(renderer)renderer.domElement.style.cursor=''
     resize.disconnect()
     if(!renderer)return
     if(fence){renderer.getContext().deleteSync(fence);fence=null}
@@ -115,7 +118,7 @@ export function inspector(canvas){
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
     resize.observe(el)
     addLife(model,modelId(place.id),place.id)
-    addHarbor(model,place.id)
+    harbor=addHarbor(model,place.id)
     frame(true)
     picker=islandPicker(renderer.domElement,model,place,controls,draw)
     draw()
@@ -126,7 +129,13 @@ export function inspector(canvas){
     controls.update()
     draw()
   })
-  return {mount,detach,tick:()=>draw(true),reset(){
+  function shipAt(e){
+    if(!harbor)return
+    const {left,top,width,height}=renderer.domElement.getBoundingClientRect()
+    ray.setFromCamera({x:2*(e.clientX-left)/width-1,y:1-2*(e.clientY-top)/height},camera)
+    return pickVessel(ray,harbor)
+  }
+  return {mount,detach,shipAt,tick:()=>draw(true),reset(){
     zoom.cancel()
     picker?.reset()
     frame(true)

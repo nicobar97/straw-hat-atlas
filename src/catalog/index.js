@@ -1,4 +1,5 @@
 import {ships} from './ships.js'
+import {sabaodyReconstructions} from './island-ships.js'
 import {places,modelId} from '../data/places.js'
 import {subgroups} from './groups.js'
 import {lore} from '../data/lore.js'
@@ -38,7 +39,7 @@ const regions=Array.from(new Set(places.map(p=>p.region)),name=>({
   locations:places.filter(p=>p.region===name&&modelId(p.id)===p.id)
 }))
 const wildlife=seaLife.map(a=>({...a,label:t(a.name),refs:[]}))
-const vessels=ships.map(ship=>({...ship,label:ship.name,refs:[],appearances:ship.stops.map(id=>places[id]),related:[]}))
+const vessels=ships.map(ship=>({...ship,label:ship.name,refs:[],appearances:ship.stops.map(id=>places[id]),related:sabaodyReconstructions.includes(ship.key)?[places[21]]:[]}))
 const groups={
   ships:{title:'Ships',start:vessels[0],items:vessels},
   people:{title:'People',start:cast.get('Monkey D. Luffy'),items:people},

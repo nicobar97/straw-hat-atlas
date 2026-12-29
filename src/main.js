@@ -41,7 +41,7 @@ export function mount(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true}
   const mapShip=$('#mapShip'),travel=$('#travel')
-  const world=makeWorld($('#globe'),mapShip),viewer=inspector()
+  const world=makeWorld($('#globe'),mapShip,createButton),viewer=inspector()
   if(!world)globe=false
   function resize(){
     w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio,2)
@@ -175,6 +175,28 @@ export function mount(){
     createIcons({icons});save()
   }
   function pause(){if(timer){clearInterval(timer);timer=null;update()}}
+  function createButton(ship,place){
+    const button=document.createElement('button')
+    button.className='harbor-ship'
+    button.hidden=true
+    button.setAttribute('aria-haspopup','dialog')
+    button.setAttribute('aria-controls','travel')
+    button.setAttribute('aria-label',ship.name+' · '+t('Deck crew'))
+    bindShip(button,()=>selectLocal(ship,place))
+    mapShip.after(button)
+    return button
+  }
+  const shipViewer=world?inspector():null
+  async function selectLocal(ship,place){
+    if(ship.crewStop!=null)return selectShip()
+    pause()
+    const {openFleet}=await import('./ui/travel.js')
+    if(!map.isConnected||travel.open||selected!==place.id)return
+    openFleet(travel,ship,place,shipViewer,name=>{
+      travel.close()
+      directory(false,name)
+    })
+  }
   let openTravel
   async function selectShip(){
     if(panel.contains(document.activeElement))$('#ship').focus({preventScroll:true})
@@ -183,7 +205,7 @@ export function mount(){
     if(world)focusPlace(world.port)
     const stop=current
     openTravel??=(await import('./ui/travel.js')).openTravel
-    if(map.isConnected&&current===stop&&panel.hidden&&!travel.open)openTravel(travel,stop,world?viewer:null,options)
+    if(map.isConnected&&current===stop&&panel.hidden&&!travel.open)openTravel(travel,stop,shipViewer,options)
   }
   $('#ship').onclick=selectShip
   const {show,hide,close:closePanel}=createPanel(panel,viewer,icons)
@@ -193,7 +215,7 @@ export function mount(){
     if(!p.extra)current=id
     const trip=sailing&&world&&!p.extra?world.sail(p):null
     if(details){
-      showLocation(p,{panel,show,world,trip,pad,enter,selectShip,options,viewer,pause,directory})
+      showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory})
     }else hide()
     update();if(globe&&nav.target===p.id&&z>3.1)return;focusPlace(p)
   }
@@ -278,7 +300,7 @@ export function mount(){
     y=Math.min(750,Math.max(-750,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
     draw()
   }
-  bindGestures(map,mapShip,{
+  const bindShip=bindGestures(map,mapShip,{
     selectShip,
     zoomBy(factor,id){zoomButtons.cancel();zoomBy(factor,id)},
     target:e=>globe&&lock<0?pick(e):-1,
@@ -325,7 +347,8 @@ export function mount(){
       frame=requestAnimationFrame(tick)
     },
     onTap(e){
-      if(world?.onShip(e.clientX,e.clientY))return selectShip()
+      const hit=world?.onShip(e.clientX,e.clientY)
+      if(hit)return hit===true?selectShip():selectLocal(hit,places[nav.target])
       if(globe&&z>3.1)return hide()
       const id=pick(e)
       if(id<0)return hide()
@@ -357,7 +380,8 @@ export function mount(){
       if(lastFrame)time.value+=Math.min(.1,(now-lastFrame)*.001)
       lastFrame=now
       if(now-lastDraw>17&&!travel.open&&!panel.classList.contains('expanded'))world.tick()
-      viewer.tick()
+      if(travel.open)shipViewer?.tick()
+      else viewer.tick()
     }
     ambientFrame=requestAnimationFrame(animate)
   }

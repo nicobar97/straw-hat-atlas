@@ -5,9 +5,38 @@ import {places} from '../../data/places.js'
 import {voyage} from '../voyage.js'
 import {fleetModel} from './index.js'
 
+export function localCrew(ship,place){
+  const cast=islandCast(place)
+  // The landing party on Punk Hazard differs from the Thriller Bark trial.
+  const deck=ship.key==='mini-merry-ii'&&place.id===28
+    ?['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin']:ship.deck
+  return deck.map(name=>cast.find(member=>member.name===name)).filter(Boolean)
+}
+
+export function localVessel(ship,place){
+  if(ship.crewStop!=null)return voyage(place.id)
+  return fleetModel(ship.id,localCrew(ship,place).map(member=>member.name))
+}
+
+// Ignore weather, cast and other effects when testing the shoreline.
+export function behindIsland(ray,harbor,distance){
+  return harbor.parent.children.some(node=>!node.userData.life&&
+    ray.intersectObject(node,true)[0]?.distance<distance)
+}
+
+export function pickVessel(ray,harbor){
+  if(!harbor)return
+  const hit=ray.intersectObject(harbor,true)[0]
+  if(!hit||behindIsland(ray,harbor,hit.distance))return
+  let node=hit.object
+  while(node.parent!==harbor)node=node.parent
+  return node.userData.ship
+}
+
 // The location models already include the Baratie and Thriller Bark hulls.
 // Keep historical ships out of later scenes. God Valley itself is a flashback.
 function onWater({ship,note},visit){
+  if(note==='Reconstruction')return visit===21
   if(note==='Flashback')return visit===46
   if(note&&note!=='Wreck')return false
   return !(visit===5&&ship.key==='baratie'||visit===20&&ship.key==='thriller-bark')
@@ -16,16 +45,15 @@ function onWater({ship,note},visit){
 // Local coordinates [east, south, heading]. Keep the bay entrance, waterfall,
 // elephant trunk and the actors along the south beach clear.
 const moorings={
-  5:[[-.67,.88,-.36],[.06,1.04,-.7],[.86,.8,.36]],
+  5:[[-.67,.88,-.36]],
   8:[[1.25,0,-.32]],
   9:[[-.75,.95,-.35]],
-  14:[[-.67,1.07,-.38],[.78,1.03,.22]],
+  14:[[-.67,1.07,-.38]],
   15:[[-.78,.98,-.38],[1.04,.45,.32]],
   17:[[-.58,1.15,-.44]],
-  19:[[-.58,1.15,-.44]],
-  24:[[0,.54,1.45],[.39,1.16,-.18],[-.54,1.08,-.57],[-1.14,.36,-1.2],[1.19,.04,1.1],[1,.85,.58]],
+  24:[[0,.54,1.45],[.39,1.16,-.18]],
   27:[[1.18,.56,.63],[-1.2,.51,-.85],[-1.23,-.38,-1.37]],
-  30:[[-.75,.93,-.33],[.74,.94,.46],[-.94,.04,-1.1],[1.2,.04,.68]],
+  30:[[-.75,.93,-.33],[.74,.94,.46]],
   63:[[-.87,.94,-.58]],
   65:[[-.64,1.05,-.28]]
 }
@@ -33,7 +61,19 @@ const sizes={
   'coffin-boat':.38,'mini-merry-ii':.39,'polar-tang':.64,
   'moby-dick':.67,'great-eirik':.86,'thriller-bark':.97,noah:.92
 }
-function berth(visit,i,count){
+// Bearings around the mangroves, keyed by vessel so changing the list order
+// never moves a ship. Leave the wheel visible between the two foreground crews.
+const sabaody={
+  'ship-thousand-sunny':.92,'ship-polar-tang':-.31,'ship-victoria-punk':-.94,
+  'ship-jewelry-margherita':1.57,'ship-nostra-castello':-1.58,
+  'ship-liberal-hind':2.19,'ship-grudge-dolph':-2.21,
+  'ship-stay-tune':2.83,'ship-hanjomaru':-2.84,'ship-marine-battleship':.3
+}
+function berth(visit,i,count,id){
+  if(visit===21){
+    const a=sabaody[id]
+    return [1.32*Math.sin(a),1.32*Math.cos(a),a-.24]
+  }
   if(moorings[visit])return moorings[visit][i]
   // Spread the remaining berths around the outside of the beach, leaving
   // room in front of the buildings for the initial camera's sight line.
@@ -84,7 +124,6 @@ export function addHarbor(model,visit,globeScale=0){
   const harbor=new Group()
   harbor.name='Harbor'
   harbor.userData.life='harbor'
-  const cast=new Set(islandCast(places[visit]).map(member=>member.name))
   const vessels=[],figures=[]
   // Globe sites with beaches are lowered by one radius of spherical curvature.
   const shore=model.userData.coasts?.length?Math.sqrt(1-globeScale**2):1
@@ -93,8 +132,8 @@ export function addHarbor(model,visit,globeScale=0){
     return (Math.sqrt(1-globeScale**2*(x*x+z*z))-shore)/globeScale
   }
   for(const [i,{ship,note}] of entries.entries()){
-    const [x,z,yaw]=berth(visit,i,entries.length)
-    const vessel=ship.crewStop!=null?voyage(visit):fleetModel(ship.id,cast)
+    const [x,z,yaw]=berth(visit,i,entries.length,ship.id)
+    const vessel=localVessel(ship,places[visit])
     const crew=vessel.crew??vessel.root.getObjectByName('Deck crew')
     for(const actor of crew.children){
       actor.geometry=deckGeometry(actor.geometry)
@@ -103,10 +142,11 @@ export function addHarbor(model,visit,globeScale=0){
     const hull=vessel.root.children[0]
     hull.geometry.computeBoundingBox()
     const {min,max}=hull.geometry.boundingBox
-    const width=visit===8?.5:sizes[ship.key]??.72
+    const width=visit===21?(ship.key==='marine-battleship'?.62:.55):visit===8?.5:sizes[ship.key]??.72
     const scale=width/(max.x-min.x)
     const mount=new Group()
     mount.name=ship.id
+    mount.userData.ship=ship
     mount.rotation.y=yaw
     mount.scale.setScalar(scale)
     mount.add(vessel.root)

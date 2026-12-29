@@ -23,10 +23,10 @@ export function fleetModel(id,localCast){
   crew.name='Deck crew'
   root.add(crew)
   // Fit the whole crew to the tallest available slot on this hull.
-  const scales=ship.deck.map(name=>miniatureScale(miniatureHeight(name,'base',ship.stops[0])))
+  const deck=localCast??ship.deck
+  const scales=deck.map(name=>miniatureScale(miniatureHeight(name,'base',ship.stops[0])))
   const unit=scales.length?Math.max(...positions.map(p=>p[2]))/Math.max(...scales):0
-  ship.deck.forEach((name,i)=>{
-    if(localCast&&!localCast.has(name))return
+  deck.forEach((name,i)=>{
     const [x,z,,y=0,yaw=.65]=positions[i]
     placeCharacter(crew,name,x,y,z,unit*scales[i],yaw)
   })

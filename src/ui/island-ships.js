@@ -3,7 +3,7 @@ import {shipsAt} from '../catalog/island-ships.js'
 import {localizedHref,t} from '../i18n/index.js'
 import './island-ships.css'
 
-export function islandShips(place){
+export function islandShips(place,selectShip){
   const sightings=shipsAt(place.id)
   if(!sightings.length)return null
   const section=document.createElement('section')
@@ -16,6 +16,15 @@ export function islandShips(place){
     const link=document.createElement('a')
     link.href=localizedHref('/models/?type=ships#'+ship.id)
     link.title=t('{name} 3D model',{name:ship.name})
+    if(selectShip){
+      link.title=ship.name+' · '+t(ship.crewStop!=null?'Travel summary':'Deck crew')
+      link.setAttribute('aria-haspopup','dialog')
+      link.onclick=e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+        e.preventDefault()
+        selectShip(ship,place)
+      }
+    }
     const image=new Image(70,60)
     image.alt=''
     image.loading='lazy'

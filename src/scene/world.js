@@ -6,7 +6,7 @@ import {wildlife} from './wildlife.js'
 import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
-import {addHarbor} from './ships/harbor.js'
+import {addHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
 export const W=3600,H=1550
@@ -24,7 +24,7 @@ function offshore(p){
   return {id:p.id,x:p.x+side*dx,y:p.y+10}
 }
 
-export function makeWorld(canvas,shipButton){
+export function makeWorld(canvas,shipButton,createButton){
   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return null
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
   // Limit the offscreen pixel budget for the animated layer. HTML and type retain full device resolution.
@@ -136,6 +136,7 @@ export function makeWorld(canvas,shipButton){
   function highResolution(visit){
     if(focused?.visit===visit)return
     if(focused){
+      for(const {button} of focused.targets)button.remove()
       focused.mesh.removeFromParent()
       if(focused.overview)focused.overview.visible=true
       disposeModel(focused.mesh)
@@ -153,7 +154,12 @@ export function makeWorld(canvas,shipButton){
     mesh.rotation.x=pi/2
     const harbor=addHarbor(mesh,visit,globeSite.scale.x)
     globeSite.add(mesh)
-    focused={visit,mesh,globeSite,overview,localVoyage:harbor?.userData.voyage}
+    const targets=[]
+    if(createButton&&harbor)for(const mount of harbor.children){
+      const {ship}=mount.userData
+      if(ship.crewStop==null)targets.push({mount,button:createButton(ship,places[visit])})
+    }
+    focused={visit,mesh,globeSite,overview,targets,harbor,localVoyage:harbor?.userData.voyage}
   }
   const light=new T.DirectionalLight(0xffeed9,2.38)
   light.position.set(-2,4,3)
@@ -178,29 +184,45 @@ export function makeWorld(canvas,shipButton){
     if(!focused)return trip
     return focused.visit===port?.id?focused.localVoyage:null
   }
-  function projectShip(){
+  function projectShip(ambient){
     if(!shipButton)return
+    if(focused)for(const target of focused.targets){
+      const {button,mount}=target
+      // Only camera input changes which berths are obscured by terrain.
+      if(!ambient){
+        shipCenter.set(0,.68,0).applyMatrix4(mount.matrixWorld)
+        const distance=shipCenter.distanceTo(camera.position)
+        ray.setFromCamera(shipCenter.project(camera),camera)
+        target.obscured=behindIsland(ray,focused.harbor,distance)
+      }
+      if(target.obscured){button.hidden=true;continue}
+      projectButton(button,mount.children[0],view.radius*focused.globeSite.scale.x*mount.scale.x)
+    }
     const active=visibleVoyage()
     if(!active){shipButton.hidden=true;return}
+    const radius=focused?view.radius*focused.globeSite.scale.x*active.root.parent.scale.x
+      :view.globe?view.radius*shipScale/536:view.scale*shipScale
+    projectButton(shipButton,active.root,radius)
+  }
+  function projectButton(button,root,radius){
     // Project the moving deck with the same camera as the globe or flat chart.
-    shipCenter.set(0,.68,0).applyMatrix4(active.root.matrixWorld)
+    shipCenter.set(0,.68,0).applyMatrix4(root.matrixWorld)
     normal.set(0,0,1).transformDirection(focused?.globeSite.matrixWorld??berth.matrixWorld)
     const facing=camera.isPerspectiveCamera?normal.dot(camera.position)-normal.dot(shipCenter):normal.z
     shipCenter.project(camera)
     const {x,y,z}=shipCenter
-    shipButton.hidden=facing<=0||Math.abs(x)>1||Math.abs(y)>1||Math.abs(z)>1
-    if(shipButton.hidden)return
-    const radius=focused?view.radius*focused.globeSite.scale.x*active.root.parent.scale.x
-      :view.globe?view.radius*shipScale/536:view.scale*shipScale
+    button.hidden=facing<=0||Math.abs(x)>1||Math.abs(y)>1||Math.abs(z)>1
+    if(button.hidden)return
     const diameter=Math.max(30,Math.min(96,Math.round(radius*2.7)))
-    shipButton.style.width=diameter+'px'
-    shipButton.style.transform=`translate(${Math.round((1+x)*width/2)}px,${Math.round((1-y)*height/2)}px) translate(-50%,-50%)`
+    button.style.width=diameter+'px'
+    button.style.transform=`translate(${Math.round((1+x)*width/2)}px,${Math.round((1-y)*height/2)}px) translate(-50%,-50%)`
   }
   function onShip(px,py){
     const active=visibleVoyage()
-    if(!active||shipButton?.hidden)return false
     pointer.set(px*2/width-1,1-py*2/height)
     ray.setFromCamera(pointer,camera)
+    if(focused)return pickVessel(ray,focused.harbor)
+    if(!active||shipButton?.hidden)return false
     return ray.intersectObjects([active.root.children[0],active.crew],true).length>0
   }
   const clickable=[]
@@ -230,7 +252,7 @@ export function makeWorld(canvas,shipButton){
     }
     if(focused?.globeSite===channel)animateModel(focused.mesh)
     renderer.render(scene,camera)
-    projectShip()
+    projectShip(ambient)
     fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
   }
   return {

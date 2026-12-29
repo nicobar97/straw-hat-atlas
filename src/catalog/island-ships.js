@@ -1,37 +1,47 @@
 import {ships} from './ships.js'
 
-// Physical sightings, including local waters and flashbacks. A ship's catalog
-// stops can also be lore references. Never infer presence from them or the cast.
-// Visit IDs intentionally keep Water 7 and Sabaody separate from their returns.
+// Arrival snapshots for the journey, including the surrounding waters.
+// Side stories use their own scene. Catalog stops, the full arc cast and
+// earlier/later events in the story are not evidence of a ship at arrival.
+// Ch. 498 gathers eleven rookies from nine crews. Reconstruct their moorings
+// separately from confirmed sightings using the ships seen in ch. 581 and
+// Law's submarine. Teach was not one of the eleven at the archipelago.
+export const sabaodyReconstructions=[
+  'polar-tang','victoria-punk','jewelry-margherita','nostra-castello',
+  'liberal-hind','grudge-dolph','stay-tune','hanjomaru'
+]
 const sightings=[
-  ['going-merry',[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]],
-  ['thousand-sunny',[19,20,21,26,27,28,29,30,31,32,33,34]],
+  // The Merry reaches Enies Lobby only for the rescue (ch. 430).
+  // Franky builds Sunny after the return to Water 7 (ch. 431–436).
+  ['going-merry',[5,6,7,8,9,10,11,12,13,14,15,16,17]],
+  ['thousand-sunny',[20,21,26,27,28,29,30,31,32,33,34]],
+  ...sabaodyReconstructions.map(key=>[key,[21],'Reconstruction']),
+  // Marineford when Luffy falls into the bay (ch. 557). Law, Shanks
+  // and the offshore spectators belong to the end of the war (578–581).
   ['moby-dick',[24]],
-  ['moby-dick',[32],'Flashback'], // Washed ashore in Kuri before Oden joined.
-  ['polar-tang',[24,22,30,32,65]], // Rescue, Amazon Lily, departure from Zou, raid and wreck.
-  ['red-force',[24,32,34]], // Shanks had a different ship at Foosha.
-  ['coffin-boat',[5]],
+  ['polar-tang',[30,32]], // The Heart Pirates sail from Zou to Wano ahead of Luffy.
   ['maxim',[15]],
-  ['queen-mama-chanter',[29,30,31,32]],
   ['big-top',[2,7]],
-  ['bezan-black',[4]],
-  ['dreadnaught-sabre',[5]],
-  ['mini-merry-ii',[20,28]], // Deployed separately from Sunny.
-  ['perfume-yuda',[22,25,26]],
-  ['jewelry-margherita',[24,49]],
+  ['mini-merry-ii',[20,28]],
+  ['perfume-yuda',[25,26]],
+  ['marine-battleship',[21,24,26]],
   ['flying-dutchman',[27]],
   ['noah',[27]],
-  ['mammoth',[30]],
-  ['nostra-castello',[24,31]],
-  ['great-eirik',[33,34]],
-  ['victoria-punk',[24,32,34]],
+  // Big Mom's ship arrives late at Dressrosa, Zou and Wano (730, 812, 930).
+  ['queen-mama-chanter',[31]],
+  ['nostra-castello',[31]],
+  // The giants reach Egghead later (1106). At Elbaf the clash between
+  // Shanks and Kid (1079) predates the Straw Hats' voyage there (1126).
+  ['great-eirik',[34]],
   ['baratie',[5]],
-  ['thriller-bark',[20,63]],
-  ['st-briss',[14],'Wreck'], // The kingdom commissioned it. The wreck appears off Jaya.
-  ['oro-jackson',[46,15,17,21,27,32,30],'Flashback'], // God Valley and Roger's voyage, ch. 967.
+  ['thriller-bark',[20]],
+
+  // Independent scenes outside the Straw Hats' route.
   ['numancia-flamingo',[39,40]],
-  ['pluton',[32],'Beneath Mt. Fuji'] // Ch. 1055. Blueprints and inscriptions elsewhere.
-  // No confirmed identification of Saber of Xebec among Teach's similar vessels.
+  ['oro-jackson',[46],'Flashback'],
+  ['jewelry-margherita',[49]],
+  ['thriller-bark',[63]],
+  ['polar-tang',[65]]
 ]
 
 const byId=new Map(ships.map(ship=>[ship.id,ship]))

@@ -182,3 +182,8 @@
   .crew-list button > svg { display:none }
   .manifest-head .berries,.crew-list .berries { font-size:12px }
 }
+#travel a.travel-refs { display:inline-flex; align-items:center }
+#travel a.travel-refs:is(:hover,:focus-visible) { color:var(--gold) }
+#travel a.travel-refs svg { width:16px; height:16px; flex:none }
+#travel .travel-preview a.travel-refs { margin-inline:auto; color:var(--primary) }
+.crew-list p { color:var(--muted); padding-inline:14px }

@@ -10,7 +10,7 @@ const modelView=`<div id="viewer"><span class="hint">${t('Drag to rotate · Scro
 <button id="expand"><span class="little">${t('Explore in 3D')}</span><i class="little" data-lucide="maximize-2"></i><span class="big">${t('Back to story')}</span><i class="big" data-lucide="minimize-2"></i></button>
 </div></div>`
 
-export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,options,viewer,pause,directory}){
+export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory}){
   const $=selector=>panel.querySelector(selector)
   const id=p.id
   const {story,hint}=placeCopy(p)
@@ -32,26 +32,6 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
     if(trip){
       $('#tripSummary').onclick=selectShip
       const button=$('#aboard'),root=trip.root.clone()
-      const host=$('#viewer')
-      let start
-      host.onpointerdown=e=>{
-        start=e.isPrimary&&e.button===0&&e.target.tagName==='CANVAS'&&
-          button.getAttribute('aria-pressed')==='true'?e:null
-      }
-      host.onpointermove=e=>{
-        if(start&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5)start=null
-      }
-      host.onclick=e=>{
-        if(start&&e.target.tagName==='CANVAS')selectShip()
-        start=null
-      }
-      host.onkeydown=e=>{
-        if(e.target.tagName==='CANVAS'&&button.getAttribute('aria-pressed')==='true'&&
-          (e.key==='Enter'||e.key===' ')){
-          e.preventDefault()
-          selectShip()
-        }
-      }
       const preview={root,title:trip.title,tick(){
         trip.tick(options.motion)
         const originals=[]
@@ -71,6 +51,30 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
       button.onclick=()=>display(button.getAttribute('aria-pressed')!=='true')
       display(true)
     }else viewer.mount($('#viewer'),p)
+    const host=$('#viewer')
+    const aboard=()=>$('#aboard')?.getAttribute('aria-pressed')==='true'
+    let start
+    host.onpointerdown=e=>{
+      start=e.isPrimary&&e.button===0&&e.target.tagName==='CANVAS'?e:null
+    }
+    host.onpointercancel=()=>{start=null}
+    host.onpointermove=e=>{
+      if(start&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5)start=null
+      if(!e.buttons&&e.target.tagName==='CANVAS')e.target.style.cursor=aboard()||viewer.shipAt(e)?'pointer':''
+    }
+    host.onclick=e=>{
+      if(!start||e.target.tagName!=='CANVAS')return
+      start=null
+      if(aboard())return selectShip()
+      const ship=viewer.shipAt(e)
+      if(ship)selectLocal(ship,p)
+    }
+    host.onkeydown=e=>{
+      if(e.target.tagName==='CANVAS'&&aboard()&&(e.key==='Enter'||e.key===' ')){
+        e.preventDefault()
+        selectShip()
+      }
+    }
     $('#expand').onclick=()=>{pause();panel.classList.toggle('expanded');refreshView(panel);requestAnimationFrame(viewer.reset)}
     $('#near').onclick=()=>viewer.zoom(.78)
     $('#far').onclick=()=>viewer.zoom(1.28)
@@ -86,7 +90,7 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
   }
   import('../../ui/lore.js').then(({showLore})=>{
     if(!article.isConnected)return
-    showLore(article,p,name=>directory(false,name))
+    showLore(article,p,name=>directory(false,name),selectLocal)
     ships=article.querySelector('.island-ships')
     placeShips()
   })
