@@ -26,6 +26,15 @@ export const outposts={
       for(let j=0;j<3;j++)box(i*.284,.178,.463+.061*j,.239,.014,.052,j%2?0xa47649:0x769842)
     }
     box(-.061,.355,.399,.309,.039,.127,ink)
+    for(const side of [-1,1]){
+      const x=-.048+side*.562
+      box(x,.218,-.014,.027,.093,.805,chalk)
+      box(x,.271,-.014,.047,.021,.822,ink)
+      for(let j=0;j<4;j++){
+        box(side*(.112+j*.071),.18,-.591,.061,.014,.181,j%2?0xa9a253:0x84a34c)
+      }
+    }
+    box(.019,.181,-.471,.997,.012,.06,0xd1bb93)
   },
   // Tequila Wolf
   54({detail,add,box,beam,arch}){
@@ -55,6 +64,20 @@ export const outposts={
       box(0,.537,i*.164,2.418,.015,.05,snow)
       if(detail)box(0,.485,i*.061,2.41,.006,.029,0xb9c9da)
     }
+    // Scaffolding along the unfinished span stops short of the water.
+    for(const side of [-1,1]){
+      const z=side*.216
+      for(let j=0;j<4;j++){
+        const x=-1.173+j*.143
+        box(x,.325,z,.014,.447,.014,wood)
+        if(j<3){
+          beam([x,.136,z],[x+.143,.419,z],.007,wood)
+          beam([x,.419,z],[x+.143,.136,z],.007,wood)
+          box(x+.071,.252,z,.149,.019,.058,wood)
+        }
+      }
+      for(let j=-3;j<=3;j++)box(.283*j,.556,z*.79,.191,.018+.022*Math.sin(j*3.76)**2,.056,snow)
+    }
     box(-.887,.638,.047,.046,.319,.047,ink)
     box(-.78,.793,.047,.354,.032,.039,ink)
     beam([-.887,.61,.047],[-.703,.791,.047],.012,wood)
@@ -65,6 +88,11 @@ export const outposts={
     isle(0,0,1,.192,0x55884c,0x74746b,0xb4ac88)
     for(const [x,z,r,h] of [[.027,-.326,.473,.676],[.386,-.187,.372,.482],[-.337,-.267,.343,.412],[.062,.035,.444,.417]]){
       add(new T.SphereGeometry(1,levels,detail?14:7,0,tau,0,pi*.506).scale(r,h,r*.816),0x307e50,x,.191,z)
+    }
+    for(let j=0;j<19;j++){
+      const a=j*tau/19,x=.59*Math.sin(a),z=-.161+.367*Math.cos(a)
+      const h=.29+.104*Math.cos(3*a)
+      add(new T.SphereGeometry(1,levels,detail?12:6).scale(.149,h,.141),j%3?0x277544:0x468435,x,.181,z)
     }
     castle(-.511,.114,.19,.456,0x506178,0xc1b399)
     mill(.465,.32,.19,.616)
@@ -77,13 +105,18 @@ export const outposts={
     dock(-.069,.807,.168,.653)
   },
   // Kuraigana Island
-  56({detail,box,bend,isle,tree,tower,castle,beam,gable}){
+  56({detail,box,drum,bend,isle,tree,tower,castle,beam,gable}){
     isle(0,0,1,.17,0x526555,0x50495e)
     castle(0,-.153,.17,.989,0x33244e,0x75667d)
     box(0,.457,.191,.443,.57,.327,0x63536a)
     gable(0,.735,.191,.447,.261,.337,0x827084,ink)
     for(const i of [-1,1]){
       tower(.247*i,.128,.169,.838,.067,ink,0x534660)
+      drum(.247*i,.987,.128,.088,.413,0x26223e,.003,8)
+      tower(.363*i,-.232,.17,.642,.057,ink,0x564f68)
+      drum(.363*i,.812,-.232,.071,.282,0x342c51,.003,8)
+      if(detail)for(let k=0;k<4;k++)
+        box(.247*i,.416+.131*k,.197,.018,.08,.008,0xb59967)
       beam([0,.772,.376],[i*.168,.506,.376],.018,stone)
       box(.166*i,.342,.376,.032,.335,.043,stone)
       for(let j=0;j<4;j++)tree(i*(.452+.084*Math.sin(j)),.243-j*.224,.734,.17,0x1d3940,true)
@@ -99,7 +132,7 @@ export const outposts={
     // Broad, ribbed leaves curl up from beneath the water to pointed tips.
     circle(8,1,(u,v,a,j)=>{
       const lift=.64+.13*Math.sin(j*2.7),n=detail?16:8
-      const rings=[[.118,.069,.151,.117],[.482,.107,.253,.194],[.79,.179,.221,.142],[.986,lift*.573,.136,.092],[1.079,lift,0,0]]
+      const rings=[[.118,.069,.151,.117],[.482,.107,.253,.194],[.79,.179,.221,.142],[.959,lift*.504,.148,.092],[1.027,lift*.886,.069,.049],[1.163,lift,0,0]]
       let last
       for(const [k,[d,y,w,h]] of rings.entries()){
         const ring=[],data=[]
@@ -112,18 +145,21 @@ export const outposts={
           const geo=new T.BufferGeometry()
           geo.setAttribute('position',new T.Float32BufferAttribute(data,3))
           geo.computeVertexNormals()
-          add(geo,[0,0x378787,j%2?0x65b748:0x429855,0xb7bd50,0xe67c49][k],0,0,0,0,a)
+          add(geo,[0,0x378787,j%2?0x65b748:0x429855,0xb7bd50,0xe69d49,0xdd6241][k],0,0,0,0,a)
         }
         last=ring
       }
       if(detail)bend(rings.slice(1).map(([d,y,w,h])=>[d*u,y+h,d*v]),.011,0xe9d566)
       ball(u*.469,.307,v*.469,.112,.104,.112,j%2?leaf:0x267260)
+      const h=.142+.048*Math.cos(3*a)
+      drum(u*.615,.209,v*.615,.018,h,0x528334,.031)
+      ball(u*.615,.209+h,v*.615,.083,.061,.083,j%3?0x8dc94e:0xf9af4c)
     })
     ball(0,.162,0,.339,.099,.339,0x622932)
     circle(14,.259,(x,z)=>drum(x,.225,z,.039,.127,chalk,0))
   },
   // Karakuri Island
-  58({detail,ball,drum,circle,isle,beam}){
+  58({detail,box,ball,drum,circle,isle,beam}){
     // Frozen summit before the explosion, with the crossed spars still intact.
     isle(0,0,1,.158,0xd7e9f4,0x8db0d3,0xc0e2f4)
     drum(0,.149,-.093,.622,.806,0xa9c8e6,.102,9)
@@ -132,6 +168,13 @@ export const outposts={
       drum(x,.139,z,.261,h,0x88afcf,.048,7)
       drum(x,.139+h*.47,z,.171,h*.736,snow,0,7)
       if(detail)ball(x*1.268,.181,z*1.268,.146,.072,.149,0xe9f7fe)
+      if(j%3!==1){
+        const u=x*1.267,v=z*1.267
+        box(u,.246,v,.143,.179,.147,0x6f91ad,a)
+        box(u,.341,v,.16,.031,.159,snow,a)
+        drum(u,.351,v,.024,.15+.046*Math.cos(j),0x6a8294)
+        if(detail)box(u+.076*Math.sin(a),.28,v+.076*Math.cos(a),.096,.021,.01,0xd0eeff,a)
+      }
     })
     drum(0,.765,-.093,.19,.427,0x99bad7,.066,7)
     circle(7,.389,(x,z,a,j)=>{
@@ -149,7 +192,10 @@ export const outposts={
   59({detail,ball,drum,circle,isle}){
     isle(0,0,1,.149,0xf5a4c3,0xe385a2,0xffd7df)
     for(const i of [-1,1]){
-      drum(.179*i,.138,0,.198,.617,0xf3bdad,.31,9)
+      drum(.179*i,.138,0,.145,.617,0xf3bdad,.221,9)
+      circle(9,.139,(x,z,a,j)=>{
+        drum(.179*i+x,.144,z,.028,.494,j%2?0xf9c9b0:0xe9a495,.061,6)
+      })
       ball(.286*i,.937,0,.454,.497,.534,0xcd396b,-i*.411)
       ball(.286*i,1.365,0,.147,.089,.147,0xffacb7)
       if(detail)for(let k=0;k<4;k++){
@@ -160,7 +206,7 @@ export const outposts={
       }
     }
     circle(9,.632,(x,z,a,k)=>{
-      const h=.172+.069*(k%3)
+      const h=.113+.069*(k%3)
       drum(x,.146,z,.073,h,0xffd1ba,.161,8)
       ball(x,h+.173,z,.21,.128,.196,k%2?0xe34a74:0xfa7593)
       if(detail)circle(5,.128,(u,v)=>ball(x+u,h+.226,z+v,.082,.068,.084,pink))
@@ -178,6 +224,13 @@ export const outposts={
         house(x,-.127,.786,y+.008,ink,0x987a62)
       }
     }
+    for(const side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const x=side*(.483+j*.081),z=-.374+.146*j,h=.351+.228*Math.cos(j*2.7)**2
+        box(x,.165+h/2,z,.113,h,.158,j%2?0x39314b:0x504764,.17*j,side*.37)
+        if(detail)box(x-side*.081,h+.134,z,.136,.037,.164,0x675a72,.17*j,side*.37)
+      }
+    }
     // A stilt shrine amid the collapsed stonework of Harahettania.
     for(const i of [-1,1]){
       for(const z of [.154,.403])box(.185*i,.263,z,.029,.198,.029,wood)
@@ -192,7 +245,7 @@ export const outposts={
     if(detail)for(let k=-2;k<=2;k++)if(k)box(k*.082,.436,.445,.051,.056,.014,0xffb05b)
   },
   // Mary Geoise
-  62({detail,box,drum,rim,isle,house,tower,arch}){
+  62({detail,box,ball,circle,drum,rim,isle,house,tower,arch}){
     isle(0,0,1,.379,grass,cliff)
     // Pangaea Castle: stepped wings, deep window bays and a tall central spire.
     for(let j=-2;j<=2;j++){
@@ -211,7 +264,15 @@ export const outposts={
         }
       }
     }
-    tower(0,-.127,1.301,.363,.063,0x387585,chalk)
+    tower(0,-.127,1.301,.467,.063,0x387585,chalk)
+    for(const side of [-1,1]){
+      tower(side*.656,.009,.379,.593,.093,0x428da1,snow)
+      box(side*.615,.581,.009,.179,.409,.294,chalk)
+    }
+    circle(23,.91,(x,z,a,j)=>{
+      if(z>.81)return
+      ball(x,.226+.052*Math.sin(5*a),z*.918,.21,.091,.177,j%2?snow:0xd9eeff)
+    })
     box(0,.391,.465,.26,.022,.733,0xf6e6db)
     arch(0,.394,.508,.323,.334,.061,0xc9a972)
     for(const i of [-1,1]){
@@ -308,6 +369,10 @@ export const outposts={
         const a=j*2.08+x
         ball(x+.063*Math.sin(13*z)+r*.637*Math.cos(a),.128+h*.864,z+r*.627*Math.sin(a),r*.486,.087,r*.428,0xb4a893)
       }
+      circle(6,r*.663,(u,v,a,k)=>{
+        const lift=.021*Math.cos(k*3.31)
+        ball(x+u+.067*Math.sin(13*z),.151+h+lift,z+v,r*.384,.064,r*.365,k%3?0x8b925f:0xb1a389)
+      })
       if(detail)circle(8,r*.716,(u,v,a,k)=>{
         const length=h*(.277+.119*(k%4))
         drum(x+u,.131,z+v,r*.372,length,0x736658,.01,6)
