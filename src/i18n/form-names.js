@@ -3,7 +3,8 @@
 export const formNames = `
 Gear 2|Gear 2|Gear 2|Gear 2|Gear 2|ギア2
 Gear 3|Gear 3|Gear 3|Gear 3|Gear 3|ギア3
-Gear 4 · Boundman|Gear 4 · Boundman|Gear 4 · Boundman|Gear 4 · Boundman|Gear 4 · Boundman|ギア4・バウンドマン
+Gear 3 · Shrunken|Gear 3 · Rimpicciolito|Gear 3 · Rétréci|Gear 3 · Encogido|Gear 3 · Geschrumpft|ギア3・チビ
+Gear 4|Gear 4|Gear 4|Gear 4|Gear 4|ギア4
 Gear 4 · Tankman (Stuffed)|Gear 4 · Tankman (a pancia piena)|Gear 4 · Tankman (repu)|Gear 4 · Tankman (atiborrado)|Gear 4 · Tankman (pappsatt)|ギア4・タンクマン（満腹バージョン）
 Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|ギア4・スネイクマン
 Gear 5|Gear 5|Gear 5|Gear 5|Gear 5|ギア5
@@ -116,6 +117,7 @@ Pegasus|Pegaso|Pégase|Pegaso|Pegasus|ペガサス
 Bird|Uccello|Oiseau|Ave|Vogel|鳥
 Horse|Cavallo|Cheval|Caballo|Pferd|馬
 Energy Steroid overdose|Sovradosaggio di steroidi energetici|Surdose de stéroïdes énergétiques|Sobredosis de esteroides energéticos|Überdosis Energiesteroide|エネルギー・ステロイドの過剰摂取
+Possessed by Imu|Posseduta da Imu|Possédée par Imu|Poseída por Imu|Von Imu besessen|イムに憑依された姿
 Demonic form|Forma demoniaca|Forme démoniaque|Forma demoníaca|Dämonengestalt|悪魔形態
 Awakened leopard|Leopardo risvegliato|Léopard éveillé|Leopardo despertado|Erwachter Leopard|ヒョウ（覚醒）
 Awakened giraffe|Giraffa risvegliata|Girafe éveillée|Jirafa despertada|Erwachte Giraffe|キリン（覚醒）

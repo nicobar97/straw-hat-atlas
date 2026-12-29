@@ -1,3 +1,4 @@
+import {islandShips} from './island-ships.js'
 import {reveal} from './motion.js'
 import {lore} from '../data/lore.js'
 import {places} from '../data/places.js'
@@ -6,7 +7,8 @@ import {islandCast} from '../data/island-cast.js'
 import {cast as charactersByName} from '../catalog/index.js'
 import {renderCharacterStats} from './character-stats.js'
 import {thumbnail} from '../viewer/thumbnail.js'
-import {createElement,Box} from 'lucide'
+import {normalize,characterFor} from '../data/lore-search.js'
+import {createElement,Box,LayoutGrid,Search} from 'lucide'
 import './lore.css'
 
 import {escapeText} from './escape.js'
@@ -38,6 +40,24 @@ function localCast(container,place){
   if(!members.length)return
   const list=container.querySelector('.local-cast')
   const changed=members.filter(m=>m.changedSince).length
+  const grid=list.querySelector('.cast-grid')
+  const input=list.querySelector('input')
+  input.before(createElement(Search))
+  const empty=list.querySelector('.cast-empty')
+  function filterCast(){
+    const query=normalize(input.value),exact=characterFor(input.value)
+    const changes=list.classList.contains('changes-only')
+    let count=0
+    for(const row of grid.children){
+      const name=row.dataset.character
+      const matches=name===exact||normalize(name).includes(query)||normalize(characterName(name)).includes(query)
+      row.hidden=!matches||(changes&&!row.dataset.since)
+      if(!row.hidden)count++
+    }
+    empty.hidden=count>0
+    list.querySelector('h4').textContent=t('Key appearances')+' · '+count
+  }
+  input.oninput=filterCast
   if(changed){
     const filter=list.querySelector('.cast-changes')
     filter.hidden=false
@@ -50,10 +70,10 @@ function localCast(container,place){
     filter.onclick=()=>{
       const active=list.classList.toggle('changes-only')
       filter.setAttribute('aria-pressed',String(active))
+      filterCast()
       reveal(grid)
     }
   }
-  const grid=list.querySelector('.cast-grid')
   for(const member of members){
     const {name,appearance,powers,changedSince}=member
     const row=document.createElement('div')
@@ -75,18 +95,21 @@ function localCast(container,place){
     link.title=t('Find locations for {name}',{name:display})
     renderCharacterStats(row.querySelector('dl'),member)
     if(powers.length){
-      const buttons=document.createElement('div')
-      buttons.className='cast-powers'
+      const preview=document.createElement('button')
+      preview.type='button'
+      preview.className='cast-preview'
+      preview.setAttribute('aria-haspopup','dialog')
+      const total=1+powers.reduce((sum,p)=>sum+Math.max(1,p.shapes.length),0)
+      preview.append(createElement(LayoutGrid),t('Preview')+' · '+total)
+      const labels=document.createElement('span')
       for(const power of powers){
-        const button=document.createElement('button')
-        button.type='button'
-        button.dataset.appearance=power.appearance
-        button.setAttribute('aria-haspopup','dialog')
-        button.textContent=formName(power.label)
-        if(power.debut)button.classList.add('new-stat')
-        buttons.append(button)
+        const label=document.createElement('span')
+        label.textContent=formName(power.label)
+        if(power.debut)label.className='new-stat'
+        labels.append(label)
       }
-      row.append(buttons)
+      preview.append(labels)
+      row.append(preview)
     }
     if(changedSince){
       for(const badge of row.querySelectorAll('.new-stat')){
@@ -121,19 +144,29 @@ export function showLore(container,place,search){
       ${characters?.length?`<section class="cast local-cast">
         <div class="cast-header"><h4>${t('Key appearances')} · ${characters.length}</h4>
         <button type="button" class="cast-changes" aria-pressed="false" hidden></button></div>
-        <div class="cast-grid"></div></section>`:''}
+        <label class="cast-search"><input type="search" autocomplete="off" placeholder="${t('Search characters')}" aria-label="${t('Search characters')}"></label>
+        <div class="cast-grid"></div>
+        <div class="cast-empty" role="status" hidden>${t('No characters found')}</div></section>`:''}
       ${cast('Related characters',connections)}
       <div class="guide">${characters?t('Includes local flashbacks and nearby waters.')+' ':''}${connections?t('Related characters are linked by the story, without a scene here.')+' ':''}${t('Select a name to find locations.')}</div>
     </div>
     <div class="citations"><h4>${t('Wiki sources')}</h4>${sources.map(url=>`<a href="${url}" target="_blank" rel="noopener noreferrer" title="${new URL(url).hostname}">${escapeText(sourceLabel(url))} ↗</a>`).join('')}</div>`
+  const ships=islandShips(place)
+  if(ships)container.querySelector('.people').before(ships)
   localCast(container,place)
   container.onclick=async e=>{
     const button=e.target.closest('.cast button')
     if(!button)return
     if(button.classList.contains('cast-changes'))return
-    const name=button.dataset.figure??(button.dataset.appearance&&button.closest('.island-person').dataset.character)
+    const preview=button.classList.contains('cast-preview')
+    const name=preview?button.closest('.island-person').dataset.character:button.dataset.figure
     if(!name)return search(button.textContent)
     const {openCharacter}=await import('./character-viewer.js')
-    if(button.isConnected)openCharacter(name,search,place,button.dataset.appearance)
+    if(!button.isConnected)return
+    if(preview){
+      const {previewVisit}=await import('./form-picker.js')
+      const local=islandCast(place).find(member=>member.name===name)
+      previewVisit(local,place,local.appearance,value=>openCharacter(name,search,place,value))
+    }else openCharacter(name,search,place)
   }
 }

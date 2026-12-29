@@ -1,7 +1,7 @@
 import {emit} from '../effects.js'
 import {Color,Float32BufferAttribute,Vector3} from 'three'
 import {sides,shade,around,workshop} from '../shapes.js'
-import {form,sweep,fist,ink,mix,brass} from './sculpt.js'
+import {form,sweep,fist,ink,mix,brass,sample} from './sculpt.js'
 
 const mist=0xf5fbff
 export function gearBody(p,c){
@@ -54,32 +54,43 @@ function lacquer(mesh,baseColor){
 // the inflated wrist and curled fingers travel together as one rigid fist.
 function elephantGun(p,parts,a,jacket,bare){
   const axis=p.group('Elephant Gun',...a)
-  axis.rotation.set(-.27,-1.06,-.18,'YXZ')
+  axis.rotation.set(-.225,-.838,-.246,'YXZ')
   const arm=parts(axis)
   const sleeve=parts(arm.group('Sleeve'))
-  sweep(sleeve,jacket,[[0,0,-.17,.09],[0,0,0,.25],[0,-.035,.52,.192],
-    [0,-.043,1.16,.181],[0,0,1.83,.21],[0,0,1.97,.206]],24)
+  sweep(sleeve,jacket,[[0,0,-.17,.09],[0,0,0,.25],[0,-.035,.52,.222],
+    [0,-.043,1.16,.256],[0,0,1.83,.224],[0,0,1.97,.206]],24)
   const wrist=arm.group('Armament',0,0,1.95)
-  // Isolate the vertex-colored white material from the rest of the figure.
-  const q=workshop()(wrist),shell=bare?jacket:0xffffff
-  if(!bare)q.rod(shade(jacket,1.16),[0,0,-.15],[0,0,.018],.229,.234,32)
-  if(!bare)q.ring(0x89132b,0,0,-.14,.229,.013)
-  // Swell from the narrow cuff into the back of the hand.
-  const palm=form(q,shell,[[0,.165],[.16,.22],[.46,.57,.53],[.89,.784,.708],
-    [1.32,1.058,.824],[1.84,1.249,.91],[2.22,1.226,.876],
+  const cuff=parts(wrist),shell=bare?jacket:0xffffff
+  if(!bare)cuff.rod(shade(jacket,1.16),[0,0,-.15],[0,0,.018],.229,.234,32)
+  if(!bare)cuff.ring(0x89132b,0,0,-.14,.229,.013)
+  // Inflate across the knuckles more than along the punch axis.
+  // Keep the cuff and sleeve at their original radius during recoil.
+  const fist=cuff.group('Inflated fist')
+  fist.scale.set(1.68,1.68,1.34)
+  const q=workshop()(fist)
+  const palm=form(q,shell,[[0,.12],[.16,.265],[.46,.638,.6],[.89,.905,.826],
+    [1.32,1.146,.943],[1.84,1.298,.976],[2.22,1.258,.898],
     [2.52,1.024,.67],[2.64,.01]],{segments:56})
   palm.rotation.x=Math.PI/2
-  for(const [x,z,r] of [[.897,2.77,.361],[.286,2.844,.371],[-.335,2.753,.35],[-.892,2.564,.31]]){
-    const y=r*2.7-.39
+  for(const [x,z,r] of [[.91,2.74,.39],[.286,2.843,.396],[-.352,2.751,.376],[-.935,2.548,.329]]){
+    const y=r*2.39-.306
     const finger=sweep(q,shell,[[x*.68,.51,1.64,.202],[x*.94,y,2.19,r*.92],
       [x,y,z-.19,r],[x,.327,z,r],[x,-.243,z-.022,r*.962],
       [x,-.594,z-.226,r*.93],[x,-.65,z-.496,r*.824],[x,-.34,z-.733,.15]],32)
-    if(!bare)lacquer(finger,0x242035)
+    if(bare){
+      for(const h of [.172,-.279]){
+        const front=z+r-(h<0?.035:0)
+        q.line(shade(shell,.57),.009,[x-r*.49,h+.028,front-.05],[x,h,front+.006],[x+r*.49,h+.026,front-.05])
+      }
+    }else lacquer(finger,0x242035)
   }
   const thumb=sweep(q,shell,[[.54,.038,1.253,.269],[.951,-.185,1.655,.421],
-    [1.074,-.507,2.012,.447],[.957,-.78,2.549,.398],
-    [.511,-.718,2.945,.349],[.166,-.652,2.955,.285],[-.019,-.64,2.915,.001]],32)
-  if(bare)return
+    [1.068,-.49,2.012,.443],[.89,-.791,2.563,.402],
+    [.512,-.79,2.869,.342],[.158,-.74,2.915,.298],[-.032,-.69,2.898,.218],[-.129,-.67,2.857,.004]],32)
+  if(bare){
+    q.ball(0xffcba7,.119,-.749,3.187,.175,.146,.039).rotation.z=-.16
+    return
+  }
   lacquer(palm,0x191729)
   lacquer(thumb,0x272235)
 }
@@ -168,8 +179,8 @@ export function gearArm(p,parts,gear,s,c,jacket,bare){
     b=s<0?[-.884,4.308,.79]:[.839,4.579,.244]
     end=s<0?[-1.064,3.669,1.641]:[.437,5.313,.633]
   }else if(gear==='g3'){
-    b=[1.193,4.997,-.62]
-    end=[1.177,4.632,.014]
+    b=[1.235,4.696,-.384]
+    end=[1.027,5.208,.358]
   }else if(night){
     b=[s*1.418,4.537,.193]
     end=s<0?[-1.467,3.654,.633]:[.926,4.187,.769]
@@ -247,5 +258,44 @@ export function flameHair(q,gear){
   if(white)for(const s of sides){
     sweep(q,mist,[[s*.204,.332,.284,.111],[s*.386,.458,.261,.137],
       [s*.541,.339,.173,.086],[s*.623,.431,.139,.043],[s*.567,.526,.139,0]])
+  }
+}
+
+// White locks curl away from the face and gather into a windswept crest.
+export function joyHair(q){
+  for(const s of sides){
+    sweep(q,mist,[[s*.212,.282,.226,.159],[s*.389,.173,.231,.113],[s*.412,-.023,.166,.081],[s*.34,-.13,.207,0]])
+    sweep(q,mist,[[s*.291,.317,.194,.154],[s*.498,.256,.139,.129],[s*.622,.343,.138,.074],[s*.587,.45,.116,.041],[s*.523,.416,.147,0]])
+    for(let i=0;i<4;i++){
+      const z=.059-.172*i,y=.091+.088*i
+      sweep(q,i%2?mist:0xe9efff,[[s*.282,y,z,.169],[s*.43,y+.112,z-.097,.152],[s*.541,y+.189,z-.196,.111],[s*.594,y+.371,z-.27,.061],[s*.506,y+.436,z-.309,0]])
+    }
+  }
+  for(const [x,h,b,z] of [[-.294,.851,-.063,.073],[.289,.904,.154,.038],[-.175,.959,.136,-.183],[.056,1.198,.221,-.066],[.309,.772,.21,-.292],[-.229,.794,.064,-.341]]){
+    sweep(q,mist,[[x*.71,.272,z,.196],[x,.522,z-.026,.214],[x+b*.343,h*.738,z-.143,.163],
+      [x+b-.092,h*.878,z-.176,.116],[x+b+.063,h-.041,z-.224,.061],[x+b+.018,h,z-.282,0]])
+  }
+  sweep(q,mist,[[.171,.546,.161,.147],[-.093,.568,.314,.154],[-.226,.398,.372,.121],[-.164,.228,.416,.089],[-.021,.204,.466,.069],[.045,.298,.473,.048],[-.021,.359,.459,.028],[-.067,.312,.452,0]])
+  sweep(q,mist,[[.119,.574,.238,.137],[.197,.372,.347,.115],[.289,.283,.363,.069],[.354,.376,.326,0]])
+}
+
+export function cloudMantle(p,giant){
+  for(const s of sides){
+    const w=giant?1.674:1.528
+    const path=[[0,6.829,-.859,.186],[s*.524,6.906,-.776,.246],[s*1.126,6.623,-.671,.221],
+      [s*w,6.082,-.461,.163],[s*(w-.16),5.759,-.121,.201],[s*.923,5.501,.284,.162],
+      [s*.669,5.257,.469,.118],[s*.745,5.051,.514,.092],[s*.957,5.071,.568,.064],[s*.981,5.211,.55,0]]
+    for(let i=0;i<64;i++){
+      const [x,y,z,r]=sample(path,i/64)
+      const size=r*(1.254+.163*Math.cos(i*.814))
+      emit(p,'cloud',x,y,z,size,size,0xd3dbf3,mist)
+    }
+    for(let i=0;i<5;i++){
+      const [x,y,z]=sample(path,.054+i*.067)
+      for(let j=0;j<8;j++){
+        const t=j/8
+        emit(p,'cloud',x+s*(.219*t+.089*Math.sin(t*5)),y+.134+(.191+.098*Math.sin(i*4))*t,z-.17*t,.152*(1-t),.174*(1-t),0xd3dbf3,mist)
+      }
+    }
   }
 }

@@ -26,8 +26,10 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
     page.on('pageerror',error=>errors.push(error.message))
     const $=selector=>page.locator(selector)
     await page.goto(new URL('/reference/?lang=en#person-monkeydluffy',base).href)
-    await $('.form-picker').selectOption('tankman')
-    for(const [lang,word] of Object.entries(tankman)){
+    await $('.form-picker').selectOption('g4')
+    await $('.shape-heading .picker-value').click()
+    await $('.appearance-menu [aria-label=Tankman]').click()
+    for(const lang of Object.keys(tankman)){
       const switching=page.waitForURL(url=>url.searchParams.get('lang')===lang)
       if(engine===chromium&&lang==='it'){
         await $('#language').click()
@@ -46,7 +48,8 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
       assert.equal(await $('#language').inputValue(),lang)
       assert.equal(await page.evaluate(()=>localStorage.getItem('atlas-language')),lang)
       const title=await $('.form-heading .picker-value span').innerText()
-      assert(title.includes(word),title)
+      assert.equal(title,lang==='ja'?'ギア4':'Gear 4')
+      assert.equal(await $('.shape-heading .picker-value span').innerText(),lang==='ja'?'タンクマン':'Tankman')
       assert.equal(await $('.form-track [aria-pressed=true]').getAttribute('aria-label'),title)
       assert.equal(await $('.form-picker option:checked').innerText(),title)
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

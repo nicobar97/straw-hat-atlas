@@ -77,6 +77,7 @@ export function modelScene(){
       visit=place.visit
       detailed=detail
     }
+    if(mesh.userData.fixedBackdrop)turntable=false
     const direction=trip
       ? ({front:place.crewStop!=null?[.54,.36,1]:[.78,.44,1],dock:[1,.43,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
       : character
@@ -118,6 +119,11 @@ export function modelScene(){
     if(turntable) target.y/=horizontal
     else target.applyMatrix4(camera.matrixWorld)
     if(fx)size.x=Math.max(size.x,fx.width(target,turntable?null:camera))
+    // Large attacks can extend beyond the normal orbit and near plane.
+    if(character){
+      size.multiplyScalar(mesh.userData.motionMargin??1)
+      camera.position.setLength(Math.max(10,size.length()*.92))
+    }
     camera.position.add(target)
     return mesh
   }

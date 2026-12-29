@@ -128,3 +128,4 @@ dialog.appearance-preview {
   .ap-head button {font-size:12px;padding-inline:5px}
   .ap-head .ap-close,.ap-head .ap-motion {width:34px}
 }
+.ap-visit {padding-inline:8px;font-size:15px;overflow-wrap:anywhere}

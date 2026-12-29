@@ -52,6 +52,13 @@ export function captain(parent,d){
     for(let i=0;i<3;i++)legs.line(shade(bottom),.014,[x-.15,1.34+i*.114,z+.2],[x,1.29+i*.117,z+.267],[x+.156,1.37+i*.092,z+.18])
   }
   chest(p,skin,.729,kaido?'X':'slash')
+  if(kaido||name==='Edward Newgate'){
+    for(const s of sides){
+      p.ball(skin,s*.307,5.229,.229,.377,.241,.15).rotation.z=s*.103
+      for(let j=0;j<3;j++)p.ball(skin,s*.157,4.899-j*.217,.224-j*.013,.172,.138,.08)
+      p.line(shade(skin,.589),.012,[s*.093,5.008,.289],[s*.322,4.991,.258],[s*.574,5.066,.191])
+    }
+  }
   if(buggy){
     for(let i=0;i<8;i++){
       const y=3.875+i*.213,w=.456+i*.041
@@ -89,7 +96,7 @@ export function captain(parent,d){
   }
   if(coat)mantle(p,coat,0xbd852e,leg)
   for(const s of sides){
-    const elbow=[s*1.024,4.62,.092]
+    const elbow=[s*(teach?1.104:1.024),4.62+s*.099,.116]
     const hand=buggy?[s*1.305,4.939+s*.414,.647]:teach?[s*1.249,4.114+s*.426,.677]:kaido&&s<0?[-1.11,4.98,.67]:s<0?[-1.28,4.78,.65]:[.955,3.716,.421]
     sweep(p,skin,[[s*.46,5.387,0,.212],[s*.699,5.31,0,.296],[s*.887,4.979,.04,.252],
       [...elbow,.179],[...mix(elbow,hand,.32),.222],[...mix(elbow,hand,.86),.128],[...hand,.104]],26)
@@ -156,7 +163,9 @@ function linlin(legs,p,d,width,scale){
       q.line(ink,.017,[-.14,-.098,.315],[0,-.191,.323],[.14,-.098,.315])
     }
   }
-  const dress=[[2.334,1.368,1.032],[2.5,1.32,1.014],[3.3,1.188,.938],[4.07,1.057,.836],[4.69,.963,.789],[5.22,.91,.699],[5.52,.715,.509],[5.69,.349,.32]]
+  const hungry=d.form==='hunger',empowered=d.form==='empowered'
+  const dress=hungry?[[2.334,.888,.713],[2.5,.85,.67],[3.3,.724,.511],[4.07,.509,.414],[4.69,.694,.482],[5.22,.826,.638],[5.52,.715,.509],[5.69,.349,.32]]:
+    [[2.334,1.368,1.032],[2.5,1.336,1.026],[3.3,1.248,.982],[4.07,empowered?1.218:1.137,.921],[4.69,.993,.789],[5.22,.91,.699],[5.52,.715,.509],[5.69,.349,.32]]
   form(p,rose,dress,{folds:18,ripple:.018,segments:96})
   for(let i=0;i<6;i++)for(let j=0;j<16;j++){
     const a=j*.393+i*.196,y=2.61+i*.488
@@ -166,7 +175,7 @@ function linlin(legs,p,d,width,scale){
   }
   for(let i=0;i<48;i++){
     const a=i*Math.PI/24
-    p.ball('cream',1.35*Math.sin(a),2.336,1.019*Math.cos(a),.12,.119,.104)
+    p.ball('cream',dress[0][1]*Math.sin(a),2.336,dress[0][2]*Math.cos(a),.12,.119,.104)
   }
   const g=p.group('Head',0,6.253,.175)
   g.scale.set(scale/width,scale,scale/width)

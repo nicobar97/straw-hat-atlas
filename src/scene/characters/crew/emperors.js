@@ -21,7 +21,11 @@ export function emperorPortrait(p,d){
     }
   }
   const g=p.group('Portrait',0,-.045,.04)
-  g.scale.setScalar(1.59)
+  const senior=['Monkey D. Garp','Silvers Rayleigh','Benn Beckman','Sengoku','Issho','Sakazuki','Borsalino','Gol D. Roger','Dr. Vegapunk'].includes(name)
+  const relaxed=['Kuzan','Marco','Borsalino'].includes(name)
+  const young=name==='Koby'||name==='Sabo'
+  const broad=teach||kaido||white||mom||['Bartholomew Kuma','Arlong','Monkey D. Garp','Lucky Roux','Sakazuki'].includes(name)
+  g.scale.set(broad?1.716:young?1.524:1.59,relaxed?1.711:young?1.494:1.59,1.59)
   const q=parts(g)
   const lipstick=0xbc193d
   face(q,'Zoro',skin,({pen,oval,fill,eyeLine,noseBase,mouth})=>{
@@ -31,8 +35,8 @@ export function emperorPortrait(p,d){
     }
     for(const s of sides){
       const x=s*.175,y=eyeLine-.046
-      const h=clown?.065:mom?.054:teach?.045:.033
-      const arc=(u,t)=>[s*(.064+.225*u),y+.075*(u-.5)+Math.sin(Math.PI*u)*h*t]
+      const h=clown?.065:mom?.054:teach?.045:young?.062:relaxed?.028:senior?.032:.041
+      const arc=(u,t)=>[s*(.064+.225*u),y+(relaxed?.019:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
       if(mom||clown)oval(mom?0x852456:0x256fa6,x,y+.019,.128,.09,.005)
       fill('white',(u,t)=>arc(u,t*2-1),.01)
       oval(ink,x,y,h*.51,h*.89,.014)
@@ -43,7 +47,19 @@ export function emperorPortrait(p,d){
       pen(ink,.004,[0,.4,.7,1].map(u=>arc(u,-1)),.014)
       pen(red?hair:ink,kaido?.029:.018,[[s*.042,.031],[s*.14,.075],[s*.264,.127],[s*.324,.106]])
       if(mom)for(let i=0;i<4;i++)pen(ink,.007,[[s*(.21+i*.024),.055],[s*(.232+i*.026),.105]])
-      if(white||kaido||teach)for(let i=0;i<2;i++)
+      if(!red&&!clown){
+        pen(shade(skin,.548),.004,[[s*.071,.036],[s*.183,h+.025],[s*.282,.064]])
+        if(senior){
+          pen(shade(skin,.518),.005,[[s*.316,-.012],[s*.344,-.039]])
+          pen(shade(skin,.579),.005,[[s*.086,-.207],[s*.157,-.236],[s*.211,-.323]])
+        }
+        if(name==='Dracule Mihawk'){
+          oval('gold',x,y,.029,.035,.023)
+          oval(ink,x,y,.016,.026,.027)
+          oval('yellow',x,y,.009,.017,.031)
+        }
+      }
+      if(white||kaido||teach||senior)for(let i=0;i<2;i++)
         pen(shade(skin),.005,[[s*.131,-.073-i*.027],[s*.23,-.09-i*.026],[s*.305,-.051-i*.019]])
       pen(shade(skin),.005,[[s*.018,noseBase],[s*.048,noseBase+.01]])
       if(red)for(let i=0;i<12;i++){
@@ -52,7 +68,20 @@ export function emperorPortrait(p,d){
       }
     }
     d.marks?.({pen,oval,fill,eyeLine})
-    if(clown||teach||mom||d.has?.('grin')){
+    if(name==='Portgas D. Ace'){
+      fill('white',(u,t)=>[.39*(u-.5),mouth+.047*u+.053*(2*u-1)**2+t*.044*Math.sin(Math.PI*u)])
+      pen(ink,.009,[[-.2,mouth+.058],[0,mouth+.019],[.197,mouth+.101]])
+    }else if(name==='Arlong'||name==='Dr. Vegapunk'){
+      const shark=name==='Arlong'
+      const edge=(u,t)=>{
+        const x=2*u-1
+        return [x*(shark?.308:.194),mouth+.079*x*x+(1-x*x)*t]
+      }
+      fill(ink,(u,t)=>edge(u,.171*t-.081),.013)
+      if(shark)for(let i=0;i<11;i++)for(const s of sides){
+        fill('white',(u,t)=>edge((i+u)/11,s*(.073-.079*t*(1-Math.abs(2*u-1)))),.021)
+      }
+    }else if(clown||teach||mom||d.has?.('grin')){
       const smile=(u,t)=>{
         const x=2*u-1
         return [.272*x,mouth+.051+.1*x*x+(1-x*x)*t]

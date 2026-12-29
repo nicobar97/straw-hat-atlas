@@ -1,8 +1,7 @@
-.figure-stage .form-picker{
-  position:absolute;z-index:2;top:10px;left:50%;transform:translateX(-50%);
-  max-width:calc(100% - 24px);padding:7px 10px;
-  font:600 14px system-ui;color:#ffedc5;background:#102d40;
-  border:1px solid #e8c788;border-radius:10px;cursor:pointer
+.figure-fields {container-type:inline-size}
+.figure-fields .appearance-fields:not(:empty) {padding:12px 16px 0}
+.figure-fields .appearance-fields:has(.form-picker:disabled) {display:none}
+.figure-fields .appearance-fields .picker-value span {white-space:normal;overflow-wrap:anywhere}
+@media (max-width:600px) {
+  .figure-fields .appearance-fields:not(:empty) {padding:8px 8px 0}
 }
-.form-picker:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.figure-stage canvas[data-form]{height:calc(100% - 48px);top:48px}

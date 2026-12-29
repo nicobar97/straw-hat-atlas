@@ -6,11 +6,11 @@ import {color} from './shapes.js'
 const emitters=new WeakMap()
 const types=['steam','fire','smoke','bolt','cloud','flake','spark','glint','dust']
 
-export function emit(p,kind,x,y,z,width,height,tint,core=tint){
+export function emit(p,kind,x,y,z,width,height,tint,core=tint,target){
   if(!types.includes(kind))throw Error('Unknown effect '+kind)
   const node=p.parent
   if(!emitters.has(node))emitters.set(node,[])
-  emitters.get(node).push({kind,x,y,z,width,height,tint,core})
+  emitters.get(node).push({kind,x,y,z,width,height,tint,core,target})
 }
 
 export function effectSources(root){
@@ -26,6 +26,7 @@ export function effectSources(root){
 // view space. Steam rises vertically even when the source leans forward.
 const vertexShader=`
   attribute vec3 origin, tint, core;
+  attribute vec4 destination;
   attribute vec4 spec;
   uniform float seconds;
   varying vec2 coord;
@@ -55,7 +56,12 @@ const vertexShader=`
       offset*=1.+.096*sin(2.*t);
       offset+=spec.xy*vec2(.21*sin(t*1.6),.26*sin(t*1.83));
     }else if(kind==3.){
-      offset.y=(coord.y-1.)*.5*spec.y;
+      vec2 span=vec2(0.,-spec.y*scale);
+      if(destination.w>0.)span=(modelViewMatrix*vec4(destination.xyz,1.)-center).xy;
+      float along=(coord.y+1.)*.5;
+      if(destination.w>0.)center.z=mix(center.z,(modelViewMatrix*vec4(destination.xyz,1.)).z,along);
+      center.xy+=along*span;
+      offset=vec2(span.y,-span.x)/max(.0001,length(span))*coord.x*spec.x;
     }else if(kind==4.){
       offset*=1.+.121*sin(3.*seconds+phase);
       offset.y+=spec.y*.19*sin(2.*seconds+phase);
@@ -64,9 +70,16 @@ const vertexShader=`
       offset*=.61+.56*pulse;
       fade=.55+.45*pulse;
     }else if(kind==8.){
-      float a=seconds*1.76+phase;
-      center=modelViewMatrix*vec4(origin+vec3(spec.y*cos(a),.061*sin(a*2.),spec.y*sin(a)),1.);
-      offset=coord*spec.x;
+      if(destination.w>0.){
+        float age=fract(seconds*1.64+phase);
+        center=modelViewMatrix*vec4(origin+destination.xyz*age,1.);
+        fade=sin(age*3.14159);
+        offset=coord*spec.x*(.72+age);
+      }else{
+        float a=seconds*1.76+phase;
+        center=modelViewMatrix*vec4(origin+vec3(spec.y*cos(a),.061*sin(a*2.),spec.y*sin(a)),1.);
+        offset=coord*spec.x;
+      }
     }else{
       float age=fract(seconds*.54+phase);
       fade=sin(age*3.14159);
@@ -81,6 +94,12 @@ const fragmentShader=`
   varying vec2 coord;
   varying vec3 edgeColor,innerColor;
   varying float kind,phase,fade;
+  float noise1(float i,float seed){
+    return fract(sin(i*47.13+seed)*4317.1)*2.-1.;
+  }
+  float ridge(float u,float seed){
+    return mix(noise1(floor(u),seed),noise1(floor(u)+1.,seed),fract(u));
+  }
   void main(){
     float t=seconds+phase;
     float h=coord.y*.5+.5;
@@ -104,13 +123,20 @@ const fragmentShader=`
       alpha=kind<2.5?.73*(1.-smoothstep(.48,1.,d)):1.-smoothstep(.82,.98,d);
       light=smoothstep(-.68,.22,coord.y-.36*d);
     }else if(kind<3.5){
-      float u=h*7.;
-      float n=floor(u);
-      float bend=phase+floor(seconds*7.)*1.7;
-      float x=mix(sin(n*16.+bend),sin((n+1.)*16.+bend),fract(u));
-      d=abs(coord.x-.61*x*sin(3.14159*h));
-      alpha=(1.-smoothstep(.06,.18,d))*(.72+.28*sin(9.*t));
-      light=1.-smoothstep(.01,.08,d);
+      float tick=seconds*6.+phase;
+      float seed=floor(tick)*1.79+phase;
+      float envelope=sin(3.14159*h);
+      float x=envelope*(.51*ridge(h*5.,seed)+.18*ridge(h*12.,seed+7.)+.071*ridge(h*27.,seed+3.));
+      float split=.28+.23*noise1(5.,seed);
+      float u=clamp((h-split)*2.8,0.,1.);
+      float fork=x+sign(sin(phase+2.))*(.58*u+.09*ridge(u*7.,seed)*sin(u*3.14159));
+      float branch=abs(coord.x-fork)+.087*u;
+      d=min(abs(coord.x-x),branch);
+      float stroke=.038+.022*envelope;
+      float aa=clamp(fwidth(d)*.62,.009,.085);
+      light=1.-smoothstep(stroke-aa,stroke+aa,d);
+      float glow=exp(-d*7.);
+      alpha=min(1.,light+.87*glow)*(1.-.41*fract(tick))*(1.-smoothstep(.84,1.,h));
     }else if(kind>6.5&&kind<7.5){
       float ray=min(abs(coord.x),abs(coord.y));
       alpha=(1.-smoothstep(.0,.13,ray))*(1.-smoothstep(.11,1.,d))+.54*max(0.,1.-d*1.4);
@@ -135,6 +161,7 @@ function batch(sources,clock){
   function attribute(name,size,values){
     geometry.setAttribute(name,new InstancedBufferAttribute(new Float32Array(sources.flatMap(values)),size))
   }
+  attribute('destination',4,e=>e.target?[...e.target,1]:[0,0,0,0])
   attribute('origin',3,({x,y,z})=>[x,y,z])
   attribute('spec',4,({width,height,kind},i)=>[width,height,types.indexOf(kind),i*2.399963])
   for(const key of ['tint','core'])attribute(key,3,e=>color(e[key]).toArray())

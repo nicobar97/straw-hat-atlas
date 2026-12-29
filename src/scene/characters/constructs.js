@@ -1,3 +1,4 @@
+import {stoneGiant,hachinosu} from './stone-bodies.js'
 import {generalFranky,brookSoul} from './crew/soul-shogun.js'
 import {workshop,sides,around} from './shapes.js'
 import {sweep} from './crew/sculpt.js'
@@ -23,6 +24,16 @@ function castle(p,house){
   const c=house?'blue':'gray'
   p.box(c,0,1.58,0,2.83,2.12,1.96)
   p.box('brown',0,1,.987,.68,1.06,.12)
+  for(let j=-2;j<=2;j++)p.box('tan',j*.127,1,1.055,.111,.96,.027)
+  for(const s of sides){
+    p.box('ink',0,1+s*.31,1.08,.67,.062,.032)
+    for(let i=-1;i<=1;i++){
+      p.box('ink',s*1.418,1.94,i*.556,.046,.483,.288)
+      p.box(house?'yellow':'silver',s*1.448,1.94,i*.556,.032,.362,house?.212:.063)
+    }
+    p.box('silver',0,1.589,s*.985,2.85,.092,.057)
+    if(!house)for(let i=0;i<3;i++)p.box('ink',s*1.33,1.25+i*.49,1.418,.113,.246,.024)
+  }
   for(const s of sides){
     p.box('ink',s*.74,.32,0,.79,.64,1.6)
     for(let i=-1;i<=1;i++)p.ball('silver',s*1.14,.33,i*.51,.091,.206,.206)
@@ -40,10 +51,12 @@ function castle(p,house){
   eyes(p,2.18,1,.411)
   for(const s of sides)p.ball('ink',s*.23,1.91,1.06,.282,.076,.084).rotation.z=s*.31
 }
-export const cleanForms=new Set(['beast','itsumade','fengxi','bakotsu','axolotl','horse','bird','house','fortress','general','sword','gun','soul','worm','orochi','soldier','turtle'])
+export const cleanForms=new Set(['stone','island','beast','itsumade','fengxi','bakotsu','axolotl','horse','bird','house','fortress','general','sword','gun','soul','worm','orochi','soldier','turtle'])
 export function construct(root,name,key){
   const parts=workshop(),p=parts(root)
   switch(key){
+    case 'stone':return stoneGiant(p)
+    case 'island':return hachinosu(p)
     case 'horse':return creature(root,{parts,name,build:'horse',hair:'pink',has:()=>false})
     case 'house':case 'fortress':return castle(p,key==='house')
     case 'general':return generalFranky(p,parts)

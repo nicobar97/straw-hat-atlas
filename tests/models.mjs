@@ -46,8 +46,11 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     assert.deepEqual(await p.locator('.character:first-child strong').allTextContents(),['Standard',...Object.values(appearancesFor('Monkey D. Luffy'))])
     await p.selectOption('#wardrobe','pairs')
     await p.fill('#query','Luffy Enies Lobby')
-    assert.equal(await p.innerText('#result-count'),'Characters 1 · Appearances 2')
-    assert.deepEqual(await p.locator('.card strong').allTextContents(),['Enies Lobby · Black shorts · Gear 2','Enies Lobby · Black shorts · Gear 3'])
+    assert.equal(await p.innerText('#result-count'),'Characters 1 · Appearances 9')
+    assert.deepEqual(await p.locator('.card strong').allTextContents(),[
+      'Gear 2','Gear 3','Gear 3 · Shrunken','Gear 2 · Jet Gatling','Gear 2 · Jet Bazooka',
+      'Gear 2 · Jet Pistol','Gear 3 · Giant Balloon','Gear 3 · Giant Axe','Gear 3 · Giant Whip'
+    ].map(label=>'Enies Lobby · Black shorts · '+label))
     await p.click('[href="#person-monkeydluffy-look-lobby-g3"]')
     await view('person-monkeydluffy')
     assert.equal(await p.getAttribute('#reference','href'),'/reference/?form=look-lobby-g3#person-monkeydluffy')
@@ -128,7 +131,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     assert.ok(await p.locator('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
     await p.click('#close')
     await p.waitForSelector('dialog',{state:'hidden'})
-    assert.equal(await count(),2)
+    assert.equal(await count(),9)
     await p.selectOption('#wardrobe','')
     await p.fill('#query','Law')
     await p.click('[href="#person-trafalgarlaw"]')

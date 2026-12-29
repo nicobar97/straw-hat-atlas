@@ -1,3 +1,5 @@
+import {gearShapes} from '../src/data/gear-shapes.js'
+import {mainAppearance} from '../src/data/shapes.js'
 import assert from 'node:assert/strict'
 import {places,modelId} from '../src/data/places.js'
 import {lore} from '../src/data/lore.js'
@@ -8,6 +10,24 @@ import {addLife,animateModel,disposeModel} from '../src/scene/island-life.js'
 import {time} from '../src/scene/tide.js'
 
 const member=(id,name='Monkey D. Luffy')=>islandCast(places[id]).find(c=>c.name===name)
+for(const stop of [32,33,34]){
+  const keys=member(stop).powers.map(p=>p.key)
+  assert.equal(keys.filter(key=>key==='g5').length,1)
+  assert(!keys.includes('giant'))
+}
+const variants=id=>member(id).powers.flatMap(power=>power.shapes.map(shape=>shape.value))
+assert.ok(variants(32).includes('rope'))
+assert.ok(!variants(33).includes('look-egg-rope'))
+assert.ok(variants(33).includes('look-egg-baseball'))
+assert.ok(!variants(34).includes('baseball'))
+const featured=new Set()
+assert.equal(member(62,'Imu').appearance,'base')
+assert.equal(member(34,'Imu').appearance,'devil')
+assert.deepEqual(member(34,'Loki').powers.map(p=>p.key),['beast','hybrid'])
+for(const mink of ['Wanda','Sicilian']){
+  assert.equal(member(30,mink).appearance,'base')
+  assert.equal(member(32,mink).appearance,'sulong')
+}
 const lucci='Rob Lucci'
 assert.equal(member(18,lucci).appearance,'hybrid')
 assert.ok(!member(18,lucci).powers.some(p=>p.key==='awakened'))
@@ -45,6 +65,11 @@ for(const place of places){
     const keys=new Set()
     for(const power of person.powers){
       assert.ok(power.label&&!keys.has(power.key),person.name)
+      for(const shape of power.shapes){
+        assert.ok(choices[shape.value],shape.value)
+        assert.equal(mainAppearance(person.name,shape.value),power.appearance)
+        featured.add(shape.key)
+      }
       keys.add(power.key)
       assert.ok(choices[power.appearance],person.name)
     }
@@ -75,3 +100,5 @@ for(const place of places){
   disposeModel(model)
 }
 console.log(records,'appearances at',populated,'stops. Roster, placement and motion OK')
+
+assert.deepEqual(featured,new Set(gearShapes.map(shape=>shape.key)))

@@ -169,3 +169,39 @@
 }
 .appearance-fields .picker-value[aria-expanded=true] svg {transform:rotate(180deg)}
 .appearance-fields .picker-value {color:#fff6e2}
+.appearance-fields .shape-heading {flex-grow:.94}
+@container (max-width:480px) {
+  .appearance-fields:has(.shape-heading:not([hidden])) .outfit-heading {flex-grow:1}
+  .appearance-fields:has(.shape-heading:not([hidden])) .open-preview {font-size:0;gap:0;min-width:36px}
+  .appearance-fields:has(.shape-heading:not([hidden])) .form-heading > button:first-child {font-size:0}
+  .appearance-fields:has(.shape-heading:not([hidden])) .form-heading > button:first-child::before {content:attr(data-short);font-size:10px}
+}
+@container (max-width:380px) {
+  .appearance-fields:has(.shape-heading:not([hidden])) {
+    gap:4px;
+    & .form-heading {flex-grow:.74}
+    & .shape-heading {flex-grow:1.13}
+    & .picker-value {padding-inline:5px;font-size:12px;gap:2px}
+    & .picker-value svg {width:12px}
+    & .picker-value span {white-space:nowrap;display:block;text-overflow:ellipsis}
+  }
+}
+.shape-categories:not(:empty) {
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.shape-categories:empty {display:none}
+.shape-categories button {
+  flex:auto;
+  color:#bed1dc;
+  border-radius:8px;
+  padding:6px 4px;
+  font:700 12px 'DM Sans',sans-serif;
+  background:#ffffff0b;
+}
+.shape-categories button:is(:hover,[aria-pressed=true]) {
+  color:var(--gold);
+  background:#f4c36d1a;
+}

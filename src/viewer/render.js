@@ -14,7 +14,7 @@ export function previewRenderer(surface,present,width=336){
 
   function prepare(item){
     const study=modelScene()
-    study.show(item,true,'front')
+    const model=study.show(item,true,'front')
     study.fit(7/6,item.form ? .60 : .56)
     const update=study.playback()
     const {camera,target}=study
@@ -23,7 +23,7 @@ export function previewRenderer(surface,present,width=336){
       draw(size){
         update()
         // A shallow orbit shows depth even on rigid figures and quiet islands.
-        const yaw=(item.character ? .25 : .35)*Math.sin(time.value*.68)
+        const yaw=model.userData.fixedBackdrop?0:(item.character ? .25 : .35)*Math.sin(time.value*.68)
         camera.position.copy(direction).applyAxisAngle(axis,yaw).add(target)
         camera.lookAt(target)
         const height=size*6/7

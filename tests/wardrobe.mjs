@@ -37,6 +37,7 @@ for(const {name} of crewAt(34)){
     const root=createCharacter(name,key)
     const box=new Box3().setFromObject(root,true)
     assert.ok(!box.isEmpty()&&Number.isFinite(box.min.length()+box.max.length()),name+' '+key)
+    if(name==='Sanji'&&key==='look-wano')assert(Math.abs(box.min.y)<.03,'Kimono should clear the floor')
     const shapes=[]
     root.traverse(o=>{
       if(!o.isMesh)return
@@ -46,6 +47,12 @@ for(const {name} of crewAt(34)){
     const sig=JSON.stringify([shapes,effectSources(root).map(e=>e.sources)])
     assert.ok(!signatures.has(sig),name+' duplicate '+key+' and '+signatures.get(sig))
     signatures.set(sig,key)
+    if(name==='Sanji'&&['ifrit','diable'].includes(look?.power??key)){
+      const leg=root.getObjectByName('Striking leg')
+      assert(leg&&leg.parent.name==='Kick',key)
+      assert(effectSources(leg).some(e=>e.sources.some(s=>s.kind==='fire')),key)
+      assert.equal(effectSources(leg).some(e=>e.sources.some(s=>s.kind==='bolt')),(look?.power??key)==='ifrit')
+    }
     if((look?.power??key)==='asura'){
       const bodies=root.getObjectsByProperty('name','Asura torso')
       assert.equal(bodies.length,3,key)

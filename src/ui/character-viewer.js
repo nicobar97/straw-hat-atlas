@@ -39,6 +39,7 @@ export function openCharacter(initial,search,place,initialForm){
         <button data-zoom="1.25" aria-label="${t('Zoom in')}">+</button>
       </div>
     </div>
+    <div class="figure-fields"><div class="appearance-fields"></div></div>
     <div class="figure-info">
       <button class="figure-prev" aria-label="${t('Previous character')}">‹</button>
       <div aria-live="polite">
@@ -83,9 +84,8 @@ export function openCharacter(initial,search,place,initialForm){
       const visit=places[visits.value]
       const local=visit&&islandCast(visit).find(c=>c.name===name)
       const appearance=requested??local?.appearance??'base'
-      const localKeys=local&&new Set([local.base,...local.powers.map(p=>p.appearance)])
       renderCharacterStats($('.character-stats'),local??stats)
-      if(stage)formPicker(canvas,name,form=>stage.show(name,form),appearance,localKeys)
+      formPicker($('.appearance-fields'),canvas,name,form=>stage?.show(name,form),appearance,local,visit)
       stage?.show(name,appearance)
     }
     visits.onchange=()=>displayVisit()

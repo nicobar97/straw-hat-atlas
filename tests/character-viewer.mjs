@@ -25,12 +25,20 @@ for(const [engine,width,height] of [[chromium,1320,880],[webkit,390,844]]){
       assert.equal(await forms.inputValue(),'look-east')
       assert.equal(await forms.locator('option').count(),1)
       await modal.locator('.figure-visit').selectOption('')
-      for(const key of ['g2','g3','g4','g5','look-child','look-lobby-g3','look-egg-snakeman']){
+      for(const key of ['g2','g3','g4','g5','look-child','look-lobby-g3','look-egg-g4']){
         await forms.selectOption(key)
         assert.equal(await canvas.getAttribute('data-form'),key)
         assert(!first.equals(await canvas.screenshot()))
       }
+      assert.equal(await forms.locator('option[value=giant]').count(),0)
+      await forms.selectOption('look-egg-g5')
+      const shapes=modal.locator('.shape-heading .picker-value')
+      await shapes.click()
+      await page.locator('.appearance-menu [aria-label="Giant"]').click()
+      assert.equal(await canvas.getAttribute('data-form'),'look-egg-giant')
+      assert.equal(await forms.inputValue(),'look-egg-g5')
       await forms.selectOption('base')
+      assert(await shapes.isHidden())
       await modal.locator('[data-angle=back]').click()
       assert(!first.equals(await canvas.screenshot()))
       await modal.locator('[data-zoom="1.25"]').click()

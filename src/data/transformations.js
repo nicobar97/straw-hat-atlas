@@ -1,9 +1,10 @@
+import {gearShapes,shapeTitle} from './gear-shapes.js'
 import {studies,alternateDesigns} from './form-studies.js'
 // Canonical atlas names. A missing entry means unclassified, not "cannot transform".
 // Only forms with a renderer key are offered in the viewers.
 const catalog={
   'Monkey D. Luffy':{
-    g2:'Gear 2',g3:'Gear 3',g4:'Gear 4 · Boundman',tankman:'Gear 4 · Tankman (Stuffed)',snakeman:'Gear 4 · Snakeman',g5:'Gear 5'
+    g2:'Gear 2',g3:'Gear 3',small:'Gear 3 · Shrunken',g4:'Gear 4',tankman:'Gear 4 · Tankman (Stuffed)',snakeman:'Gear 4 · Snakeman',g5:'Gear 5'
   }
 }
 for(const name of ['Carrot','Bepo','Inuarashi','Nekomamushi','Wanda','Pekoms','Sicilian'])
@@ -19,12 +20,18 @@ catalog['Monkey D. Luffy'].nightmare='Nightmare Luffy'
 const luffy={
   g2:['Enies Lobby','Luffy pumps blood faster to accelerate his movements. Steam rises from flushed skin as he crouches.'],
   g3:['Enies Lobby','Luffy blows air into his bones to enlarge a limb. For Elephant Gun, he coats his giant fist in Armament Haki and drives it forward.'],
+  small:['Enies Lobby','Before the timeskip, releasing Gear 3 temporarily shrinks Luffy for as long as he used it.'],
   g4:['Dressrosa','Inflated muscles and Armament Haki give Boundman a bouncing stance and powerful retracting punches.'],
   tankman:['Whole Cake Island','After eating Cracker’s biscuit soldiers, Luffy uses his swollen, armored belly to absorb and repel an attack.'],
   snakeman:['Whole Cake Island','A leaner Gear 4 build accelerates punches that change direction in flight against Katakuri.'],
   g5:['Wano','Awakening gives Luffy white curls, a cloud scarf and the freedom to stretch his surroundings.'],
   giant:['Wano','In Gear 5, Luffy expands his entire body to giant size. A small ship shows the scale.'],
   nightmare:['Thriller Bark','A hundred borrowed shadows turn Luffy blue and muscular and give him a swordsman’s skill.']
+}
+const arcs={18:'Enies Lobby',20:'Thriller Bark',27:'Fish-Man Island',28:'Punk Hazard',29:'Dressrosa',31:'Whole Cake Island',32:'Wano',33:'Egghead',34:'Elbaf'}
+for(const row of gearShapes)if(row.variant){
+  catalog['Monkey D. Luffy'][row.key]=shapeTitle(row)
+  luffy[row.key]=[arcs[row.start],row.description]
 }
 const records=new Map()
 for(const name of new Set([...Object.keys(catalog),...Object.keys(studies)])){

@@ -1,3 +1,4 @@
+import {shapeGroup} from '../src/data/shapes.js'
 import assert from 'node:assert/strict'
 import {time} from '../src/scene/tide.js'
 import {voyage,usesBurst} from '../src/scene/voyage.js'
@@ -15,7 +16,11 @@ for(const {id} of journey){
   for(const {name,join,forms} of crew){
     assert.ok(join<=id)
     if(!catalog.has(name))catalog.set(name,new Set())
-    for(const [key] of forms)catalog.get(name).add(key)
+    for(const [key] of forms){
+      const group=shapeGroup(name,key)
+      if(group)assert.equal(key,group.parent,'Only the parent unlocks in the story')
+      for(const option of group?.options??[{key}])catalog.get(name).add(option.key)
+    }
   }
   trip.dispose()
 }
@@ -32,6 +37,17 @@ assert.equal(member(20,'Musician').bounty,33e6)
 assert.equal(member(19,'Doctor').bounty,50)
 assert.equal(member(30,'Doctor').bounty,100)
 assert.equal(member(32,'Doctor').bounty,1000)
+const shapesAt=(key,id)=>shapeGroup('Monkey D. Luffy',key,id).options.map(o=>o.key)
+assert.deepEqual(shapesAt('look-lobby-g3',18),['g3','giantballoon','giantaxe','giantwhip','small'])
+assert.deepEqual(shapesAt('g3',26),['g3','giantballoon','giantaxe','giantwhip','jetshell'])
+assert.deepEqual(shapesAt('g4',29),['g4','kingkong','rhino','culverin','spent'])
+assert.deepEqual(shapesAt('look-cake-g4',31),['g4','tankman','snakeman','kingkong','kingcobra','kongorgan','blackmamba','rhino','culverin','spent'])
+assert.deepEqual(shapesAt('g4',32),['g4','snakeman','kingkong','kingcobra','kongorgan','blackmamba','rhino','culverin','spent'])
+assert(!shapesAt('g2',18).includes('redhawk')&&shapesAt('g2',27).includes('redhawk'))
+assert(!shapesAt('g3',27).includes('grizzly')&&shapesAt('g3',28).includes('grizzly'))
+assert(!shapesAt('g5',32).includes('baseball')&&shapesAt('look-egg-g5',33).includes('baseball'))
+assert(!shapesAt('g5',33).includes('feral')&&shapesAt('g5',34).includes('feral'))
+assert(!shapesAt('g4',33).includes('partial')&&shapesAt('g4',34).includes('partial'))
 assert.deepEqual(keys(0),[])
 assert.deepEqual(keys(18),['g2','g3'])
 assert.ok(keys(20).includes('nightmare')&&!keys(21).includes('nightmare'))

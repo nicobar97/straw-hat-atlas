@@ -32,7 +32,7 @@ function hatAndAntlers(head,key,look){
     }
     if(key==='heavy')continue
     if(key==='horn'||key==='monster'||key==='walk'){
-      rack(head,s,key)
+      rack(head,s,key,look?.early)
       continue
     }
     const bark=0x99572d
@@ -81,8 +81,26 @@ function smallBody(p,look){
   }
 }
 
-function rack(h,s,key){
-  const shovel=key==='horn',r=shovel?.32:.17,bark=0x844321
+function rack(h,s,key,early){
+  const shovel=key==='horn',r=.17,bark=0x844321
+  if(shovel&&!early){
+    // Wide, forward-curving mandibles with inward-facing digging teeth.
+    sweep(h,bark,[[s*.73,.41,0,.24],[s*1.35,.49,.25,.31],[s*1.98,.83,.62,.34],[s*2.18,1.35,1.04,.27],[s*2.07,1.87,1.45,.17],[s*1.68,2.29,1.79,0]])
+    for(const [x,y,z] of [[1.52,.59,.38],[1.99,.91,.72],[2.16,1.4,1.09]]){
+      sweep(h,bark,[[s*x,y,z,.205],[s*(x-.19),y+.24,z+.23,.148],[s*(x-.52),y+.41,z+.36,0]])
+    }
+    if(s===1)h.rod('silver',[1,.47,.12],[1.16,.5,.18],.308)
+    return
+  }
+  if(shovel){
+    sweep(h,bark,[[s*.73,.41,0,.19],[s*1.52,.47,.03,.23],[s*2.52,.69,.15,.207],[s*3.23,1.18,.27,.15],[s*3.47,1.86,.42,0]])
+    for(let i=0;i<4;i++){
+      const x=1.38+.48*i,y=.46+.048*i*i
+      sweep(h,bark,[[s*x,y,.105,.148],[s*(x+.138),y+.54,.171,.129],[s*(x-.06),y+1.12,.32,0]])
+    }
+    if(s===1)h.rod('silver',[1,.43,0],[1.16,.45,.02],.24)
+    return
+  }
   sweep(h,bark,[[s*.73,.41,0,r],[s*1.41,.59,.18,r],[s*2,.99,.38,r],[s*2.35,1.71,.46,r*.65],[s*2.24,2.24,.63,0]])
   for(let i=0;i<4;i++){
     const x=1.25+i*.28,y=.55+.09*i*i
@@ -171,13 +189,13 @@ function guard(p){
 
 function fighter(p,key,c,look){
   const giant=key==='monster',kung=key==='kungfu',jump=key==='jump',arm=key==='arm',horn=key==='horn',heavy=key==='heavy'
-  const hip=giant?3.2:jump?3.04:kung?.66:horn?1.07:1.55
-  const y=hip+(giant?3.4:kung?1.22:heavy?1.94:1.32)
-  const w=giant?1.67:kung?1.09:heavy?1.02:jump?.41:.62
+  const hip=giant?3.2:jump?3.04:kung?.66:horn?1.56:1.55
+  const y=hip+(giant?3.4:kung?1.22:horn?1.65:heavy?1.94:1.32)
+  const w=giant?1.67:kung?1.09:heavy?1.02:jump?.41:horn?.78:.62
   const waist=kung?.81:w*.71
   if(kung)p.ball(c,0,1.24,0,1.17,1.06,1)
   else if(horn&&!look?.early){
-    const shirt=[[hip,.44,.33],[hip+.53,.48,.38],[y,.62,.4],[y+.2,.32,.29]]
+    const shirt=[[hip,.44,.33],[hip+.53,.48,.38],[y,w,.49],[y+.2,.32,.29]]
     form(p,'white',shirt)
     for(let i=0;i<12;i++){
       const edge=a=>shirt.map(([v,w,d])=>[(w+.024)*Math.sin(a),v,(d+.024)*Math.cos(a)])
@@ -185,6 +203,7 @@ function fighter(p,key,c,look){
     }
   }else form(p,c,[[hip-.14,waist*.85,w*.45],[hip+.36,waist,w*.56],[(hip+y)/2,w*.84,w*.6],[y,w,w*.64],[y+.29,w*.58,w*.43],[y+.39,.21,.23]])
   if(giant||heavy){
+    if(giant)fringe(p,0x844321,y+.16,w*1.06,w*.64,2.63,36)
     fringe(p,c,y,w*.91,w*.56,giant?2.12:.65,26)
     fringe(p,c,y+.26,w*.64,w*.38,giant?.99:.52,21)
   }
@@ -204,14 +223,14 @@ function fighter(p,key,c,look){
     sweep(p,c,[[x*.64,hip,0,leg],[x*.85,hip*.76,0,leg*1.27],[x,hip*.46,.18,leg*.8],[x,hip*.28,.04,leg],[x,toe,.03,leg*.63]])
     p.ball(shorts,x*.69,hip-.104,0,leg*1.48,.29,leg*1.52)
     foot(p,x,toe,.074,toe)
-    const r=arm?.51:giant?.54:heavy?.349:kung?.225:.129
+    const r=horn?.213:arm?.51:giant?.54:heavy?.349:kung?.225:.129
     const elbow=[s*(w+(giant?.67:arm?.75:.39)),y-(giant?1.8:arm?.29:.48),.17]
     const end=kung?[s*1.36,y+s*.42,.83]:[s*(w+(giant?.91:arm?.79:.58)),y-(giant?4.37:arm?1.15:heavy?1.38:.86),arm?.97:.49]
     const forearm=elbow.map((v,i)=>v+.43*(end[i]-v))
     sweep(p,c,[[s*w*.61,y-.1,0,r*.78],[s*w,y-.04,0,r*1.09],
       [...elbow,r*.79],[...forearm,r],[...end,r*.59]])
     if(arm||giant||heavy)p.ball(c,s*w,y,0,r*1.08,r*1.12,r*1.15)
-    if(heavy){
+    if(heavy||(horn&&look?.early)){
       p.ball(c,...end,.253,.265,.26)
       for(let j=-1;j<=1;j++)p.ball(c,end[0]+j*.123,end[1]-.08,end[2]+.156,.09,.157,.111)
     }else foot(p,...end,r*.78)
@@ -266,7 +285,7 @@ export function chopper(p,parts,key,look){
     head.scale.setScalar(.85)
   }else{
     const y=fighter(p,key,c,look)
-    const size={heavy:.59,monster:.866,jump:.54,arm:.59,horn:.69,kungfu:.76}[key]
+    const size={heavy:.59,monster:.866,jump:.54,arm:.59,horn:.795,kungfu:.76}[key]
     head.scale.setScalar(size)
     head.position.set(0,y+size*.74,key==='horn'?.49:size*.39)
   }

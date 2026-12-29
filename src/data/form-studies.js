@@ -13,7 +13,7 @@ export const studies={
   Dellinger:[['fangs','Fighting Fish traits','Sharp fangs replace human teeth as his eyes darken and his dorsal fin rises.']],
   Alvida:[['before','Before the Slip-Slip Fruit','Her original build and freckles before the fruit changed her appearance.']],
   Kokoro:[['land','Walking on land','Her mature mermaid tail separates into two parts that function as legs.']],
-  Imu:[['devil','Partial devil form','Red skin, curled horns, long white hair and pointed black nails.']],
+  Imu:[['devil','Partial devil form','Long white hair, curved horns and ringed eyes frame a marked face above an open mantle and a long polearm.']],
   Hyogoro:[['restored','Restored physique','The Ice Oni virus briefly restores the strength and build of his youth.']],
   Shinobu:[['drained','After Green Bull’s attack','A much slimmer figure after losing moisture in Wano.']],
   'Charlotte Brûlée':[['mirror','Mirror image of Luffy','A reflected double reverses Luffy’s pose.']],
@@ -55,7 +55,7 @@ export const studies={
   'Emporio Ivankov':[['female','Female form','Hormone-induced change with a narrower jaw, waist and broader hips.'],['wink','Giant head','An enlarged head amplifies the wink.']],
   Inazuma:[['female','Female form','A fitted two-tone silhouette retains the split hair and glasses.']],
   Wadatsumi:[['inflate','Inflated form','A balloon-like body expanded with air.']],
-  Magellan:[['venom','Venom Demon','A red skeletal poison giant towers above the warden.']],
+  Magellan:[['venom','Venom Demon','A purple skeletal poison giant towers above the warden.']],
   'Lao G':[['battle','Battle Fist','Stored strength restores a muscular physique.']],
   'Charlotte Smoothie':[['juice','Enlarged form','Absorbed liquid increases her size and reach.']],
   'Charlotte Cracker':[['biscuit','Biscuit armor','A bearded biscuit soldier with multiple sword arms and a round shield.']],
@@ -87,7 +87,7 @@ export const studies={
   Laffitte:[['wings','Winged form','White feathered wings spread in place of arms.']],
   Sheepshead:[['ram','Sheep horns','Curved ram horns sprout from the hands.']],
   Smiley:[['axolotl','Axolotl','External gills fan out from a rounded slime salamander.']],
-  'Portgas D. Ace':[['fire','Flame body','Orange fire replaces the lower body and curls around the arms.']],
+  'Portgas D. Ace':[['fire','Flame body','Fire coils around the raised fist and forearm and rises from both hips.']],
   Sabo:[['fire','Flame body','Flames spiral around the coat and pipe.']],
   Smoker:[['smoke','Smoke body','Dense white plumes trail out of his coat.']],
   Crocodile:[['sand','Sand body','A twisting sand column scatters into grains.']],
@@ -104,8 +104,10 @@ export const studies={
 }
 for(const name of ['Hody Jones','Hyouzou','Zeo','Daruma','Ikaros Much','Dosun'])
   studies[name]=[['overdose','Energy Steroid overdose','White hair and a swollen upper body after an overdose.']]
-for(const name of ['Dorry','Brogy','Rocks D. Xebec','Gunko'])
+for(const name of ['Dorry','Brogy'])
   studies[name]=[['reversi','Demonic form','Curved horns, dark wings and an arrow-tipped tail.']]
+studies['Rocks D. Xebec']=[['reversi','Demonic form','His coat spreads into wings. Fire surrounds his eyes and fangs protrude from his mouth.']]
+studies.Gunko=[['reversi','Possessed by Imu','Imu takes control of Gunko and manifests a trident, horns, wings and a pointed tail.']]
 export const beasts={
   Kaido:'Azure dragon',Yamato:'Okuchi-no-Makami',Marco:'Phoenix','Rob Lucci':'Leopard',Kaku:'Giraffe',
   Jabra:'Wolf',Dalton:'Bison',Pell:'Falcon',Chaka:'Jackal','Miss Merry Christmas':'Mole',

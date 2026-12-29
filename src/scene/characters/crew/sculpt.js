@@ -123,9 +123,9 @@ export function shoe(p,parts,x,z,s,c,kind='shoe',size=1){
   return g
 }
 
-export function trousers(p,parts,c,{hip=3.78,spread=.44,lean=0,slim=false,shoes=ink,heel=false}={}){
+export function trousers(p,parts,c,{hip=3.78,spread=.44,lean=0,slim=false,shoes=ink,heel=false,legs=sides}={}){
   const w=slim?.208:.244
-  for(const s of sides){
+  for(const s of legs){
     const x=s*spread+lean
     const knee=mix([s*.221,hip,0],[x,.18,0],.49)
     knee[2]+=.073

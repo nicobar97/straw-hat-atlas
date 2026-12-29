@@ -4,10 +4,14 @@ import {surface,sample,sweep,ink} from './sculpt.js'
 // Eyelids, irises and lip shapes follow the sculpt. Get height along the same
 // cubic used for the head so a smile cannot detach from the cheek in profile.
 export function face(q,who,c,features,gear,early,child){
-  const luffy=who==='Luffy',robin=who==='Robin',nami=who==='Nami'
+  const luffy=who==='Luffy'&&!features,robin=who==='Robin',nami=who==='Nami'
   const zoro=who==='Zoro',sanji=who==='Sanji',angular=zoro||sanji
   const guided=zoro||robin
-  const jaw=sanji?.292:luffy?.286:.263
+  const jaw=sanji?.292:who==='Luffy'?.275:.263
+  const laughing=luffy&&gear==='laugh'
+  if(laughing)gear='g5'
+  const combat=luffy&&gear&&gear!=='base'&&gear!=='g5'
+  const fullness=gear==='aged'?-.032:child||gear==='small'?.047:combat?0:early?.028:.019
   // Measure from the bare skull. Glasses, hair and portrait tilt do not
   // participate in these local coordinates.
   const crown=.56,chin=-.501
@@ -21,15 +25,22 @@ export function face(q,who,c,features,gear,early,child){
     [-.422,zoro?.216:.159,.176,.165],[-.359,zoro?.298:.224,.233,.126],
     [-.278,zoro?.344:.29,.295,.08],[noseBase,zoro?.353:.312,.315,.067],
     [-.123,zoro?.376:.365,.369,.021],[-.055,.389,.395,.009]
+  ]:luffy?[
+    // Round the mandibular arc into the cheek instead of ending in a wedge.
+    [-.472,0,0,.228],[-.463,.079,.084,.195],
+    [-.433,.148+fullness*.31,.159,.162],[-.384,.222+fullness*.67,.235,.117],
+    [-.312,.296+fullness,.311,.063],[-.222,.351+fullness,.365,.027],
+    [-.136,.385+fullness*.74,.394,.012],[-.043,.399+fullness*.46,.404,.006]
   ]:[[-.501,0,0,.227],[-.486,.091,.101,.159],[-.426,.17,.183,.124],
     [-.338,jaw,.291,.065],[-.193,.363,.369,.021],[-.055,.389,.395,.009]]
   const rows=[...lower,
-    [.134,.398,.401,.003],[.286,.38,.376,0],[.447,.283,.293,-.015],[.538,.108,.122,-.036],[crown,0,0,-.041]]
+    [.134,luffy?.412:.398,luffy?.414:.401,.003],[.286,luffy?.385:.38,.376,0],[.447,.283,.293,-.015],[.538,.108,.122,-.036],[crown,0,0,-.041]]
   function depth(x,y,w,d,z){
     const u=Math.min(.99999,Math.abs(x)/Math.max(w,.00001))
-    const cheek=z+d*Math.sqrt(1-u*u)*(1+.267*u*u)
+    const smile=luffy?.021*Math.exp(-((y+.181)**2)/.008)*Math.sin(pi*u)**2:0
+    const cheek=z+d*Math.sqrt(1-u*u)*(1+(luffy?.203:.267)*u*u)+smile
     // An angular anime nose with a shallow bridge and a narrow, blended tip.
-    const a=zoro?.097:robin?.087:sanji?.112:nami?.054:.063
+    const a=zoro?.097:robin?.087:sanji?.112:nami?.054:luffy?.075:.063
     const bridge=Math.max(0,1-Math.abs(y-tip)/(y>tip?.237:.038))
     const radius=angular ? .076 : robin ? .068 : .052
     const r=radius*(guided ? .78+.22*bridge : .57+.43*bridge)
@@ -80,25 +91,73 @@ export function face(q,who,c,features,gear,early,child){
   for(const s of sides){
     const mirror=pts=>pts.map(([x,y])=>[x*s,y])
     if(luffy){
-      const fierce=gear&&gear!=='base'&&gear!=='g5'
       const mask=['g4','snakeman','tankman'].includes(gear)
-      if(fierce){
-        const lid=(u,t)=>[s*(.049+.239*u),-.088+.103*u+.067*Math.sin(Math.PI*u)*(2*t-1)]
-        if(mask)oval(ink,s*.178,-.036,.143,.098,.005)
-        fill('white',lid,.011)
-        oval(mask?0xb31632:ink,s*.158,-.039,.028,.041,.016)
-        oval(ink,s*.158,-.039,.016,.029,.019)
-        pen(ink,.014,[0,.28,.61,1].map(u=>lid(u,1)),.021)
-        pen(ink,.017,mirror([[.039,-.021],[.129,.048],[.261,.113],[.326,.124]]),.021)
-        pen(ink,.005,mirror([[.083,-.113],[.185,-.133],[.279,-.061]]))
+      if(gear==='aged'||gear==='spent'){
+        const aged=gear==='aged'
+        oval(shade(c,.63),s*.169,-.064,.133,.066,.007)
+        if(aged){
+          oval(ink,s*.163,-.053,.118,.053,.012)
+          oval('white',s*.163,-.06,.112,.032,.017)
+          oval(ink,s*.159,-.065,.032,.026,.021)
+          oval('white',s*.147,-.053,.009,.009,.024)
+          pen('white',.022,mirror([[.038,.071],[.123,.038],[.189,.016],[.312,.026]]),.021)
+        }else pen(ink,.014,mirror([[.062,-.051],[.151,-.079],[.243,-.067],[.285,-.029]]),.021)
+        if(!aged)pen(ink,.012,mirror([[.056,.066],[.136,.032],[.23,.023],[.287,.038]]),.017)
+        if(aged){
+          for(let j=0;j<3;j++){
+            const y=-.093-j*.027
+            pen(shade(c,.42),.006,mirror([[.08,y],[.145,y-.018],[.241,y+.007]]),.013)
+            pen(shade(c,.54),.005,mirror([[.032,.094+.028*j],[.141,.089+.028*j],[.24,.104+.028*j]]))
+          }
+          pen(shade(c,.36),.007,mirror([[.087,-.177],[.166,-.226],[.189,-.296],[.173,-.322]]))
+        }
+      }else if(gear==='small'){
+        oval(0xa26245,s*.174,-.058,.151,.093,.007)
+        oval(ink,s*.174,-.044,.138,.071,.011)
+        oval('white',s*.174,-.043,.13,.062,.015)
+        oval(ink,s*.163,-.043,.019,.027,.02)
+        pen(ink,.014,mirror([[.039,.091],[.146,.05],[.265,.032],[.311,.018]]),.021)
+        pen(shade(c,.51),.005,mirror([[.059,-.106],[.153,-.131],[.264,-.117]]),.016)
+      }else if(combat){
+        const lid=(u,t)=>{
+          const curve=Math.sin(pi*u)**.83
+          return [s*(.047+.254*u),-.076+.106*u+curve*(.128*t-.087)]
+        }
+        if(mask){
+          // Swept kabuki paint wraps the lower lid and tapers at the temple.
+          fill(ink,(u,t)=>{
+            const outer=Math.sin(pi*u)**.61
+            return [s*(.034+.31*u),-.061+.137*u+outer*(-.148+.227*t)]
+          },.007)
+          pen(ink,.017,mirror([[.189,-.132],[.263,-.104],[.314,-.047],[.349,.052]]),.011)
+        }
+        fill('white',lid,.014)
+        const eye=gear==='snakeman'?.139:.152
+        if(mask)oval(0xb31632,s*eye,-.047,.031,.034,.018)
+        oval(ink,s*eye,-.047,mask?.018:.024,mask?.023:.028,.022)
+        pen(ink,.015,[0,.28,.61,1].map(u=>lid(u,1)),.021)
+        pen(ink,.019,mirror([[.022,-.047],[.108,.027],[.252,.108],[.327,.133]]),.021)
+        pen(ink,.006,mirror([[.063,-.107],[.159,-.146],[.272,-.084]]),.017)
+        pen(shade(c,.43),.005,mirror([[.019,-.034],[.038,.017],[.078,.047]]))
       }else{
-        const x=s*.175
-        oval(ink,x,-.045,.106,.096,.006)
-        oval(0xfffcf6,x,-.045,.101,.091,.009)
-        if(gear==='g5')oval(0xc4375d,s*.168,-.041,.051,.055,.012)
-        oval(ink,s*.168,-.041,.029,.033,.014)
-        const brow=gear==='g5'?[[.041,.069],[.112,.108],[.212,.12],[.267,.087],[.23,.066],[.216,.084]]:[[.045,.003],[.119,.038],[.238,.08],[.314,.091]]
-        pen(ink,.009,mirror(brow))
+        const fifth=gear==='g5',x=s*.17
+        const y=fifth?-.043:-.039
+        if(laughing){
+          pen(ink,.015,mirror([[.062,-.064],[.122,-.031],[.214,-.018],[.293,-.046]]),.016)
+          pen(0x8c4236,.005,mirror([[.101,-.071],[.175,-.054],[.242,-.058]]))
+          pen(ink,.006,mirror([[.254,-.037],[.298,-.021],[.325,.004]]))
+        }else{
+          oval(ink,x,y,.109,.103,.006)
+          oval(0xfffcf6,x,y,.103,.097,.009)
+          if(fifth){
+            oval(0x872141,s*.164,y,.057,.058,.013)
+            oval(0xef496b,s*.164,y,.049,.051,.016)
+          }
+          oval(ink,s*.164,y,fifth?.028:.022,fifth?.03:.024,.019)
+        }
+        const brow=fifth?[[.041,.069],[.112,.108],[.212,.12],[.267,.087],[.23,.066],[.216,.084]]:[[.055,.067],[.137,.095],[.218,.108],[.289,.091]]
+        if(fifth)pen(0x706188,.021,mirror(brow),.012)
+        pen(fifth?'white':ink,fifth?.014:.008,mirror(brow),.021)
       }
     }else{
       const top=[[.077,-.063],[.114,.002],[.19,.042],[.267,.034],[.296,.008]]
@@ -125,8 +184,8 @@ export function face(q,who,c,features,gear,early,child){
       pen(0x833615,.006,mirror([[.065,.086],[.137,.113],[.231,.129],[.299,.106]]))
     }
     if(luffy){
-      q.ball(c,s*.384,-.12,.001,.087,.133,.067).rotation.z=-s*.328
-      q.line(shade(c,.51),.007,[s*.391,-.124,.069],[s*.426,-.063,.059],[s*.419,-.133,.06],[s*.371,-.209,.057])
+      q.ball(c,s*.404,-.113,.001,.085,.127,.067).rotation.z=-s*.328
+      q.line(shade(c,.51),.007,[s*.411,-.124,.069],[s*.446,-.063,.059],[s*.439,-.133,.06],[s*.391,-.209,.057])
     }else if(nami){
       q.ball('white',s*.373,-.193,.126,.031)
       q.rod('gold',[s*.373,-.199,.126],[s*.369,-.268,.156],.01,.018)
@@ -153,28 +212,50 @@ export function face(q,who,c,features,gear,early,child){
     const grin=(u,t)=>{
       const x=u*2-1
       const laugh=gear==='g5'
-      return [(laugh?.254:.211)*x,-.214-(1-x*x)*(.029+(laugh?.137:.083)*t)]
+      if(laughing)return [.294*x,-.179+.014*x-(1-x*x)*.024-.237*Math.sin(pi*u)**.77*t]
+      const span=laugh?.283:gear==='nightmare'?.263:.279
+      const curve=1-x*x
+      return [span*x,-.188-.004*x-curve*(.046+(laugh?.175:.136)*t)]
     }
     fill(ink,grin)
     if(gear==='g5'){
       fill(0x612333,(u,t)=>grin(u,.049+.89*t),.01)
-      fill('white',(u,t)=>grin(u,.047+.327*t),.015)
+      fill('white',(u,t)=>grin(u,.047+(laughing?.243:.327)*t),.015)
       fill('white',(u,t)=>grin(u,.807+.128*t),.015)
-      oval(0xff7985,0,-.333,.074,.019,.016)
+      fill(0xf47987,(u,t)=>grin(.155+.69*u,.799-(1-t)*.218*Math.sin(pi*u)),.017)
     }else{
-      fill('white',(u,t)=>grin(u,.069+.84*t),.013)
-      pen(ink,.003,[grin(.035,.46),grin(.5,.46),grin(.965,.46)],.016)
+      fill('white',(u,t)=>grin(.009+.982*u,.074+.819*t),.01)
+      pen(ink,.004,Array.from({length:15},(_,j)=>grin(.035+j*.066,.42)),.014)
     }
   }else if(gear==='g3'||gear==='g4'||gear==='tankman'||gear==='snakeman'){
     const shout=gear==='g3'||gear==='g4',tight=gear==='tankman'
     const lip=(u,t)=>{
       const x=u*2-1
-      return [(tight?.123:.194)*x,-.291+.043*(1-x*x)-(shout?.122:tight?.036:.067)*Math.sin(pi*u)*t]
+      const curve=Math.sin(pi*u)**.69
+      return [(tight?.136:.213)*x,-.296+.065*curve-(shout?.163:tight?.041:.083)*curve*t]
     }
     fill(ink,lip)
     fill('cream',(u,t)=>lip(u,.094+t*(shout?.239:.766)),.012)
     if(shout)fill(0xe4666b,(u,t)=>lip(.181+.638*u,.726+t*.176),.013)
-    pen(ink,.006,[[.036,-.207],[.065,-.211],[.087,-.227]])
+    if(!shout)pen(ink,.004,Array.from({length:13},(_,j)=>lip(j/12,.473)),.019)
+    else fill('white',(u,t)=>lip(u,.856+.073*t),.016)
+  }else if(luffy&&gear==='aged'){
+    const lip=(u,t)=>[(u-.5)*.436,-.354+Math.sin(pi*u)**.64*(.145-.117*t)]
+    fill(ink,lip)
+    fill('cream',(u,t)=>lip(u,.067+.169*t),.013)
+    pen(0x9c5343,.01,[[-.216,-.354],[-.145,-.311],[.006,-.332],[.206,-.354]],.014)
+    const tongue=q.group('Tongue',.037,-.295,.358)
+    const muscle=sweep(q,0xe47276,[[0,0,0,.051,.035],[.061,-.012,.077,.064,.043],
+      [.098,-.101,.126,.069,.043],[.107,-.216,.143,.056,.039],[.101,-.252,.132,0]])
+    tongue.add(muscle)
+  }else if(luffy&&gear==='spent'){
+    oval(ink,0,-.268,.133,.052,.014)
+    oval(0x9b5051,0,-.288,.081,.017,.024)
+    pen(shade(c,.49),.006,[[-.079,-.34],[0,-.355],[.069,-.332]])
+  }else if(luffy&&gear==='small'){
+    oval(ink,0,-.272,.122,.034,.01)
+    oval(0xf6d8bd,0,-.276,.098,.017,.015)
+    pen(shade(c,.59),.005,[[-.048,-.339],[0,-.333],[.056,-.338]])
   }else if(luffy){
     pen(ink,.008,[[-.146,-.272],[-.077,-.254],[.046,-.258],[.146,-.277]])
   }else{
@@ -182,8 +263,8 @@ export function face(q,who,c,features,gear,early,child){
     pen(shade(c,.51),.004,[[-.061,-.313],[0,-.32],[.052,-.311]])
   }
   if(luffy){
-    pen(0x6b3225,.006,[[.109,-.172],[.191,-.185],[.25,-.171],[.296,-.143]])
-    for(const x of [.164,.239])pen(0x6b3225,.006,[[x-.004,-.203],[x+.003,-.158]])
+    pen(0x6b3225,.006,[[.113,-.166],[.188,-.179],[.257,-.159],[.302,-.128]])
+    for(const [x,y] of [[.166,-.177],[.246,-.162]])pen(0x6b3225,.005,[[x+.005,y-.019],[x-.006,y+.019]])
   }
 }
 

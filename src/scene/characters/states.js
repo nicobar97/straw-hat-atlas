@@ -1,8 +1,9 @@
 import {emit} from './effects.js'
 import {Box3,Vector3} from 'three'
 import {workshop,sides,around,color} from './shapes.js'
-import {sweep} from './crew/sculpt.js'
-import {hybrid,wings,clouds} from './beasts.js'
+import {giantScene} from './transform.js'
+import {sweep,form,fist} from './crew/sculpt.js'
+import {wings,clouds} from './beasts.js'
 
 const elements={
   smoke:['white','silver'],gas:['violet','purple'],shinokuni:['white','lilac'],fire:['orange','yellow'],
@@ -16,49 +17,97 @@ function flame(p,c,core,x,y,z,r){
 function bolt(p,x,y,z,c){
   emit(p,'bolt',x,y,z,.243,.83,c,'white')
 }
-function element(p,key){
+// Keep contact effects on the hand or weapon. Use the measured body
+// for plumes that surround the entire figure.
+function element(p,key,root,parts){
   const [c,d]=elements[key]
+  const hands=root.getObjectsByProperty('name','Hand')
+  if(key==='fire'){
+    const pipe=parts(root.getObjectByName('Equipment'))
+    for(let i=0;i<13;i++){
+      const a=i*2.39
+      flame(pipe,c,d,.094*Math.sin(a),-.13+i*.12,.1*Math.cos(a),.16+i*.007)
+    }
+    const palm=parts(hands.at(-1))
+    around(12,(x,z,i)=>flame(palm,c,d,x*.19,-.15,z*.19,.18+.04*Math.sin(i)))
+    return
+  }
+  if(key==='magma'){
+    const hand=hands.at(-1)
+    hand.scale.multiplyScalar(1.86)
+    paint(hand,'red')
+    const palm=parts(hand)
+    around(11,(x,z,i)=>{
+      const h=.03*Math.sin(i)
+      palm.ball(i%2?'ink':'wine',x*.12,h,z*.12,.06,.11,.06)
+      palm.line('orange',.012,[x*.15,h-.09,z*.15],[x*.19,h,z*.19],[x*.15,h+.07,z*.15])
+      flame(palm,c,'orange',x*.16,h,z*.16,.09)
+    })
+    return
+  }
+  if(key==='light'){
+    const palm=parts(hands.at(-1))
+    emit(palm,'glint',0,.12,.26,.8,.8,c,d)
+    around(7,(x,y)=>palm.rod('yellow',[0,.12,.26],[.67*x,.12+.67*y,.26],.028,0))
+    for(let j=0;j<23;j++){
+      const x=.38*Math.sin(j*2.4),z=.38*Math.cos(j*2.4)
+      emit(p,'glint',x,-2.5+j*.1,z,.14,.2,c,d)
+    }
+    return
+  }
+  if(key==='smoke'||key==='gas'){
+    const gas=key==='gas'
+    for(const s of sides)for(let i=0;i<18;i++){
+      const t=i/17,r=.22+.13*t
+      const x=s*(.34+.23*Math.sin(t*7)+.21*t),z=.37*Math.cos(t*7)
+      emit(p,'smoke',x,-.54-(gas?1.98:1.27)*t,z,r,r,d,c)
+      if(gas)emit(p,'smoke',s*.34*t,-2.36,z,.44,.38,d,c)
+      else emit(p,'smoke',s*(.34+.27*t),-.58+.68*t,-.32-.72*t,r*.79,r*.81,d,c)
+    }
+    const palm=parts(hands.at(-1))
+    for(let i=0;i<12;i++)emit(palm,'smoke',.17*Math.sin(i),i*.07,.19*Math.cos(i),.24,.32,d,c)
+    return
+  }
+  if(key==='sand'){
+    for(let i=0;i<68;i++){
+      const t=i/67,a=t*19,r=.48+.37*(1-t)**2
+      const x=r*Math.sin(a),z=r*Math.cos(a)
+      emit(p,'dust',x,-2.56+1.66*t,z,.109,.06,c,d)
+      emit(p,'dust',x*1.2,-2.48+1.68*t,z*1.2,.046,.12,c,d)
+    }
+    const palm=parts(hands[0])
+    around(13,(x,z,i)=>emit(palm,'dust',x*.23,.4*Math.sin(i),z*.23,.14,.21,c,d))
+    return
+  }
+  if(key==='ice'){
+    const legs=parts(root.getObjectByName('Lower body'))
+    for(const s of sides)for(let i=0;i<11;i++){
+      const t=i/10,x=s*(.533-.31*t),z=.062*Math.sin(t*Math.PI)
+      const a=i*2.39
+      legs.rod(i%3?c:d,[x,.28+3.31*t,z],[x+s*.43*Math.sin(a),.78+3.31*t,z+.46*Math.cos(a)],.151,0,5)
+    }
+    return
+  }
   const wide=key==='shinokuni'?1.39:1
-  for(let i=0;i<34;i++){
-    const a=i*2.4,t=i/34,y=-2.41+t*1.69,r=wide*(.63-.29*Math.sin(t*3.14))
-    const x=r*Math.sin(a),z=r*Math.cos(a)
-    if(key==='fire'||key==='magma'){
-      // Keep the flame roots close to the legs and fan the tips out at the waist.
-      const spread=.58+.49*t
-      flame(p,c,key==='magma'?'orange':d,x*spread,y-.211,z*spread,.186+.052*Math.sin(i))
-    }else if(['smoke','gas','shinokuni','soot'].includes(key)){
-      const radius=(.39+.074*Math.cos(i))*wide
+  for(let i=0;i<24;i++){
+    const a=i*2.4,t=i/24,y=-2.41+t*1.69,r=wide*(.63-.29*Math.sin(t*3.14))
+    const x=r*Math.sin(a),z=r*Math.cos(a)*(1-.73*t)-.21*t
+    if(key==='shinokuni'||key==='soot'){
+      const radius=(.281+.061*Math.cos(i))*wide
       emit(p,'smoke',x,y,z,radius,radius,d,c)
       if(key==='soot'&&i%5===0)for(const s of sides)p.ball(c,x*1.93+s*.18,y+.71,z,.241,.077,.146).rotation.z=s*.48
-    }else if(key==='ice')p.rod(i%3?c:d,[x*.41,y,z*.41],[x*1.57,y+.49,z*1.63],.212,0,5)
-    else if(key==='light'){
-      emit(p,'glint',x,y,z,.26,.374,c,d)
-      if(i%4===0)emit(p,'spark',x*1.5,y,z*1.5,.052,1,c,d)
-    }else if(key==='sand'){
-      for(let j=0;j<7;j++)emit(p,'dust',.153*Math.sin(i*.22),y,0,.191,r,i%3?c:d,c)
-    }else p.ball(i%4?c:d,x,y,z,(.29+.082*Math.cos(i))*wide)
-    if(key==='snow'||key==='sand')emit(p,'flake',x*1.73,y+.87,z*1.73,.051,.77,c)
+    }else p.ball(i%4?c:d,x,y,z,(.226+.062*Math.cos(i))*wide)
+    if(key==='snow')emit(p,'flake',x*1.73,y+.87,z*1.73,.051,.77,c)
   }
   if(key==='swamp')p.ball(c,0,-2.61,0,1.66,.111,1.32)
-  if(key==='magma')p.ball('red',.92,-.75,.48,.534)
+
 }
-function monument(p,key){
-  const island=key==='island'
-  for(let i=0;i<35;i++){
-    const a=i*2.4,x=Math.sin(a),z=Math.cos(a),r=.61+(i%5)*.11
-    p.box(i%2?'gray':'silver',x*r,-1.89,z*r,.46,1.47+.62*Math.sin(i),.49).rotation.y=a
-    if(island&&i%3===0)p.ball('green',x*r,-1.11+.31*Math.sin(i),z*r,.31)
-    if(i%4===0){
-      p.box('cream',x*1.53,-2.49,z*1.53,.23,.37,.22)
-      p.drum('red',x*1.53,-2.24,z*1.53,0,.19,.176,1,4)
-    }
-  }
-  for(const s of sides){
-    p.box('gray',s*1.18,-.71,0,.74,1.49,.89).rotation.z=s*.38
-    for(let i=-1;i<=1;i++)p.box('silver',s*1.48+i*.242,-1.31,.29,.232,.54,.66)
-  }
-}
+export const animalBases=new Set(['anaconda','cobra','spider','gyuki'])
 function legs(p,key){
+  const hide={spider:'rose',gyuki:'ink',anaconda:'green',cobra:'orange'}[key]
+  const wide=key==='spider'||key==='gyuki'
+  form(p,hide,[[-1.64,wide?.87:.49,wide?.92:.48],[-1.31,wide?.73:.51,.58],[-1.07,.514,.423],[-.89,.438,.364]])
+  form(p,'gold',[[-1.09,.541,.448],[-1.023,.512,.423]])
   if(key==='spider'||key==='gyuki'){
     const c=key==='spider'?'rose':'ink'
     p.ball(c,0,-1.86,0,1.04,.72,1.21)
@@ -83,55 +132,63 @@ function legs(p,key){
   }
 }
 function paint(root,c,filter=()=>true){
-  const seen=new Set()
+  // The workshop shares skin and fabric materials across the entire model.
+  // Local power changes must leave the face and the other hand untouched.
+  const painted=new Map()
   root.traverse(o=>{
-    if(o.isMesh&&!seen.has(o.material)&&filter(o.material.color)){
-      seen.add(o.material)
-      o.material.color.copy(color(c))
+    if(!o.isMesh||!filter(o.material.color))return
+    const base=o.material
+    if(!painted.has(base)){
+      const tint=base.clone()
+      tint.onBeforeCompile=base.onBeforeCompile
+      tint.color.copy(color(c))
+      painted.set(base,tint)
     }
+    o.material=painted.get(base)
   })
 }
-function muscles(p,c,r=.44){
+
+function raidSuit(p,head){
+  const q=workshop()(head)
   for(const s of sides){
-    p.ball(c,s*.39,-.69,.238,r,r*.79,r*.78)
-    p.ball(c,s*.78,-.63,0,r,r,r)
-    p.ball(c,s*.937,-1.12,.09,r*.84,r*1.23,r*.84)
-    p.ball(c,s*.996,-1.53,.236,r*.81,r*.91,r*.81)
-    for(let i=-1;i<=1;i++)p.ball(c,s*.99+i*.138,-1.66,.492,.093,.141,.132)
+    q.ball('red',s*.442,0,0,.088,.158,.15)
+    q.ball('ink',s*.164,-.045,.394,.174,.071,.047).rotation.z=s*.163
+    q.line('gold',.014,[s*.04,-.026,.447],[s*.191,.026,.441],[s*.389,.064,.209])
+    p.drum('white',.102+s*.188,-2.28,0,.14,.133,.41)
+    p.ball('red',.102+s*.188,-2.48,-.114,.11)
   }
-}
-function sanji(p,key){
-  if(key==='raid'){
-    for(const s of sides){
-      p.ball('red',s*.317,0,0,.092,.125,.11)
-      p.ball('ink',s*.36,-1.27,-.37,.611,1.24,.105).rotation.z=s*.275
-      p.drum('white',.102+s*.188,-2.28,0,.14,.133,.41)
-      p.ball('red',.102+s*.188,-2.48,-.114,.11)
-    }
-    p.ball('ink',0,-.071,.211,.242,.112,.119)
-    p.ball('yellow',0,-.27,0,.436,.142,.333)
-    p.line('white',.034,[.157,-1.16,-.536],[-.031,-1.07,-.536],[-.188,-1.23,-.536],[.021,-1.41,-.536],[-.188,-1.59,-.536],[-.031,-1.75,-.536],[.157,-1.66,-.536])
-    return
-  }
-  const blue=key==='ifrit'
-  for(let i=0;i<16;i++){
-    const x=.287-.004*i+.107*Math.sin(i*2.4),z=.124*Math.cos(i*2.4)+(i<4?.117:.021)
-    flame(p,blue?'sky':'red',blue?'ice':'yellow',x,-2.65+i*.046,z,.088)
-    if(blue&&i%7===0)emit(p,'bolt',x,-1.86,z+.131,.151,.669,'sky','ice')
-  }
+  q.ball('ink',0,-.249,.306,.288,.137,.139)
+  form(p,'ink',[[-2.44,1.043,.219,0,-.593],[-1.44,.76,.176,0,-.451],[-.515,.516,.171,0,-.249],[-.344,.229,.098,0,-.166]],{folds:12,ripple:.061})
+  p.drum('yellow',0,-.342,0,.232,.311,.117,.86)
+  // Follow the slope of the cloak so the numeral stays on its surface.
+  const numeral=[[.202,-1.09],[.04,-.986],[-.151,-1.046],[-.216,-1.24],[.021,-1.41],[-.216,-1.59],[-.147,-1.811],[.055,-1.86],[.202,-1.749]]
+  p.line('white',.046,...numeral.map(([x,y])=>[x,y,-.641+.192*(y+1.44)+.15*x*x]))
 }
 export function state(root,name,key){
   const parts=workshop()
   const head=root.getObjectByName('Head')??root.getObjectByName('Portrait')??root.getObjectByName('Reindeer')
   const bounds=new Box3().setFromObject(root,true)
   const center=head?.getWorldPosition(new Vector3())??new Vector3(0,bounds.max.y*.8,0)
-  const unit=(center.y-bounds.min.y)/2.66
+  // Replacement lower bodies have no shoes from which to measure the floor.
+  const unit=animalBases.has(key)?center.y/2.66:(center.y-bounds.min.y)/2.66
   const anchor=parts(root).group('Transformation',...center.toArray())
   anchor.scale.setScalar(unit)
   const p=parts(anchor)
   const {ball,rod,box,line,ring}=p
   if(key in elements){
-    element(p,key)
+    element(p,key,root,parts)
+    if(key==='shinokuni'){
+      paint(root,'purple',c=>c.b>.63&&c.r>.68)
+      head.scale.multiplyScalar(1.34)
+      for(const s of sides){
+        for(let j=0;j<7;j++){
+          const x=s*(.69+.27*Math.sin(j/2)),y=-.36-j*.32
+          emit(p,'smoke',x,y,-.21,.78,.85,'violet','purple')
+          emit(p,'smoke',x*.91,y,.21,.39,.45,'purple','violet')
+        }
+        sweep(p,'ink',[[s*.27,.21,0,.117],[s*.55,.44,0,.09],[s*.68,.84,0,0]])
+      }
+    }
     if(key==='ice'||key==='light')paint(head,elements[key][0],c=>c.r>.54&&c.b<.54)
     return root
   }
@@ -154,38 +211,11 @@ export function state(root,name,key){
       }
       rod('sky',[0,-.87,-.21],[0,.04,-1.23],.36,0,4)
       break
-    case 'restored':
-      muscles(p,'peach')
-      root.scale.set(1.31,1.53,1.18)
-      ball('peach',0,-1.23,0,.71,.64,.552)
-      for(let i=-2;i<=2;i++)flame(p,'sky','ice',i*.123,.36,-.15,.146)
-      break
-    case 'drained':case 'disease':
-      root.scale.x=key==='drained'?.61:.82
-      root.scale.z=.75
-      head.scale.x*=key==='drained'?1.28:1.04
-      break
-    case 'devil':
-      anchor.position.y=5.61
-      anchor.scale.setScalar(1.61)
-      ball('red',0,0,0,.292,.377,.237)
-      ball('yellow',-.114,.052,.222,.071,.042,.037)
-      ball('ink',-.115,.052,.257,.018,.032,.011)
-      for(const s of sides){
-        sweep(p,'ink',[[s*.21,.19,0,.123],[s*.57,.41,0,.091],[s*.46,.72,0,.05],[s*.31,.61,0,0]])
-        rod('red',[s*.24,-.58,0],[s*.52,-1.31,.27],.134,.084)
-        for(let i=-1;i<=1;i++)rod('ink',[s*.52+i*.06,-1.31,.27],[s*.56+i*.089,-1.63,.37],.034,0)
-      }
-      for(let i=0;i<12;i++){
-        const a=i*.359-2.68
-        sweep(p,'white',[[0,.373,0,.154],[.342*Math.cos(a),.183,.307*Math.sin(a),.081],[.471*Math.cos(a),-.673,.13*Math.sin(a),0]])
-      }
-      break
     case 'invisible':case 'spectral':
       root.traverse(o=>{
         if(!o.isMesh)return
         o.material.transparent=true
-        o.material.opacity=key==='spectral'?.45:.099
+        o.material.opacity=key==='spectral'?.45:o.material.metalness>.3?.41:.179
         o.material.depthWrite=false
       })
       if(key==='spectral'){
@@ -195,9 +225,9 @@ export function state(root,name,key){
       break
     case 'heat':
       paint(root,'red',c=>c.r>.54&&c.b<.4)
-      for(const s of sides){
-        rod('orange',[s*.51,-.43,0],[s*.79,-1.34,.16],.159)
-        ball('yellow',s*.79,-1.34,.16,.212)
+      for(const hand of root.getObjectsByProperty('name','Hand')){
+        paint(hand,'orange')
+        flame(parts(hand),'orange','yellow',0,0,0,.139)
       }
       break
     case 'blaze':
@@ -207,24 +237,51 @@ export function state(root,name,key){
     case 'music':
       ball('red',0,-.88,.28,.48,.48,.18)
       ring('gold',0,-.88,.418,.433,.056)
+      around(12,(x,y)=>ball('gold',x*.439,-.88+y*.439,.474,.033))
+      for(let j=-2;j<=2;j++)box('white',-.61,-.87+.134*j,.24,.31,.117,.102)
       ball('cream',0,-.88,.431,.421,.421,.055)
       p.line('gold',.083,[.48,-.56,.07],[.76,-1.14,.28],[1.13,-1.18,.36],[1.27,-.67,.43])
       p.drum('gold',1.27,-.54,.43,.311,.091,.33)
       break
-    case 'punk':case 'wax':{
-      const wax=key==='wax',c=wax?'white':'gray'
-      box(c,0,-1.21,-.19,1.77,1.4,1.19)
-      for(const s of sides){
-        ball(c,s*1.16,-.59,-.19,.716)
-        box(c,s*1.39,-1.19,.134,1.05,1.26,.938)
-        for(let i=-2;i<=2;i++){
-          box(wax?'ice':'navy',s*1.39+i*.18,-1.86,.241,.163,.464,.69)
-          if(!wax)box(i%2?'brown':'silver',s*1.36,-1+i*.181,.64,1.16,.154,.172).rotation.z=i*.097
-        }
-        ring(wax?'ice':'gold',s*1.16,-.57,.412,.362,.069)
+    case 'punk':{
+      const skull=parts(p.group('Scrap skull',0,-1.099,.692))
+      skull.ball('gray',0,.129,0,.942,.771,.684)
+      skull.box('navy',0,-.514,.111,1.176,.603,.934)
+      for(let i=-3;i<=3;i++){
+        skull.box(i%2?'silver':'gray',i*.151,-.541,.589,.139,.321,.17)
+        skull.box('silver',i*.154,-.307,.615,.134,.119,.133)
       }
-      if(wax)flame(p,'red','yellow',0,.61,0,.156)
-      else around(14,(a,b)=>box('silver',a*.54,-1.31+b*.54,.49,.181,.22,.21).rotation.z=-Math.atan2(a,b))
+      for(const s of sides){
+        skull.ball('ink',s*.363,.093,.571,.234,.212,.117)
+        skull.ball('red',s*.363,.093,.676,.09)
+        skull.box('silver',s*.407,.254,.596,.643,.118,.165).rotation.z=s*.334
+        skull.rod('ink',[s*.048,-.113,.675],[s*.076,-.251,.675],.029,.073)
+        sweep(skull,'silver',[[s*.622,.486,.11,.203],[s*1.129,.827,.038,.142],[s*1.244,1.399,-.092,0]],8)
+        const arm=parts(p.group('Scrap arm',s*1.637,-.738,.215))
+        arm.ball('navy',0,0,0,.471)
+        arm.ring('gold',0,0,.419,.289,.055)
+        around(12,(x,y)=>arm.box('gray',x*.468,y*.468,0,.172,.181,.621).rotation.z=-Math.atan2(x,y))
+        arm.rod('gray',[0,-.294,0],[s*.249,-.891,.227],.372,.427,8)
+        for(let i=0;i<5;i++){
+          arm.box(i%2?'silver':'brown',s*.179,-.509-i*.135,.198+i*.091,.935,.111,.612)
+          arm.rod('silver',[s*.315,-.274,0],[s*(.59+i*.068),.437-i*.163,-.29],.059)
+        }
+        const grip=parts(arm.group('Steel fist',s*.161,-1.382,.737))
+        grip.box('navy',0,0,0,.737,.609,.55)
+        for(let i=-1.5;i<2;i++)grip.box('gray',i*.201,.043,.298,.188,.486,.259)
+        grip.box('silver',-s*.283,-.201,.404,.362,.224,.198)
+      }
+      break
+    }
+    case 'wax':{
+      form(p,'white',[[-1.99,.64,.42],[-1.31,.86,.598],[-.81,1.02,.566],[-.459,.518,.39]])
+      for(const s of sides){
+        ball('white',s*.97,-.66,-.061,.547)
+        sweep(p,'white',[[s*.97,-.66,0,.379],[s*1.35,-1.28,.116,.324],[s*1.36,-1.62,.438,.458],[s*1.29,-1.84,.591,.306]])
+        fist(p,parts,[s*1.29,-1.957,.647],'white',2.08,s*.28)
+        ring('ice',s*.97,-.66,.374,.296,.063)
+      }
+      flame(p,'red','yellow',0,.61,0,.156)
       break
     }
     case 'berry':
@@ -234,21 +291,7 @@ export function state(root,name,key){
       }
       for(let i=0;i<17;i++)ball(['white','navy','peach'][i%3],.91*Math.sin(i*2.4),-.49-i*.118,.68*Math.cos(i*2.4),.214)
       break
-    case 'hybrid':case 'awakened':
-      if(name==='Kaku'){head.position.y+=.51;anchor.position.y+=.19}
-      hybrid(p,name,key==='awakened');break
-    case 'raid':case 'ifrit':case 'diable':sanji(p,key);break
-    case 'adult':
-      root.scale.set(1.18,1.76,1.16)
-      head.scale.y*=.69
-      for(const s of sides)ball('ink',s*.31,-.34,-.25,.25,.791,.258)
-      break
-    case 'female':
-      head.scale.x*=.86
-      root.scale.x=.83
-      root.getObjectByName('Tailoring').scale.x*=.76
-      ball(name==='Inazuma'?'orange':'wine',0,-1.42,0,.56,.379,.36)
-      break
+    case 'raid':raidSuit(p,head);break
     case 'wink':head.scale.multiplyScalar(2.19);head.position.y+=.48;break
     case 'hunger':case 'empowered':
       root.scale.set(key==='hunger'?.66:1.47,1.44,1.28)
@@ -256,23 +299,11 @@ export function state(root,name,key){
       if(key==='empowered')clouds(p,'red')
       if(key==='hunger')rod('ice',[.12,-.16,.41],[.12,-.61,.39],.031,.016)
       break
-    case 'amaru':case 'buddha':
-      paint(root,key==='amaru'?'sky':'gold',c=>c.r+c.g+c.b>.21&&c.b<.8)
-      muscles(p,key==='amaru'?'sky':'gold')
-      ball(key==='amaru'?'sky':'gold',0,-1.26,0,.81,.82,.629)
-      ring('gold',0,-.24,-.56,1.22,.065)
-      around(10,(a,b)=>{
-        if(key==='amaru'){
-          ball('white',a*1.22,b*1.22-.24,-.56,.271,.271,.096)
-          ring('ink',a*1.22,b*1.22-.24,-.467,.144,.04)
-        }else rod('yellow',[a*1.24,b*1.24-.24,-.56],[a*1.55,b*1.55-.24,-.56],.061,0)
-      })
-      break
     case 'kitsune':
       for(let i=-4;i<=4;i++){
         const a=i*.473,x=2.23*Math.sin(a),y=2.23*Math.cos(a)-1.12
         sweep(p,'orange',[[0,-1.51,-.28,.144],[x*.57,y*.58-.51,-.77,.264],[x,y,-.78,.233]])
-        rod('cream',[x,y,-.78],[x*1.21,y+.469*Math.cos(a),-.91],.239,0)
+        sweep(p,'cream',[[x*.973,y-.027,-.78,.231],[x*1.112,y+.272*Math.cos(a),-.828,.191],[x*1.212,y+.614*Math.cos(a),-.962,0]])
       }
       for(const s of sides)rod('orange',[s*.31,.22,0],[s*.49,.78,0],.19,0)
       break
@@ -287,34 +318,89 @@ export function state(root,name,key){
       }
       else around(14,(a,b)=>rod('white',[a*.88,-1.61,b*.77],[a*.91,-1.18,b*.79],.194,0))
       break
-    case 'asgard':case 'inflate':
-      ball(key==='inflate'?'peach':'ink',0,-1.38,0,1.51,1.31,1.26)
-      if(key==='asgard')for(let i=-3;i<=3;i++)rod('wine',[i*.28,-1.72,1.131],[i*.27,-.716,1.106],.086,0)
+    case 'inflate':
+      form(p,'sky',[[-2.42,.621,.513],[-2.137,1.154,1.013],[-1.458,1.349,1.142],[-.81,1.216,.984],[-.527,.963,.707],[-.334,.434,.371]])
+      ball('cream',0,-1.533,.514,1.074,.96,.714)
+      for(const s of sides){
+        sweep(p,'sky',[[s*.852,-.827,0,.366],[s*1.328,-.917,.171,.293],[s*1.524,-1.324,.421,.198]])
+        fist(p,parts,[s*1.524,-1.383,.449],'sky',1.64,s*.387)
+      }
+      giantScene(parts(root),parts)
       break
-    case 'karma':case 'battle':case 'overdose':
-      if(key==='overdose')around(18,(a,b,i)=>{
-        const lift=.15*Math.cos(i*2.7)
-        sweep(p,'white',[[a*.29,.24,b*.29,.141],[a*.46,.46+lift,b*.42,.105],[a*.57,.61+lift,b*.51-.23,0]])
-      })
-      muscles(p,key==='overdose'?({Daruma:'sky','Hody Jones':'ice',Hyouzou:'lilac',Zeo:'blue',Dosun:'sky','Ikaros Much':'rose'}[name]):key==='karma'?'bronze':'peach',key==='overdose'?.31:.46)
+    case 'asgard':
+      head.position.y+=unit*.26
+      rod('lilac',[0,-.52,0],[0,.24,0],.24,.148)
+      form(p,'ink',[[-2.52,.62,.56],[-2.29,1.04,.87],[-1.54,1.19,.99],[-.81,1.24,.88],[-.49,.95,.66],[-.32,.19,.16]])
+      for(const s of sides){
+        sweep(p,'purple',[[s*.29,-.29,.34,.086],[s*.62,-.52,.68,.184],[s*.44,-1.14,.91,.099],[0,-1.62,1.03,0]])
+        sweep(p,'ink',[[s*.76,-.55,0,.37],[s*1.37,-.86,0,.34],[s*1.55,-1.62,.39,.2]])
+        fist(p,parts,[s*1.55,-1.68,.39],'white',1.68)
+      }
+      for(let i=0;i<3;i++)ball('gold',0,-1.67-i*.21,.98-i*.045,.048)
       break
     case 'hakuba':
       for(const s of sides)ball('ink',s*.158,-.028,.45,.128,.077,.059).rotation.z=s*.28
       line('ink',.037,[-.22,-.134,.431],[0,-.234,.461],[.22,-.134,.431])
       break
-    case 'reversi':case 'bat':case 'wings':case 'pegasus':
-      wings(parts(p.group('Wings',0,key==='pegasus'?-.97:-.671,-.41)),key==='wings'||key==='pegasus'?'white':'purple',key==='bat'||key==='reversi')
-      if(key==='reversi'){
-        for(const s of sides)sweep(p,'ink',[[s*.29,.22,0,.156],[s*.71,.62,0,.09],[s*.48,1.19,0,0]])
-        line('ink',.056,[0,-1.43,-.29],[1,-1.97,-.74],[1.71,-1.3,-.56])
-        rod('ink',[1.71,-1.3,-.56],[1.77,-.94,-.54],.17,0)
+    case 'reversi':{
+      const rocks=name==='Rocks D. Xebec',host=name==='Gunko',dorry=name==='Dorry'
+      const span=host?.696:rocks?.92:1
+      const wing=p.group('Wings',0,rocks?-.283:-.671,-.33)
+      wing.scale.set(span,host?.85:rocks?1.2:1,span)
+      wings(parts(wing),rocks?0x2c1925:host?0x2b1732:0x5c2348,true)
+      const q=parts(head)
+      for(const s of sides){
+        if(!rocks){
+          const tip=dorry?1.9:host?1.7:1.22
+          sweep(q,'ink',[[s*.5,.33,0,.219],[s*1.08,.81,-.06,.16],[s*1.2,tip-.2,-.13,.07],[s*.86,tip+.12,-.03,0]]).name='Demon horn'
+        }
+        if(!host){
+          for(let j=0;j<2;j++){
+            const x=s*(.27+j*.1)
+            q.rod('cream',[x,-.37,.61],[x*1.16,-.68+j*.06,.72],.068,0).name='Fang'
+          }
+        }
+        if(rocks){
+          emit(q,'fire',s*.25,-.12,.71,.29,.59,'red','gold')
+          p.drum('gold',s*.48,-.305,-.06,.194,.204,.068)
+          for(let j=0;j<12;j++){
+            const angle=j*Math.PI/6,x=s*.48+.182*Math.sin(angle),z=-.06+.182*Math.cos(angle)
+            p.rod('gold',[x,-.33,z],[x+s*.033,-.461,z],.016,.023)
+          }
+        }else if(!host){
+          for(let j=0;j<6;j++){
+            const x=s*(.06+j*.103)
+            const length=dorry?2.2-j*.15:1.56-.06*j
+            sweep(q,dorry?'brown':'orange',[[x,-.4,.48,.12],[x*1.3,-.82,.7,.13],[x*(dorry?.7:1.8),-length,1.06,0]])
+          }
+        }
+      }
+      if(!rocks){
+        const x=host?1.27:1.71
+        p.line('ink',.056,[0,-1.43,-.29],[x*.54,-1.97,-.74],[x,-1.3,-.56])
+        p.rod('ink',[x,-1.3,-.56],[x+.06,-.94,-.54],.17,0)
+      }
+      if(host){
+        const grip=parts(root.getObjectByName('Hand'))
+        const trident=parts(grip.group('Trident'))
+        trident.parent.rotation.z=.535
+        trident.rod('ink',[0,-1.2,0],[0,1.7,0],.045)
+        for(let j=-1;j<=1;j++){
+          trident.line('ink',.042,[0,1.5,0],[j*.26,1.78,0],[j*.26,2.06,0])
+          trident.rod('ink',[j*.26,2.06,0],[j*.26,j?2.36:2.52,0],.103,0)
+          trident.rod('wine',[j*.26,2.067,.083],[j*.26,j?2.348:2.505,0],.035,0)
+        }
       }
       break
+    }
+    case 'bat':case 'wings':case 'pegasus':
+      wings(parts(p.group('Wings',0,key==='pegasus'?-.97:-.671,-.41)),key==='bat'?'purple':'white',key==='bat')
+      break
     case 'ram':
-      for(const s of sides)for(let i=0;i<24;i++){
+      for(const s of sides)sweep(p,'tan',Array.from({length:26},(_,i)=>{
         const a=i*.32,r=.45-i*.016
-        ball('tan',s*(.94+r*Math.cos(a)),-1.21+r*Math.sin(a),.31,.111-i*.003)
-      }
+        return [s*(.94+r*Math.cos(a)),-1.21+r*Math.sin(a),.31+i*.011,.133-i*.005]
+      }))
       break
     case 'storm':
       paint(root,'navy',c=>c.getHex()===0xfff9ef||c.r>1)
@@ -325,13 +411,10 @@ export function state(root,name,key){
       sweep(p,'silver',[[0,-1,0,.51,.161],[1.89,-.97,0,.59,.144],[3.62,-.54,0,.47,.136],[5,.49,0,0]])
       rod('brown',[-2.81,-1,0],[0,-1,0],.18)
       break
-    case 'island':case 'stone':monument(p,key);break
+
     case 'juice':case 'colossus':
       root.scale.setScalar(3)
-      ball('sky',-.87,-2.61,.64,.59,.053,.46)
-      ball('brown',-.87,-2.54,.64,.32,.107,.166)
-      rod('brown',[-.87,-2.51,.64],[-.87,-2.06,.64],.023)
-      ball('white',-.87,-2.26,.64,.171,.172,.051)
+      giantScene(parts(root),parts)
       break
     default:combat(root,p,key)
   }
@@ -367,9 +450,13 @@ function combat(root,p,key){
     return
   }
   if(key==='diamond'){
-    for(let i=0;i<34;i++){
-      const a=i*2.39
-      p.drum(i%3?'ice':'sky',.66+.31*Math.sin(a),-.28-i*.043,.32*Math.cos(a)+.11,.023,.24,.39,1,5).rotation.z=a
+    const arm=root.getObjectsByProperty('name','Hand').at(-1)
+    if(arm){
+      const gem=workshop()(arm)
+      paint(arm,'ice')
+      gem.drum('ice',0,.324,0,.248,.199,.431,1,6)
+      gem.drum('sky',0,.655,0,.163,.248,.237,1,6)
+      gem.drum('sky',0,-.015,0,.206,.148,.269,1,6)
     }
     return
   }
@@ -384,20 +471,43 @@ function combat(root,p,key){
     return
   }
   if(key==='venom'){
-    ball('red',0,1.13,-.58,.81,.81,.591)
-    rod('red',[0,-2.61,-.77],[0,1.2,-.77],.39,.26)
+    const poison=0x932bbc,shadow=0x461465,crimson=0xde2857
+    form(p,poison,[[.48,.29,.25,0,-.48],[.61,.39,.36,0,-.46],[.92,.56,.45,0,-.49],[1.26,.78,.58,0,-.54],[1.64,.661,.511,0,-.59],[1.91,0,0,0,-.63]])
     for(const s of sides){
-      ball('wine',s*.29,1.16,-.036,.18,.225,.07)
-      rod('red',[s*.44,1.43,-.58],[s*.86,2.24,-.58],.21,0)
-      rod('red',[s*.14,.21,-.56],[s*1.36,-.19,-.71],.24)
-      rod('red',[s*1.36,-.19,-.71],[s*1.73,-1.89,-.34],.204)
-      for(let j=0;j<4;j++)p.line('red',.097,[0,-j*.31,-.68],[s*1.15,-j*.31-.24,-.48],[s*.58,-j*.31-.39,.12])
+      sweep(p,shadow,[[s*.064,1.241,.052,.059],[s*.39,1.437,.018,.112],[s*.661,1.513,-.272,0]])
+      rod(shadow,[s*.053,.961,.017],[s*.089,1.057,.017],.039,0)
+    }
+    for(let i=-3;i<=3;i++){
+      box(shadow,i*.113,.763,-.096,.112,.265,.17)
+      rod(crimson,[i*.113,.898,.015],[i*.113,.69,.012],.049,0)
+    }
+    for(let i=0;i<9;i++)ball(shadow,0,.28-.26*i,-.37,.154,.106,.129)
+    sweep(p,poison,[[0,-2.65,-.77,.57],[0,-2.21,-.84,.319],[0,-1.34,-.99,.186],[0,.01,-.72,.217],[0,1.2,-.77,.24]])
+    ball(shadow,0,-2.582,-.74,.705,.078,.622)
+    for(const s of sides){
+      ball(shadow,s*.29,1.16,-.036,.18,.225,.07)
+      rod(crimson,[s*.44,1.43,-.58],[s*.86,2.24,-.58],.21,0)
+      ball('yellow',s*.259,1.154,.031,.067,.129,.027)
+      sweep(p,poison,[[s*.14,.21,-.56,.271],[s*1.292,-.199,-.71,.324],[s*1.52,-.941,-.592,.179],[s*1.717,-1.54,-.411,.263],[s*1.73,-1.802,-.34,.173]])
+      fist(p,workshop(),[s*1.73,-1.902,-.34],shadow,1.59,s*.147)
+      for(let j=0;j<4;j++)p.line(poison,.097,[0,-j*.31,-.68],[s*1.15,-j*.31-.24,-.48],[s*.58,-j*.31-.39,.12])
     }
     return
   }
   if(key==='biscuit'){
-    ball('ochre',0,-1.2,0,.891,1.13,.77)
-    ball('gray',0,.28,0,.71,.46,.58)
+    form(p,'ochre',[[-2.243,.572,.451],[-1.71,.762,.676],[-1.329,.691,.613],[-.728,.976,.746],[-.341,.683,.536],[-.164,.42,.393]])
+    for(let i=0;i<3;i++)p.drum('brown',0,-1.63+i*.138,0,.766,.771,.055,.89)
+    around(16,(x,y)=>ball('gold',-.83+.657*x,-1.23+.657*y,1.082,.041))
+    ball('tan',0,.029,.136,.486,.418,.464)
+    p.drum('gray',0,.411,0,.431,.599,.367,.969,12)
+    p.drum('gold',0,.224,0,.622,.621,.086)
+    for(const s of sides){
+      ball('white',s*.184,.072,.556,.128,.071,.032)
+      ball('ink',s*.156,.069,.589,.044)
+      rod('brown',[s*.047,.105,.609],[s*.388,.194,.488],.036,.051)
+      sweep(p,'cream',[[s*.429,.363,0,.131],[s*.691,.517,0,.084],[s*.739,.884,0,0]])
+    }
+    ball('ochre',0,-.064,.584,.109,.096,.091)
     for(let j=-3;j<=3;j++)rod('brown',[j*.081,-.13,.44],[j*.11,-.93+.043*j*j,.86],.141,.053)
     ball('tan',-.83,-1.23,.97,.79,.79,.134)
     ring('brown',-.83,-1.23,1.03,.718,.066)
@@ -417,10 +527,12 @@ function combat(root,p,key){
       case 'biscuit':case 'mochi':
         for(let i=-1;i<=1;i++){
           const x=s*(1.76-i*i*.36),y=-.91+i*1.06
-          rod(key==='mochi'?'white':'tan',[s*.33,-.87,-.33],[x,y,-.33],.161)
-          ball('ink',x,y,-.33,.291)
-          if(key==='biscuit'){
-            box('gold',x,y+.24,-.33,.56,.091,.13)
+          const armor=key==='biscuit'
+          sweep(p,armor?'tan':'white',[[s*.33,-.87,-.33,.217],[s*.881,y*.71-.242,-.56,.183],[x*.87,y-.114,-.411,.228],[x,y,-.33,.152]])
+          fist(p,workshop(),[x,y,-.33],'ink',1.57,-s*.349)
+          if(armor){
+            rod('brown',[x,y-.411,-.33],[x,y+.296,-.33],.048)
+            box('gold',x,y+.29,-.33,.56,.091,.13)
             rod('silver',[x,y+.27,-.33],[x+s*.43,y+1.48,-.33],.156,0,4)
           }
         }
@@ -428,9 +540,9 @@ function combat(root,p,key){
       case 'forest':
         for(let i=0;i<7;i++){
           const x=s*(.87+i*.21),y=.36+Math.sin(i*.91)
-          sweep(p,'brown',[[0,-2.61,0,.27],[s*.63,-1.16,-.29,.21],[x,y,-.48,.064]])
+          sweep(p,'brown',[[0,-2.424,0,.246],[s*.63,-1.16,-.29,.21],[x,y,-.48,.064]])
           ball(i%2?'pine':'green',x,y,-.46,.42,.34,.36)
-          rod('brown',[0,-1.81,0],[x,-2.67,.67*Math.cos(i)],.21,.044)
+          rod('brown',[0,-1.81,0],[x,-2.611,.67*Math.cos(i)],.21,.044)
         }
         break
       default:throw Error('Missing combat form '+key)

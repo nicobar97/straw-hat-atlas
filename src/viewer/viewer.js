@@ -108,7 +108,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
   if(previews)previews.sync=sync
   motion.onclick=()=>{
     playing=!playing
-    controls.autoRotate=playing
+    controls.autoRotate=playing&&!model?.userData.fixedBackdrop
     sync()
   }
   const visibility=new IntersectionObserver(([entry])=>{
@@ -131,6 +131,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     if(context.isContextLost()) return false
     controls.autoRotate=playing && siteId!==place.id && angle!=='overhead'
     const next=study.show(place,angle!=='overview',angle,controls.autoRotate)
+    if(next.userData.fixedBackdrop)controls.autoRotate=false
     if(next!==model){
       model=next
       idle=study.playback()

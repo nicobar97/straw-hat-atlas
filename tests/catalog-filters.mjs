@@ -18,7 +18,7 @@ for(const wardrobe of ['outfits','early','late','pairs']){
 }
 const legacy=readFilters(new URL('https://example.test/models/?type=forms#person-monkeydluffy-g5'))
 assert.equal(legacy.type,'people')
-assert.equal(filterModels({type:'people',wardrobe:'pairs',q:'Luffy Enies Lobby'}).total,2)
+assert.equal(filterModels({type:'people',wardrobe:'pairs',q:'Luffy Enies Lobby'}).total,9)
 for(const [first,second] of [[17,19],[21,26]]){
   const route=id=>referenceRoute(undefined,new URL('https://example.test/reference/#'+id)).visit
   assert.equal(route(second).id,second)

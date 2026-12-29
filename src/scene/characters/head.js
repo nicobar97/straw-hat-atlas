@@ -1,3 +1,4 @@
+import {sweep} from './crew/sculpt.js'
 import {castFace} from './crew/cast-face.js'
 import {emperorPortrait} from './crew/emperors.js'
 import {around,pi,shade,sides} from './shapes.js'
@@ -70,11 +71,12 @@ export function head(parent,d){
         }
       }
     }
-    eyes(p,d,skull,sculpted)
+    if(d.form!=='sulong')eyes(p,d,skull,sculpted)
     if(animal){
-      ball('cream',0,-.278,.552,.279,.177,.135)
-      ball(has('reindeer')?'blue':'ink',0,-.213,.677,.082,.062,.047)
-      for(const s of sides)line('ink',.012,[0,-.26,.686],[s*.066,-.323,.68],[s*.128,-.297,.667])
+      const canine=has('dog wolf'),z=canine?.919:has('lion')?.847:.743
+      ball('cream',0,-.278,.552,canine?.316:.284,.186,z-.552)
+      ball(has('reindeer')?'blue':'ink',0,-.213,z,.094,.069,.056)
+      for(const s of sides)line('ink',.012,[0,-.26,z],[s*.066,-.323,z-.009],[s*.128,-.297,z-.027])
     }else if(skull){
       ball('ink',0,-.224,.588,.043,.066,.023)
       ball('cream',0,-.45,.369,.35,.212,.14)
@@ -144,7 +146,8 @@ export function head(parent,d){
   }else for(const s of sides)ring('red',s*.233,-.06,.573,.051,.016)
 
   hairdo(p,d)
-  headwear(p,d)
+  if(d.form!=='sulong'||has('rabbit'))headwear(p,d)
+  signature(p,d)
 }
 
 function eyes({ball,line,ring,box,rod},d,skull,sculpted){
@@ -197,11 +200,12 @@ function mouth({ball,line,rod,ring},d,sculpted){
       line(has('lips')?'rose':'brown',has('lips')?.036:.015,[-.137,-.339,.536],[0,has('stern')?-.31:has('smile sly')?-.405:-.37,.563],[.137,-.324,.55])
     }
   }
-  if(has('tongue'))ball('rose',0,-.54,.552,.099,.228,.077)
+  if(has('tongue')&&d.name!=='Charlotte Perospero')ball('rose',0,-.54,.552,.099,.228,.077)
   if(has('pacifier'))ring(accent,0,-.445,.605,.083,.027)
 }
 
-export function hairdo({ball,rod,drum,box},d){
+export function hairdo(p,d){
+  const {ball,rod,drum,box}=p
   const {style,hair,has}=d
   if(style==='bald')return
   const long=['long','mane','locs','braid','pony','bob'].includes(style)
@@ -241,10 +245,12 @@ export function hairdo({ball,rod,drum,box},d){
       if(style==='pony'&&Math.abs(i)>3)continue
       const x=Math.sin(a),z=-Math.cos(a)
       const l=style==='bob'?.518:1.324
-      const end=[x*.84+.117*Math.cos(i),-l+.092*Math.cos(i*3),z*.821]
-      const mid=[x*.678,-.293,z*.654]
-      ball(hair,...mid,.165,.569,.161)
-      rod(has('ombre')?'teal':hair,mid,end,.181,.019)
+      const length=l*(d.slim?1.31:style==='mane'?1.195:1)+.124*Math.cos(i*3)
+      const wave=.116*Math.sin(i*2.39)
+      sweep(p,i%3?hair:shade(hair,.841),[[x*.442,.529,z*.363,.157],[x*.651,.119,z*.588-.086,.191],
+        [x*.712,-length*.31,z*.672-.147,.179],[x*(.821+wave),-length*.713,z*.704-.297,.141],
+        [x*.984+wave,-length,z*.694-.383,0]])
+      if(has('ombre'))rod('teal',[x*(.821+wave),-length*.713,z*.704-.297],[x*.984+wave,-length,z*.694-.383],.15,.006)
     }
     if(style==='braid')for(let j=0;j<7;j++)ball(hair,Math.sin(j*3.4)*.068,-.12-j*.21,-.831,.216-.016*j)
   }
@@ -330,7 +336,7 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
     drum('gold',0,.397,0,.782,.78,.142)
     around(15,(x,z)=>ball('silver',x*.781,.396,z*.781,.029))
   }
-  if(has('horns viking goat reindeer sheep')){
+  if(d.form!=='reversi'&&has('horns viking goat reindeer sheep')){
     for(const s of sides){
       const c=has('reindeer')?'brown':'cream'
       line(c,.091,[s*.541,.485,0],[s*.882,.609,0],[s*1.002,.849,0])
@@ -391,4 +397,63 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
     Object.assign(dome.material,{transparent:true,opacity:.175,depthWrite:false})
     ring('gold',0,-.741,0,.702,.069,true)
   }
+}
+
+// Work in the accessory frame so the crest, masks and side locks follow the jaw.
+function signature(p,d){
+  const {name,hair,skin}=d
+  if(name==='Charlotte Perospero'){
+    p.drum('purple',0,1.176,0,.81,.77,.193)
+    around(12,(x,z,i)=>p.ball(i%2?'yellow':'pink',x*.738,1.315,z*.738,.134,.217,.132))
+    sweep(p,'rose',[[0,-.441,.621,.119],[.051,-.777,.848,.11],[.28,-1.052,.885,.076],[.408,-.934,.84,.025]])
+    p.rod(skin,[0,-.146,.557],[0,-.25,1.06],.085,.024)
+  }
+  if(name==='Bartolomeo')for(let j=-4;j<=4;j++){
+    const z=j*.139
+    sweep(p,'green',[[0,.44,z*.78,.184],[0,1.065-j*j*.017,z,.204],[0,1.72-j*j*.042,z-.356,0]])
+  }
+  if(name==='Neptune')for(let j=-6;j<=6;j++){
+    const x=j*.089
+    sweep(p,hair,[[x,-.537+.61*x*x,.282,.146],[x*1.173,-.862,.536,.154],[x*1.524,-1.485+j*j*.013,.672,.125],[x*1.621,-1.813+j*j*.021,.619,0]])
+  }
+  if(name==='Who’s-Who'){
+    p.ball('red',0,.35,.023,.752,.652,.688)
+    for(const s of sides){
+      p.rod('red',[s*.408,.701,.018],[s*.788,1.208,-.101],.229,0)
+      p.ball('ink',s*.251,-.044,.667,.201,.102,.049).rotation.z=s*.283
+      p.ball('white',s*.235,-.044,.709,.096,.033,.014).rotation.z=s*.283
+      p.rod('cream',[s*.469,-.185,.49],[s*.569,-.758,.772],.093,0)
+    }
+  }
+  if(name==='Chaka'){
+    p.drum('gold',0,.427,0,.74,.743,.122)
+    for(const s of sides)p.rod('navy',[s*.424,.465,0],[s*.571,1.209,-.094],.203,0)
+  }
+  if(name==='Jabra'){
+    sweep(p,'ink',[[0,-.566,.373,.119],[0,-.833,.429,.083],[0,-1.019,.594,0]])
+    for(const s of sides)p.line('ink',.023,[0,-.277,.656],[s*.381,-.329,.613],[s*.691,-.247,.469])
+  }
+  if(name==='Jack')for(const s of sides)sweep(p,'cream',[[s*.466,-.572,.201,.153],[s*1.027,-.853,.664,.162],[s*1.463,-.597,.968,.122],[s*1.652,.418,1.039,0]])
+  if(name==='Gecko Moria'){
+    for(let i=-5;i<=5;i++)p.rod('wine',[i*.091,.441,.067],[i*.136,1.337-.023*i*i,-.268],.156,0)
+    for(let i=0;i<6;i++)p.rod('ink',[-.072,-.693-i*.091,.436],[.067,-.734-i*.091,.437],.017)
+  }
+  if(name==='Caesar Clown'||name==='Charlotte Brûlée'||name==='Hody Jones'){
+    const c=name==='Hody Jones'&&d.form!=='overdose'?'white':hair
+    for(const s of sides)for(let i=0;i<8;i++){
+      const x=.498+.085*i
+      sweep(p,i%2?c:shade(c,.78),[[s*.474,.468-i*.099,-.168,.181],[s*x,.816-i*.213,-.376,.224],
+        [s*(x+.152),.54-i*.261,-.42,.156],[s*(x+.347),.691-i*.263,-.092,0]])
+    }
+  }
+  if(name==='Foxy'||name==='Magellan')for(const s of sides){
+    sweep(p,'ink',[[s*.224,.474,0,.259],[s*.574,.844,-.061,.259],[s*.966,1.498,-.128,0]])
+    if(name==='Magellan')p.rod(skin,[0,-.15,.502],[0,-.361,1.171],.126,.04)
+  }
+  if(name==='Trebol'&&d.form!=='revealed'){
+    p.rod(skin,[0,-.129,.582],[0,-.462,.941],.091,.066)
+    p.ball('olive',0,-.622,.981,.062,.197,.058)
+  }
+  if(name==='Hyogoro'&&d.form!=='restored')for(let i=-2;i<=2;i++)
+    sweep(p,'sky',[[i*.193,.444,0,.196],[i*.208,.977,.14,.181],[i*.213,1.457-.061*i*i,-.346,0]])
 }

@@ -1,3 +1,5 @@
+import {equine} from './wildlife.js'
+import {emit} from './effects.js'
 import {sweep,form} from './crew/sculpt.js'
 import {around,pi,sides,shade} from './shapes.js'
 
@@ -5,7 +7,7 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
   const p=parts(root)
   const {ball,box,rod,line,ring,drum,star}=p
   const is=(...kinds)=>kinds.includes(k)
-  function eyes({ball},x,y,z,r){
+  function eyes({ball,line},x,y,z,r){
     for(const s of sides){
       ball('white',s*x,y,z,r,r*1.12,r*.75)
       ball(shade(c,.45),s*x,y,z+r*.574,r*.734,r*.911,r*.433)
@@ -33,12 +35,24 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       }
       rod('silver',[0,.773,0],[0,-1.827,0],.141,.017,4)
     }else around(16,(x,z,i)=>{
-      if(k==='sun')rod(i%2?'orange':'red',[x*.619,1+z*.619,0],[x*1.149+.167,1+z*1.294,0],.198,.001)
+      if(k==='sun'){
+        const tip=[x*(1.134+.133*Math.sin(i))+.267,1.271+z*1.175+.144*Math.cos(i),-.128]
+        sweep(p,i%2?'orange':'red',[[x*.566,1.177+z*.551,0,.222],[x*.944,1.172+z*.817,.071,.202],[...tip,0]])
+        emit(p,'fire',...tip,.24,.538,'orange','yellow')
+      }
       else ball(c,x*.803,1+z*.616,0,.334+.051*(i%3))
     })
     ball(k==='sun'?'yellow':c,0,1.152,0,.873,.817,.774)
     eyes(p,.288,1.258,.721,.147)
-    line('ink',.033,[-.39,1,.689],[0,.852,.733],[.39,1,.689])
+    if(k==='sun'||k==='slime'){
+      ball('wine',0,.87,.688,.429,.186,.087)
+      for(let j=-4;j<=4;j++)ball('white',j*.085,.948+j*j*.002,.771-j*j*.006,.05,.058,.017)
+      for(const s of sides)rod('ink',[s*.112,1.361,.791],[s*.527,1.589,.587],.057,.012)
+    }else line('ink',.033,[-.39,1,.689],[0,.852,.733],[.39,1,.689])
+    if(k==='tree')for(let j=-4;j<=4;j++)line(0x532918,.019,[j*.138,.068,.871-j*j*.023],[j*.123,.421,.834-j*j*.024],[j*.124,.727,.803-j*j*.023])
+    if(k==='star')ring('gold',0,1.286,.879,.137,.018)
+    if(k==='cloud')for(let i=-3;i<=3;i++)ball('white',i*.282,.617+.053*i*i,.429,.254,.198,.257)
+    if(k==='bicorne')for(const s of sides)rod('cream',[s*.309,1.471,.633],[-s*.317,1.764,.633],.036)
     if(k==='sun'||k==='slime'||k==='cloud')around(19,(x,z,i)=>{
       const r=.82+.129*Math.sin(i*12)
       sweep(p,k==='sun'?'yellow':shade(c,1.08),[[x*.611,1.12+z*.619,.329,.105],
@@ -72,6 +86,15 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     }
     const a=parts(p.group('Head',0,serpent?2.104:1.123,serpent?.062:.359))
     const r=serpent?.78:1
+    if(serpent)for(let j=0;j<7;j++){
+      const y=.797+j*.155
+      p.line(shade(c),.012,[-.381,y,.289],[-.231,y+.045,.354],[-.067,y,.343])
+    }
+    if(!whale)for(const s of sides){
+      a.rod(shade(c),[s*r*.274,r*.224,r*.919],[s*r*.628,r*.349,r*.658],.061,.012)
+      a.rod('cream',[s*r*.413,-r*.218,r*.983],[s*r*.452,-r*.515,r*.993],.064,.002)
+    }
+    if(whale)for(let i=0;i<5;i++)a.line('gray',.017,[-.322+i*.084,.892,.36],[-.298+i*.089,.637,.739],[-.256+i*.08,.437,.879])
     a.ball(c,0,0,0,r,r*.984,r)
     a.ball('cream',0,-r*.433,.233,.837*r,.526*r,.765*r)
     eyes(a,.534*r,.13*r,.813*r,.126*r)
@@ -93,9 +116,24 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     if(name==='Salome'){a.ball('white',0,.729,.116,.342);for(const s of sides)a.ball('ink',s*.126,.747,.409,.083)}
     return
   }
+  if(k==='horse')return equine(p,parts,c,name)
+  if(k==='spider'){
+    ball(c,0,1.013,-.491,.841,.647,1.08)
+    ball(c,0,1.104,.671,.62,.528,.611)
+    eyes(p,.258,1.228,1.159,.107)
+    for(const s of sides){
+      for(let j=0;j<4;j++){
+        const x=s*(1.182+j*.363),z=1.38-j*.99
+        sweep(p,'ink',[[s*.497,1.111,z*.313,.142],[x,1.659-j*.189,z*.786,.089],[x*1.176,.037,z*1.263,.016]])
+        ball('gold',x,1.659-j*.189,z*.786,.097)
+      }
+      rod('cream',[s*.174,.972,1.178],[s*.221,.654,1.324],.074,0)
+    }
+    return
+  }
   const bird=is('duck','vulture','bird','owl'),elephant=k==='elephant',horse=is('horse','cow')||has('horse')
   const biped=bird&&!horse||is('otter','rabbit','frog')
-  const leg=has('stilts')?1.874:horse||elephant?1.026:.495
+  const leg=has('stilts')?3.976:k==='duck'?1.158:horse||elephant?1.026:k==='panther'||k==='lion'?.837:k==='frog'?.724:.544
   const y=leg+.423
   const body=has('robot')?'silver':c
   if(biped)form(p,body,[[y-.682,.096,.112],[y-.421,.528,.457],[y-.115,.642,.541],
@@ -112,21 +150,30 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     })
     for(let i=0;i<6;i++)rod('brown',[0,y+.723,-.264],[.244*Math.sin(i),y+1.251,-.334+.24*Math.cos(i)],.103,.04)
     ball('pine',0,y+1.28,-.31,.397,.169,.338)
+    for(let i=0;i<8;i++){
+      const x=.384*Math.cos(i*.786),z=-.161+.414*Math.sin(i*.786)
+      box('cream',x,y+.952,z,.12,.184,.128)
+      rod('red',[x,y+1.043,z],[x,y+1.191,z],.112,.001,4)
+    }
   }
   if(biped)ball('cream',0,y-.095,.194,.526,.601,.391)
-  const h=y+(horse||biped?.866:.512)
+  const h=y+(k==='duck'?1.521:horse||biped?.866:.512)
+  if(k==='duck'){
+    sweep(p,c,[[0,y+.391,0,.354],[0,y+.768,.027,.207],[0,h-.178,.167,.228]])
+    p.ball('brown',0,y+.12,-.427,.638,.361,.441)
+    p.line('red',.052,[-.548,y+.204,.111],[0,y-.104,.621],[.548,y+.204,.111])
+    for(const s of sides)p.box('brown',s*.649,y+.026,-.289,.28,.481,.368)
+  }
   const z=biped?.147:.798
-  if(k==='spider'){
-    for(const s of sides)for(let i=-2;i<2;i++)line('ink',.088,[0,y,0],[s*1.017,1.288,i*.411],[s*1.654,0,i*.592])
-  }else for(const s of sides){
+  for(const s of sides){
     for(const j of biped?[0]:[-1,1]){
       const x=s*.367,t=j*.624
       const r=elephant?.236:horse?.136:.178
-      const bend=elephant?.034:bird?-.093:j*.116
+      const bend=elephant?.034:bird?-.174:j*.149
       sweep(p,bird?'orange':c,[[x,.096,t,r*.773],[x,y*.318,t,r*.793],
         [x,y*.531,t+bend,r*.893],[x,y*.782,t+bend*.55,r*1.251],[x,y,t,r*1.154]],18)
       ball(bird?'orange':horse?'ink':c,x,.124,t+.084,r*1.121,.144,.264)
-      for(let i=-1;i<=1;i++)ball(elephant?'cream':shade(c),x+i*r*.57,.098,t+.287,r*.319,.081,.065)
+      for(let i=-1;i<=1;i++)ball(bird?'orange':elephant?'cream':shade(c),x+i*r*.57,.098,t+.287,r*.319,.081,.065)
     }
     if(biped||bird){
       ball(c,s*.557,y+.021,0,.169,.516,.354).rotation.z=s*.342
@@ -138,23 +185,39 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
   if(horse)rod(c,[0,y,.548],[0,h,.835],.388,.317)
   for(const s of has('tripleHead')?[-1,0,1]:[0]){
     const a=parts(p.group('Head',s*1.016,h-Math.abs(s)*.196,z))
+    if(k==='panther'||k==='lion'||k==='dog'){
+      for(const j of sides){
+        if(k==='panther'||k==='lion')a.rod(c,[j*.394,.341,0],[j*.548,.791,-.128],.206,0)
+        else a.ball(shade(c,.71),j*.573,.041,-.028,.168,.409,.199).rotation.z=j*.372
+        if(has('tripleHead')||k==='panther')a.rod('cream',[j*.191,-.321,.633],[j*.23,-.637,.786],.069,0)
+      }
+    }
+    if(k==='frog')for(const j of sides)a.ball('green',j*.388,.473,.15,.265)
     if(k==='lion')around(16,(x,v)=>a.ball('ochre',x*.614,v*.614,0,.292,.313,.22))
     a.ball(c,0,0,0,.653,.644,.604)
-    if(!bird&&!is('frog','spider'))for(const j of sides){
+    if(!bird&&!is('frog','panther','dog','lion'))for(const j of sides){
       const ear=k==='rabbit'?.648:elephant?.481:.24
       const ey=k==='rabbit'?.736:elephant?0:.422
       a.ball(elephant?c:shade(c),j*.546,ey,-.132,elephant?.413:.184,ear,.162).rotation.z=-j*.371
       if(k==='cow')a.rod('cream',[j*.398,.337,0],[j*.746,.912,0],.136,0)
     }
-    eyes(a,.243,.047,.546,.111)
+    eyes(a,k==='frog'?.382:.243,k==='frog'?.457:.047,k==='frog'?.359:.546,k==='owl'?.177:.111)
+    if(k==='panther'||k==='lion'||has('tripleHead'))for(const j of sides)a.rod('ink',[j*.117,.108,.611],[j*.436,.239,.414],.055,.019)
+    if(name==='Zunesha'){
+      for(const j of sides)for(let i=0;i<5;i++)a.line(shade(c,.671),.014,[j*.09,.207+i*.054,.561-i*.03],[j*.213,.167+i*.063,.562-i*.036],[j*.431,.189+i*.047,.389-i*.019])
+      a.line(shade(c,.857),.132,[0,-.183,.477],[0,-.641,.844],[-.131,-1.991,1.147],[.139,-2.262,1.323])
+    }
     if(elephant){
-      a.line(c,.155,[0,-.133,.433],[0,-.553,.799],[.299,-1.319,.937],[.609,-1.016,.878])
-      for(let i=0;i<6;i++)a.ring(shade(c,.78),.013*i,-.454-i*.093,.759+i*.031,.155,.009,true)
+      if(name!=='Zunesha')a.line(c,.155,[0,-.133,.433],[0,-.553,.799],[.299,-1.319,.937],[.609,-1.016,.878])
+      if(name!=='Zunesha')for(let i=0;i<6;i++)a.ring(shade(c,.78),.013*i,-.454-i*.093,.759+i*.031,.155,.009,true)
       for(const j of sides)a.line(shade(c),.034,[j*.129,.115,.592],[j*.25,.145,.594],[j*.411,.091,.456])
       for(const j of sides)a.rod('cream',[j*.321,-.254,.41],[j*.537,-.809,1.137],.091,.002)
     }else if(bird){
-      a.ball('orange',0,-.164,.591,.28,.11,.274)
-      a.ball('ochre',0,-.242,.587,.251,.075,.237)
+      if(k==='vulture'||k==='owl')sweep(a,'gold',[[0,-.073,.479,.178],[0,-.173,.853,.121],[0,-.456,.953,0]])
+      else a.ball('orange',0,-.164,.591,k==='duck'?.398:.247,.11,k==='duck'?.504:.297)
+      a.ball('ochre',0,-.242,.587,k==='duck'?.369:.219,.075,k==='duck'?.437:.236)
+    }else if(k==='frog'){
+      a.line('ink',.024,[-.464,-.161,.418],[0,-.219,.59],[.464,-.161,.418])
     }else{
       a.ball(k==='cow'?'pink':'cream',0,-.259,.441,.43,.288,.301)
       a.ball('ink',0,-.151,.719,.117,.094,.076)
@@ -166,8 +229,12 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       a.drum('red',0,.562,0,.496,.496,.097)
       if(k==='duck')for(const j of sides)a.ring('gold',j*.204,.508,.501,.149,.032)
     }
-    a.drum('red',0,-.591,0,.424,.457,.163)
-    a.ball('gold',0,-.648,.447,.104)
+    if(k==='dog'||k==='rabbit'||k==='lion'){
+      a.drum('red',0,-.591,0,.424,.457,.137)
+      a.ball('gold',0,-.648,.447,.086)
+    }
+    if(k==='otter')for(const j of sides)a.ring('gold',j*.243,.047,.617,.168,.022)
+    if(k==='vulture')a.line('red',.068,[-.457,-.408,.12],[0,-.637,.423],[.457,-.408,.12])
   }
   if(has('cannon')){box('brown',0,y+.482,0,.638,.317,.625);for(const s of sides)rod('silver',[.521*s,y+.523,-.695],[.521*s,y+.54,.663],.136)}
   if(has('blade'))rod('silver',[0,y,-.711],[0,y,-2.588],.181,.006,4)

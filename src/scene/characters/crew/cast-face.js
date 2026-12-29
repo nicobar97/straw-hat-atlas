@@ -10,13 +10,14 @@ export function castFace(p,d){
   const stern=has('stern sword armor open scarEye')&&!has('grin')&&!young
   const wide=build==='round'||build==='giant'
   const g=p.group('Portrait',0,-.018,.021)
-  g.scale.set(wide?1.716:1.602,young?1.389:1.479,1.493)
+  const angular=has('sword stern saber armor shark'),long=build==='tall'||has('longNose')
+  g.scale.set(wide?1.718:slim?1.561:1.611,young?1.376:long?1.62:elder?1.512:1.466,angular?1.534:1.49)
   const q=parts(g)
   face(q,slim?'Robin':young?'Luffy':'Zoro',skin,({pen,oval,fill,mouth})=>{
     const fold=shade(skin,.52)
     for(const s of sides){
-      const h=young?.079:slim?.062:elder?.029:stern?.032:.045
-      const x=s*.175,y=-.031,tilt=stern?.073:slim?.028:.011
+      const h=young?.081:slim?.061:elder?.026:stern?.034:has('grin')?.055:.043
+      const x=s*.175,y=young?-.048:-.031,tilt=stern?.078:slim?.032:elder?-.024:.012
       const lid=(u,t)=>[s*(.061+.228*u),y+tilt*(u-.5)+Math.sin(Math.PI*u)*h*t]
       if(has('blind')||has('scarEye eyePatch')&&s===1){
         pen(ink,.009,[0,.51,1].map(u=>lid(u,-.162)))
@@ -26,7 +27,8 @@ export function castFace(p,d){
         oval(ink,x,y,h*.654,h*.939,.013)
         oval(slim?'brown':shade(hair,.66),x,y,h*.472,h*.77,.016)
         oval(ink,x,y,h*.342,h*.631,.018)
-        oval('white',x-.009,y+.011,h*.154,h*.148,.021)
+        oval('white',x-.009,y+.011,h*.167,h*.168,.021)
+        if(!young)pen(fold,.003,[.08,.35,.67,.95].map(u=>{const [a,b]=lid(u,1);return [a,b+.027]}),.009)
         pen(ink,slim?.012:.008,[0,.27,.54,.79,1].map(u=>lid(u,1)),.017)
         pen(fold,.004,[0,.33,.67,1].map(u=>lid(u,-1)),.013)
         if(slim||has('lashes'))for(let j=0;j<3;j++){
@@ -39,16 +41,21 @@ export function castFace(p,d){
       if(has('blush'))oval('rose',s*.237,-.161,.046,.017,.007)
       if(has('freckles'))for(let j=0;j<3;j++)oval('brown',s*(.164+j*.043),-.158+.027*(j%2),.009,.008)
     }
+    if(!young){
+      pen(fold,.004,[[-.052,-.213],[-.032,-.202],[-.014,-.207]])
+      pen(fold,.004,[[.014,-.207],[.033,-.202],[.051,-.213]])
+      pen(fold,.004,[[-.053,mouth-.067],[0,mouth-.072],[.049,mouth-.066]])
+    }
     const smile=has('grin shark teeth vampire')
     if(smile){
       const arc=(u,t)=>{
         const x=u*2-1
-        return [x*.228,mouth+.043+.066*x*x+t*(1-x*x)]
+        return [x*(has('shark vampire teeth')?.282:.236),mouth+.043+.066*x*x+t*(1-x*x)]
       }
       fill(ink,(u,t)=>arc(u,.122*t-.064))
       fill('white',(u,t)=>arc(u,.089*t-.046),.014)
       if(has('teeth vampire shark'))for(let j=1;j<10;j++)
-        pen(ink,.004,[arc(j*.1,-.047),arc(j*.1+.034,.042)],.019)
+        pen(ink,.005,[arc(j*.1-.042,.042),arc(j*.1,-.047),arc(j*.1+.042,.042)],.019)
     }else{
       const k=has('smile sly')?.041:stern?-.012:.012
       if(has('lips')||slim)oval('rose',0,mouth,.092,.017,.008)

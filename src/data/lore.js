@@ -314,7 +314,7 @@ export const lore={
   },
   'Wano Country': {
     title:'Dawn over the Flower Capital', reading:'Ch. 909–1057',
-    characters:[...fullCrew,law,'Bepo','Shachi','Penguin','Eustass Kid','Killer','Kozuki Momonosuke','Kozuki Hiyori','Kozuki Oden','Kozuki Toki','Kozuki Sukiyaki','Kin’emon','Denjiro','Kiku','Raizo','Kanjuro','Ashura Doji','Kawamatsu','Inuarashi','Nekomamushi','Shinobu','Yamato','Tama','Toko','Shimotsuki Yasuie','Hyogoro','Carrot','Marco','Izo',ace,roger,whitebeard,'Kaido','Kurozumi Orochi',bigMom,'Charlotte Perospero','King','Queen','Jack','Ulti','Page One','Black Maria','Sasaki','Who’s-Who','X Drake','Basil Hawkins','Scratchmen Apoo','Babanuki','Aramaki','Shanks','Benn Beckman'],
+    characters:[...fullCrew,law,'Bepo','Shachi','Penguin','Eustass Kid','Killer','Kozuki Momonosuke','Kozuki Hiyori','Kozuki Oden','Kozuki Toki','Kozuki Sukiyaki','Kin’emon','Denjiro','Kiku','Raizo','Kanjuro','Ashura Doji','Kawamatsu','Inuarashi','Nekomamushi','Shinobu','Yamato','Tama','Toko','Shimotsuki Yasuie','Hyogoro','Carrot','Wanda','Sicilian','Marco','Izo',ace,roger,whitebeard,'Kaido','Kurozumi Orochi',bigMom,'Charlotte Perospero','King','Queen','Jack','Ulti','Page One','Black Maria','Sasaki','Who’s-Who','X Drake','Basil Hawkins','Scratchmen Apoo','Babanuki','Aramaki','Shanks','Benn Beckman'],
     events:[
       'Tama shares her precious birthday rice with Luffy in a country where weapons factories have poisoned the rivers. In the capital the people of Ebisu Town laugh through Yasuie’s execution. Failed SMILE fruits have taken away their ability to cry.',
       'Twenty years after Oden’s death, his retainers lead a raid on Onigashima during the Fire Festival. Jinbe returns as helmsman. Law and Kid bring down Big Mom while Momonosuke struggles to keep the floating island from crushing the capital.',
@@ -333,7 +333,7 @@ export const lore={
   },
   'Elbaf': {
     title:'The books that survived Ohara', reading:'Ch. 1079 · From ch. 1126',
-    characters:[...fullCrew,'Dorry','Brogy','Hajrudin','Gerd','Goldberg','Road','Stansen','Oimo','Kashii','Jaguar D. Saul','Biblo','Lilith',bonney,kuma,'Loki','Harald','Ida','Estrid','Scopper Gaban','Ripley','Colon','Shanks','Yasopp','Eustass Kid','Killer','Figarland Shamrock','Gunko','Sommers','Killingham','Rocks D. Xebec',bigMom,'Mother Carmel'],
+    characters:[...fullCrew,'Dorry','Brogy','Hajrudin','Gerd','Goldberg','Road','Stansen','Oimo','Kashii','Jaguar D. Saul','Biblo','Lilith',bonney,kuma,'Loki','Harald','Ida','Estrid','Scopper Gaban','Ripley','Colon','Shanks','Yasopp','Eustass Kid','Killer','Figarland Shamrock','Gunko','Sommers','Killingham','Imu','Rocks D. Xebec',bigMom,'Mother Carmel'],
     events:[
       'Before the Sunny arrives, Kid turns his railgun on Shanks’s fleet. Shanks sees the destruction a moment before it happens and cuts down Kid and Killer. Dorry and Brogy sink the Victoria Punk.',
       'Part of the crew wakes in a castle made of blocks. Their entire kingdom fits inside the giant Road’s room. Beyond its walls Luffy finds Prince Loki chained beneath the branches of Treasure Tree Adam, accused of killing his father.',

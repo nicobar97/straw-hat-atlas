@@ -72,7 +72,8 @@ export function createCharacterStage(canvas,motion=true){
     refreshView(canvas)
     controls.target.set(0,size.y*.49,0)
     camera.zoom=1
-    camera.position.copy(controls.target).add(new Vector3(angle==='default'?6:0,2.38,angle==='back'?-18:18))
+    const offset=new Vector3(angle==='default'?6:0,2.38,angle==='back'?-18:18)
+    camera.position.copy(controls.target).add(offset.setLength(Math.max(offset.length(),size.length())))
     camera.updateProjectionMatrix()
     if(!controls.update())draw()
   }
@@ -84,7 +85,7 @@ export function createCharacterStage(canvas,motion=true){
     if(figure)disposeCharacter(figure)
     figure=createCharacter(name,form)
     // Leave room for the wide backswing and keep the lead foot clear of the controls.
-    padding=figure.getObjectByName('Elephant Gun')?.63:.56
+    padding=figure.getObjectByName('Elephant Gun')?.63:.56*(figure.userData.motionMargin??1)
     scene.add(figure)
     const bounds=new Box3().setFromObject(figure,true)
     size=bounds.getSize(new Vector3())

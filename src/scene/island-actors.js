@@ -1,4 +1,5 @@
 import {Group,Vector3} from 'three'
+import {mainAppearance,shapeKey} from '../data/shapes.js'
 import {islandCast} from '../data/island-cast.js'
 import {placeCharacter} from './voyage.js'
 import {characterIdle} from './characters/idle.js'
@@ -124,9 +125,11 @@ export function addIslandActors(model,place){
       const actor=placeCharacter(pivot,member.name,0,0,0,height,0,pose,true)
       const {max,min}=actor.geometry.boundingBox
       actor.scale.multiplyScalar(Math.min(1,1.22/Math.max(max.x-min.x,max.z-min.z)))
+      // placeCharacter normalizes every model to the same height.
+      if(member.name==='Monkey D. Luffy'&&shapeKey(member.name,pose)==='small')actor.scale.multiplyScalar(.44)
       actor.castShadow=true
       const idle=characterIdle(actor,i*2.35)
-      const fighter=member.powers.some(p=>p.appearance===pose)
+      const fighter=member.powers.some(p=>p.appearance===mainAppearance(member.name,pose))
       motions.push(t=>{
         const phase=t*(fighter?1.65:1.04)+i*2.35
         const lean=Math.max(0,Math.sin(phase))**6

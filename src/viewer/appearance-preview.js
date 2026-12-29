@@ -1,3 +1,5 @@
+import {shapePicker} from '../ui/shape-picker.js'
+import {shapedAppearance,shapeKey} from '../data/shapes.js'
 import {cascade,dismiss as exitDialog,enableDismiss,refreshView,reveal} from '../ui/motion.js'
 import {createElement,Check,X,Shirt,Sparkles} from 'lucide'
 import {characterName,formName,t} from '../i18n/index.js'
@@ -11,12 +13,13 @@ function element(tag,style,...children){
 }
 
 // Work on a draft. Only Apply changes the main viewer, its URL and the rail.
-export function previewAppearances({id,character,rows,powers,outfit,power,dressing,apply,motion}){
+export function previewAppearances({id,character,rows,powers,outfit,power,shape,dressing,apply,motion,visit}){
+  const shapes=visit?null:shapePicker()
   const standard=rows[0]
-  const titleOf=key=>key==='base'?t('Base form'):formName(powers[key])
+  const titleOf=key=>visit?visit.choices.get(key).label:key==='base'?t('Base form'):formName(powers[key])
   const picture=(row,key)=>{
     const form=row.forms.get(key)??row.key
-    return motion.picture(id,character,form)
+    return motion.picture(id,character,visit?form:shapedAppearance(character,form,shape))
   }
   const dialog=element('dialog','appearance-preview')
   dialog.setAttribute('aria-label',t('Preview')+' · '+characterName(character))
@@ -28,6 +31,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
   forms.hidden=standard.forms.size===1
   const toggle=element('button','ap-motion')
   const head=element('div','ap-head',outfits,forms,toggle,close)
+  if(visit)head.replaceChildren(element('strong','ap-visit',visit.title+' · '+visit.choices.size),toggle,close)
   const portrait=element('div','ap-portrait')
   const description=element('div','ap-description')
   description.setAttribute('aria-live','polite')
@@ -38,7 +42,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
   dialog.append(head,stage,element('div','ap-browser',options,grid))
   document.body.append(dialog)
 
-  let era='all',preferred=power
+  let filter='all',preferred=power
   function preview(button){
     const previous=grid.querySelector('[tabindex="0"]')
     if(previous){
@@ -52,7 +56,21 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     reveal(description)
     const name=element('div','ap-name',dressing?t(outfit.title).replace(' · ','\n'):titleOf(power))
     const other=element('div','ap-other',dressing?titleOf(power):t(outfit.title))
-    description.replaceChildren(name,other)
+    if(visit){
+      const choice=visit.choices.get(power)
+      other.textContent=choice.group??''
+      other.hidden=!choice.group
+      description.replaceChildren(name,other)
+      return
+    }
+    const base=outfit.forms.get(power)
+    shapes.update(character,shapedAppearance(character,base,shape),value=>{
+      shape=shapeKey(character,value)
+      button.querySelector('.tile').replaceWith(picture(outfit,power))
+      preview(button)
+      motion.refresh()
+    })
+    description.replaceChildren(name,other,shapes.box)
     other.hidden=dressing?forms.hidden:outfits.hidden
   }
 
@@ -62,11 +80,12 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     options.replaceChildren()
     grid.replaceChildren()
     grid.scrollTop=0
-    if(dressing){
-      for(const [value,title] of [['all','All'],['early','Pre-timeskip'],['late','Post-timeskip']]){
-        const button=element('button','',t(title))
-        button.setAttribute('aria-pressed',String(value===era))
-        button.onclick=()=>{era=value;display();options.querySelector('[aria-pressed=true]').focus()}
+    if(dressing||visit?.filters.size){
+      const filters=dressing?[['early',t('Pre-timeskip')],['late',t('Post-timeskip')]]:visit.filters
+      for(const [value,title] of [['all',t('All')],...filters]){
+        const button=element('button','',title)
+        button.setAttribute('aria-pressed',String(value===filter))
+        button.onclick=()=>{filter=value;display();options.querySelector('[aria-pressed=true]').focus()}
         options.append(button)
       }
     }else if(outfit!==standard){
@@ -77,10 +96,12 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     }
     options.hidden=!options.childElementCount
     const entries=dressing
-      ?rows.filter(row=>era==='all'||row.early===(era==='early')).map(row=>[row,row.forms.has(preferred)?preferred:'base'])
+      ?rows.filter(row=>filter==='all'||row.early===(filter==='early')).map(row=>[row,row.forms.has(preferred)?preferred:'base'])
       :[...outfit.forms.keys()].map(key=>[outfit,key])
     for(const [row,key] of entries){
-      const label=dressing?t(row.title):titleOf(key)
+      const choice=visit?.choices.get(key)
+      if(choice&&filter!=='all'&&choice.form!==filter)continue
+      const label=dressing?t(row.title):[titleOf(key),choice?.group].filter(Boolean).join(' · ')
       const [arc,...parts]=label.split(' · ')
       const text=element('span','ap-caption',arc)
       if(parts.length)text.append(element('span','',parts.join(' · ')))
@@ -111,7 +132,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     motion.refresh()
   }
   function focusChoice(){grid.querySelector('[tabindex="0"]').focus({preventScroll:true})}
-  outfits.onclick=()=>{dressing=true;era='all';display()}
+  outfits.onclick=()=>{dressing=true;filter='all';display()}
   forms.onclick=()=>{dressing=false;display()}
   dialog.onkeydown=event=>{
     // Keep model navigation shortcuts scoped to the viewer underneath.
@@ -129,7 +150,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
   dialog.onclick=event=>{if(event.target===dialog)exitDialog(dialog)}
   confirm.onclick=()=>{
     dialog.close()
-    apply(outfit,power,dressing)
+    apply(outfit,power,dressing,shape)
   }
   function dismiss(){dialog.close()}
   window.addEventListener('hashchange',dismiss)

@@ -10,7 +10,7 @@ export const crew={
   Usopp:usopp,
   Sanji:sanji,
   'Tony Tony Chopper':chopper,
-  'Nico Robin':(p,parts,form,look)=>voyager(p,parts,'Robin',look),
+  'Nico Robin':(p,parts,form,look)=>voyager(p,parts,'Robin',look,form),
   Franky:franky,
   Brook:brook,
   Jinbe:jinbe

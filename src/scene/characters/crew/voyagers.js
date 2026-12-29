@@ -3,7 +3,7 @@ import {pi,around,sides,shade} from '../shapes.js'
 import {stance,form,sweep,limb,fist,shoe,strip,mix,ink,fair,brass} from './sculpt.js'
 import {portrait} from './portrait.js'
 
-function hand(p,parts,at,s,angle,c=fair){
+export function hand(p,parts,at,s,angle,c=fair){
   const g=p.group('Hand',...at),q=parts(g)
   g.rotation.z=angle
   q.ball(c,0,-.071,0,.087,.116,.058)
@@ -13,13 +13,14 @@ function hand(p,parts,at,s,angle,c=fair){
   }
   q.rod(c,[-s*.06,-.032,0],[-s*.127,-.159,.051],.04,.02)
   q.ball(c,-s*.127,-.159,.051,.02)
+  return g
 }
 
-function arms(p,parts,nami,look){
+function arms(p,parts,nami,look,dark){
   for(const s of sides){
-    const high=s===(nami?1:-1)
-    const a=[s*.414,5.336,0],b=high?[s*1.01,5.012,.077]:nami?[-.803,4.59,-.163]:[.631,4.501,.111]
-    const end=high?[s*.446,6.167,.167]:nami?[-.46,4.036,.143]:[.597,3.682,.177]
+    const high=!dark&&s===(nami?1:-1)
+    const a=[s*.414,5.336,0],b=high?[s*1.01,5.012,.077]:nami?[-.803,4.59,-.163]:[s*.631,4.501,.111]
+    const end=high?[s*.446,6.167,.167]:nami?[-.46,4.036,.143]:[s*.597,3.682,.177]
     const long=look&&['cold','tech','kimono','zip','cowboy'].some(look.has)
     const sleeve=long||look?.has('tee')||look?.has('covered')
     p.ball(look?(sleeve?look.top:fair):nami?fair:0x26366c,...a,.163,.157,.157)
@@ -98,7 +99,8 @@ function lowerOutfit(p,parts,look){
   const {top,bottom,trim,has}=look
   const long=has('long')||has('bridal')
   const hem=long?.55:has('skirt')||has('dress')?2.996:has('shorts')?3.11:.36
-  const wide=has('bridal')?1.42:has('dancer')?.922:long?.713:.609
+  const cuts={east:.599,log:.671,sky:.863,lobby:.743,zou:.839,tea:.762}
+  const wide=cuts[look.id]??(has('bridal')?1.42:has('dancer')?.922:long?.713:.609)
   for(const s of sides){
     const x=s*.222-.048
     const leg=hem<.5||has('zip')?bottom:fair
@@ -112,6 +114,11 @@ function lowerOutfit(p,parts,look){
   form(p,bottom,[[y,w,d],[y+.123,w*.99,d*.986],[3.658,.504,.349],[3.961,.445,.314]],{folds:18,ripple:skirt?.034:.009})
   if(skirt)form(p,trim,[[y,w*1.011,d*1.013],[y+.093,w*1.007,d*1.008]],{folds:18,ripple:.034})
   p.drum(trim,0,3.937,0,.452,.47,.115,.712)
+  if(look.id==='log')for(let j=0;j<4;j++){
+    const a=j*Math.PI/2
+    p.ball(trim,.249+.074*Math.sin(a),3.782+.074*Math.cos(a),.313,.044,.091,.029).rotation.z=.39-a
+  }
+  if(look.id==='tea'||look.id==='lobby')for(const s of sides)p.ball(top,s*.126,3.951,.331,.164,.081,.069).rotation.z=s*.49
   if(has('kimono'))for(let i=0;i<3;i++)p.ball(trim,.451,3.848-i*.16,.186,.136,.18,.126)
 }
 
@@ -134,10 +141,20 @@ function blouse(p,look){
   trimTorso(p,look,.454,.439)
 }
 
-export function voyager(parent,parts,name,look){
+export function voyager(parent,parts,name,look,gear){
   let [p,upper]=stance(parent,parts,3.925,0.762,1.129)
   const nami=name==='Nami',navy=0x23356b,teal=0x119786
-  if(look)lowerOutfit(p,parts,look)
+  if(gear==='gigante'){
+    upper.parent.position.y=-3.36
+    for(let i=0;i<18;i++){
+      const a=i*pi/9
+      const petal=p.ball(i%2?0xf9acc6:0xffd5df,.484*Math.sin(a),.343,.484*Math.cos(a),.181,.312,.423)
+      petal.rotation.set(-.42,a,0,'YXZ')
+    }
+    const original=parent.group('Robin at ground level',1.21,0,1.34)
+    original.scale.setScalar(.173)
+    voyager(parts(original),parts,name,look,'base')
+  }else if(look)lowerOutfit(p,parts,look)
   else if(nami)jeans(p,parts)
   else sarong(p,parts)
   p=upper
@@ -172,8 +189,8 @@ export function voyager(parent,parts,name,look){
     p.ball('gold',0,4.949,.304,.048)
   }
   }
-  arms(p,parts,nami,look)
-  const face=portrait(p,parts,name,fair,[0,6.028,.051],nami?.967:.938,undefined,look)
+  arms(p,parts,nami,look,gear==='demonio')
+  const face=portrait(p,parts,name,fair,[0,6.028,.051],nami?.967:.938,gear,look)
   face.rotation.z=nami?-.121:.14
 }
 
@@ -192,8 +209,12 @@ export function usopp(parent,parts,key,look){
   }
   form(p,yellow,[[3.18,.27,.198],[3.513,.603,.373],[3.96,.513,.344],[4.353,.447,.321]])
   p=upper
-  if(look){
-    if(look.has('round'))p.ball(c,0,4.412,0,1.017,.956,.745)
+  const round=look?.has('round')
+  if(round){
+    form(p,c,[[3.671,.532,.377],[3.921,.876,.671],[4.358,1.026,.837],[4.886,.939,.724],[5.304,.724,.511],[5.521,.47,.343],[5.657,.171,.149],[6.02,.148,.142]])
+    form(p,yellow,[[3.557,.606,.401],[3.861,.889,.69],[4.061,.984,.781]])
+    for(const s of sides)p.line(leather,.069,[s*.554,4.026,.636],[s*.598,4.426,.698],[s*.58,4.963,.56],[s*.459,5.444,.316],[s*.421,5.547,0],[s*.569,4.933,-.581],[s*.541,4.02,-.642])
+  }else if(look){
     if(look.has('bib')){
       p.box(yellow,0,4.526,.308,.707,.721,.086)
       p.box(shade(yellow),0,4.551,.36,.404,.252,.029)
@@ -201,9 +222,16 @@ export function usopp(parent,parts,key,look){
     }else form(p,look.top,[[4.11,.519,.358],[4.566,.436,.282],[5.216,.561,.364],[5.419,.549,.349],[5.575,.233,.195]])
     trimTorso(p,look)
   }
-  form(p,c,[[4.19,.359,.244],[4.542,.375,.235],[5.081,.524,.308],[5.364,.534,.303],[5.506,.337,.221],[5.62,.159,.147],[6.02,.148,.142]])
+  if(!round)form(p,c,[[4.19,.359,.244],[4.542,.375,.235],[5.081,.524,.308],[5.364,.534,.303],[5.506,.337,.221],[5.62,.159,.147],[6.02,.148,.142]])
   for(const s of sides){
     const a=[s*.487,5.337,0],b=s<0?[-.883,5.013,0]:[.84,4.512,.062],end=s<0?[-.847,5.977,.273]:[.503,4.093,.393]
+    if(round){
+      const elbow=[s*1.173,b[1],b[2]]
+      end[0]=s*1.14
+      sweep(p,c,[[s*.474,5.311,0,.298],[s*.826,5.228,0,.289],[...elbow,.218],[...mix(elbow,end,.413),.239],[...end,.134]])
+      fist(p,parts,end,c,1.29)
+      continue
+    }
     sweep(p,c,[[s*.322,5.367,0,.15],[...a,.208],[...mix(a,b,.438),.18],[...b,.123],[...mix(b,end,.318),.15],[...end,.091]],20)
     fist(p,parts,end,c)
     if(s===1)for(let i=0;i<5;i++)limb(p,i%2?'white':'blue',b,end,[[.281+i*.126,.149],[.407+i*.126,.147]])
@@ -213,12 +241,14 @@ export function usopp(parent,parts,key,look){
     p.ball('red',s*.136,5.18,.341,.11,.08,.028)
     for(let j=0;j<3;j++)p.line(shade(c,.57),.009,[s*.011,4.549+.183*j,.263+j*.023],[s*.164,4.523+.183*j,.249+j*.022],[s*.262,4.557+.183*j,.212+j*.017])
   }
-  around(32,(x,z,i)=>p.ball('cream',x*.468,4.281+.011*Math.sin(i*12),z*.336,.076))
-  p.box(leather,0,3.988,.357,.33,.559,.062)
-  for(const s of sides)for(let i=0;i<4;i++)p.ball('gold',s*.119,3.815+i*.128,.398,.024)
-  p.line('cream',.063,[-.376,5.492,.091],[-.273,5.147,.376],[.255,4.81,.361],[.617,4.132,.216])
-  p.ball(leather,.634,3.82,.169,.279,.394,.219)
-  p.box('gold',.634,3.931,.381,.111,.125,.027)
+  if(!round){
+    around(32,(x,z,i)=>p.ball('cream',x*.468,4.281+.011*Math.sin(i*12),z*.336,.076))
+    p.box(leather,0,3.988,.357,.33,.559,.062)
+    for(const s of sides)for(let i=0;i<4;i++)p.ball('gold',s*.119,3.815+i*.128,.398,.024)
+    p.line('cream',.063,[-.376,5.492,.091],[-.273,5.147,.376],[.255,4.81,.361],[.617,4.132,.216])
+    p.ball(leather,.634,3.82,.169,.279,.394,.219)
+    p.box('gold',.634,3.931,.381,.111,.125,.027)
+  }
   const face=portrait(p,parts,'Usopp',c,[0,6.034,.036],1.006,key,look)
   const hat=parts(face)
   if(look?.early&&!look.has('mask')){

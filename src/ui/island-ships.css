@@ -1,0 +1,28 @@
+.island-ships { grid-column:1/-1; min-width:0 }
+#panel .detail > .island-ships {
+  margin:var(--space-4) 0;
+  --line:var(--border); --ink:var(--primary); --tint:#447c9326;
+}
+#panel .island-ships h4 {
+  font:700 12px/1.45 'DM Sans',sans-serif; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink); margin:0 0 var(--space-2);
+}
+.island-ships > div {
+  display:grid; gap:var(--space-2);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+}
+.island-ships a[href] {
+  display:grid; grid-template-columns:70px minmax(0,1fr) 16px; align-items:center;
+  gap:var(--space-3); padding:var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  min-height:var(--touch); margin:0; border:1px solid var(--line); border-radius:var(--radius-card);
+  color:inherit; font:700 16px/1.2 'DM Sans',sans-serif; text-decoration:none; overflow-wrap:anywhere;
+}
+.island-ships a img {
+  display:block; object-fit:contain; width:70px; height:60px; margin:0;
+  background:var(--tint); border-radius:var(--radius-control);
+}
+.island-ships a span span {
+  display:block; font-size:12px; font-weight:550; color:var(--muted); margin-top:var(--space-1);
+}
+.island-ships a svg { color:var(--ink); width:16px; height:16px }
+.island-ships a:is(:hover,:focus-visible) { border-color:var(--ink); background:var(--tint) }

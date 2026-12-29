@@ -229,3 +229,11 @@ kbd {
 }
 
 :where(.lookup,.search):has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px }
+
+:root[data-theme="dark"], :root:not([data-theme]) .appearance-preview {
+  color-scheme: dark;
+  --sea: var(--cream); --accent: var(--turquoise); --brass: var(--gold);
+  --hairline: #304A55; --surface: #142C38; --sidebar: #10232D;
+  --canvas: var(--night); --subtle: #a9bdc8; --selected: var(--accent);
+  --selected-text: var(--night); --soft: #203D48; --shadow: 0 12px 32px #0003;
+}

@@ -1,3 +1,4 @@
+import {gearShapes} from './gear-shapes.js'
 import {formsFor} from './transformations.js'
 
 // Scene keys belong to a person. The stop is the story setting, including
@@ -8,7 +9,11 @@ function register(name,rows){
   for(const [id,stop,title,palette,styles='',powers=''] of rows){
     const [top,bottom,trim='gold']=palette.split(' ')
     const tags=new Set(styles.split(' '))
-    for(const power of ['base',...powers.split(' ').filter(Boolean)]){
+    const keys=new Set(powers.split(' ').filter(Boolean))
+    if(name==='Monkey D. Luffy')for(const row of gearShapes){
+      if(row.variant&&keys.has(row.parent)&&stop>=row.start&&stop<=row.end)keys.add(row.key)
+    }
+    for(const power of ['base',...keys]){
       const key='look-'+id+(power==='base'?'':'-'+power)
       if(looks.has(key)||power!=='base'&&!Object.hasOwn(formsFor(name),power))
         throw new Error('Invalid appearance '+name+' '+key)
@@ -26,20 +31,20 @@ register('Monkey D. Luffy',[
   ['sky',15,'Skypiea · Wristband','red navy black','vest band'],
   ['afro',16,'Long Ring Long Land · Afro Luffy','red brown white','boxing'],
   ['return',19,'Water 7 · Galley-La','white blue navy','galley'],
-  ['lobby',18,'Enies Lobby · Black shorts','red ink gold','vest pocket','g2 g3'],
-  ['bark',20,'Thriller Bark · Orange vest','orange red','vest','g2 g3'],
+  ['lobby',18,'Enies Lobby · Black shorts','red ink gold','vest pocket','g2 g3 small'],
+  ['bark',20,'Thriller Bark · Orange vest','orange red','vest','g2 g3 small'],
   ['knight',20,'Thriller Bark · Knight','silver red gold','armor steel'],
-  ['grove',21,'Sabaody · Blue vest','sky navy','vest','g2 g3'],
+  ['grove',21,'Sabaody · Blue vest','sky navy','vest','g2 g3 small'],
   ['lily',22,'Amazon Lily · Light blue vest','teal wine','vest flowers','g2'],
-  ['prison',23,'Impel Down · Infiltration','teal wine','vest','g2 g3'],
-  ['ford',24,'Marineford · Yellow vest','yellow red','vest','g2 g3'],
+  ['prison',23,'Impel Down · Infiltration','teal wine','vest','g2 g3 small'],
+  ['ford',24,'Marineford · Yellow vest','yellow red','vest','g2 g3 small'],
   ['training',25,'Rusukaina · Recovery','white red','bandage'],
   ['fish',27,'Fish-Man Island · Criminal shirt','sky blue white','tee stripes'],
   ['snow',28,'Punk Hazard · Coat','red blue white','cold stripes'],
   ['lucy',29,'Dressrosa · Lucy','black blue gold','gladiator flowers'],
   ['rosa',29,'Dressrosa · Sunflowers','ink blue yellow','flowers','g2 g3'],
   ['zou',30,'Zou · Laced shirt','red brown gold','lace'],
-  ['cake',31,'Whole Cake · Frilled shirt','white red wine','ruffle','g2 g3 g4'],
+  ['cake',31,'Whole Cake · Frilled shirt','white red wine','ruffle','g2 g3 g4 tankman snakeman'],
   ['tea',31,'Tea Party · Red suit','wine red black','tie'],
   ['samurai',32,'Wano · Samurai armor','red navy gold','armor'],
   ['farewell',32,'Wano · Farewell','red red white','kimono stripes'],

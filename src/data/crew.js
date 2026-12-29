@@ -38,7 +38,7 @@ const posters={
 // Inclusive debut and optional last stop. New catalog forms stay out of the
 // voyage until their availability is known.
 const forms={
-  'Monkey D. Luffy':{g2:[18],g3:[18],nightmare:[20,20],g4:[29],tankman:[31,31],snakeman:[31],g5:[32],giant:[32]},
+  'Monkey D. Luffy':{g2:[18],g3:[18],nightmare:[20,20],g4:[29],g5:[32]},
   'Roronoa Zoro':{asura:[18]},
   Sanji:{diable:[18],raid:[32,32],ifrit:[32]},
   'Tony Tony Chopper':{heavy:[12],jump:[12,25],arm:[12,25],walk:[12],guard:[12],horn:[12],monster:[18],kungfu:[27],baby:[32,32]},

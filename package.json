@@ -17,7 +17,7 @@
     "audit:forms": "node reference/tools/audit-forms.mjs",
     "build:forms": "node reference/tools/build-forms.mjs",
     "test:wardrobe": "node tests/wardrobe.mjs",
-    "test:forms": "node tests/transformations.mjs && node tests/character-effects.mjs",
+    "test:forms": "node tests/transformations.mjs && node tests/character-effects.mjs && node tests/gear-motion.mjs",
     "test:language": "node tests/language.mjs",
     "export:characters": "node reference/tools/export-characters.mjs",
     "catalog": "node reference/tools/catalog.mjs",

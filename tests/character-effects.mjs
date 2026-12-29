@@ -6,6 +6,8 @@ import {effectSources,mountEffects} from '../src/scene/characters/effects.js'
 const scene=new Scene()
 for(const [name,form,kind] of [
   ['Monkey D. Luffy','g2','steam'],['Monkey D. Luffy','look-lobby-g2','steam'],
+  ['Monkey D. Luffy','redhawk','fire'],['Monkey D. Luffy','feralbolt','bolt'],
+  ['Monkey D. Luffy','feralbolt','cloud'],['Monkey D. Luffy','runner','dust'],
   ['Monkey D. Luffy','tankman','cloud'],['Jewelry Bonney','nika','cloud'],
   ['Sanji','diable','fire'],['Sanji','ifrit','bolt'],['Smoker','smoke','smoke'],
   ['Monet','snow','flake'],['Portgas D. Ace','fire','spark'],['Borsalino','light','glint'],

@@ -9,13 +9,33 @@ export function portrait(p,parts,who,c,at,scale=1,gear,look){
   const g=p.group('Portrait',...at),q=parts(g)
   g.scale.setScalar(scale)
   g.scale.y*=g.parent.scale.x
-  const hair=who==='Franky'?0x5dd8ec:gear==='g5'?0xfafaff:who==='Zoro'?0x51af62:who==='Sanji'?0xffd352:who==='Nami'?0xff781c:0x171420
+  const hair=who==='Franky'?0x5dd8ec:(gear==='g5'||gear==='laugh')?0xfafaff:who==='Zoro'?0x51af62:who==='Sanji'?0xffd352:who==='Nami'?0xff781c:0x171420
   if(who==='Usopp')usoppFace(q,c,look?.early)
   else face(q,who,c,undefined,gear,look?.early,look?.has('child'))
   if(look?.early&&who==='Sanji')g.scale.x*=-1
-  hairSculpt(q,who,hair,parts,look)
+  if(who==='Luffy'&&gear==='aged')oldHair(q)
+  else hairSculpt(q,who,hair,parts,look,gear)
   if(look)headwear(q,look)
   return g
+}
+
+function oldHair(p){
+  const white=0xfffcf6
+  p.ball(white,0,.179,-.236,.411,.354,.267)
+  for(const s of sides){
+    for(let i=0;i<5;i++){
+      const z=.143-i*.105,x=s*(.347+.062*Math.sin(i*.776))
+      sweep(p,white,[[x*.871,.204,z,.115],[x,.268,z,.118],[x*1.138,.19,z-.04,.103],
+        [x*1.164,.084,z-.024,.09],[x*1.258,.033,z+.027,.053],[x*1.249,.106,z+.042,0]])
+    }
+    for(let i=0;i<5;i++){
+      const x=s*(.024+i*.061),y=-.455+.006*i*i,z=.249-.006*i*i
+      sweep(p,white,[[x,y+.116,z,.067],[x,y,z+.04,.099],[x*1.14,y-.097,z+.062,.072],
+        [x*1.36,y-.139,z+.126,0]])
+    }
+  }
+  for(let i=-1;i<=1;i++)sweep(p,white,[[i*.084,.379,.231,.068],[i*.087,.462,.267,.098],
+    [i*.102+.088,.543,.197,.082],[i*.083+.193,.594,.074,0]])
 }
 
 function usoppFace(q,c,early){
@@ -58,13 +78,26 @@ function usoppFace(q,c,early){
   for(const a of [0,1])q.line(ink,.008,...edge(a))
 }
 
-function hairSculpt(p,who,hair,parts,look){
+function hairSculpt(p,who,hair,parts,look,gear){
   const nami=who==='Nami',robin=who==='Robin',sanji=who==='Sanji',zoro=who==='Zoro',usopp=who==='Usopp'
   const long=nami||robin
   const tint=i=>shade(hair,1+.173*Math.sin(i*12.74))
   p.ball(hair,0,.172,-.071,.443,.443,.431)
   if(zoro)p.ball(hair,0,.092,-.124,.422,.425,.362)
   else p.ball(hair,0,.023,-.182,.44,.468,.342)
+  if(who==='Luffy'&&look?.has('boxing')){
+    // A continuous cap curls down the temples and leaves the brow clear.
+    form(p,hair,[[-.315,.026,.037,0,-.344],[-.194,.473,.387,0,-.324],
+      [.071,.721,.581,0,-.213],[.316,.859,.718,0,-.137],[.644,.914,.808,0,-.119],
+      [.994,.797,.716,0,-.126],[1.271,.524,.487,0,-.132],[1.414,0,0,0,-.133]],
+      {distort:([x,y,z],a,t)=>{
+        const lift=.255*Math.max(0,Math.cos(a))**2*Math.max(0,1-t*2)
+        const ripple=.019*Math.sin(29*a+5*t)*Math.sin(33*t+3*a)*Math.sin(pi*t)
+        return [x*(1+ripple),y+lift,z*(1+ripple)]
+      },segments:96})
+    around(27,(x,z,i)=>p.ball(tint(i),x*.439,.019+.19*z+.022*Math.sin(i*9),z*.399-.085,.114,.135,.119))
+    return
+  }
   if(usopp){
     around(18,(x,z,i)=>{if(z<.38)p.ball(hair,x*.433,-.025,-.116+z*.5,.195,.227,.211)})
     around(13,(x,z,i)=>p.ball(tint(i),x*.323,-.361+z*.22,-.525,.19))
@@ -113,7 +146,7 @@ function hairSculpt(p,who,hair,parts,look){
     }
     return
   }
-  if(robin&&look)return
+  if(robin&&(look||gear==='demonio'))return
   if(robin){
     for(const s of sides)sweep(p,hair,[[s*.291,.346,.235,.054],[s*.348,.067,.216,.041],[s*.329,-.184,.239,.023],[s*.267,-.361,.243,.015],[s*.317,-.589,.181,.001]])
     for(const s of sides){
@@ -131,18 +164,34 @@ function hairSculpt(p,who,hair,parts,look){
     p.rod('gold',[-.043,.335,.447],[.043,.335,.447],.011)
     return
   }
-  if(nami||who==='Luffy'){
-    const tips=nami?[-.343,-.208,-.061,.08,.189,.301]:[-.333,-.262,-.082,.054,.202,.299,.338]
-    tips.forEach((x,i)=>{
-      const h=nami?[.057,.128,.145,.096,.131,.091][i]:[-.119,.05,.106,.005,.111,.056,-.142][i]
-      const a=x+(nami?.106:-.041)
+  if(who==='Luffy'){
+    // Break the cap into swept tufts, keeping the ears and the eye scar clear.
+    if(gear==='g5'||gear==='laugh')return
+    for(const [x,y,lean] of [[-.347,-.119,-.078],[-.278,.071,.047],[-.149,.113,-.028],[-.042,.016,.06],[.102,.098,.061],[.231,.04,.034],[.347,-.106,-.055]]){
       const z=.441-.839*x*x
-      sweep(p,tint(i),[[a*.41,.472,.171,.072],[a*.732,.353,.324-.473*x*x,.081],[(x+a)/2,.222,z-.029,nami?.051:.063],[x,h,z,.001]])
+      sweep(p,hair,[[x*.64,.414,.206,.109],[x*.88-lean*.55,.292,z-.104,.078],[x-lean*.53,.184,z-.021,.069],[x,y,z,0]])
+    }
+    around(23,(x,z,i)=>{
+      if(z>.527)return
+      const t=Math.sin(i*12.98),lift=.079*Math.cos(i*8)
+      const y=(z>.166?-.071:-.245)+lift
+      const out=.522
+      sweep(p,tint(i),[[x*.237,.381,z*.222,.124],[x*.386,.147,z*.414-.049,.104],
+        [x*.444+.044*t,y+.146,z*.447-.087,.077],[x*out+.067*t,y,z*.531-.096,0]])
+    })
+    return
+  }
+  if(nami){
+    const tips=[-.343,-.208,-.061,.08,.189,.301]
+    tips.forEach((x,i)=>{
+      const h=[.057,.128,.145,.096,.131,.091][i]
+      const a=x+.106
+      const z=.441-.839*x*x
+      sweep(p,tint(i),[[a*.41,.472,.171,.072],[a*.732,.353,.324-.473*x*x,.081],[(x+a)/2,.222,z-.029,.051],[x,h,z,.001]])
     })
     if(nami)return
   }
   around(19,(x,z,i)=>{
-    if(who==='Luffy'&&z>.552)return
     const y=z>.61?.123+.053*Math.cos(i*9.3):z>.2?-.119:-.329
     const dx=Math.cos(i*14)*.079
     if(sanji&&z>.442||long&&z<.66)return

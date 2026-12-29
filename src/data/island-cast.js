@@ -1,3 +1,4 @@
+import {shapeGroup} from './shapes.js'
 import {journey} from './places.js'
 import {lore} from './lore.js'
 import {characterStats} from './character-stats.js'
@@ -47,27 +48,46 @@ const forms={
     'Baby 5':'weapon',Kyros:'soldier',Cavendish:'hakuba',Gladius:'rupture',Dellinger:'fangs',
     'Lao G':'battle',Bellamy:'spring',Trebol:'revealed',Sabo:'fire'},
   30:{[chopper]:'heavy walk','Kozuki Momonosuke':'young',Sheepshead:'ram',Jack:'beast',Pekoms:'turtle','Caesar Clown':'gas'},
-  31:{[luffy]:'snakeman tankman g4 g2 g3',[chopper]:'monster guard heavy kungfu',Sanji:'diable',Brook:'soul',
+  31:{[luffy]:'g4 g2 g3',[chopper]:'monster guard heavy kungfu',Sanji:'diable',Brook:'soul',
     Carrot:'sulong',Pekoms:'sulong turtle','Charlotte Linlin':'hunger','Charlotte Brûlée':'mirror',
     'Charlotte Cracker':'biscuit','Charlotte Oven':'heat','Charlotte Smoothie':'juice','Charlotte Katakuri':'mochi',
     'Capone Bege':'fortress',Tamago:'hiyoko niwatori',Prometheus:'blaze',Zeus:'storm',Napoleon:'saber','Caesar Clown':'gas'},
-  32:{[luffy]:'g5 giant g4 snakeman g2 g3',[zoro]:'asura',Sanji:'ifrit raid diable',[robin]:'demonio gigante',
-    [chopper]:'monster baby heavy guard kungfu',Franky:'general',Brook:'soul',Carrot:'sulong',Inuarashi:'sulong',
+  32:{[luffy]:'g5 g4 g2 g3',[zoro]:'asura',Sanji:'ifrit raid diable',[robin]:'demonio gigante',
+    [chopper]:'monster baby heavy guard kungfu',Franky:'general',Brook:'soul',Carrot:'sulong',Wanda:'sulong',Sicilian:'sulong',Inuarashi:'sulong',
     Nekomamushi:'sulong','Kozuki Momonosuke':'dragon young adult',Kaido:'hybrid dragon',Yamato:'hybrid beast',
     'Eustass Kid':'punk','Scratchmen Apoo':'music','Basil Hawkins':'straw','X Drake':'hybrid beast',
     Jack:'hybrid beast',King:'hybrid beast',Queen:'hybrid beast',Ulti:'hybrid beast','Page One':'hybrid beast',
     Sasaki:'hybrid beast','Who’s-Who':'hybrid beast','Black Maria':'spider','Kurozumi Orochi':'orochi',
     Hyogoro:'restored',Shinobu:'drained','Charlotte Linlin':'empowered',Marco:'hybrid beast',Aramaki:'forest',[ace]:'fire'},
-  33:{[luffy]:'g5 giant snakeman g4 g3',[lucci]:'awakened hybrid',Kaku:'awakened',Stussy:'bat',
+  33:{[luffy]:'g5 g4 g3',[lucci]:'awakened hybrid',Kaku:'awakened',Stussy:'bat',
     Sanji:'ifrit diable',[chopper]:'guard heavy','Jewelry Bonney':'nika distorted child elder',Borsalino:'light',
     'Jaygarcia Saturn':'gyuki','Marcus Mars':'itsumade','Topman Warcury':'fengxi',
     'Ethanbaron V. Nusjuro':'bakotsu','Shepherd Ju Peter':'worm',Caribou:'swamp'},
-  34:{[luffy]:'g5 giant g4 g3',Sanji:'ifrit diable',[chopper]:'heavy walk',Loki:'beast hybrid',
+  34:{[luffy]:'g5 g4 g3',Sanji:'ifrit diable',[chopper]:'heavy walk',Loki:'beast hybrid',Imu:'devil',
     Killingham:'beast hybrid',Dorry:'reversi',Brogy:'reversi',Gunko:'reversi','Rocks D. Xebec':'reversi'},
   35:{Kuzan:'ice'},46:{'Rocks D. Xebec':'reversi'},56:{Perona:'spectral'},
-  62:{Imu:'devil','Jewelry Bonney':'elder',Sabo:'fire',Karasu:'soot',Aramaki:'forest'},
+  62:{'Jewelry Bonney':'elder',Sabo:'fire',Karasu:'soot',Aramaki:'forest'},
   63:{Shiryu:'invisible',Kuzan:'ice','Avalo Pizarro':'island','Sanjuan Wolf':'colossus',Perona:'spectral'},
   65:{[law]:'disease',Penguin:'disease',Shachi:'disease',Bepo:'sulong',Stronger:'pegasus'}
+}
+
+// Featured scenes by visit. Gear availability alone would carry earlier
+// attacks (including Jump Rope against Kaido) into unrelated fights.
+const scenes={
+  18:'jetgatling jetbazooka jetpistol giantballoon giantaxe giantwhip small',
+  20:'jetpistol jetshell small',
+  21:'jetpistol small',
+  22:'jetbazooka',
+  23:'jetpistol jetbazooka small',
+  24:'jetpistol jetbazooka small',
+  26:'jetpistol',
+  27:'redhawk elephantgatling',
+  28:'grizzly',
+  29:'redhawk hawkgatling thor kingkong rhino culverin spent',
+  31:'redhawk tankman snakeman kingcobra kongorgan blackmamba spent',
+  32:'redroc snakeman kongorgan spent giant muscle balloon silhouette flat lightning bajrang rope runner aged',
+  33:'snakeman giant baseball goggles star cymbal whip rocket dawngatling runner dawnballoon aged',
+  34:'partial giant feral feralbolt'
 }
 
 // Extra locations are indexed geographically. Use the story period of the
@@ -157,9 +177,13 @@ function record(place,name){
   const types=localHaki(name,id,stop,crew,latest)
   const status=types.length?'known':latest.haki.status==='unknown'?'unknown':'unconfirmed'
   const base=storyAppearance(name,place)
-  const powers=(forms[id]?.[name]?.split(' ')??[]).map(key=>({
-    key,label:formsFor(name)[key],appearance:sceneLooks(name,id,key)[0]?.key??key
-  }))
+  const featured=scenes[id]?.split(' ')??[]
+  const powers=(forms[id]?.[name]?.split(' ')??[]).map(key=>{
+    const appearance=sceneLooks(name,id,key)[0]?.key??key
+    const group=shapeGroup(name,appearance,id)
+    const shapes=group?.options.filter(option=>option.key===key||featured.includes(option.key))??[]
+    return {key,label:formsFor(name)[key],appearance,shapes}
+  })
   return {name,base,powers,appearance:powers[0]?.appearance??base,
     haki:{types,status,techniques:techniques[id]?.[name]??[]},
     bounty:localBounty(name,id,stop,crew,latest),crossGuild:stop>=32?latest.crossGuild:null}

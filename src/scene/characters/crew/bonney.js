@@ -136,6 +136,10 @@ export function bonney(p,parts,key){
     }
     for(const s of sides)sweep(q,nika?mist:wine,[[0,5.47,.188,.041],[s*.188,5.414,.227,.072],[s*.316,5.516,.109,0]])
   }
+  if(key==='base'){
+    q.ring(brass,-hips*.72,4.013,.231,.105,.022)
+    for(const s of sides)q.line(wine,.018,[s*.242,4.123,.266],[s*.188,4.486,.254],[s*.289,5.044,.291],[s*.238,5.398,.262])
+  }
   if(buff)for(const s of sides){
     q.ball(cloth,s*.447,5.108,.354,.539,.374,.301)
     for(let i=0;i<3;i++)q.ball(cloth,s*.228,4.748-.243*i,.369-.055*i,.239,.159,.119)

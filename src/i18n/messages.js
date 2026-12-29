@@ -1,3 +1,4 @@
+import {gearShapes,shapeTitle} from '../data/gear-shapes.js'
 import {formNames} from './form-names.js'
 
 // English key | Italian | French | Spanish | German | Japanese
@@ -21,6 +22,22 @@ Map projection|Proiezione della mappa|Projection cartographique|Proyección del 
 Atlas|Atlante|Atlas|Atlas|Atlas|地図
 Models|Modelli|Modèles|Modelos|Modelle|モデル
 Search models|Cerca modelli|Rechercher un modèle|Buscar modelos|Modelle suchen|モデルを検索
+Form|Forma|Forme|Forma|Form|形態
+Body shapes|Forme fisiche|Formes corporelles|Formas corporales|Körperformen|体型
+Techniques|Tecniche|Techniques|Técnicas|Techniken|技
+Aftereffects|Effetti collaterali|Contrecoups|Efectos secundarios|Nachwirkungen|反動
+Exhausted|Esausto|Épuisé|Agotado|Erschöpft|疲労
+Muscle|Muscoli|Muscles|Músculo|Muskeln|筋肉
+Goggles|Occhialoni|Lunettes|Gafas|Schutzbrille|ゴーグル
+Lightning|Fulmine|Foudre|Rayo|Blitz|雷
+Balloon|Pallone|Ballon|Globo|Ballon|風船
+Flattened|Appiattito|Aplati|Aplastado|Platt|ぺちゃんこ
+Shape|Aspetto|Silhouette|Aspecto|Gestalt|形態
+Shrunken|Rimpicciolito|Rétréci|Encogido|Geschrumpft|チビ
+Boundman|Boundman|Boundman|Boundman|Boundman|バウンドマン
+Tankman|Tankman|Tankman|Tankman|Tankman|タンクマン
+Snakeman|Snakeman|Snakeman|Snakeman|Snakeman|スネイクマン
+Giant|Gigante|Géant|Gigante|Riese|巨人
 Standard|Standard|Standard|Estándar|Standard|通常形態
 Characters|Personaggi|Personnages|Personajes|Figuren|キャラクター
 Preview|Anteprima|Aperçu|Vista previa|Vorschau|プレビュー
@@ -263,6 +280,9 @@ Dressrosa to Green Bit|Da Dressrosa a Green Bit|De Dressrosa à Green Bit|De Dre
 Places|Luoghi|Lieux|Lugares|Orte|場所
 People|Persone|Personnages|Personas|Personen|人物
 Ships|Navi|Navires|Barcos|Schiffe|船
+Flashback|Flashback|Retour en arrière|Recuerdo|Rückblick|回想
+Wreck|Relitto|Épave|Naufragio|Wrack|沈没船
+Beneath Mt. Fuji|Sotto il monte Fuji|Sous le mont Fuji|Bajo el monte Fuji|Unter dem Fuji|藤山の地下
 Animals|Animali|Animaux|Animales|Tiere|動物
 Regions|Regioni|Régions|Regiones|Regionen|地域
 Named animals|Animali con nome|Animaux nommés|Animales con nombre|Tiere mit Namen|名前のある動物
@@ -286,3 +306,9 @@ Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|ラフテル
 `.trim().split('\n').map(row=>row.split('|'))
 
 export const messages = new Map([...rows,...formNames].map(([english,...localized])=>[english,localized]))
+
+for(const row of gearShapes)if(row.variant){
+  const gear=messages.get('Gear '+row.parent[1])
+  const label=messages.get(row.label)
+  messages.set(shapeTitle(row),gear.map((name,i)=>name+(i===4?'・':' · ')+(label?.[i]??row.label)))
+}

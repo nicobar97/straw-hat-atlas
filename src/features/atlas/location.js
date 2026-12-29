@@ -77,13 +77,24 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
     $('#resetModel').onclick=viewer.reset
   }
   const article=$('.lore')
+  // Move the same list between tabs, keeping one set of links and images.
+  let ships
+  function placeShips(){
+    if(!ships)return
+    if(panel.classList.contains('reading-story'))article.querySelector('.people').before(ships)
+    else article.before(ships)
+  }
   import('../../ui/lore.js').then(({showLore})=>{
-    if(article.isConnected)showLore(article,p,name=>directory(false,name))
+    if(!article.isConnected)return
+    showLore(article,p,name=>directory(false,name))
+    ships=article.querySelector('.island-ships')
+    placeShips()
   })
   for(const button of panel.querySelectorAll('.story-tabs button'))button.onclick=()=>{
     pause()
     const reading=button.id==='read'
     panel.classList.toggle('reading-story',reading)
+    placeShips()
     $('#overview').setAttribute('aria-pressed',!reading)
     $('#read').setAttribute('aria-pressed',reading)
     $('.detail').scrollTop=0

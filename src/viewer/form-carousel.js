@@ -1,3 +1,5 @@
+import {shapePicker} from '../ui/shape-picker.js'
+import {mainAppearance,shapedAppearance,shapeKey} from '../data/shapes.js'
 import {reveal} from '../ui/motion.js'
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid} from 'lucide'
 import {appearanceSelect} from './appearance-select.js'
@@ -31,7 +33,9 @@ export function createFormCarousel(canvas){
   open.className='open-preview'
   open.setAttribute('aria-haspopup','dialog')
   open.append(createElement(LayoutGrid),t('Preview'))
-  heading.append(outfits.box,forms.box,open)
+  forms.tab.dataset.short=t('Form')
+  const shapes=shapePicker(motion)
+  heading.append(outfits.box,forms.box,shapes.box,open)
   function select(index){
     picker.selectedIndex=(index+picker.length)%picker.length
     picker.dispatchEvent(new Event('change',{bubbles:true}))
@@ -43,7 +47,9 @@ export function createFormCarousel(canvas){
     return button
   }
   const previous=arrow(ChevronLeft,-1),next=arrow(ChevronRight,1)
-  root.append(heading,previous,track,next)
+  const categories=document.createElement('div')
+  categories.className='shape-categories'
+  root.append(heading,categories,previous,track,next)
   root.onkeydown=event=>{
     if(event.target.matches('select')||event.altKey||event.metaKey||event.ctrlKey)return
     const index=picker.selectedIndex
@@ -66,6 +72,11 @@ export function createFormCarousel(canvas){
   function show({id,character},onSelect,initial){
     clear()
     const rows=outfitOptions(character)
+    for(const row of rows)for(const key of row.forms.keys()){
+      if(mainAppearance(character,key)!==key)row.forms.delete(key)
+    }
+    let shape=shapeKey(character,initial)
+    initial=mainAppearance(character,initial)
     const standard=rows[0]
     if(rows.length===1&&standard.forms.size===1)return
     const powers=formsFor(character)
@@ -92,14 +103,28 @@ export function createFormCarousel(canvas){
 
     // Keep a compatible transformation when changing clothes. Otherwise the
     // preview and the selected model both show the new outfit's base pose.
-    const dress=row=>row.forms.get(power)??row.key
+    function dress(row){
+      const base=row.forms.get(power)??row.key
+      return shapedAppearance(character,base,shape)
+    }
     outfits.picture=option=>motion.picture(id,character,dress(byOutfit.get(option.value)))
     forms.picture=option=>motion.picture(id,character,outfit.forms.get(option.value))
     function sync(){
       canvas.dataset.form=dress(outfit)
+      shapes.update(character,canvas.dataset.form,value=>{
+        shape=shapeKey(character,value)
+        if(picker===shapes.select)sync()
+        else browse(shapes)
+        onSelect(value)
+      })
+      if(!shapes.box.hidden)shapes.sync(picker)
+      if(picker===shapes.select){
+        const selected=picker.selectedOptions[0].parentElement.label
+        for(const button of categories.children)button.setAttribute('aria-pressed',String(button.textContent===selected))
+      }
       outfits.sync(picker)
       forms.sync(picker)
-      const detail=detailsFor(character,power)
+      const detail=detailsFor(character,shapeKey(character,canvas.dataset.form))
       forms.trigger.title=forms.select.title=detail?[detail.arc,detail.description].filter(Boolean).join(' · '):t('Base form')
       for(const [i,button] of Array.from(track.children).entries()){
         const active=i===picker.selectedIndex
@@ -112,6 +137,14 @@ export function createFormCarousel(canvas){
       const focused=track.contains(document.activeElement)
       track.replaceChildren()
       picker=field.select
+      categories.replaceChildren()
+      if(field===shapes)for(const group of picker.children){
+        const button=document.createElement('button')
+        button.textContent=group.label
+        const first=group.firstElementChild.index
+        button.onclick=()=>select(first)
+        categories.append(button)
+      }
       const dressing=field===outfits
       previous.setAttribute('aria-label',t(dressing?'Previous outfit':'Previous form'))
       next.setAttribute('aria-label',t(dressing?'Next outfit':'Next form'))
@@ -120,7 +153,9 @@ export function createFormCarousel(canvas){
         const button=document.createElement('button')
         button.title=option.text
         button.setAttribute('aria-label',option.text)
-        button.onclick=()=>select(option.index)
+        // Sync rebuilds the shape options. Detached options lose their index.
+        const index=option.index
+        button.onclick=()=>select(index)
         button.append(tile)
         track.append(button)
       }
@@ -131,9 +166,10 @@ export function createFormCarousel(canvas){
       if(focused)track.children[picker.selectedIndex].focus({preventScroll:true})
     }
     open.onclick=()=>{
-      previewAppearances({motion,id,character,rows,powers,outfit,power,dressing:picker===outfits.select,
-        apply(row,key,dressing){
+      previewAppearances({motion,id,character,rows,powers,outfit,power,shape,dressing:picker===outfits.select,
+        apply(row,key,dressing,selectedShape){
           outfit=row
+          shape=selectedShape
           power=key
           outfits.select.value=outfit.key
           updateForms()
@@ -144,17 +180,18 @@ export function createFormCarousel(canvas){
     }
     outfits.tab.onclick=()=>browse(outfits)
     forms.tab.onclick=()=>browse(forms)
+    shapes.tab.onclick=()=>browse(shapes)
     outfits.select.onchange=()=>{
       outfit=byOutfit.get(outfits.select.value)
       const reset=!outfit.forms.has(power)
-      if(reset)power='base'
+      if(reset)shape=power='base'
       updateForms()
       if(reset||picker!==outfits.select)browse(outfits)
       else sync()
       onSelect(canvas.dataset.form)
     }
     forms.select.onchange=()=>{
-      power=forms.select.value
+      shape=power=forms.select.value
       if(picker!==forms.select)browse(forms)
       else sync()
       onSelect(canvas.dataset.form)

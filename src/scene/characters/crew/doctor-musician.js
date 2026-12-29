@@ -88,6 +88,8 @@ export function brook(parent,parts,key,look){
   p.ball(bone,0,5.736,.421,.177,.054,.096)
   }
   if(look){
+    if(look.id==='raid')for(const s of sides)p.line('red',.049,[s*.329,5.391,.221],[0,4.921,.326],[-s*.318,4.478,.241])
+    if(look.id==='rosa')for(const s of sides)for(let j=0;j<4;j++)p.ball(brass,s*.153,4.316+j*.222,.285,.051,.051,.029)
     mantle(p,look,5.495,.654,.334)
     const mount=p.group('Headwear',0,6.441,-.041)
     mount.scale.setScalar(1.511)

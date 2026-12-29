@@ -16,6 +16,7 @@ export function createAppearanceMotion(track){
       else visible.delete(entry.target)
     }
     if(!visible.size)render?.([])
+    if(!track&&motion.playing==null&&!playing)motion.sync()
   })
 
   function picture(id,character,appearance){
@@ -60,6 +61,7 @@ export function createAppearanceMotion(track){
     for(const tile of visible){
       const model=models.get(tile)
       if(!model||!tile.isConnected)continue
+      if(!track&&!playing&&tile.querySelector('canvas'))continue
       let item=targets.get(model.key)
       if(!item){
         item={...model,tiles:[],previewWidth:overlay?252:168}
@@ -71,7 +73,7 @@ export function createAppearanceMotion(track){
         item.previewWidth=560
       }
     }
-    render([...targets.values()],track||motion.sharedClock?undefined:now)
+    render([...targets.values()],track||motion.sharedClock||!playing?undefined:now)
   }
   function reset(){
     observer.disconnect()
@@ -93,7 +95,7 @@ export function createAppearanceMotion(track){
     overlay=dialog
     control=button
     button.hidden=!motion.sync||render===null
-    playing=motion.playing
+    playing=motion.playing??!matchMedia('(prefers-reduced-motion: reduce)').matches
     function update(){
       const action=t(playing?'Pause animation':'Play animation')
       button.setAttribute('aria-label',action)
@@ -118,13 +120,19 @@ export function createAppearanceMotion(track){
   // A standalone menu has no carousel viewer to drive its frames.
   if(!track){
     let frame
+    // Without a parent viewer, render each visible tile once even when
+    // reduced motion is on. The renderer spreads new models across frames.
+    function needsFrame(){
+      return overlay&&!control.hidden&&(playing||motion.playing==null&&
+        [...visible].some(tile=>tile.isConnected&&models.has(tile)&&!tile.querySelector('canvas')))
+    }
     function tick(now){
       motion.draw(now)
-      if(control&&!control.hidden)frame=requestAnimationFrame(tick)
+      if(needsFrame())frame=requestAnimationFrame(tick)
     }
     motion.sync=()=>{
       cancelAnimationFrame(frame)
-      if(overlay&&playing)frame=requestAnimationFrame(tick)
+      if(needsFrame())frame=requestAnimationFrame(tick)
     }
   }
   return motion

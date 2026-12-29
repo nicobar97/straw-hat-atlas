@@ -152,6 +152,9 @@ export function franky(p,parts,key,look){
       [[s*.519,5.74,.406],[s*1.38,5.225,.667],[s*1.057,4.525,.655]])
     if(look?.early){
       originalArm(p,parts,s,fabric)
+      if(look.id==='water')p.star(look.trim,s*.923,5.12,.748,.153)
+      if(look.id==='grove')p.line(look.trim,.037,[s*.609,5.612,.581],[s*.975,5.212,.739],[s*1.049,4.596,.674])
+      if(look.id==='bark')around(5,(a,b)=>p.ball('white',s*.963+.082*a,5.144+.082*b,.749,.041,.086,.029).rotation.z=-Math.atan2(a,b))
       continue
     }
     p.rod(steel,[s*1.107,5.067,0],[s*1.512,5.135,0],.821,.832)
@@ -166,7 +169,11 @@ export function franky(p,parts,key,look){
     }else if(look.has('hat')){
       for(const s of sides)strip(p,'white',[[s*.589,5.514,.593],[0,4.524,.913]],[[0,5.384,.789],[0,4.524,.916]])
       p.rod(ink,[0,5.212,.89],[0,4.131,.857],.096,.059)
-    }else p.star(look.trim,0,4.342,.894,.365)
+    }else{
+      p.star(look.trim,0,4.342,.894,.365)
+      if(look.id==='corrida')p.ring(look.trim,0,4.342,.894,.413,.041)
+      if(look.id==='zou')form(p,look.trim,[[2.724,1.162,.752],[2.914,1.153,.764]])
+    }
   }
   if(look?.has('towel'))for(const s of sides)sweep(p,'yellow',[[s*.389,5.496,.136,.11],[s*.677,5.357,.692,.146],[s*.782,4.564,.877,.136],[s*.671,3.971,.774,.194]])
   if(look?.has('armor')){
@@ -228,6 +235,11 @@ function kimono(p,look){
     const [y,w,d]=sample(robe,t)
     const f=1+ripple*Math.cos(folds*a+t*1.35)
     return [Math.sin(a)*(w*f+lift),y,Math.cos(a)*(d*f+lift)]
+  }
+  const borders={ford:[.023],fish:[.024,.052],cake:[.035,.068,.103],raid:[.033,.099]}[look?.id]
+  if(borders)for(const t of borders){
+    const edge=v=>Array.from({length:101},(_,j)=>cloth(j*Math.PI/50,v,.028))
+    strip(p,look.trim,edge(t),edge(t+.013))
   }
   for(const [a,t] of [[-.8,.058],[.128,.104],[.85,.181],[-1.16,.292],[-.462,.282],[.369,.314],
     [-1.22,.557],[-.655,.639],[.661,.568],[1.19,.704],[-1.122,.793],[-.312,.513],[1.33,.059]]){

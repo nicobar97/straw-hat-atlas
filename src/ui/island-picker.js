@@ -1,3 +1,4 @@
+import {shapePicker} from './shape-picker.js'
 import {refreshView} from './motion.js'
 import {islandCast} from '../data/island-cast.js'
 import {characterName,formName,t} from '../i18n/index.js'
@@ -16,7 +17,8 @@ export function islandPicker(canvas,model,place,controls,draw){
   picker.setAttribute('aria-label',t('Show on island'))
   picker.title=t('Show on island')
   const lead=actors.children[0].children[0]
-  for(const member of islandCast(place)){
+  const cast=islandCast(place)
+  for(const member of cast){
     const name=characterName(member.name)
     const group=member.powers.length?document.createElement('optgroup'):picker
     if(group!==picker){
@@ -68,12 +70,25 @@ export function islandPicker(canvas,model,place,controls,draw){
     draw()
   }
   focus.onclick=()=>previous?reset():closeUp()
+  const shapes=shapePicker()
+  function updateShapes(){
+    const [name,key]=picker.value.split('|')
+    const power=cast.find(c=>c.name===name)?.powers.find(p=>p.appearance===key)
+    shapes.update(name,key,value=>{
+      actors.userData.select(name,value)
+      closeUp()
+    },place.id,power?.shapes)
+    if(shapes.box.hidden)shapes.box.remove()
+    else picker.after(shapes.box)
+  }
   picker.onchange=()=>{
+    updateShapes()
     const [name,appearance]=picker.value.split('|')
     actors.userData.select(name,appearance)
     closeUp()
   }
   bar.append(picker,focus)
+  updateShapes()
   canvas.after(bar)
   return {remove:()=>bar.remove(),reset}
 }

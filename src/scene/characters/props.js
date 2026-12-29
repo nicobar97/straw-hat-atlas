@@ -1,3 +1,4 @@
+import {wings} from './beasts.js'
 import {emit} from './effects.js'
 import {around,pi,sides} from './shapes.js'
 
@@ -78,7 +79,7 @@ export function equipment(parent,s,fist,d){
     if(has('cane staff trident spear axe axes axeHand scythe spade jitte pipe fork brush hammer baton tonfa club flag slingshot')){
       const c=has('staff')?'sky':has('trident')?'gold':has('club')?'ink':'brown'
       const l=has('slingshot')?.421:has('cane')?.234:1.454
-      rod(c,[0,has('slingshot club')?-.167:-.896,0],[0,l,0],.039,has('club')?.173:.038)
+      rod(c,[0,has('slingshot club')?-.167:d.build==='tiny'?-.568:-.896,0],[0,l,0],.039,has('club')?.173:.038)
       for(const y of [-.167,.165,l])drum('gold',0,y,0,.054,.054,.044)
       if(has('club'))for(let i=0;i<5;i++)around(6,(x,z)=>rod('silver',[0,.72+i*.159,0],[x*.246,.72+i*.159,z*.246],.076,0))
       if(has('cane'))ball('gold',0,l,0,.092)
@@ -131,10 +132,10 @@ export function equipment(parent,s,fist,d){
       around(9,(x,z,i)=>emit(hand,'fire',x*.178,-.172,z*.184,.159,.58+.17*(i%3),edge,'yellow'))
     }
     if(has('backpack'))p.box('blue',0,.64,-.411,.731,.747,.393)
-    if(has('wings darkWings batWings swans'))for(const j of sides){
-      const c=has('darkWings batWings')?'ink':'white'
-      for(let i=0;i<7;i++)
-        p.ball(c,j*(.577+i*.108),.577+.139*i,-.454,.194,.613,.107).rotation.z=-j*(.807-i*.084)
+    if(has('wings darkWings batWings swans')){
+      const pair=p.group('Shoulder wings',0,.721,-.237)
+      pair.scale.set(.532,.644,.714)
+      wings(parts(pair),has('darkWings batWings')?'ink':'white',has('batWings'))
     }
     if(has('drums'))for(let i=-2;i<=2;i++){
       const x=Math.sin(i*.959)*1.034,y=1.288+Math.cos(i*.959)*1.191

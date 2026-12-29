@@ -1,10 +1,16 @@
 export {mountEffects} from './effects.js'
+import {nidhogg,revealedImu} from './elbaf.js'
 import {bonney} from './crew/bonney.js'
 import {lucci} from './crew/lucci.js'
 import {childhood} from './crew/flashbacks.js'
 import {lookFor} from '../../data/wardrobe.js'
+import {gearByKey} from '../../data/gear-shapes.js'
+import {gearMotion} from './crew/gear-motion.js'
 import {luffyIdle} from './crew/luffy-idle.js'
-import {state} from './states.js'
+import {birdBody,ironGiant} from './anatomy.js'
+import {powerBody,muscleForms} from './power-bodies.js'
+import {hybrid} from './hybrids.js'
+import {state,animalBases} from './states.js'
 import {cleanForms,construct} from './constructs.js'
 import {transform} from './transform.js'
 import {formsFor,detailsFor} from '../../data/transformations.js'
@@ -23,7 +29,7 @@ export function createCharacter(name,form='base',miniature=false){
   const look=lookFor(name,form)
   if(look){
     const power=look.power
-    const direct=name==='Monkey D. Luffy'||name==='Tony Tony Chopper'||power==='asura'
+    const direct=name==='Monkey D. Luffy'||name==='Tony Tony Chopper'||power==='diable'||power==='ifrit'||power==='asura'||power==='gigante'||power==='demonio'
     const root=build(designs[name],direct?power:'base',look)
     root.userData.appearance=form
     if(direct||power==='base')return root
@@ -31,6 +37,14 @@ export function createCharacter(name,form='base',miniature=false){
   }
   if(form!=='base'&&!Object.hasOwn(formsFor(name),form))throw new RangeError('Unknown form '+form+' for '+name)
   if(!Object.hasOwn(designs,name))throw new RangeError('Unknown character '+name)
+  if(name==='Portgas D. Ace'&&form==='fire')return build(designs[name],form)
+  if((name==='Loki'&&form==='beast')||(name==='Imu'&&form==='devil')){
+    const root=new Group(),parts=workshop(miniature)
+    root.name=name
+    const sculpt=name==='Loki'?nidhogg:revealedImu
+    sculpt(parts(root),parts)
+    return root
+  }
   if(name==='Jewelry Bonney'||(name==='Rob Lucci'&&form!=='base')){
     const root=new Group(),parts=workshop(miniature)
     root.name=name
@@ -38,6 +52,20 @@ export function createCharacter(name,form='base',miniature=false){
     builder(parts(root),parts,form)
     return root
   }
+  if(form==='hybrid'||form==='awakened'){
+    const root=new Group()
+    root.name=name
+    hybrid(root,workshop(miniature),name,form==='awakened')
+    return root
+  }
+  if(muscleForms.has(form)||(name==='Bepo'&&form==='sulong'))return build(designs[name],form)
+  if(['adult','drained','female','disease'].includes(form)&&name!=='Trafalgar Law'){
+    const design=form==='adult'?'strong black long pink wine yellow robe sword sash':form==='drained'?'slim brown bun purple pink gold robe scarf flowers':detailsFor(name,form)?.design??designs[name]
+    return build(design,form)
+  }
+  if(form==='hunger'||form==='empowered')return state(build(designs[name],form),name,form)
+  if(form==='before'||form==='revealed')return state(build(detailsFor(name,form).design,form),name,form)
+  if(animalBases.has(form))return state(build(designs[name],form),name,form)
   if(cleanForms.has(form)){
     const root=new Group()
     root.name=name
@@ -51,13 +79,16 @@ export function createCharacter(name,form='base',miniature=false){
     return copy
   }
   if(form==='young'){
-    const dragon=createCharacter(name,'dragon',miniature)
+    const dragon=new Group()
+    dragon.name=name
+    transform(dragon,name,form)
     dragon.scale.setScalar(.38)
     const p=workshop()(dragon)
     for(const s of [-1,1])for(let i=0;i<5;i++)p.ball('gold',s*(.44+i*.26),.36+.19*Math.sin(i),.51,.34)
     return dragon
   }
-  if(form==='asura'||name==='Tony Tony Chopper'||(name==='Trafalgar Law'&&form==='disease'))return build(designs[name],form)
+  if(form==='diable'||form==='ifrit'||form==='asura'||form==='gigante'||form==='demonio'||name==='Tony Tony Chopper'||(name==='Trafalgar Law'&&form==='disease'))return build(designs[name],form)
+  if(form==='reversi')return state(build(designs[name],form),name,form)
   const variant=detailsFor(name,form)
   if(variant?.renderer==='study'){
     const base=variant.design?build(variant.design,'base'):createCharacter(name,'base',miniature)
@@ -81,14 +112,21 @@ function buildCharacter(name,form,design,look,miniature){
   root.name=name
   const builder=name==='Shanks'?shanks:crew[name]
   const parts=workshop(miniature)
+  if(muscleForms.has(form)||(name==='Bepo'&&form==='sulong')){
+    powerBody(root,{name,form,parts,hair,style,top,bottom,accent,has,build})
+    return form==='sulong'?transform(root,name,form):root
+  }
   if(builder){
     if(look?.has('child')){
       childhood(parts(root),parts,name,look)
       return root
     }
     builder(parts(root),parts,form,look)
-    if(form==='giant')transform(root,name,form)
-    if(name==='Monkey D. Luffy')root.animations.push(luffyIdle(root,form))
+    if(form==='giant'||form==='gigante'||form==='demonio')transform(root,name,form,look)
+    if(name==='Monkey D. Luffy'){
+      const animate=form==='small'||gearByKey.get(form)?.variant?gearMotion:luffyIdle
+      root.animations.push(animate(root,form))
+    }
     return root
   }
   if(captains[name]||featured[name]){
@@ -96,9 +134,17 @@ function buildCharacter(name,form,design,look,miniature){
     sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build})
     return root
   }
-  const model=humanoid?figure:creature
+  const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
+  if(name==='Jabra')traits.delete('wolf')
+  if(name==='Chaka')traits.delete('jackal')
+  if(name==='Who’s-Who'){traits.delete('cat');traits.delete('mask')}
+  if(name==='Hody Jones'){traits.delete('fur');traits.add('teeth')}
+  if(name==='Bartolomeo'){traits.delete('fur');traits.add('open')}
+  if(name==='Caesar Clown')traits.delete('stripes')
   if(form==='sulong')traits.delete('shades')
-  model(root,{name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  const animalBase=animalBases.has(form)
+  if(animalBase)traits.delete('spider')
+  model(root,{form,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

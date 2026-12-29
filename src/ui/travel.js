@@ -1,3 +1,5 @@
+import {shapePicker} from './shape-picker.js'
+import {mainAppearance} from '../data/shapes.js'
 import {cascade,dismiss,reveal,refreshView} from './motion.js'
 import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
 import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
@@ -247,15 +249,18 @@ export function openTravel(dialog,current,viewer,options){
     wardrobe.classList.add('crew-outfit')
     wardrobe.hidden=picker.tab.hidden=true
     picker.picture=option=>outfitMotion.picture(personKey(name),name,option.value)
-    host.after(picker.box)
+    const shapes=shapePicker(outfitMotion)
+    host.after(picker.box,shapes.box)
     function render(key,label,appearance=outfitAt(name,current,key)){
-      const look=lookFor(name,appearance)
+      shapes.update(name,appearance,value=>render(key,label,value),current)
+      const parent=mainAppearance(name,appearance)
+      const look=lookFor(name,parent)
       const title=characterName(name)+' · '+(look?.label??label)
       const choices=sceneLooks(name,current,key)
       if(look&&!choices.includes(look))choices.unshift(look)
       picker.box.hidden=!choices.length
       wardrobe.replaceChildren(...choices.map(a=>new Option(a.title,a.key)))
-      wardrobe.value=appearance
+      wardrobe.value=parent
       if(choices.length)picker.sync(wardrobe)
       wardrobe.onchange=()=>render(key,label,wardrobe.value)
       host.dataset.appearance=appearance
