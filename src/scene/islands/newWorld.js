@@ -10,10 +10,19 @@ export const newWorld={
       bend([[x,.113,z],[x+.053,h*.703,z],[x,h,z]],.032,c)
       ball(x,h,z,.089,.147,.079,c)
     })
-    castle(0,0,.11,.958,0x11afae,0xffc7ce);bubble(0,.419,0,1.095);
+    // Lift Ryugu above the coral districts and wrap its approach around
+    // the back of the central formation inside the protective bubble.
+    drum(0,.11,-.071,.212,.403,0x579ba9,.158)
+    drum(0,.49,-.071,.278,.047,0xb6dfcf,.327)
+    castle(0,-.071,.537,.72,0x11afae,0xffc7ce)
+    bubble(0,.419,0,1.095)
+    bend(Array.from({length:16},(_,j)=>{
+      const a=.83+j*.238
+      return [.331*Math.sin(a),.163+j*.024,.331*Math.cos(a)-.071]
+    }),.031,0xf5c4ba)
     // Stacked scalloped coral terraces beneath the protective bubble.
     circle(7,.416,(x,z,a,j)=>{
-      const h=.231+.127*Math.sin(j*2.7)
+      const h=.246+.134*Math.sin(j*2.7)-z*.16
       drum(x,.105,z,.069,h,0x63b5b6,.126)
       for(let k=0;k<2;k++){
         ball(x,h+.061+k*.063,z,.137,.037,.123,k?pink:0x90d8bd)
@@ -67,8 +76,19 @@ export const newWorld={
     if(detail)for(let j=-3;j<=3;j++)box(.607+j*.029,.314,.498,.014,.056,.007,ink,0,-.43)
   },
   // Dressrosa
-  29({detail,box,ball,drum,rim,circle,isle,house,town,castle}){
-    isle();town(16,.702)
+  29({detail,box,ball,drum,rim,circle,isle,house,castle}){
+    isle(0,0,1,.17,0x82ad54,0x9b775e,0xb98c6c)
+    circle(39,.89,(x,z,a,j)=>{
+      // Leave a break in the ring at the harbor.
+      if(j<=1||j>=37)return
+      const h=.208+.088*Math.sin(5*a)**2+.03*Math.cos(17*a)
+      drum(x,-.018,z*.92,.096,h,0x95705a,.073,7)
+      ball(x,h-.012,z*.92,.075,.026,.072,j%2?0xa9a055:grass)
+    })
+    circle(23,.69,(x,z,a,j)=>{
+      if(j===0||j===22)return
+      house(x,z,.736+.139*Math.sin(j*2.72),.172,j%4?tile:blue,chalk,a)
+    })
     drum(.168,.17,-.166,.218,.863,stone,.284,12);drum(.168,1.033,-.166,.321,.046,grass)
     castle(.168,-.166,1.081,.541,tile)
     circle(17,.29,(x,z,a)=>box(x-.19,.348,z+.249,.091,.336,.052,chalk,a))
@@ -95,7 +115,16 @@ export const newWorld={
     bend([[0,.6,.81],[0,.299,1],[0,.047,.94]],.093,0x738399)
     pivot(parts.length-1,0,.60,.81,'trunk',1)
     ball(0,1.039,0,.599,.185,.62,grass);woods(12,.43,1.13)
-    tower(0,0,1.185,.318,.142,gold);
+    // The spreading crown and branching trunk rise behind the walled town.
+    drum(0,1.145,-.113,.116,.391,wood,.058,9)
+    circle(7,.19,(x,z,a,j)=>{
+      bend([[0,1.32,-.113],[x*.38,1.468,z*.41-.113],[x,1.556,z-.113]],.026,wood)
+      ball(x,1.584+.042*Math.cos(3*a),z-.113,.153,.104,.153,j%2?leaf:0x5d923c)
+    })
+    ball(0,1.622,-.113,.19,.127,.191,0x749e39)
+    tower(.064,.102,1.185,.122,.069,gold)
+    drum(0,1.142,0,.476,.096,0xa88f65,.481,28)
+    drum(0,1.226,0,.468,.016,grass,.468,28)
     rim(0,1.125,0,.511,.047,0xab9a73)
     circle(5,.381,(x,z,a,j)=>{
       const h=.174+j*.013
@@ -104,14 +133,15 @@ export const newWorld={
       if(detail)windows(x,1.048+h,z,.088,7,.025,.037,wood)
     })
     if(detail){
-      circle(13,.253,(x,z,a,i)=>house(x,z,.366,1.193,i%2?tile:gold,chalk,a))
+      circle(13,.253,(x,z,a,i)=>house(x,z,.366,1.242,i%2?tile:gold,chalk,a))
       for(const i of [-1,1])for(const j of [-1,1])for(let k=0;k<3;k++)
         rim(i*.266,.161+k*.043,j*.338,.129,.006,0x64737e)
     }
   },
   // Whole Cake Island
-  31({detail,ball,drum,rim,bend,circle,isle,tower,windows,flag}){
-    isle(0,0,.98,.17,0xf5abcb)
+  31({parts,detail,ball,drum,rim,bend,circle,isle,tower,windows,flag}){
+    isle(0,0,.98,.17,0x9dc95f)
+    const chateau=parts.length
     for(let j=0;j<4;j++){
       const w=.686-j*.141,y=.17+j*.249
       drum(0,y,0,w,.247,j%2?pink:0xffe6d3);rim(0,y+.207,0,w,.045,snow)
@@ -135,6 +165,13 @@ export const newWorld={
       ball(.486*i,.545,.527,.055,.064,.053,tile)
     }
     flag(0,1.491,0,.228,0xa32242)
+    for(const part of parts.slice(chateau))part.scale(.718,.819,.718).translate(-.077,.031,-.132)
+    for(const [x,z,r,h,c] of [[-.582,.319,.197,.207,0xffc785],[.589,.131,.224,.292,0xffb0a1],[.019,.594,.213,.143,0xf7a6ce],[.42,-.49,.144,.247,0xffda73],[-.619,-.419,.121,.24,pink]]){
+      drum(x,.162,z,r,h,c,r*.863,16)
+      ball(x,.163+h,z,r*.928,.052,r*.928,snow)
+      ball(x,.241+h,z,.047,.061,.047,tile)
+      if(detail)circle(12,r*.892,(u,v,a,j)=>ball(x+u,.167+h,z+v,.025,.048+.018*(j%3),.025,snow))
+    }
   },
   // Wano Country
   32({parts,detail,pivot,box,ball,drum,bend,circle,isle,house,pagoda}){
