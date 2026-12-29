@@ -58,7 +58,11 @@ for(const engine of [chromium,webkit]){
     await p.click('nav [href="#19"]')
     await p.waitForSelector('.lore h3:text("The first flight")')
     await p.click('#open')
+    const sunny='.island-ships a[href="/models/?type=ships#ship-thousand-sunny"]'
+    await p.waitForSelector('.detail > '+sunny)
     await p.click('#read')
+    await p.waitForSelector('.lore '+sunny)
+    assert.equal(await p.locator('.island-ships a').count(),1)
     assert.equal(await headline.innerText(),lore['Back to Water 7'].title)
     await p.locator('.cast button').getByText('Koby').click()
     assert.equal(await p.inputValue('#query'),'Koby')
@@ -67,6 +71,7 @@ for(const engine of [chromium,webkit]){
     await p.keyboard.press('Enter')
     await p.click('#read')
     assert.match(await p.locator('.cast h4').innerText(),/related characters/i)
+    assert.equal(await p.locator('.island-ships').count(),0)
     assert.equal(await p.locator('.citations a').count(),2)
     await p.click('.wiki')
     await p.waitForSelector('.lore h3:text("The exchange")')
@@ -75,6 +80,7 @@ for(const engine of [chromium,webkit]){
     assert.match(await p.locator('nav [href="#42"]').innerText(),/Related/)
     await p.click('nav [href="#65"]')
     await p.waitForSelector('.lore h3:text("Polar Tang")')
+    assert.deepEqual(await p.locator('.lore .island-ships a').allTextContents(),['Polar Tang'])
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await p.close()
     // Use a fresh context with WebGL enabled for the interactive island.

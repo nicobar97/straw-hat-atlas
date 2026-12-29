@@ -1,11 +1,35 @@
 import assert from 'node:assert/strict'
 import {statSync} from 'node:fs'
 import {fleet,ships} from '../src/catalog/ships.js'
+import {shipsAt} from '../src/catalog/island-ships.js'
 import {cast} from '../src/catalog/index.js'
 import {places} from '../src/data/places.js'
 import {filterModels} from '../src/features/models/filter.js'
 import {modelScene} from '../src/viewer/model-scene.js'
 import {time} from '../src/scene/tide.js'
+
+// The island panel lists vessels physically present, independently of their
+// crew's appearances, the playable voyage ship and broader reference links.
+const local=id=>shipsAt(id).map(({ship})=>ship.name)
+for(const place of places){
+  const names=local(place.id)
+  assert.equal(new Set(names).size,names.length,place.name)
+  assert.ok(!names.includes('Saber of Xebec'),place.name)
+}
+assert.deepEqual(local(0),[])
+assert.deepEqual(local(17),['Going Merry','Oro Jackson'])
+assert.deepEqual(local(19),['Thousand Sunny'])
+assert.ok(!local(21).includes('Perfume Yuda'))
+assert.deepEqual(local(26),['Thousand Sunny','Perfume Yuda'])
+assert.deepEqual(local(28),['Thousand Sunny','Mini-Merry II'])
+assert.deepEqual(local(29),['Thousand Sunny','Queen Mama Chanter'])
+assert.deepEqual(local(65),['Polar Tang'])
+assert.ok(local(22).includes('Polar Tang'))
+assert.ok(local(24).includes('Polar Tang'))
+assert.ok(!local(24).includes('Thousand Sunny'))
+assert.deepEqual(places.filter(p=>local(p.id).includes('Pluton')).map(p=>p.id),[32])
+assert.equal(shipsAt(32).find(({ship})=>ship.name==='Moby Dick').note,'Flashback')
+assert.equal(shipsAt(14).find(({ship})=>ship.name==='St. Briss').note,'Wreck')
 
 const study=modelScene()
 assert.equal(new Set(ships.map(s=>s.id)).size,ships.length)
