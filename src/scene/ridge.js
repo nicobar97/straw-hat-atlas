@@ -1,3 +1,5 @@
+import {H} from '../data/chart.js'
+import {places} from '../data/places.js'
 import * as T from 'three'
 import {time,swell} from './tide.js'
 const pi=Math.PI
@@ -77,29 +79,59 @@ function cliff(u,v){
 
   return [height,c]
 }
+// West and east banks sampled along the two crossings. Unroll the
+// outer Red Line around pixel zero so the chart edges meet on the globe.
+const banks=[
+  [[0,1860,2250],[140,1840,2310],[310,1755,2100],[450,1650,2340],
+   [610,1830,2230],[700,1660,2110],[790,1840,2160],[880,1850,2220],
+   [1059,1890,2225],[1210,1840,2170],[1380,1820,2260],[1590,1730,2140],
+   [1760,1690,2160],[1930,1820,2190],[2085,1830,2160]],
+  [[0,-285,276],[180,-300,370],[340,-160,285],[470,-305,310],
+   [590,-165,155],[740,-180,190],[870,-160,210],[960,-155,140],
+   [1070,-155,130],[1230,-170,175],[1430,-180,255],[1620,-140,280],
+   [1740,-240,300],[1900,-190,320],[2085,-200,270]]
+]
+function bankAt(edge,row){
+  const samples=banks[edge]
+  const i=Math.max(1,samples.findIndex(([y])=>y>=row))
+  const a=samples[i-1],b=samples[i],t=(row-a[0])/(b[0]-a[0])
+  return [1,2].map(j=>lerp(a[j],b[j],t))
+}
+const summit=places[8].y*pi/H
+const seam=id=>(places[id].x-Math.sign(places[id].x)*1800)*pi/1800
 // The mountain, the planar meridian and the circular globe ridge use one altitude field.
 export function ridgeGeometry(view,side=0,fine=false){
   const local=view==='local', flat=view==='flat',N=local?(fine?140:46):92,M=local?(fine?210:70):flat?536:1072
   const p=[],col=[],idx=[],channel=[]
   for(let i=0;i<=M;i++){
     const t=i/M,q=local?(t-.5)*3.24:flat?pi*(t-.5):2*pi*(t-.5)
-    const v=local?q:(q+pi*27/1550)/.158
-    const width=.125+.016*Math.sin(19*q)+.011*Math.cos(71*q)+.038*Math.max(0,1-Math.abs(v)*.52)
+    const back=flat?!!side:Math.abs(q)>pi/2
+    const latitude=flat?q:Math.asin(Math.sin(q))
+    const [west,east]=bankAt(+back,1042.5+latitude*2085/pi)
+    const v=local?q:(q-summit)/.47
+    const width=.125+.016*Math.sin(19*q)+.011*Math.cos(71*q)
     for(let j=0;j<=N;j++){
       const u=2*j/N-1
       const [h,c]=cliff(u,side?100+q*7:v)
-      let ht=!flat&&!local&&i===M?cliff(u,(-pi+pi*27/1550)/.158)[0]:h
-      const lon=u*width
+      let ht=!flat&&!local&&i===M?cliff(u,(-pi-summit)/.158)[0]:h
+      // Taper both banks into one continuous polar cap.
+      const taper=flat?1:smooth(clamp((pi/2-Math.abs(latitude))/.32))
+      const center=back?0:2028
+      const origin=back?0:2048
+      const bank=u<0?west:east
+      const offset=(center-origin+Math.abs(u)*(bank-center)*width/.128)*2*pi/4096
+      const direction=back&&!flat?-1:1
+      const lon=lerp(u*width,direction*offset,taper)
       // Leave space for the underwater cutaway and the plateau under Mary Geoise.
       if(!local&&(flat?side:Math.abs(q)>2.35)){
-        const lat=flat?q:Math.asin(Math.sin(q))
-        const hollow=1-smooth(clamp((Math.hypot(lon,lat)-.102)/.099))
-        const capital=1-smooth(clamp((Math.hypot(lon,lat+205*pi/1550)-.038)/.048))
+        const lat=latitude
+        const hollow=1-smooth(clamp((Math.hypot(direction*lon-seam(27),lat-places[27].y*pi/H)-.065)/.046))
+        const capital=1-smooth(clamp((Math.hypot(direction*lon-seam(62),lat-places[62].y*pi/H)-.052)/.047))
         ht=lerp(ht,-.008,hollow)
         ht=lerp(ht,.109,capital)
       }
       if(local)p.push(u*.87,h*5.24,q*.765)
-      else if(flat)p.push(lon*1800/pi,-q*1550/pi,ht*520)
+      else if(flat)p.push(lon*1800/pi,-q*H/pi,ht*520)
       else p.push(Math.sin(lon)*(1+ht),-Math.sin(q)*Math.cos(lon)*(1+ht),Math.cos(q)*Math.cos(lon)*(1+ht))
       col.push(c.r,c.g,c.b);channel.push(u,side?100+q*7:v,ht)
       if(i&&j){const k=i*(N+1)+j;idx.push(k-N-2,k-1,k,k-N-2,k,k-N-1)}

@@ -1,3 +1,4 @@
+import {H} from '../data/chart.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {time} from './tide.js'
@@ -91,12 +92,12 @@ export function passages(world,flat){
         const [u,v,w,h,s]=routes[i]
         const a=t*s+i*1.77
         x=u+w*cos(a);y=v+h*sin(a)
-        angle=Math.atan2(-w*s*sin(a)*cos(y*PI/1550),h*s*cos(a))
+        angle=Math.atan2(-w*s*sin(a)*cos(y*PI/H),h*s*cos(a))
         size=29*fade
       }
       if(view.globe){
-        const lon=PI*x/1800,lat=PI*y/1550
-        const d=cos(lon-PI*view.x/1800)*cos(lat)*cos(PI*view.y/1550)+sin(lat)*sin(PI*view.y/1550)
+        const lon=PI*x/1800,lat=PI*y/H
+        const d=cos(lon-PI*view.x/1800)*cos(lat)*cos(PI*view.y/H)+sin(lat)*sin(PI*view.y/H)
         if(vapor)size*=T.MathUtils.smoothstep(d,.25,.56)
         frame.visible=d>-.08&&size>.05
         if(!frame.visible)continue

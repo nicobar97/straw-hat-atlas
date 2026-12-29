@@ -1,3 +1,4 @@
+import {H} from '../data/chart.js'
 import * as T from 'three'
 import {time,swell,shelf,extraIslands,poolRadius} from './tide.js'
 
@@ -43,7 +44,7 @@ function waterMaterial(defines,map){
       vec2 uv=localPos.xy*vec2(.014,.028);
       float shelf=texture2D(depthMap,localPos.xy/${2*poolRadius}+.5).r;
     #elif defined(PLANAR)
-      vec2 uv=vec2(localPos.x/3600.,localPos.y/1550.);
+      vec2 uv=vec2(localPos.x/3600.,localPos.y/${H});
     #else
       vec3 a=normalize(localPos);
       vec2 uv=vec2(atan(a.x,a.z)*.15915494,asin(a.y)*.31830989);
@@ -55,7 +56,7 @@ function waterMaterial(defines,map){
         vec2 delta=uv-extras.yz;
         delta.x-=floor(delta.x+.5);
         #ifdef PLANAR
-          vec2 offset=delta*vec2(3600.,1550.);
+          vec2 offset=delta*vec2(3600.,${H});
         #else
           vec2 offset=delta*vec2(2.*cos(PI*extras.z),1.)*PI*536.;
         #endif
@@ -79,8 +80,8 @@ function waterMaterial(defines,map){
       float rim=1.-clamp(dot(N,viewDir),0.,1.);
       float scatter=clamp(.17+.55*undulation.b+.35*swell.a-.24*crossSea.r,0.,1.);
       vec3 water=mix(vec3(.008,.099,.272),vec3(.014,.434,.695),scatter);
-      float belt=abs(abs(uv.y)-.179);
-      water+=vec3(.0,.072,.062)*(1.-smoothstep(.11,.18,abs(uv.y)));
+      float belt=abs(abs(uv.y)-${212.5/2085});
+      water+=vec3(.0,.072,.062)*(1.-smoothstep(.078,.085,abs(uv.y)));
       water+=vec3(.016,.071,.091)*(swell.g+ripple.y-.86);
       // Wind roughens the outer shelf, while the inner edge follows the sand.
       float coast=1.12-1.28*shelf;
@@ -88,7 +89,7 @@ function waterMaterial(defines,map){
       vec3 lagoon=mix(vec3(.015,.64,.71),vec3(.17,.84,.77),swell.g);
       water=mix(water,lagoon,shoal*.93);
       water+=vec3(.08,.14,.12)*shoal*smoothstep(.85,1.3,swell.b+crossSea.g*.7);
-      float band=1.-smoothstep(.005,.023,belt+.002*(swell.g-.5));
+      float band=1.-smoothstep(.015,.02,belt+.002*(swell.g-.5));
       vec4 tide=texture2D(waves,p*vec2(1.6,22.)+drift*4.+vec2(.026,.013)*t);
       water=mix(water,vec3(.09,.76,.83),band*(.41+.36*undulation.a));
       water+=vec3(.46,.29,.26)*band*smoothstep(.66,.93,tide.b);
@@ -143,7 +144,7 @@ function waterMaterial(defines,map){
 }
 
 export function ocean(flat,models){
- const geometry=flat?new T.PlaneGeometry(3600,1550):new T.SphereGeometry(1,384,224)
+ const geometry=flat?new T.PlaneGeometry(3600,H):new T.SphereGeometry(1,384,224)
  const mesh=new T.Mesh(geometry,waterMaterial(flat?{PLANAR:1}:{},shelf(flat,models)))
  mesh.receiveShadow=true
  return mesh

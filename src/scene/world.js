@@ -1,3 +1,4 @@
+import {W,H} from '../data/chart.js'
 import * as T from 'three'
 import {extraIslands,siteWidth,chartTilt} from './tide.js'
 import {places} from '../data/places.js'
@@ -9,7 +10,7 @@ import {buildModel,modelId} from './models.js'
 import {addHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
-export const W=3600,H=1550
+export {W,H}
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
 const shipScale=17

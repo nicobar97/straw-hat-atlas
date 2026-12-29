@@ -1,3 +1,4 @@
+import {belt} from '../data/chart.js'
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
 import {locale,placeName,t} from '../i18n/index.js'
@@ -31,7 +32,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    g.beginPath();g.arc(cx,cy,r+1,0,tau);g.clip()
  }
  if(options.regions){
-   const lines=[['North Blue',-361,-353],['East Blue',globe?260:901,globe?-643:-545],['West Blue',-266,globe?376:340],['South Blue',globe?365:680,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]
+   const lines=globe?[['North Blue',-361,-353],['East Blue',globe?260:901,globe?-643:-545],['West Blue',-266,globe?376:340],['South Blue',globe?365:680,348],['North Blue',-1200,-463],['West Blue',-1280,479],['East Blue',1250,-600],['South Blue',1380,495]]:[['North Blue',-900,-650],['East Blue',900,-650],['West Blue',-900,650],['South Blue',900,650]]
    const regionsDrawn=new Set()
    if(!small)for(const [txt,u,v] of lines.sort((a,b)=>Math.abs(wrap(a[1]-x))-Math.abs(wrap(b[1]-x)))){
      if(regionsDrawn.has(txt))continue
@@ -42,9 +43,9 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      regionsDrawn.add(txt);g.globalAlpha=Math.min(.94,d*2.15)
      title(seaLabel(txt),a,b,f,'#efe5c9',f*.15)
    }
-   for(const u of [-1150,-370,435,1220])for(const v of [-277,277]){
+   for(const u of [-1150,-370,435,1220])for(const v of [-belt,belt]){
      const [a,b,d]=project(u,v)
-     if(d<.44||small||k<.8||v>0&&u===1220)continue
+     if(d<.44||small||globe&&k<.8||v>0&&u===1220)continue
      const [a1,b1]=project(u+4,v)
      g.save();g.translate(a,b);g.rotate(Math.atan2(b1-b,a1-a));g.globalAlpha=.9
      title(seaLabel('Calm Belt'),0,0,Math.min(18,Math.max(10,k*14)),'#d7f8ff',2);g.restore()
@@ -55,8 +56,8 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      if(d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
    for(const u of [-500,425,1225,-1340]){
-     const [a,b,d]=project(u,26)
-     if(a>62&&a<w-62&&d>.47&&k>.46&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?'Grand Line':'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
+     const [a,b,d]=project(u,-128)
+     if(a>62&&a<w-62&&d>.47&&(!globe||k>.46)&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?'Grand Line':'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
    }
    g.globalAlpha=1
  }

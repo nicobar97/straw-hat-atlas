@@ -1,3 +1,4 @@
+import {H} from '../data/chart.js'
 import * as T from 'three'
 import {habitats} from '../data/wildlife.js'
 import {time,chartTilt} from './tide.js'
@@ -97,7 +98,7 @@ export function wildlife(world,flat){
   const rings=ripples()
   const animals=habitats.flatMap(h=>h.sightings).map(({x,y,heading,scale,model})=>{
     const globeSite=new T.Group(),chartSite=new T.Group()
-    globeSite.rotation.set(PI*y/1550,PI*x/1800,0,'YXZ')
+    globeSite.rotation.set(PI*y/H,PI*x/1800,0,'YXZ')
     globeSite.position.set(0,0,1.001).applyQuaternion(globeSite.quaternion)
     globeSite.rotateX(PI/2)
     // Project the same Y-up model onto the chart's water plane like the islands.

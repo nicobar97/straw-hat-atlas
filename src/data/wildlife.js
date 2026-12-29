@@ -1,8 +1,8 @@
 import {places} from './places.js'
 
-// The turquoise bands in ocean.js are centered at ±.179 of the chart height.
+import {belt} from './chart.js'
 // The first sighting in each habitat is the destination in the sea life guide.
-const belt=Math.round(.179*1550)
+
 const calmBelt={region:'Calm Belt',place:8,chapter:101,seaKing:true}
 function offshore(id,dx,dy,model,scale,heading){
   const {x,y}=places[id]
@@ -15,7 +15,7 @@ export const habitats=[
     {x:168,y:belt,model:'striped',scale:.91,heading:.26}
   ]},
   {...calmBelt,name:'Whiskered Sea King',waters:'Southern Calm Belt',sightings:[
-    {x:1605,y:belt,model:'whiskered',scale:1,heading:3.85},
+    {x:1670,y:belt,model:'whiskered',scale:1,heading:3.85},
     {x:179,y:-belt,model:'whiskered',scale:.78,heading:3.98}
   ]},
   {...calmBelt,name:'Hooded Sea King',waters:'Northern Calm Belt',sightings:[
@@ -32,8 +32,8 @@ export const habitats=[
   ]},
   // Ch. 654. The pod surfaces on the New World side of Fish-Man Island.
   {name:'Island Whales',waters:'New World entrance',region:'New World',place:27,chapter:654,sightings:[
-    offshore(27,168,63,'whale',1,.32),
-    offshore(27,218,98,'whale',.69,.32)
+    offshore(27,230,18,'whale',1,.32),
+    offshore(27,270,43,'whale',.69,.32)
   ]},
   // Ch. 705 and 710. The Green Bit crossing lies north of Dressrosa.
   {name:'Fighting Fish',waters:'Dressrosa to Green Bit',region:'New World',place:29,chapter:710,sightings:[

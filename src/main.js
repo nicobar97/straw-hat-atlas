@@ -62,7 +62,10 @@ export function mount(){
     sky.hidden=!globe
     sky.style.opacity=String(Math.min(1,Math.max(0,(4.68-z)/1.62)))
     if(!globe){
-      scale=Math.max(scale,h/H,w/W);y=Math.max(-H/2+cy/scale,Math.min(H/2-(h-cy)/scale,y))
+      scale=w/W*z
+      const limit=Math.max(0,(H-h/scale)/2)
+      y=Math.max(-limit,Math.min(limit,y))
+      if(scale===w/W)x=0
     }
     nav.zoom=z
     const local=globe&&z>3.1&&nav.target>=0
@@ -207,7 +210,7 @@ export function mount(){
   }
   function focusPlace(p,zoomOverride){
     const narrow=w<=650
-    const zoom=zoomOverride??(globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?1.9:1.65,Math.min(3,z)))
+    const zoom=zoomOverride??(globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?6:3,Math.min(9,z)))
     const sheet=narrow&&!panel.hidden
     const lift=sheet?Math.max(0,cy-(panel.getBoundingClientRect().top+92)/2):0
     const dy=globe?Math.asin(Math.min(.78,lift/(baseRadius*zoom)))*H/Math.PI:lift/(scale*zoom/z)
@@ -349,7 +352,7 @@ export function mount(){
   }
   function zoomBy(n,idUnderPointer=-1){
     cancelAnimationFrame(frame)
-    if(!globe){z=Math.max(.55,Math.min(6,z*n));draw();return}
+    if(!globe){z=Math.max(1,Math.min(16,z*n));draw();return}
     if(n>1&&lock===-1){
       const id=idUnderPointer
       if(id!==-1)resetOrbit(id)
@@ -391,7 +394,7 @@ export function mount(){
   }
   function rotate(dx,dy,scaleX=longitudeScale()){
     x=wrap(x-(.978*dx+.208*dy)/scaleX)
-    y=Math.min(750,Math.max(-750,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
+    y=Math.min(H/2-5,Math.max(5-H/2,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
     draw()
   }
   const bindShip=bindGestures(map,mapShip,{
@@ -423,7 +426,7 @@ export function mount(){
         return
       }
       x=wrap(x-dx/scale)
-      y=Math.min(750,Math.max(-750,y-dy/scale))
+      y=Math.min(H/2-5,Math.max(5-H/2,y-dy/scale))
       draw()
     },
     onRelease(e){

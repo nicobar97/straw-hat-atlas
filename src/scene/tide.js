@@ -1,3 +1,4 @@
+import {H} from '../data/chart.js'
 import * as T from 'three'
 // A shared time uniform keeps the surf, river channels and rain in sync in both renderers.
 export const time={value:0}
@@ -24,7 +25,9 @@ swell.wrapS=swell.wrapT=T.RepeatWrapping
 swell.magFilter=T.LinearFilter;swell.minFilter=T.LinearMipmapLinearFilter;swell.generateMipmaps=true;swell.needsUpdate=true
 
 export const chartTilt=.83
-export function siteWidth(p){return p.id===3?19:p.id===16?38:p.id===27?52:p.extra?31:p.id<8?34:49}
+// Closely spaced landmarks share the same scale in the surf and mesh.
+const widths={0:16,1:23,3:17,14:29,15:30,18:29,21:27,22:21,24:25,25:18,26:27,27:33,39:19,40:20,41:19,42:17,55:11,62:28}
+export function siteWidth(p){return widths[p.id]??(p.extra?24:p.id<8?29:36)}
 
 // Signed radial clearance in model units. Take the nearest shore so lagoons
 // and channels between small islands retain their own breaking waves.
@@ -58,11 +61,11 @@ export function shelf(flat,models){
   const w=2048,h=1024,values=new Uint8Array(w*h*2)
   for(const {p,coasts,globeSite} of models){
     if(p.id===62)continue
-    const lat=-p.y*Math.PI/1550,cs=Math.cos(lat),sn=Math.sin(lat)
+    const lat=-p.y*Math.PI/H,cs=Math.cos(lat),sn=Math.sin(lat)
     const scale=globeSite.scale.x,width=siteWidth(p)
-    const cx=w*(.5+p.x/3600),cy=h*(.5-p.y/1550)
+    const cx=w*(.5+p.x/3600),cy=h*(.5-p.y/H)
     const dx=flat?2.4*width*w/3600:w*Math.asin(Math.min(1,2.4*scale/cs))/(2*Math.PI)
-    const dy=flat?2.4*width*h/1550:h*2.4*scale/Math.PI
+    const dy=flat?2.4*width*h/H:h*2.4*scale/Math.PI
     for(let j=Math.max(0,Math.floor(cy-dy));j<Math.min(h,cy+dy);j++){
       const phi=((j+.5)/h-.5)*Math.PI
       const u=Math.cos(phi)/scale,v=Math.sin(phi)/scale
@@ -70,7 +73,7 @@ export function shelf(flat,models){
         // Project the sphere back onto the model's east/south tangent axes.
         const lon=(i+.5-cx)*2*Math.PI/w
         const x=flat?(i+.5-cx)*3600/(width*w):u*Math.sin(lon)
-        const z=flat?(cy-j-.5)*1550/(width*h*Math.sin(chartTilt)):u*sn*Math.cos(lon)-v*cs
+        const z=flat?(cy-j-.5)*H/(width*h*Math.sin(chartTilt)):u*sn*Math.cos(lon)-v*cs
         const k=2*(j*w+(i+w)%w)+Number(!!p.extra)
         values[k]=Math.max(values[k],depth(coasts,x,z))
       }
