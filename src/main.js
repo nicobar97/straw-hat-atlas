@@ -17,9 +17,6 @@ import {seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
 import {loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
 import {time} from './scene/tide.js'
-import {inject} from '@vercel/analytics'
-
-inject()
 
 await loadContent()
 export function mount(){
