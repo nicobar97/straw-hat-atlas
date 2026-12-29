@@ -32,9 +32,12 @@ function clearance(coasts,x,z){
   let d=1.2
   for(const coast of coasts){
     const u=x-coast.x,v=(z-coast.z)/.92,r=coast.radii,n=r.length
+    // Skip angular interpolation when even the widest shore cannot be closer.
+    const distance=Math.sqrt(u*u+v*v)
+    if(distance-coast.maxRadius>=d)continue
     const a=(Math.atan2(u,v)/(2*Math.PI)+1)*n
     const i=Math.floor(a)
-    d=Math.min(d,Math.sqrt(u*u+v*v)-mix(r[i%n],r[(i+1)%n],a-i))
+    d=Math.min(d,distance-mix(r[i%n],r[(i+1)%n],a-i))
   }
   return d
 }

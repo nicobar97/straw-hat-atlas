@@ -6,6 +6,14 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 export const basic=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide})
 const glass=new T.MeshPhysicalMaterial({color:0x9aecff,transparent:true,opacity:.2,roughness:.18,depthWrite:false,clearcoat:1})
 
+// Only clone vertex data needed by the merged mesh. Each part transforms its own copy.
+function template(geometry){
+  geometry.deleteAttribute('uv')
+  return geometry.toNonIndexed()
+}
+const cube=template(new T.BoxGeometry())
+const spheres=[template(new T.SphereGeometry(1,9,6)),template(new T.SphereGeometry(1,22,14))]
+
 // Each build owns its seed, coastline records and pending geometry.
 export function construction(id,detail,group,parts){
   let seed=(id+28)*3931
@@ -32,8 +40,8 @@ export function construction(id,detail,group,parts){
     group.add(m)
     return m
   }
-  const box=(x,y,z,w,h,d,c,ry=0,rz=0,rx=0)=>add(new T.BoxGeometry(w,h,d),c,x,y,z,rx,ry,rz)
-  const ball=(x,y,z,w,h,d,c,rz=0,ry=0)=>add(new T.SphereGeometry(1,levels,detail?14:6).scale(w,h,d),c,x,y,z,0,ry,rz)
+  const box=(x,y,z,w,h,d,c,ry=0,rz=0,rx=0)=>add(cube.clone().scale(w,h,d),c,x,y,z,rx,ry,rz)
+  const ball=(x,y,z,w,h,d,c,rz=0,ry=0)=>add(spheres[detail?1:0].clone().scale(w,h,d),c,x,y,z,0,ry,rz)
   const drum=(x,y,z,r,h,c,top=r,n=levels,rot=0)=>add(new T.CylinderGeometry(top,r,h,n),c,x,y+h/2,z,0,rot)
   const rim=(x,y,z,r,t,c,vertical=false)=>add(new T.TorusGeometry(r,t,detail?8:4,detail?48:18),c,x,y,z,vertical?0:pi/2)
   function bend(points,r,c){
@@ -55,7 +63,10 @@ export function construction(id,detail,group,parts){
     const phase=coasts.length?id+coasts.length*2.4:seedPhase
     const radius=a=>r*(1+.06*Math.sin(3*a+phase)+.055*Math.cos(5*a-phase)+.024*Math.sin(12*a))
     const tidal=id!==62&&id!==27
-    if(tidal)coasts.push({x,z,radii:Array.from({length:96},(_,i)=>radius(i*tau/96)*1.045)})
+    if(tidal){
+      const radii=Array.from({length:96},(_,i)=>radius(i*tau/96)*1.045)
+      coasts.push({x,z,radii,maxRadius:Math.max(...radii)})
+    }
     // The lower beach continues below the troughs. Narrow headlands alternate
     // with broad sand flats, with a damp band fading up to the dry sand.
     const sand=new T.Color(id===62?cliff:beach)

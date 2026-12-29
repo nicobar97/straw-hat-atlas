@@ -92,11 +92,7 @@ export function makeWorld(canvas,shipButton){
     globeSite.position.multiplyScalar(1+height)
     // Local Y follows the surface normal. Z runs south along the meridian.
     obj.rotation.x=pi/2;globeSite.add(obj)
-    const model=obj.clone()
-    // Keep the oblique silhouette but make local Y=0 coplanar with the chart.
-    model.matrixAutoUpdate=false
-    model.matrix.set(1,0,0,0, 0,Math.cos(chartTilt),-Math.sin(chartTilt),0, 0,1,0,0, 0,0,0,1)
-    chartSite.add(model);world.add(globeSite);flat.add(chartSite)
+    world.add(globeSite);flat.add(chartSite)
     globeSite.scale.setScalar(scale)
     chartSite.scale.setScalar(width)
     // A peak can still silhouette against the sky after its shore passes
@@ -109,12 +105,22 @@ export function makeWorld(canvas,shipButton){
   })
   const water=ocean(false,models)
   world.add(water,mountain)
-  const plane=ocean(true,models),a=ridge('flat'),b=ridge('flat',1)
-  const maps=[-1,0,1].map(i=>{
-    const m=new T.Group(),edge=b.clone()
-    edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
-    return m
-  })
+  let maps
+  function buildChart(){
+    for(const {globeSite,chartSite} of models){
+      const model=globeSite.children[0].clone()
+      // Keep the oblique silhouette but make local Y=0 coplanar with the chart.
+      model.matrixAutoUpdate=false
+      model.matrix.set(1,0,0,0, 0,Math.cos(chartTilt),-Math.sin(chartTilt),0, 0,1,0,0, 0,0,0,1)
+      chartSite.add(model)
+    }
+    const plane=ocean(true,models),a=ridge('flat'),b=ridge('flat',1)
+    return [-1,0,1].map(i=>{
+      const m=new T.Group(),edge=b.clone()
+      edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
+      return m
+    })
+  }
   let focused=null
   function highResolution(visit){
     if(focused?.visit===visit)return
@@ -216,13 +222,13 @@ export function makeWorld(canvas,shipButton){
       extraIslands.value.set(options.extra?1:0,showSelected?chosen.x/W:0,
         showSelected?-chosen.y/H:0,showSelected?siteWidth(chosen):0)
       const t=globe?T.MathUtils.smoothstep(nav.zoom,2.7,5.2):0
+      view.closeBlend=t
       const site=modelId(nav.target)
       scene.fog=null
       const submerged=site===27?t:0
       water.material.uniforms.submerged.value=submerged
       canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
-      view.closeBlend=t
       highResolution(close?nav.target:-1)
       if(renderer.shadowMap.enabled!==close){
         renderer.shadowMap.enabled=close
@@ -256,7 +262,7 @@ export function makeWorld(canvas,shipButton){
       light.position.set(-2,globe?4:1.6,globe?3:6)
       world.visible=globe;halo.visible=globe&&t<.1;flat.visible=!globe
       world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-t),'ZXY')
-      if(!globe)maps.forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
+      if(!globe)(maps??=buildChart()).forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
       clickable.length=0
       for(const {p,globeSite,chartSite,horizon} of models){
         const enabled=!p.extra||options.extra||modelId(selected)===p.id
