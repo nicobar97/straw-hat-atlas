@@ -54,6 +54,7 @@ assert(!shapesAt('g5',32).includes('baseball')&&shapesAt('look-egg-g5',33).inclu
 assert(!shapesAt('g5',33).includes('feral')&&shapesAt('g5',34).includes('feral'))
 assert(!shapesAt('g4',33).includes('partial')&&shapesAt('g4',34).includes('partial'))
 assert.deepEqual(keys(0),[])
+assert.deepEqual(keys(15),['goldenrifle'])
 assert.deepEqual(keys(18),['g2','g3'])
 assert.ok(keys(20).includes('nightmare')&&!keys(21).includes('nightmare'))
 assert.ok(!keys(28).includes('g4')&&keys(29).includes('g4'))

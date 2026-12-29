@@ -54,6 +54,8 @@ export function createCharacterStage(canvas,motion=true){
       scene.add(haki.root)
     }
     if(!haki)return
+    haki.root.position.set(0,0,0)
+    haki.follow(figure)
     haki.root.visible=enabled
     if(size)haki.root.scale.setScalar(size.y)
   }

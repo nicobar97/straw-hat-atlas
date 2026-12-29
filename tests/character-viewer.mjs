@@ -33,7 +33,7 @@ for(const [engine,width,height] of [[chromium,1320,880],[webkit,390,844]]){
       assert.equal(await forms.locator('option').count(),1)
       await modal.locator('.figure-visit').selectOption('')
       assert.equal(await heightField.innerText(),'174 cm')
-      for(const key of ['g2','g3','g4','g5','look-child','look-lobby-g3','look-egg-g4']){
+      for(const key of ['goldenrifle','look-sky-goldenrifle','g2','g3','g4','g5','look-child','look-lobby-g3','look-egg-g4']){
         await forms.selectOption(key)
         assert.equal(await canvas.getAttribute('data-form'),key)
         assert(!first.equals(await canvas.screenshot()))

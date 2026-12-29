@@ -140,7 +140,17 @@ export function createConquerorsHaki({color=0xff1837,seed=19}={}){
   `)
   discharge.renderOrder=2
   const eye=new Vector3()
+  let anchor
+  function follow(figure){
+    anchor=figure.getObjectByName('Haki anchor')
+  }
   function update(seconds,camera,aspect=1.6){
+    if(anchor){
+      anchor.getWorldPosition(root.position)
+      // The arcs radiate from 53.5% of the normalized aura height.
+      root.scale.setScalar(root.position.y/.535)
+      root.position.y=0
+    }
     uniforms.seconds.value=seconds??0
     if(camera){
       root.worldToLocal(camera.getWorldPosition(eye))
@@ -155,5 +165,5 @@ export function createConquerorsHaki({color=0xff1837,seed=19}={}){
       mesh.material.dispose()
     }
   }
-  return {root,update,dispose}
+  return {root,follow,update,dispose}
 }

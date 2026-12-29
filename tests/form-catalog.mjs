@@ -24,7 +24,7 @@ try{
   await selector.selectOption({index:3})
   const noModels=await page.locator('article').count()
   assert.equal(noModels+transformationNames.length,Object.keys(designs).length)
-  for(const key of ['nightmare','ifrit','awakened','pegasus']){
+  for(const key of ['goldenrifle','nightmare','ifrit','awakened','pegasus']){
     await page.goto(urls.find(url=>new URL(url).searchParams.get('form')===key))
     const picker=page.locator('.form-picker')
     await page.locator('canvas[data-form="'+key+'"]').waitFor()

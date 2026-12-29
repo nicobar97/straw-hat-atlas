@@ -1,6 +1,6 @@
 import {AnimationClip,Group,NumberKeyframeTrack,Vector3} from 'three'
 
-const periods={base:5,g2:2.4,g3:4,g4:1.15,tankman:3.2,snakeman:3.6,g5:2.8,giant:6,nightmare:4.8}
+const periods={base:5,g2:2.4,g3:4,g4:1.15,tankman:3.2,snakeman:3.6,g5:2.8,giant:6,goldenrifle:3.4,nightmare:4.8}
 const wave=t=>Math.sin(2*Math.PI*t)
 const lift=t=>.5-.5*Math.cos(2*Math.PI*t)
 const pulse=(t,start,length)=>t<start||t>start+length?0:lift((t-start)/length)
@@ -110,6 +110,12 @@ export function luffyIdle(root,form){
       turn(head,'x',t=>.18*lift(t))
       turn(head,'y',t=>.24*wave(t))
       for(const [arm,side] of [[left,-1],[right,1]])turn(arm,'z',t=>side*.14*lift(t))
+      break
+    case 'goldenrifle':
+      turn(waist,'y',t=>-.13*lift(t))
+      turn(head,'x',t=>.09*lift(t))
+      turn(left,'z',t=>-.18*lift(t))
+      turn(right,'x',t=>.18*lift(t))
       break
     case 'nightmare':
       turn(waist,'y',t=>-.14*lift(t))

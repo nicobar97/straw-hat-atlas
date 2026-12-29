@@ -21,7 +21,7 @@ const forms={
     'Miss Merry Christmas':'hybrid','Mr. 1':'blade','Miss Doublefinger':'spike','Bon Clay':'copy',
     Lassoo:'gun',Crocodile:'sand',Smoker:'smoke',[ace]:'fire'},
   14:{Bellamy:'spring',[chopper]:'walk heavy'},
-  15:{Enel:'amaru',Pierre:'horse bird',[chopper]:'arm heavy walk guard'},
+  15:{[luffy]:'goldenrifle',Enel:'amaru',Pierre:'horse bird',[chopper]:'arm heavy walk guard'},
   16:{Kuzan:'ice',[chopper]:'walk heavy'},
   17:{[lucci]:'hybrid',Kokoro:'land',[chopper]:'heavy walk'},
   18:{[luffy]:'g2 g3',[zoro]:'asura',Sanji:'diable',[chopper]:'monster heavy arm jump guard horn walk',

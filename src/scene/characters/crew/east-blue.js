@@ -1,3 +1,5 @@
+import {lookFor} from '../../../data/wardrobe.js'
+import {goldenRifle} from './golden-rifle.js'
 import {emit} from '../effects.js'
 import {gearByKey} from '../../../data/gear-shapes.js'
 import {feral} from './feral.js'
@@ -103,6 +105,9 @@ function shrunkenLuffy(p,parts,look){
 }
 
 export function luffy(parent,parts,gear='base',look){
+  const golden=gear==='goldenrifle'
+  const skyStrike=golden&&look?.id==='sky'
+  if(golden)look??=lookFor('Monkey D. Luffy','look-sky')
   const shape=gearByKey.get(gear)
   const move=shape?.variant?gear:null
   if(move==='feral'||move==='feralbolt')return feral(parent,parts,move==='feralbolt')
@@ -117,7 +122,7 @@ export function luffy(parent,parts,gear='base',look){
   if(!move&&['g4','snakeman','tankman'].includes(gear))return fourthGear(parent,parts,gear,strawHat,look)
   const giant=gear==='giant'
   const fifth=gear==='g5'&&move!=='aged'||giant
-  const crouch=gear==='g2'&&!move,third=gear==='g3'||move&&!fifth,night=gear==='nightmare'
+  const crouch=gear==='g2'&&!move,third=golden||gear==='g3'||move&&!fifth,night=gear==='nightmare'
   const skin=gear==='g2'?0xf78e81:tired(move)?0xe5ab87:night?0x73aecb:0xffbd8f
   const oldSuit=move==='aged'&&look?.has('tech')
   const ratio=oldSuit?.605:move==='aged'?.394:move==='spent'?.481:giant?.824:crouch?.433:third?.651:night?.643:.765
@@ -220,7 +225,7 @@ export function luffy(parent,parts,gear='base',look){
   face.rotation.y=giant?-.052:crouch?.295:third?-.658:0
   face.rotation.x=third?-.171:giant?.069:fifth?-.335:0
   face.rotation.z=giant?-.089:fifth?-.207:gear==='base'?-.051:0
-  const backHat=move==='aged'||['beasts','armor','boxing','gladiator','north','bandage','desert'].some(has)
+  const backHat=golden||move==='aged'||['beasts','armor','boxing','gladiator','north','bandage','desert'].some(has)
   if(backHat){
     const depth=move==='aged'?.418:has('boxing')?.105:has('north')||has('beasts')?.57:has('armor')?.381:.249
     const back=p.group('Hat cord',0,move==='aged'?5.323:4.994,-depth)
@@ -267,6 +272,10 @@ export function luffy(parent,parts,gear='base',look){
     torso.position.y+=3.89*(1-Math.cos(.737))
     torso.position.z-=3.89*Math.sin(.737)
     face.rotation.x=-.681
+  }
+  if(golden){
+    if(skyStrike)face.rotation.x=-.48
+    return goldenRifle(p,parts,skin,skyStrike)
   }
   if(move)return technique(p,parts,move,gear,face,skin,red,vest,look)
   if(gear!=='base'){
@@ -390,6 +399,9 @@ export function sanji(parent,parts,key,look){
   let [p,upper]=stance(parent,parts,4.04,0.8,1.129)
   const suit=look?.top??0x14162d,shirt=look?.trim??0xdfac3e
   const kick=key==='diable'||key==='ifrit'
+  // Keep the aura over the hips even when the striking foot swings above the head.
+  upper.group('Haki anchor',0,4.04,0)
+  if(kick)parent.parent.userData.motionMargin=key==='ifrit'?1.24:1.13
   const pants=look?.bottom??suit
   for(const s of sides){
     let leg=p

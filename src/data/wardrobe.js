@@ -28,7 +28,7 @@ register('Monkey D. Luffy',[
   ['child',0,'Foosha · Childhood','white blue blue','child'],
   ['drum',12,'Drum · Winter parka','orange blue white','cold'],
   ['desert',13,'Alabasta · Desert cloak','red blue cream','vest desert'],
-  ['sky',15,'Skypiea · Wristband','red navy black','vest band'],
+  ['sky',15,'Skypiea · Wristband','red navy black','vest band','goldenrifle'],
   ['afro',16,'Long Ring Long Land · Afro Luffy','red brown white','boxing'],
   ['return',19,'Water 7 · Galley-La','white blue navy','galley'],
   ['lobby',18,'Enies Lobby · Black shorts','red ink gold','vest pocket','g2 g3 small'],

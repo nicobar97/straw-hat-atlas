@@ -52,6 +52,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     }
   }
   function positionHaki(){
+    haki.follow(model)
     const box=new Box3().setFromObject(model,true)
     box.getCenter(haki.root.position)
     haki.root.position.y=box.min.y

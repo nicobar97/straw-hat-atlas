@@ -1,5 +1,7 @@
+import {createConquerorsHaki} from '../src/scene/conquerors-haki.js'
+import {characterIdle} from '../src/scene/characters/idle.js'
 import assert from 'node:assert/strict'
-import {Box3,Scene} from 'three'
+import {Box3,Scene,Vector3} from 'three'
 import {createCharacter,disposeCharacter} from '../src/scene/characters/index.js'
 import {effectSources,mountEffects} from '../src/scene/characters/effects.js'
 
@@ -38,3 +40,20 @@ for(const [name,form,kind] of [
   disposeCharacter(root)
 }
 console.log('Character effect anchors, clock, bounds and disposal OK')
+
+const aura=createConquerorsHaki()
+for(const form of ['base','ifrit','diable','look-raid-ifrit']){
+  const figure=createCharacter('Sanji',form)
+  const play=characterIdle(figure)
+  aura.follow(figure)
+  for(const time of [0,.5,1.05,1.35]){
+    play(time)
+    aura.update(time)
+    const hip=figure.getObjectByName('Haki anchor').getWorldPosition(new Vector3())
+    const center=aura.root.localToWorld(new Vector3(0,.535,0))
+    assert(center.distanceTo(hip)<1e-6,form)
+    assert.equal(aura.root.position.y,0)
+  }
+  disposeCharacter(figure)
+}
+aura.dispose()

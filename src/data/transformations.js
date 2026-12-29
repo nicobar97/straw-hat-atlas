@@ -15,9 +15,11 @@ catalog['Tony Tony Chopper']={heavy:'Heavy Point',jump:'Jumping Point',arm:'Arm 
 catalog['Nico Robin']={gigante:'Gigante Fleur',demonio:'Demonio Fleur'}
 catalog['Roronoa Zoro']={asura:'Asura'}
 catalog['Monkey D. Luffy'].giant='Gear 5 · Giant'
+catalog['Monkey D. Luffy'].goldenrifle='Gum-Gum Golden Rifle'
 catalog['Monkey D. Luffy'].nightmare='Nightmare Luffy'
 
 const luffy={
+  goldenrifle:['Skypiea','Luffy twists his stretched right arm, then drives the gold ball around his fist into Enel and rings the golden bell.'],
   g2:['Enies Lobby','Luffy pumps blood faster to accelerate his movements. Steam rises from flushed skin as he crouches.'],
   g3:['Enies Lobby','Luffy blows air into his bones to enlarge a limb. For Elephant Gun, he coats his giant fist in Armament Haki and drives it forward.'],
   small:['Enies Lobby','Before the timeskip, releasing Gear 3 temporarily shrinks Luffy for as long as he used it.'],

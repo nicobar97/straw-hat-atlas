@@ -9,6 +9,7 @@ Gear 4 · Tankman (Stuffed)|Gear 4 · Tankman (a pancia piena)|Gear 4 · Tankman
 Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|Gear 4 · Snakeman|ギア4・スネイクマン
 Gear 5|Gear 5|Gear 5|Gear 5|Gear 5|ギア5
 Gear 5 · Giant|Gear 5 · Gigante|Gear 5 · Géant|Gear 5 · Gigante|Gear 5 · Riese|ギア5・巨人
+Gum-Gum Golden Rifle|Gom Gom Golden Rifle|Gum-Gum Golden Rifle|Gomu Gomu no Golden Rifle|Gum-Gum-Goldgewehr|ゴムゴムの黄金回転弾
 Nightmare Luffy|Luffy incubo|Luffy cauchemar|Luffy pesadilla|Albtraum-Ruffy|ナイトメア・ルフィ
 Sulong|Sulong|Sulong|Sulong|Sulong|スーロン
 Turtle|Tartaruga|Tortue|Tortuga|Schildkröte|カメ

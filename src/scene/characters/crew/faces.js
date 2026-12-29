@@ -308,9 +308,11 @@ function cookFace(q,c,{project,pen,oval,fill},early,child){
     const x=i*.014
     sweep(q,ink,[[...project(x,-.471),.009],[x*.73,-.505,.248,.01],[x*.61,-.537+.009*Math.abs(i),.241,.001]])
   }
-  const tip=[.461,-.304,.754]
-  q.rod('white',project(.113,-.26),tip,.015)
-  q.rod(0x695245,[.444,-.302,.735],tip,.016)
+  const lips=project(.113,-.26)
+  const cigaretteAt=length=>[lips[0]+.67*length,lips[1]-.085*length,lips[2]+.74*length]
+  const tip=cigaretteAt(.31)
+  q.rod('white',lips,tip,.015)
+  q.rod(0x695245,cigaretteAt(.285),tip,.016)
   q.ball(0xeb5e24,...tip,.014)
 }
 
