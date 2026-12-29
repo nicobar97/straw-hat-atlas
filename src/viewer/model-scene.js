@@ -77,7 +77,7 @@ export function modelScene(){
       detailed=detail
     }
     const direction=trip
-      ? ({front:[.54,.36,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
+      ? ({front:[.54,.36,1],dock:[1,.43,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
       : character
       ? ({front:[0,.09,1],overhead:[0,1,.001],back:[0,.09,-1],overview:[1,.1,0]})[angle]
       : place.model

@@ -61,7 +61,7 @@ export function makeWorld(canvas,shipButton){
     if(view.globe){
       if(berth.parent!==world)world.add(berth)
       berth.rotation.set(y*pi/H,x*pi/1800,0,'YXZ')
-      berth.position.set(0,0,1.003).applyQuaternion(berth.quaternion)
+      berth.position.set(0,0,T.MathUtils.lerp(1.003,1,view.closeBlend)).applyQuaternion(berth.quaternion)
       berth.scale.setScalar(shipScale/536)
     }else{
       if(berth.parent!==flat)flat.add(berth)
@@ -69,12 +69,14 @@ export function makeWorld(canvas,shipButton){
       berth.position.set(wrap(x-view.x),view.y-y,4)
       berth.scale.setScalar(shipScale)
     }
-    deck.rotation.set(view.globe?.76:chartTilt,-.32,0)
+    // Fade out the overview tilt so the mast follows the sea normal up close.
+    const tilt=view.globe?T.MathUtils.lerp(.76,pi/2,view.closeBlend):chartTilt
+    deck.rotation.set(tilt,-.32,0)
     trip.tick(view.motion,progress)
   }
   const traffic=passages(world,flat)
   const seaLife=wildlife(world,flat)
-  const view={x:0,y:0,zoom:1,globe:true}
+  const view={x:0,y:0,zoom:1,globe:true,closeBlend:0}
   const mountain=ridge('globe')
   const models=places.filter(p=>p.id!==8&&modelId(p.id)===p.id).map(p=>{
     const obj=buildModel(p)
@@ -97,7 +99,13 @@ export function makeWorld(canvas,shipButton){
     chartSite.add(model);world.add(globeSite);flat.add(chartSite)
     globeSite.scale.setScalar(scale)
     chartSite.scale.setScalar(width)
-    return {p,coasts,globeSite,chartSite}
+    // A peak can still silhouette against the sky after its shore passes
+    // the horizon. Cull only when the whole island fits behind the ocean.
+    globeSite.updateMatrixWorld()
+    const bounds=new T.Box3().setFromObject(obj)
+    const radius=bounds.getBoundingSphere(new T.Sphere()).radius+bounds.getCenter(new T.Vector3()).distanceTo(globeSite.position)
+    const horizon=-Math.sqrt(Math.max(0,globeSite.position.lengthSq()-Math.max(0,1-radius)**2))
+    return {p,coasts,globeSite,chartSite,horizon}
   })
   const water=ocean(false,models)
   world.add(water,mountain)
@@ -214,6 +222,7 @@ export function makeWorld(canvas,shipButton){
       water.material.uniforms.submerged.value=submerged
       canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
+      view.closeBlend=t
       highResolution(close?nav.target:-1)
       if(renderer.shadowMap.enabled!==close){
         renderer.shadowMap.enabled=close
@@ -249,11 +258,11 @@ export function makeWorld(canvas,shipButton){
       world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-t),'ZXY')
       if(!globe)maps.forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
       clickable.length=0
-      for(const {p,globeSite,chartSite} of models){
+      for(const {p,globeSite,chartSite,horizon} of models){
         const enabled=!p.extra||options.extra||modelId(selected)===p.id
         if(globe){
           const d=globeSite.position.clone().applyQuaternion(world.quaternion).z
-          globeSite.visible=enabled&&d>-.04&&(!close||site===p.id||d>.86)
+          globeSite.visible=enabled&&d>horizon&&(!close||site===p.id||d>.86)
           if(globeSite.visible&&d>0)clickable.push(globeSite)
         }else{
           chartSite.visible=enabled
