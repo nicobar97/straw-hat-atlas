@@ -130,7 +130,7 @@ export function makeWorld(canvas,shipButton,createButton){
   // Reverse Mountain is part of the continuous Red Line. Give the channel
   // a local frame for its ship even when wheel zoom leaves the voyage elsewhere.
   const channel=new T.Group()
-  channel.rotation.x=places[8].y*pi/H
+  channel.rotation.set(places[8].y*pi/H,places[8].x*pi/1800,0,'YXZ')
   channel.position.set(0,0,1).applyQuaternion(channel.quaternion)
   channel.scale.setScalar(.165)
   world.add(channel)

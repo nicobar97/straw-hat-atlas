@@ -53,8 +53,8 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    }
    g.globalAlpha=.95
    for(const u of [0,-1800]){
-     const [a,b,d]=project(u,globe?421:168)
-     if(a>12&&a<w-12&&d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,436);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
+     const [a,b,d]=project(u,globe?421:-442)
+     if(a>12&&a<w-12&&d>.32&&!small&&(!globe||Math.hypot(a-cx,b-cy)<r-26)){g.save();g.translate(a,b);const [a1,b1]=project(u,globe?436:-427);g.rotate(Math.atan2(b1-b,a1-a));title(seaLabel('Red Line'),0,0,Math.min(21,Math.max(12,18*k)),'#ffe1b7',2);g.restore()}
    }
    for(const u of [-500,425,1225,-1340]){
      const [a,b,d]=project(u,-128)

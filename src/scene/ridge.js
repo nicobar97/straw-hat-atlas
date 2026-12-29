@@ -8,15 +8,15 @@ const red=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughn
 red.onBeforeCompile=shader=>{
   shader.uniforms.clock=time
   shader.uniforms.stoneMap={value:swell}
-  shader.vertexShader='attribute vec3 channel; varying vec2 vChannel; varying float altitude;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvChannel=channel.xy;altitude=channel.z;')
-  shader.fragmentShader='uniform float clock; uniform sampler2D stoneMap; varying vec2 vChannel; varying float altitude;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+  shader.vertexShader='attribute vec2 rock; attribute vec3 channel; varying vec2 vChannel, vRock; varying float altitude;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRock=rock;vChannel=channel.xy;altitude=channel.z;')
+  shader.fragmentShader='uniform float clock; uniform sampler2D stoneMap; varying vec2 vChannel, vRock; varying float altitude;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     vec2 side=abs(vChannel);
     float d=min(abs(side.y-side.x*.86),vChannel.x>=0.?side.y:80.);
     float edge=max(.002,min(.04,fwidth(d)));
     // Warped strata run along the face. The cap is sunlit sandstone.
-    vec4 stone=texture2D(stoneMap,vChannel*vec2(.48,.27)+vec2(.5,.2));
-    vec4 vein=texture2D(stoneMap,vec2(vChannel.y+vChannel.x*.39,altitude*33.)*.49+stone.xy*.12);
+    vec4 stone=texture2D(stoneMap,vRock*vec2(.48,.27)+vec2(.5,.2));
+    vec4 vein=texture2D(stoneMap,vec2(vRock.y+vRock.x*.39,altitude*33.)*.49+stone.xy*.12);
     float h=altitude*715.+stone.x*4.+stone.z*2.7;
     float layer=.5+.5*sin(h+sin(h*.32)*1.3);
     float band=(1.-smoothstep(.0,.13,layer))*(1.-smoothstep(.45,1.65,fwidth(h)));
@@ -53,16 +53,16 @@ function noise(x,y){
   const u=Math.floor(x),v=Math.floor(y),a=smooth(x-u),b=smooth(y-v)
   return lerp(lerp(hash(u,v),hash(u+1,v),a),lerp(hash(u,v+1),hash(u+1,v+1),a),b)
 }
-function cliff(u,v){
-  const d=Math.abs(u),a=Math.abs(v),r=Math.hypot(u,v)
+function cliff(u,v,riverU=u,riverV=v){
+  const d=Math.abs(u),a=Math.abs(riverV),r=Math.hypot(riverU,riverV)
   const chisel=noise(12*u+2,15*v+3)
   const weather=.54*noise(4*u+7,2.4*v)+.3*noise(8*u-1,6.1*v)+.16*chisel
-  const shelf=.69+.22*(weather-.5)+.053*Math.sin(13*v+u*3)+.029*Math.sin(22*v+u*6)
+  const shelf=.72+.18*(weather-.5)+.035*Math.sin(9*v+u*3)+.018*Math.sin(19*v+u*6)
   const wall=1-smooth(clamp((d-shelf)/.114))
   const apron=1-smooth(clamp((d-shelf-.11)/.17))
   const bank=wall*.75+apron*.25
   const mountain=Math.max(0,1-r/1.49)
-  const river=Math.min(Math.abs(a-d*.86),u>=0?a:100)
+  const river=Math.min(Math.abs(a-Math.abs(riverU)*.86),riverU>=0?a:100)
   const pass=1-smooth(clamp((river-.072)/.085))
   const teeth=noise(u*5+10,v*3.4+6)
   const ridge=Math.max(0,1-Math.abs(u+.16*Math.sin(v*4)+.097*Math.sin(v*11)))
@@ -97,31 +97,43 @@ function bankAt(edge,row){
   const a=samples[i-1],b=samples[i],t=(row-a[0])/(b[0]-a[0])
   return [1,2].map(j=>lerp(a[j],b[j],t))
 }
+const summitLon=places[8].x*pi/1800
 const summit=places[8].y*pi/H
 const seam=id=>(places[id].x-Math.sign(places[id].x)*1800)*pi/1800
 // The mountain, the planar meridian and the circular globe ridge use one altitude field.
 export function ridgeGeometry(view,side=0,fine=false){
   const local=view==='local', flat=view==='flat',N=local?(fine?140:46):92,M=local?(fine?210:70):flat?536:1072
-  const p=[],col=[],idx=[],channel=[]
+  const p=[],col=[],idx=[],channel=[],rock=[]
   for(let i=0;i<=M;i++){
     const t=i/M,q=local?(t-.5)*3.24:flat?pi*(t-.5):2*pi*(t-.5)
     const back=flat?!!side:Math.abs(q)>pi/2
     const latitude=flat?q:Math.asin(Math.sin(q))
     const [west,east]=bankAt(+back,1042.5+latitude*2085/pi)
-    const v=local?q:(q-summit)/.47
-    const width=.125+.016*Math.sin(19*q)+.011*Math.cos(71*q)
+    // The globe mesh goes over the pole and down the other meridian.
+    // Reverse the sampled bank there, never the order of mesh vertices.
+    const direction=back&&!flat?-1:1
+    const polar=flat?0:smooth(clamp((Math.abs(latitude)-.96)/.57))
+    const center=back?0:summitLon
+    const rowAngle=back&&!flat&&i===M?-pi:q
+    // Keep rock detail independent of the length of the four waterways.
+    const terrain=local?q:side?100+q*7:(rowAngle-summit)/.145
+    const variation=.97+.032*Math.sin(19*q)+.018*Math.cos(71*q)
     for(let j=0;j<=N;j++){
       const u=2*j/N-1
-      const [h,c]=cliff(u,side?100+q*7:v)
-      let ht=!flat&&!local&&i===M?cliff(u,(-pi-summit)/.158)[0]:h
-      // Taper both banks into one continuous polar cap.
-      const taper=flat?1:smooth(clamp((pi/2-Math.abs(latitude))/.32))
-      const center=back?0:2028
-      const origin=back?0:2048
-      const bank=u<0?west:east
-      const offset=(center-origin+Math.abs(u)*(bank-center)*width/.128)*2*pi/4096
-      const direction=back&&!flat?-1:1
-      const lon=lerp(u*width,direction*offset,taper)
+      const bank=direction*u<0?west:east
+      const span=Math.abs(bank-(back?0:2028))*2*pi/4096
+      // An equirectangular pixel covers less ground at high latitudes.
+      // Limit the cross section and blend into a common polar width.
+      const width=flat?Math.min(span,.396):lerp(Math.min(.188,span*Math.cos(latitude)*.78),.105,polar)
+      const lon=direction*center*(1-polar)+u*width*variation
+      const riverU=local?u:back?u:(lon-center)/(flat?.202:.176)
+      // End the inlets at their first encounter with open water. The
+      // wider northern headlands would otherwise pick up a second stripe.
+      const distance=q-summit
+      const inlet=distance/(flat?.465:.325)
+      const riverV=local?q:back?100+rowAngle*7:inlet*(1+smooth(clamp((Math.abs(distance)-.56)/.15)))
+      const [h,c]=cliff(u,terrain,riverU,riverV)
+      let ht=flat||local?h:h*(1-.38*polar)
       // Leave space for the underwater cutaway and the plateau under Mary Geoise.
       if(!local&&(flat?side:Math.abs(q)>2.35)){
         const lat=latitude
@@ -133,20 +145,21 @@ export function ridgeGeometry(view,side=0,fine=false){
       if(local)p.push(u*.87,h*5.24,q*.765)
       else if(flat)p.push(lon*1800/pi,-q*H/pi,ht*520)
       else p.push(Math.sin(lon)*(1+ht),-Math.sin(q)*Math.cos(lon)*(1+ht),Math.cos(q)*Math.cos(lon)*(1+ht))
-      col.push(c.r,c.g,c.b);channel.push(u,side?100+q*7:v,ht)
+      col.push(c.r,c.g,c.b);channel.push(riverU,riverV,ht);rock.push(local?u:lon/.145,terrain)
       if(i&&j){const k=i*(N+1)+j;idx.push(k-N-2,k-1,k,k-N-2,k,k-N-1)}
     }
   }
   if(local){
     for(const i of [0,M])for(let j=0;j<N;j++){
       const a=i*(N+1)+j,b=a+1,k=p.length/3
-      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100,.045)}
+      for(const u of [a,b]){p.push(p[u*3],-.05,p[u*3+2]);col.push(.31,.033,.026);channel.push(0,100,.045);rock.push(u,q)}
       if(i===0)idx.push(a,b,k,k,b,k+1);else idx.push(a,k,b,k,k+1,b)
     }
   }
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(p,3))
   geo.setAttribute('color',new T.Float32BufferAttribute(col,3))
+  geo.setAttribute('rock',new T.Float32BufferAttribute(rock,2))
   geo.setAttribute('channel',new T.Float32BufferAttribute(channel,3));geo.setIndex(idx);geo.computeVertexNormals()
   return geo
 }
