@@ -1,3 +1,4 @@
+import {cascade,reveal} from '../../ui/motion.js'
 import {matchPlace,normalize,characterFor,relatedOnly} from '../../data/lore-search.js'
 import {count,placeName,t} from '../../i18n/index.js'
 
@@ -34,12 +35,14 @@ export function listLocations(site,sites,studies){
   }
   $('#count').textContent=count(links.length,'{n} location','{n} locations')+(studies?' · '+count(images,'{n} image','{n} images'):'')
   $('nav').replaceChildren(...links.sort((a,b)=>b.score-a.score).map(link=>link.a))
+  cascade($('nav'))
 }
 
 export function connectFullList(){
   const toggle=$('#full-list'),list=$('#entries')
   function expand(open){
     list.classList.toggle('expanded',open)
+    reveal(list)
     toggle.setAttribute('aria-expanded',String(open))
     toggle.textContent=t(open?'Collapse':'Full list')
     const selected=list.querySelector('[aria-current]')??list.firstElementChild

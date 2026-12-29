@@ -1,3 +1,4 @@
+import {cascade,dismiss,enableDismiss,reveal} from './motion.js'
 import {islandCast} from '../data/island-cast.js'
 import {places} from '../data/places.js'
 import {cast} from '../catalog/index.js'
@@ -49,6 +50,7 @@ export function openCharacter(initial,search,place,initialForm){
       <button class="figure-next" aria-label="${t('Next character')}">›</button>
     </div>`
   document.body.append(dialog)
+  enableDismiss(dialog)
   dialog.showModal()
   const $=selector=>dialog.querySelector(selector)
   const input=$('input'), results=$('.figure-results'), canvas=$('canvas')
@@ -69,6 +71,7 @@ export function openCharacter(initial,search,place,initialForm){
     index=roster.indexOf(name)
     const display=characterName(name)
     $('#figure-title').textContent=display
+    reveal($('.figure-info'))
     $('.figure-places').textContent=t('Find locations for {name}',{name:display})+' ↗'
     $('.figure-number').textContent=String(index+1).padStart(3,'0')+' / '+roster.length
     canvas.setAttribute('aria-label',t('{name} 3D model',{name:display}))
@@ -108,6 +111,7 @@ export function openCharacter(initial,search,place,initialForm){
     }))
     if(!matches.length)results.textContent=t('No characters found')
     results.hidden=false
+    cascade(results)
     results.scrollTop=0
   }
   input.onfocus=input.oninput=filter
@@ -116,7 +120,7 @@ export function openCharacter(initial,search,place,initialForm){
   dialog.onclick=e=>{
     if(e.target===dialog){
       const r=dialog.getBoundingClientRect()
-      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss(dialog)
     }
     if(!e.target.closest('.figure-search'))results.hidden=true
     if(e.target.dataset.angle)stage?.view(e.target.dataset.angle)
@@ -141,7 +145,7 @@ export function openCharacter(initial,search,place,initialForm){
   }
   $('.figure-prev').onclick=()=>step(-1)
   $('.figure-next').onclick=()=>step(1)
-  $('.figure-close').onclick=()=>dialog.close()
+  $('.figure-close').onclick=()=>dismiss(dialog)
   $('.figure-places').onclick=()=>{
     dialog.close()
     search(characterName(roster[index]))

@@ -33,3 +33,21 @@ Use Newsreader for place names and headings, DM Sans for controls and prose. The
 | Viewer | Check the saved preview during loading, WebGL fallback, pause, reduced motion, drag, keyboard stepping and browser Back. Reopen after switching forms and check for stale effects. |
 
 Run `node tests/catalog-filters.mjs` for the data checks. With Vite running, run `npm test`, `npm run test:sections`, `npm run test:language`, `npm run test:models` and `npm run test:travel`. Check short and long translations at 320, 390 and desktop widths with both themes. Use `npm run build` and `npx vite preview` to check the public article layout.
+
+## Motion
+
+CSS in `src/ui/motion.css` handles hover, press, selection, initial entrances and dialog backdrops. Use the shared helpers in `src/ui/motion.js` when content changes inside an existing component.
+
+- Use `reveal` for new text or panels and `refreshView` for a changed model. Keep map positioning and 3D camera transforms separate from presentation effects.
+- Use `cascade` for short staggered lists. The default limit is six children with 22 ms between them. Avoid animating every model in a large collection.
+- Use `dismiss` when a close action should complete after the 125 ms exit. Pass the history or cleanup callback for custom panels. Keep direct navigation and rapid replacements interruptible.
+- Use `zoomSteps` for buttons and keyboard shortcuts. Cancel pending steps before direct input, camera resets or disposal. Pinch, wheel and drag should track the pointer directly.
+- Keep reduced motion instant. The operating system preference controls UI transitions independently of the world animation switch. Cross-page transitions are progressive enhancement.
+
+Run `npm run test:motion` for world and UI behavior in Chromium and WebKit. The UI checks cover quick panel changes, nested outfit dialogs, search results, compact mode and reduced motion.
+
+## Top-bar navigation
+
+Atlas, References and Models share a document and a persistent masthead. The three HTML entry points also work as direct links. Each section exports a synchronous `mount()` that returns `leave()` and `resume(changed)`. Keep module initialization safe to run before a visitor clicks a tab. Load DOM-dependent code when mounting.
+
+The navigation controller retains each section’s nodes and scroll position. Pause render loops on leave and guard global shortcuts and delayed callbacks while a section is detached. Top-bar links return to the last view. Contextual links in content target a specific visit or model. Run `npm run test:navigation` to verify history, state retention and document identity.

@@ -1,3 +1,4 @@
+import {refreshView} from './motion.js'
 import {islandCast} from '../data/island-cast.js'
 import {characterName,formName,t} from '../i18n/index.js'
 import {createElement,ScanSearch} from 'lucide'
@@ -50,6 +51,7 @@ export function islandPicker(canvas,model,place,controls,draw){
     if(camera.isOrthographicCamera)camera.zoom=Math.min(controls.maxZoom,camera.top/.42)
     camera.updateProjectionMatrix()
     controls.update()
+    refreshView(canvas)
     focus.setAttribute('aria-pressed','true')
     draw()
   }
@@ -61,6 +63,7 @@ export function islandPicker(canvas,model,place,controls,draw){
     camera.updateProjectionMatrix()
     previous=null
     controls.update()
+    refreshView(canvas)
     focus.setAttribute('aria-pressed','false')
     draw()
   }

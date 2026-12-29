@@ -1,3 +1,4 @@
+import {reveal} from '../ui/motion.js'
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid} from 'lucide'
 import {appearanceSelect} from './appearance-select.js'
 import {createAppearanceMotion} from './appearance-motion.js'
@@ -124,6 +125,7 @@ export function createFormCarousel(canvas){
         track.append(button)
       }
       motion.refresh()
+      reveal(track)
       sync()
       center('instant')
       if(focused)track.children[picker.selectedIndex].focus({preventScroll:true})

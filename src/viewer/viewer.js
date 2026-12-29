@@ -1,3 +1,4 @@
+import {refreshView} from '../ui/motion.js'
 import {createConquerorsHaki} from '../scene/conquerors-haki.js'
 import {Box3,WebGLRenderer} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -149,6 +150,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
     siteId=place.id
     controls.target.copy(study.target)
     canvas.hidden=false
+    refreshView(canvas)
     controls.update(0)
     resize()
     canvas.dataset.model=place.id

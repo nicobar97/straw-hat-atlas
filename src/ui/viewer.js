@@ -1,3 +1,4 @@
+import {refreshView,zoomSteps} from './motion.js'
 import * as T from 'three'
 import {poolSurface} from '../scene/ocean.js'
 import {poolShelf,poolRadius} from '../scene/tide.js'
@@ -57,6 +58,7 @@ export function inspector(canvas){
     camera=new T.PerspectiveCamera(42,1,.03,50)
     controls=new OrbitControls(camera,renderer.domElement)
     controls.minPolarAngle=.02;controls.maxPolarAngle=Math.PI*.493
+    controls.addEventListener('start',zoom.cancel)
     controls.enablePan=false;controls.addEventListener('change',draw)
     renderer.domElement.tabIndex=0
     const sun=new T.DirectionalLight(0xffefd7,2.52)
@@ -75,6 +77,7 @@ export function inspector(canvas){
     }
   }
   function detach(){
+    zoom.cancel()
     picker?.remove()
     picker=null
     resize.disconnect()
@@ -98,6 +101,7 @@ export function inspector(canvas){
     surface.material.uniforms.depthMap.value=poolShelf(model.userData.coasts||[])
     scene.add(model)
     el.prepend(renderer.domElement)
+    refreshView(renderer.domElement)
     renderer.domElement.setAttribute('aria-label',t('{name} 3D model',{name:ship?.title||placeName(place)})+'. '+t('Drag to orbit and scroll to zoom.'))
     if(ship){
       el.dataset.model=ship.title
@@ -112,5 +116,15 @@ export function inspector(canvas){
     picker=islandPicker(renderer.domElement,model,place,controls,draw)
     draw()
   }
-  return {mount,detach,tick:()=>draw(true),reset(){picker?.reset();frame(true)},zoom:v=>{if(model){camera.position.sub(controls.target).multiplyScalar(v).add(controls.target);controls.update();draw()}}}
+  const zoom=zoomSteps(factor=>{
+    if(!model)return
+    camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target)
+    controls.update()
+    draw()
+  })
+  return {mount,detach,tick:()=>draw(true),reset(){
+    zoom.cancel()
+    picker?.reset()
+    frame(true)
+  },zoom:zoom.step}
 }

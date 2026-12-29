@@ -1,4 +1,5 @@
-import {escapeText,showLore} from '../../ui/lore.js'
+import {reveal,refreshView} from '../../ui/motion.js'
+import {escapeText} from '../../ui/escape.js'
 import {localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
 
 const modelView=`<div id="viewer"><span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>
@@ -70,12 +71,15 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
       button.onclick=()=>display(button.getAttribute('aria-pressed')!=='true')
       display(true)
     }else viewer.mount($('#viewer'),p)
-    $('#expand').onclick=()=>{pause();panel.classList.toggle('expanded');requestAnimationFrame(viewer.reset)}
+    $('#expand').onclick=()=>{pause();panel.classList.toggle('expanded');refreshView(panel);requestAnimationFrame(viewer.reset)}
     $('#near').onclick=()=>viewer.zoom(.78)
     $('#far').onclick=()=>viewer.zoom(1.28)
     $('#resetModel').onclick=viewer.reset
   }
-  showLore($('.lore'),p,name=>directory(false,name))
+  const article=$('.lore')
+  import('../../ui/lore.js').then(({showLore})=>{
+    if(article.isConnected)showLore(article,p,name=>directory(false,name))
+  })
   for(const button of panel.querySelectorAll('.story-tabs button'))button.onclick=()=>{
     pause()
     const reading=button.id==='read'
@@ -83,6 +87,7 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,optio
     $('#overview').setAttribute('aria-pressed',!reading)
     $('#read').setAttribute('aria-pressed',reading)
     $('.detail').scrollTop=0
+    reveal($('.detail'))
   }
   $('#all').onclick=()=>directory(!p.extra)
 }

@@ -1,0 +1,82 @@
+/* Motion uses independent transform properties so map positioning stays intact. */
+:root {
+  --motion-quick: 140ms;
+  --motion-enter: 260ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+@keyframes ui-rise {
+  from { opacity:0; translate:0 9px }
+}
+@keyframes ui-surface {
+  from { opacity:0; translate:0 12px; scale:.975 }
+}
+@keyframes ui-fade { from { opacity:0 } }
+@keyframes ui-mark { from { scale:.65; opacity:.2 } }
+@keyframes ui-turn { from { rotate:-50deg; scale:.7 } }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-old(root) { animation-duration:130ms }
+  ::view-transition-new(root) { animation-duration:220ms }
+  :is(a,button,select,input,label.lookup,.search,.locale,.surface), .picker-value svg {
+    transition-property:background-color,color,border-color,box-shadow,opacity,scale,translate,rotate;
+    transition-duration:var(--motion-quick);
+    transition-timing-function:var(--ease-out);
+  }
+  :is(button:enabled,a,select:enabled):active:not(#mapShip) { scale:.96 }
+  :is(button,a,select,input):focus-visible { transition-duration:100ms }
+  .picker-value svg { transition:transform var(--motion-quick) var(--ease-out) }
+  .pages a { position:relative }
+  .masthead .pages a[aria-current] { border-bottom-color:transparent }
+  .pages a::after {
+    content:""; position:absolute; inset:auto 0 -2px; height:2px;
+    background:currentColor; scale:0 1; transition:scale 190ms var(--ease-out);
+  }
+  .pages a:is([aria-current],:hover,:focus-visible)::after { scale:1 1 }
+  input[type=checkbox]:checked { animation:ui-mark 180ms var(--ease-out) }
+  .am-list [aria-selected=true] > svg,
+  .ap-card[aria-pressed=true] > svg { animation:ui-mark 210ms var(--ease-out) }
+  :is(#theme-toggle,#animate) svg { animation:ui-turn 240ms var(--ease-out) }
+  :is(.masthead,#dock,#zoom,#modes,#layers,#compass,.toolbar,#local):not([hidden]) {
+    animation:ui-rise var(--motion-enter) var(--ease-out) backwards;
+  }
+  #dock,.toolbar { animation-delay:45ms }
+  dialog[open] { animation:ui-surface var(--motion-enter) var(--ease-out) }
+  dialog[open]::backdrop { animation:ui-fade 180ms ease-out }
+  dialog.appearance-menu[open] { animation-duration:175ms; transform-origin:center }
+  :is(.figure-results,.island-picker,.form-carousel,.crew-forms,#travelSources,.manifest,#empty):not([hidden]) {
+    animation:ui-rise 200ms var(--ease-out);
+  }
+  .card .tile > canvas {
+    transition:scale 280ms var(--ease-out);
+  }
+  :is(.card,.cast-portrait,.am-list button,.ap-card) .tile { transition:filter 210ms ease-out }
+  :is(.card,.cast-portrait,.am-list button,.ap-card):focus-visible .tile { filter:brightness(1.09) }
+  :is(.form-track,.strip,#entries) { scroll-behavior:smooth }
+  :root[data-theme] :is(body,aside,.toolbar,.heading,.account,.people,.panels > section,.summary) {
+    transition:background-color 220ms,color 200ms,border-color 220ms;
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .card:hover,.ap-card:hover { translate:0 -3px; box-shadow:0 7px 18px #01132122 }
+  :is(.crew-list,.scroll,#entries,.am-list,.figure-results) > :is(button,a):hover { translate:2px 0 }
+  :is(.card,.cast-portrait,.am-list button,.ap-card):hover .tile { filter:brightness(1.07) }
+  .card:hover .tile canvas { scale:1.04 }
+  :is(button,a) > svg { transition:scale var(--motion-quick) var(--ease-out) }
+  :is(button:enabled,a):hover > svg { scale:1.09 }
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none !important }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .masthead { view-transition-name:masthead }
+  .pages [aria-current]::after { view-transition-name:active-tab }
+  ::view-transition-group(masthead), ::view-transition-group(active-tab) {
+    animation-duration:240ms;
+    animation-timing-function:var(--ease-out);
+  }
+  .masthead[aria-busy=true] .pages { cursor:progress }
+  .masthead[aria-busy=true] .brand img { animation:ui-wait .8s ease-in-out .16s infinite alternate }
+}
+
+@keyframes ui-wait { to { opacity:.5; rotate:-7deg } }

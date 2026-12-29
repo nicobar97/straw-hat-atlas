@@ -1,3 +1,4 @@
+import {dismiss,reveal} from '../../ui/motion.js'
 import {createIcons} from 'lucide'
 import {t} from '../../i18n/index.js'
 
@@ -24,7 +25,8 @@ export function createPanel(panel,viewer,icons){
     panel.hidden=false
     panel.className=kind
     panel.innerHTML=`<div class="top">${heading}<button id="close" title="${t('Close')}" aria-label="${t('Close')}"><i data-lucide="x"></i></button></div>${body}`
-    panel.querySelector('#close').onclick=hide
+    panel.querySelector('#close').onclick=close
+    reveal(panel)
     createIcons({icons})
     const title=panel.querySelector('.top h2')
     if(title&&(replacing||active.matches(':focus-visible'))){
@@ -32,5 +34,8 @@ export function createPanel(panel,viewer,icons){
       title.focus({preventScroll:true})
     }
   }
-  return {show,hide}
+  function close(){
+    if(!panel.hidden)dismiss(panel,hide)
+  }
+  return {show,hide,close}
 }

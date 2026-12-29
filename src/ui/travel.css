@@ -1,17 +1,3 @@
-#mapShip {
-  position:absolute; top:0; left:0; aspect-ratio:1; border-radius:50%;
-  touch-action:none; border:1px solid #ffe4a394; box-shadow:0 0 0 1px #0e324455;
-}
-#mapShip:enabled:hover, #mapShip:focus-visible {
-  border-color:var(--gold); box-shadow:0 0 12px #ffd78a; background:#ffdf8617;
-}
-#mapShip:is(:hover,:focus-visible)::before {
-  content:attr(aria-label); position:absolute; bottom:calc(100% + 6px);
-  white-space:nowrap; padding:6px 10px; font-size:13px;
-  color:var(--gold); background:var(--night); border-radius:7px; pointer-events:none;
-}
-#ship { flex:none }
-#ship:is(:hover,:focus-visible) > :is(img,.tile) { filter:drop-shadow(0 0 6px #ffc14a99) }
 #travel {
   color:var(--cream); padding:0; background:#102935;
   width:min(986px,96vw); height:min(758px,94dvh); overflow:hidden;
@@ -59,11 +45,18 @@
 #travel h3,#travel h4 { font:600 32px/1.05 var(--serif); margin:7px 0 0; letter-spacing:-.02em }
 #travel .travel-heading h3 { font-size:clamp(30px,3.8vw,46px) }
 .travel-stage { position:relative; flex:1 0 190px; width:100%; min-height:0 }
-.crew-outfit {
-  max-width:100%; min-height:32px; border:1px solid var(--border); border-radius:9px;
-  padding:4px 10px; background:#10374a; color:var(--gold); font:600 14px system-ui;
+#travel .outfit-heading { max-width:100%; flex:none }
+#travel .picker-value {
+  display:flex; align-items:center; gap:var(--space-2); max-width:100%;
+  min-height:var(--touch); padding:6px 12px; border:1px solid var(--border);
+  border-radius:var(--radius-control); background:#10374a; color:var(--cream);
+  font-size:var(--text-small); font-weight:600;
 }
-.crew-outfit:disabled { appearance:none; border:0; background:transparent; opacity:1; text-align:center }
+#travel .picker-value svg { color:var(--gold); width:16px }
+#travel .picker-value:is(:hover,[aria-expanded=true]):enabled { border-color:var(--primary) }
+#travel .picker-value[aria-expanded=true] svg { transform:rotate(180deg) }
+#travel .picker-value:disabled { border-color:transparent; background:transparent; opacity:1; color:var(--gold) }
+#travel .picker-value:disabled svg { display:none }
 .travel-stage canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:auto; cursor:grab }
 .travel-stage canvas:active { cursor:grabbing }
 .stage-reset { position:absolute; right:0; bottom:6px; color:var(--muted) }
@@ -95,14 +88,14 @@
 }
 .crew-list button[aria-pressed=true] { background:#56c9c120 }
 .crew-list button[aria-pressed=true] > svg { color:var(--primary) }
-:is(#ship,#travel) .tile { display:block; aspect-ratio:7/6; overflow:hidden; position:relative }
-:is(#ship,#travel) .tile img { position:absolute; width:400%; height:400% }
 .crew-list .tile { width:56px; flex:none; background:#85ced510; border-radius:10px }
 .travel-stage:has(.tile) { container-type:size }
 #travel .travel-stage:not(.deck-portraits) .tile { position:absolute; inset:0; width:min(100%,116cqh); margin:auto }
 .deck-portraits { display:flex; flex-wrap:wrap; align-content:center; justify-content:center }
 .deck-portraits .tile { width:20%; flex-grow:1; max-width:110cqh }
 .crew-list em { display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:13px; font-weight:400; font-style:normal; color:var(--muted); margin-top:2px }
+.crew-list .tile canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.crew-list .tile:has(canvas) img { display:none }
 .crew-list .berries { margin-left:auto; font-size:14px }
 .crew-list button > svg { width:16px; color:var(--muted) }
 .haki-type { display:inline-flex; gap:5px; align-items:center; font-weight:600 }

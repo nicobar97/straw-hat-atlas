@@ -1,3 +1,4 @@
+import {refreshView,zoomSteps} from './motion.js'
 import {
   Box3, DirectionalLight, HemisphereLight, OrthographicCamera, Scene, Vector3, WebGLRenderer,
   CircleGeometry, Mesh, MeshBasicMaterial
@@ -67,6 +68,8 @@ export function createCharacterStage(canvas,motion=true){
     camera.updateProjectionMatrix()
   }
   function view(angle='default'){
+    zoom.cancel()
+    refreshView(canvas)
     controls.target.set(0,size.y*.49,0)
     camera.zoom=1
     camera.position.copy(controls.target).add(new Vector3(angle==='default'?6:0,2.38,angle==='back'?-18:18))
@@ -95,17 +98,19 @@ export function createCharacterStage(canvas,motion=true){
     view()
     if(motion)stopIdle=playIdle(figure,time=>{seconds=time;draw()})
   }
-  function zoom(factor){
+  const zoom=zoomSteps(factor=>{
     camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,camera.zoom*factor))
     camera.updateProjectionMatrix()
     draw()
-  }
+  })
+  controls.addEventListener('start',zoom.cancel)
   const observer=new ResizeObserver(()=>{fit();draw()})
   observer.observe(canvas)
   controls.addEventListener('change',draw)
   canvas.addEventListener('webglcontextrestored',draw)
-  return {show,view,zoom,setConquerorsHaki(enabled){setConquerorsHaki(enabled);draw()},dispose(){
+  return {show,view,zoom:zoom.step,setConquerorsHaki(enabled){setConquerorsHaki(enabled);draw()},dispose(){
     stopIdle?.()
+    zoom.cancel()
     observer.disconnect()
     controls.dispose()
     canvas.removeEventListener('webglcontextrestored',draw)

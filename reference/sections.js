@@ -1,3 +1,4 @@
+import {cascade} from '../src/ui/motion.js'
 import {createIcons,MapPin,Users,PawPrint,Compass,Ship} from 'lucide'
 import {groups,memberships,cast,namedAnimals,regions,wildlife} from './catalog.js'
 import {places} from '../src/data/places.js'
@@ -126,6 +127,7 @@ export function listEntries(entry){
   }
   $('#count').textContent=links.length?links.length+' / '+group.items.length:t('No results')
   $('nav').replaceChildren(...links)
+  cascade($('nav'))
 }
 
 function groupLinks(heading,items,label,detail){

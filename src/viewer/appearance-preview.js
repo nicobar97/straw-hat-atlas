@@ -1,3 +1,4 @@
+import {cascade,dismiss as exitDialog,enableDismiss,refreshView,reveal} from '../ui/motion.js'
 import {createElement,Check,X,Shirt,Sparkles} from 'lucide'
 import {characterName,formName,t} from '../i18n/index.js'
 import './appearance-preview.css'
@@ -47,6 +48,8 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     button.setAttribute('aria-pressed','true')
     button.tabIndex=0
     portrait.replaceChildren(picture(outfit,power))
+    refreshView(portrait)
+    reveal(description)
     const name=element('div','ap-name',dressing?t(outfit.title).replace(' · ','\n'):titleOf(power))
     const other=element('div','ap-other',dressing?titleOf(power):t(outfit.title))
     description.replaceChildren(name,other)
@@ -101,6 +104,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
       grid.append(button)
       if(row===outfit&&key===power)preview(button)
     }
+    cascade(grid)
     const selected=grid.querySelector('[aria-pressed=true]')
     if(selected)selected.scrollIntoView({block:'nearest'})
     else grid.firstElementChild.tabIndex=0
@@ -121,8 +125,8 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     const card=grid.children[next]
     if(card){card.focus();card.click()}
   }
-  close.onclick=()=>dialog.close()
-  dialog.onclick=event=>{if(event.target===dialog)dialog.close()}
+  close.onclick=()=>exitDialog(dialog)
+  dialog.onclick=event=>{if(event.target===dialog)exitDialog(dialog)}
   confirm.onclick=()=>{
     dialog.close()
     apply(outfit,power,dressing)
@@ -133,6 +137,7 @@ export function previewAppearances({id,character,rows,powers,outfit,power,dressi
     window.removeEventListener('hashchange',dismiss)
     dialog.remove()
   }
+  enableDismiss(dialog)
   dialog.showModal()
   motion.attach(dialog,toggle)
   display()

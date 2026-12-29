@@ -1,15 +1,17 @@
+import {dismiss,reveal} from '../../ui/motion.js'
 import {models} from '../../catalog/models.js'
 import {renderCharacterStats} from '../../ui/character-stats.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
 import {localizedHref,t} from '../../i18n/index.js'
 
 const $=selector=>document.querySelector(selector)
-export function connectDialog({grid,query,dialog,getResults,reveal}){
+export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
   const byKey=new Map(models.map(item=>[item.key,item]))
   const canvas=$('.stage > canvas')
   let viewer,current,carousel,navigation
   async function show(keepPicker=false){
     const item=byKey.get(location.hash.slice(1))
+    if(item&&dialog.open)reveal(dialog.querySelector('.heading > div'))
     current=item
     if(!item){
       viewer?.clearHaki()
@@ -19,7 +21,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal}){
     }
     // An outfit can fall outside the grid's filters. Keep those filters intact
     // and include the open model in the dialog's navigation until we leave it.
-    reveal(item)
+    revealItem(item)
     const results=getResults()
     navigation=results.includes(item)?results:[item,...results]
     $('#name').textContent=item.title
@@ -65,7 +67,8 @@ export function connectDialog({grid,query,dialog,getResults,reveal}){
     history.pushState({opened:true},'',card.hash)
     show()
   }
-  function close(){
+  function close(){dismiss(dialog,navigateBack)}
+  function navigateBack(){
     if(history.state?.opened)history.back()
     else{
       history.replaceState(null,'',location.pathname+location.search)
@@ -82,6 +85,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal}){
   $('#prev').onclick=()=>step(-1)
   $('#next').onclick=()=>step(1)
   document.addEventListener('keydown',e=>{
+    if(!grid.isConnected)return
     if(document.querySelector('dialog[open]:not([aria-labelledby="name"])'))return
     if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
     if(dialog.open){
@@ -93,9 +97,10 @@ export function connectDialog({grid,query,dialog,getResults,reveal}){
       query.select()
     }else if(e.key==='Enter'&&e.target===query)(grid.querySelector('.card.match')??grid.querySelector('.card'))?.click()
   })
-  window.addEventListener('hashchange',()=>show())
+  window.addEventListener('hashchange',()=>{if(grid.isConnected&&location.pathname==='/models/')show()})
   window.addEventListener('pagehide',event=>{
     if(!event.persisted)viewer?.dispose()
   })
   show()
+  return show
 }

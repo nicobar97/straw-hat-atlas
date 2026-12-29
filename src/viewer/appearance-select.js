@@ -1,3 +1,4 @@
+import {cascade,dismiss,enableDismiss} from '../ui/motion.js'
 import {createElement,Check,ChevronDown,X} from 'lucide'
 import {t} from '../i18n/index.js'
 import './appearance-select.css'
@@ -42,7 +43,7 @@ export function appearanceSelect(title,kind,motion){
     const close=document.createElement('button')
     close.setAttribute('aria-label',t('Close'))
     close.append(createElement(X))
-    close.onclick=()=>dialog.close()
+    close.onclick=()=>dismiss(dialog)
     header.append(t(title),toggle,close)
     const list=document.createElement('div')
     list.className='am-list'
@@ -109,7 +110,7 @@ export function appearanceSelect(title,kind,motion){
       next.focus({preventScroll:true})
       next.scrollIntoView({block:'nearest'})
     }
-    dialog.onclick=event=>{if(event.target===dialog)dialog.close()}
+    dialog.onclick=event=>{if(event.target===dialog)dismiss(dialog)}
     function position(){
       const rect=box.getBoundingClientRect()
       const above=rect.top-16,below=innerHeight-rect.bottom-16
@@ -127,7 +128,9 @@ export function appearanceSelect(title,kind,motion){
       trigger.setAttribute('aria-expanded','false')
       dialog.remove()
     }
+    enableDismiss(dialog)
     dialog.showModal()
+    cascade(list,4)
     position()
     window.addEventListener('resize',position)
     buttons[select.selectedIndex].focus({preventScroll:true})

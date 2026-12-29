@@ -30,6 +30,7 @@ export function createAppearanceMotion(track){
     observer.takeRecords()
     visible.clear()
     targets.clear()
+    if(!overlay&&!track)return
     for(const tile of (overlay??track).querySelectorAll('.tile'))observer.observe(tile)
   }
   function present(key,surface,width,height){
@@ -70,7 +71,7 @@ export function createAppearanceMotion(track){
         item.previewWidth=560
       }
     }
-    render([...targets.values()])
+    render([...targets.values()],track||motion.sharedClock?undefined:now)
   }
   function reset(){
     observer.disconnect()
@@ -112,6 +113,18 @@ export function createAppearanceMotion(track){
       overlay?.close()
       detach()
       reset()
+    }
+  }
+  // A standalone menu has no carousel viewer to drive its frames.
+  if(!track){
+    let frame
+    function tick(now){
+      motion.draw(now)
+      if(control&&!control.hidden)frame=requestAnimationFrame(tick)
+    }
+    motion.sync=()=>{
+      cancelAnimationFrame(frame)
+      if(overlay&&playing)frame=requestAnimationFrame(tick)
     }
   }
   return motion

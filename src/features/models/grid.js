@@ -1,3 +1,4 @@
+import {cascade} from '../../ui/motion.js'
 import {collections} from '../../catalog/models.js'
 import {lookFor} from '../../data/wardrobe.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
@@ -78,6 +79,7 @@ export function createGrid(grid,onChange){
           if(open)expanded.delete(base)
           else expanded.add(base)
           onChange()
+          cascade(variants,4)
           window.scrollBy(0,heading.getBoundingClientRect().top-top)
           heading.querySelector('button')?.focus({preventScroll:true})
         }
@@ -86,6 +88,7 @@ export function createGrid(grid,onChange){
       return node
     })
     grid.replaceChildren(...nodes)
+    cascade(grid,5)
     return results
   }
   function reveal(item){

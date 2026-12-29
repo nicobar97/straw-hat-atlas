@@ -1,3 +1,4 @@
+import {reveal} from './motion.js'
 import {lore} from '../data/lore.js'
 import {places} from '../data/places.js'
 import {characterName,formName,placeCopy,placeName,t} from '../i18n/index.js'
@@ -8,8 +9,8 @@ import {thumbnail} from '../viewer/thumbnail.js'
 import {createElement,Box} from 'lucide'
 import './lore.css'
 
-const escapeCharacters={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
-export const escapeText=text=>text.replace(/[&<>"']/g,char=>escapeCharacters[char])
+import {escapeText} from './escape.js'
+export {escapeText}
 
 function sourceLabel(url){
   const [,kind,slug]=new URL(url).pathname.split('/')
@@ -49,6 +50,7 @@ function localCast(container,place){
     filter.onclick=()=>{
       const active=list.classList.toggle('changes-only')
       filter.setAttribute('aria-pressed',String(active))
+      reveal(grid)
     }
   }
   const grid=list.querySelector('.cast-grid')

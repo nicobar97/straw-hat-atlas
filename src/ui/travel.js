@@ -1,3 +1,4 @@
+import {cascade,dismiss,reveal,refreshView} from './motion.js'
 import {createIcons,ArrowLeft,BookOpen,ChevronRight,Crown,ExternalLink,Eye,MapPin,RotateCcw,Shield,Ship,Users,X} from 'lucide'
 import {outfitAt,lookFor,sceneLooks} from '../data/wardrobe.js'
 import {crewAt,vesselName} from '../data/crew.js'
@@ -9,7 +10,11 @@ import {escapeText,readingLabel} from './lore.js'
 import {voyage} from '../scene/voyage.js'
 import {thumbnail} from '../viewer/thumbnail.js'
 import {createCharacterStage} from './character-stage.js'
+import {appearanceSelect} from '../viewer/appearance-select.js'
+import {createAppearanceMotion} from '../viewer/appearance-motion.js'
 import './travel.css'
+
+let outfitMotion
 
 const number=new Intl.NumberFormat(locale)
 const date=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
@@ -101,6 +106,7 @@ export function openTravel(dialog,current,viewer,options){
     const {form,appearance}=$('.travel-stage').dataset
     sources.innerHTML=travelReferences(stop,selected,form,total,appearance)
     sources.scrollTop=0
+    cascade(sources)
     createIcons({icons,root:sources})
   }
   function showReferences(open){
@@ -111,12 +117,13 @@ export function openTravel(dialog,current,viewer,options){
   }
   toggle.onclick=()=>showReferences(sources.hidden)
   dialog.oncancel=e=>{
-    if(sources.hidden)return
     e.preventDefault()
+    if(sources.hidden)return dismiss(dialog)
     showReferences(false)
     toggle.focus()
   }
   function clearPreview(keepStage=false){
+    outfitMotion?.clear()
     if(trip){
       viewer.detach()
       trip.dispose()
@@ -129,10 +136,11 @@ export function openTravel(dialog,current,viewer,options){
     preview.replaceChildren()
   }
   function showShip(){
-    clearPreview()
+    clearPreview(crew.length===1)
     selected=null
     showReferences(false)
     dialog.classList.remove('profile')
+    reveal(preview)
     for(const row of list.children)row.setAttribute('aria-pressed','false')
     const name=vesselName(current)
     preview.innerHTML=`
@@ -152,6 +160,16 @@ export function openTravel(dialog,current,viewer,options){
       trip=voyage(current)
       viewer.mount(host,stop,{root:trip.root,title:name,tick:()=>trip.tick(options.motion)})
       resetControl(host,viewer.reset)
+      // Share the profile stage with the single-member card.
+      if(crew.length===1){
+        const {name,appearance}=crew[0]
+        stage??=createCharacterStage(canvas,options.motion)
+        if(stage){
+          list.querySelector('.tile').append(canvas)
+          canvas.removeAttribute('aria-label')
+          stage.show(name,appearance)
+        }
+      }
     }else{
       // The catalog's ship thumbnails include later recruits.
       host.classList.add('deck-portraits')
@@ -192,6 +210,7 @@ export function openTravel(dialog,current,viewer,options){
         ${hakiTypes(member)||t('None confirmed')}
       </div>
       ${forms.length?`<div class="crew-forms"><small>${t('Transformations')}</small><div></div></div>`:''}`
+    reveal(preview)
     const back=$('.back-ship')
     back.onclick=()=>{
       showShip()
@@ -220,19 +239,24 @@ export function openTravel(dialog,current,viewer,options){
         stage.setConquerorsHaki(active)
       }
     }
-    const wardrobe=document.createElement('select')
-    wardrobe.className='crew-outfit'
-    wardrobe.setAttribute('aria-label',t('Outfits'))
-    host.after(wardrobe)
+    outfitMotion??=createAppearanceMotion()
+    outfitMotion.playing=!!options.motion
+    outfitMotion.sharedClock=!!viewer&&options.motion
+    const picker=appearanceSelect('Outfits','outfit',outfitMotion)
+    const wardrobe=picker.select
+    wardrobe.classList.add('crew-outfit')
+    wardrobe.hidden=picker.tab.hidden=true
+    picker.picture=option=>outfitMotion.picture(personKey(name),name,option.value)
+    host.after(picker.box)
     function render(key,label,appearance=outfitAt(name,current,key)){
       const look=lookFor(name,appearance)
       const title=characterName(name)+' · '+(look?.label??label)
       const choices=sceneLooks(name,current,key)
       if(look&&!choices.includes(look))choices.unshift(look)
-      wardrobe.hidden=!choices.length
-      wardrobe.disabled=choices.length<2
+      picker.box.hidden=!choices.length
       wardrobe.replaceChildren(...choices.map(a=>new Option(a.title,a.key)))
       wardrobe.value=appearance
+      if(choices.length)picker.sync(wardrobe)
       wardrobe.onchange=()=>render(key,label,wardrobe.value)
       host.dataset.appearance=appearance
       if(stage){
@@ -244,6 +268,7 @@ export function openTravel(dialog,current,viewer,options){
         tile.setAttribute('aria-label',title)
         host.replaceChildren(tile)
       }
+      refreshView(host)
       host.dataset.form=key
       updateReferences()
       for(const button of preview.querySelectorAll('[data-key]'))
@@ -273,11 +298,11 @@ export function openTravel(dialog,current,viewer,options){
     row.onclick=()=>row.getAttribute('aria-pressed')==='true'?showShip():showMember(member,row)
     list.append(row)
   }
-  $('.dismiss').onclick=()=>dialog.close()
+  $('.dismiss').onclick=()=>dismiss(dialog)
   dialog.onclick=e=>{
     if(e.target!==dialog)return
     const r=dialog.getBoundingClientRect()
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss(dialog)
   }
   dialog.onclose=()=>{
     clearPreview()
@@ -285,5 +310,6 @@ export function openTravel(dialog,current,viewer,options){
     dialog.onclose=dialog.onclick=dialog.oncancel=null
   }
   dialog.showModal()
+  cascade(list)
   showShip()
 }

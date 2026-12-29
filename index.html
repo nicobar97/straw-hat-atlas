@@ -1,16 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en" data-atlas-app><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
   // Static servers with an SPA fallback can serve the atlas for a directory URL.
   if(['/reference','/models'].includes(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)
 </script>
 <title>Straw Hat Atlas • One Piece World Map</title>
 <meta name="description" content="Turn the globe and follow the Straw Hats from the East Blue to Elbaf. An illustrated fan atlas of One Piece." data-i18n-attrs="content">
-<link rel="icon" href="/icons/flag.svg"><link rel="stylesheet" href="/src/ui/style.css"></head>
-<body><main id="atlas">
+<link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/icons/flag.svg">
+  <link rel="stylesheet" href="/src/ui/base.css">
+  <script type="module" src="/src/navigation.js"></script>
+</head>
+<body><header data-masthead="atlas"></header>
+<main id="atlas">
 <canvas id="sky"></canvas><canvas id="globe"></canvas><canvas id="map" aria-label="Interactive world map. Drag to navigate, scroll to zoom, or use the island search." tabindex="0" data-i18n-attrs="aria-label"></canvas>
 <button id="mapShip" hidden aria-haspopup="dialog" aria-controls="travel"></button>
-<header data-masthead="atlas"></header>
 <nav id="modes" class="surface" aria-label="Map projection" data-i18n-attrs="aria-label">
   <button id="sphere" aria-pressed="true"><i data-lucide="globe"></i><span data-i18n>3D Globe</span></button>
   <button id="flat"><i data-lucide="map"></i><span data-i18n>2D Map</span></button>
@@ -25,9 +30,7 @@
 <button class="surface" id="placeName"></button>
 </div>
 <div id="dock" class="surface">
-  <button id="ship" aria-haspopup="dialog" aria-controls="travel">
-    <img src="/icons/merry.png" alt="">
-  </button>
+  <button id="ship" aria-haspopup="dialog" aria-controls="travel"><img alt=""></button>
   <button id="log" title="View current stop" data-i18n-attrs="title">
     <span><small><span data-i18n>Straw Hat Journey</span><span class="short-label" data-i18n>Journey</span><b id="progress"></b></small>
       <strong id="stop" aria-live="polite"></strong>
@@ -41,4 +44,4 @@
   <button id="list" aria-label="All journey stops" data-i18n-attrs="title aria-label" title="All journey stops"><i data-lucide="list"></i></button>
 </div><aside id="panel" hidden></aside>
 <dialog id="travel" aria-labelledby="travelTitle"></dialog>
-</main><script type="module" src="/src/main.js"></script></body></html>
+</main></body></html>
