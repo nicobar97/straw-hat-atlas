@@ -2,8 +2,14 @@ import {pi,chalk,tile,ink,sea,gold,wood,leaf,stone,blue,pink,snow} from './palet
 
 export const otherSeas={
   // Ohara
-  35({detail,box,drum,circle,isle,tree,house,town,canopy,gallery,arch}){
-    isle();canopy(.17,.883,0x70ae36)
+  35({detail,box,ball,drum,circle,isle,tree,house,town,canopy,gallery,arch}){
+    isle(0,0,1,.17,0x75ad42,0xba936a)
+    canopy(.17,.883,0x70ae36)
+    circle(13,.661,(x,z,a,j)=>{
+      ball(x,1.022+.077*Math.cos(j*2.52),z,.341,.219,.293,j%2?0x539f39:0x75ab39)
+      drum(x*1.35,.033,z*1.25,.126,.132,0xbc956b,.11,7)
+      ball(x*1.35,.168,z*1.25,.105,.032,.098,0x6da43d)
+    })
     drum(0,.17,0,.28,.59,wood,.215)
     circle(12,.246,(x,z,a)=>box(x,.492,z,.071,.133,.035,gold,a));town(6,.71,.17,wood);
     // Intact Ohara. Smaller islands rise just offshore of the library tree.
@@ -25,7 +31,15 @@ export const otherSeas={
         drum(i*.507+j*.067,.242,.674,.017,.209,leaf);ball(i*.507+j*.067,.456,.674,.039,.037,.036,ink)
       }
     }
-    box(0,.466,0,1.641,.125,.88,ink);castle(0,0,.531,1.32,ink,snow);
+    for(const i of [-1,1]){
+      box(i*.504,.466,0,.681,.125,.88,ink)
+      box(i*.504,.527,0,.676,.038,.868,0xc0c9d6)
+      tower(i*.618,-.228,.544,.43,.102,0x506286,snow)
+      tower(i*.382,-.276,.544,.569,.086,ink,snow)
+      if(detail)box(i*.504,.472,.441,.686,.017,.012,gold)
+    }
+    box(0,.486,0,.501,.082,.658,stone)
+    castle(0,0,.531,1.32,ink,snow)
     for(const i of [-1,1]){
       const x=i*.507
       tower(x,.204,.529,.288,.084,ink,snow)
@@ -52,6 +66,18 @@ export const otherSeas={
         box(x+k*.053,h-.025,z+.101,.043,.01,.018,stone)
       }
     }
+    for(const i of [-1,1]){
+      for(let j=0;j<3;j++){
+        const x=i*(.203+.145*j),z=.502-.034*j
+        box(x,.274,z,.125,.209,.149,snow)
+        gable(x,.379,z,.138,.119,.162,snow,j%2?0xb7bedb:0x90a7d7)
+        if(detail){
+          box(x,.237,z+.076,.041,.117,.009,0x7499b6)
+          for(const d of [-1,1])box(x+d*.034,.338,z+.076,.023,.052,.009,blue)
+        }
+      }
+      tower(i*.218,-.491,.17,.392,.079,0x9ca9cc,snow)
+    }
     tower(0,-.415,.17,.548,.161,0x8486ad,snow)
     drum(0,.176,.24,.167,.038,0xb8c5ed)
     drum(0,.212,.24,.145,.013,sea)
@@ -67,6 +93,10 @@ export const otherSeas={
     flag(-.161,1.331,-.219,.272,tile)
     for(let j=-4;j<=4;j++)house(j*.129,.387+.082*(j%2),.591,.172,j%2?pink:tile)
     for(const i of [-1,1])for(let j=0;j<5;j++)tree(i*.591,-.514+j*.154,.657,.166,0x5d9141,true)
+    for(const i of [-1,1]){
+      ball(i*.423,.154,-.343,.333,.198,.321,0x80b851)
+      for(let j=0;j<4;j++)house(i*(.267+j*.089),.584-j*.034,.481,.173,j%2?0xbb7451:pink)
+    }
     dock(.166,.864);ship(-.541,.816,.64)
   },
   // Spider Miles
@@ -86,7 +116,15 @@ export const otherSeas={
       }
     }
     box(0,.323,.761,1.091,.066,.14,0xa27d69)
-    if(detail)circle(45,.61,(x,z,a,j)=>box(x,.223,z,.149,.062,.105,j%2?0x93786d:0x727978,a,a*.5))
+    // Salvage piles follow the retaining wall around the industrial core.
+    circle(31,.691,(x,z,a,j)=>{
+      if(z>.545)return
+      const layers=2+Math.floor(3*Math.abs(Math.sin(j*2.7)))
+      for(let k=0;k<layers;k++){
+        box(x,.202+k*.058,z,.151,.078,.164,[0x916957,0x728587,0x634943][(j+k)%3],a+k*.654,.213*Math.sin(j+k))
+      }
+      if(detail)rim(x,.213+layers*.056,z,.052,.014,ink,true)
+    })
   },
   // Minion Island
   40({detail,box,ball,drum,circle,isle,tree,house,gable}){
@@ -95,7 +133,12 @@ export const otherSeas={
     ball(.336,.149,-.166,.401,.296,.456,snow)
     for(let j=0;j<3;j++){
       const r=.566-.13*j,y=.195+.112*j
-      circle(10,r,(x,z,a,k)=>ball(x-.101,y,z-.084,.183,.092,.183,k%2?snow:0xd9e3f1))
+      circle(10,r,(x,z,a,k)=>{
+        if(z>.36&&x>.032)return
+        const rise=.037*Math.cos(3*a+j)
+        drum(x-.101,.154,z-.084,.143,y-.083+rise,0x95abcd,.127,7)
+        ball(x-.101,y+.052+rise,z-.084,.158,.056,.152,k%2?snow:0xd9e3f1)
+      })
     }
     box(-.115,.683,-.129,.364,.194,.217,0x8e665c)
     gable(-.115,.779,-.129,.376,.115,.226,wood,snow)
@@ -113,7 +156,9 @@ export const otherSeas={
     for(let j=-5;j<=5;j++){
       const y=.677+.017*j*j+.018*j
       beam([j*.064,.259,0],[j*.181,y,0],.139,0x655f60)
-      ball(j*.181,y,0,.184,.131,.32,0x367450)
+      const depth=.372-.041*Math.abs(j)
+      ball(j*.181,y,0,.184,.097+.031*Math.sin(j*2.31),depth,0x367450)
+      for(const side of [-1,1])ball(j*.173,y-.02,side*depth*.7,.127,.097,.118,j%2?0x1e533f:0x2a623f)
       if(detail)for(let k=-1;k<=1;k++)tree(j*.181,y*.024+k*.146,.417,y+.072,0x235943)
     }
     house(-.308,.415,.68);house(.215,.47,.621)
@@ -139,7 +184,7 @@ export const otherSeas={
     }
   },
   // Ilusia Kingdom
-  43({detail,box,ball,drum,isle,town,castle,dock,ship,beam}){
+  43({detail,box,ball,drum,rim,isle,town,castle,dock,ship,beam}){
     isle();town(15,.66,.17,0x5872af);castle(0,-.107,.17,1.093,0x4863a2);dock(0,.816);
     // The delegation ship supplies the colors. The capital is illustrative.
     ball(.427,.076,.843,.205,.168,.381,wood)
@@ -150,7 +195,13 @@ export const otherSeas={
       box(.427,.487+j*.286,.814,w,.246,.035,snow)
       beam([.427-w*.54,.61+j*.286,.814],[.427+w*.54,.61+j*.286,.814],.011,wood)
     }
+    // Only the delegation ship is depicted. The shore remains symbolic.
+    rim(.427,.496,.837,.078,.013,gold,true)
+    drum(.427,.414,.849,.013,.162,0x375a96)
     ball(.427,.273,1.152,.073,.118,.073,gold)
+    for(const side of [-1,1])for(let j=0;j<4;j++){
+      box(.427+side*(.099+j*.025),.487,.834,.004,.244,.004,0x516684)
+    }
     if(detail)for(const i of [-1,1]){
       beam([.427,.957,.801],[.427+i*.163,.243,.97],.005,ink)
       for(let j=0;j<4;j++)ball(.427+i*.168,.163,.631+.089*j,.014,.014,.014,gold)
@@ -164,6 +215,11 @@ export const otherSeas={
       const x=-.611,z=.296*i
       drum(x,.151,z,.194,.56+i*.145,0xa59987,.079,8)
       tree(x,z,.648,.704+i*.145,leaf)
+    }
+    for(const [x,z,h] of [[-.328,-.523,.846],[-.561,-.071,.748],[.53,-.351,.552],[-.387,.553,.358]]){
+      drum(x,.143,z,.134,h,0xa09283,.058,8)
+      tree(x,z,.567,.134+h,leaf)
+      if(detail)drum(x-.071,.153,z+.051,.076,h*.71,0xb9ae9d,.041,6)
     }
     pagoda(.454,.442,.17,.465,2)
     for(let j=0;j<13;j++){
