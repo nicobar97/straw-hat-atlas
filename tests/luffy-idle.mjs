@@ -1,3 +1,4 @@
+import {appearancesFor,lookFor} from '../src/data/wardrobe.js'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
 import {formsFor} from '../src/data/transformations.js'
@@ -53,3 +54,82 @@ assert(sample(.715).z<impact.z,'Missing recoil')
 assert(sample(.55).equals(drawn),'Seeking changed the pose')
 play(null)
 disposeCharacter(third)
+
+// Both versions start with the gold behind the shoulder, spin once and
+// transfer the stored twist to a forward strike without stretching the gold.
+for(const key of ['goldenrifle','look-sky-goldenrifle']){
+  const model=createCharacter(name,key)
+  const idle=characterIdle(model)
+  const spin=model.getObjectByName('Rifle spin')
+  const torso=model.getObjectByName('Upper body')
+  const lower=model.getObjectByName('Lower body')
+  const coil=model.getObjectByName('Rolled arm')
+  const wrist=model.getObjectByName('Rifle wrist')
+  const ball=model.getObjectByName('Gold ball')
+  const length=wrist.position.y
+  function frame(t){
+    idle(t*model.animations[0].duration)
+    model.updateMatrixWorld(true)
+    const belt=node=>node.localToWorld(new Vector3(0,3.89,0))
+    assert(belt(torso).distanceTo(belt(lower))<1e-5,key+' hip drift at '+t)
+    const end=coil.localToWorld(new Vector3(0,length,0))
+    assert(end.distanceTo(wrist.getWorldPosition(new Vector3()))<1e-5,key)
+    assert.deepEqual(ball.scale.toArray(),[1,1,1])
+    const center=ball.getWorldPosition(new Vector3())
+    assert(Math.hypot(center.x,center.z)+1.27<model.userData.motionRadius,key)
+    return center
+  }
+  const behind=frame(0)
+  assert(behind.z < -3 && behind.y < 2,key)
+  frame(.2)
+  assert(coil.scale.y<.85 && coil.rotation.y < -5,key)
+  frame(.4)
+  assert(Math.abs(spin.rotation.y-Math.PI)<.1,key)
+  const impact=frame(.62)
+  assert(impact.z>5 && coil.scale.y>1.2,key)
+  assert(Math.abs(spin.rotation.y-2*Math.PI)<.01,key)
+  for(let i=0;i<120;i++)frame(i/120)
+  assert(frame(1).equals(behind),key)
+  idle(null)
+  assert.equal(spin.rotation.y,0)
+  disposeCharacter(model)
+}
+
+// Inspect deformed vertices rather than joint matrices for the pumping stroke.
+for(const key of Object.keys(appearancesFor(name))){
+  if((lookFor(name,key)?.power??key)!=='g2')continue
+  const model=createCharacter(name,key)
+  const idle=characterIdle(model)
+  const shins=model.getObjectsByProperty('name','Gear 2 shin')
+  const feet=model.getObjectsByProperty('name','Footwear')
+  assert.equal(shins.length,2,key)
+  model.updateMatrixWorld(true)
+  const planted=feet.map(foot=>foot.matrixWorld.clone())
+  function sample(t){
+    idle(t*model.animations[0].duration)
+    model.updateMatrixWorld(true)
+    feet.forEach((foot,i)=>assert(foot.matrixWorld.equals(planted[i]),key))
+    return shins.map(shin=>{
+      const base=shin.geometry.attributes.position
+      const point=new Vector3()
+      let peak=0,height=0
+      for(let i=0;i<base.count;i++){
+        shin.getVertexPosition(i,point)
+        const change=Math.hypot(point.x,point.z)-Math.hypot(base.getX(i),base.getZ(i))
+        if(point.y===0||i===base.count-1)assert(Math.abs(change)<1e-6,key)
+        if(change>peak){peak=change;height=point.y}
+      }
+      return {peak,height}
+    })
+  }
+  for(const start of [0,.43]){
+    const low=sample(start+.15),high=sample(start+.3)
+    low.forEach(({peak,height},i)=>{
+      assert(peak>.06&&high[i].peak>.08,key)
+      assert(high[i].height>height*1.6,key)
+    })
+  }
+  idle(null)
+  for(const shin of shins)assert(shin.morphTargetInfluences.every(v=>v===0),key)
+  disposeCharacter(model)
+}

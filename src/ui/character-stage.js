@@ -65,7 +65,9 @@ export function createCharacterStage(canvas,motion=true){
     if(canvas.width!==Math.floor(w*renderer.getPixelRatio())||canvas.height!==Math.floor(h*renderer.getPixelRatio()))
       renderer.setSize(w,h,false)
     const aspect=w/h
-    const radius=padding*Math.max(size.y,sparkHeight,Math.max(size.x,size.z)/aspect)
+    const sweep=motion?figure.userData.motionRadius:0
+    const radius=padding*Math.max(size.y,sparkHeight,Math.max(size.x,size.z)/aspect,
+      sweep?Math.max(size.y*1.46,2*sweep/aspect):0)
     camera.left=-radius*aspect
     camera.right=-camera.left
     camera.top=radius
@@ -96,6 +98,7 @@ export function createCharacterStage(canvas,motion=true){
     const bounds=new Box3().setFromObject(figure,true)
     size=bounds.getSize(new Vector3())
     const center=bounds.getCenter(new Vector3())
+    if(motion&&figure.userData.motionRadius)center.x=center.z=0
     figure.position.set(-center.x,-bounds.min.y,-center.z)
     guide.show(figure,compare?name:null,form,stop)
     fx=mountEffects(scene,figure)

@@ -7,7 +7,7 @@ import {technique,specialLeg,tired} from './techniques.js'
 import {Vector3} from 'three'
 import {boot,trimTorso} from './outfits.js'
 import {fourthGear} from './fourth.js'
-import {shoulder,gearBody,gearArm,vapor,flameHair,joyHair,cloudMantle} from './gears.js'
+import {pumpingShin,shoulder,gearBody,gearArm,vapor,flameHair,joyHair,cloudMantle} from './gears.js'
 import {pi,sides,shade,around} from '../shapes.js'
 import {joint,stance,form,sweep,limb,fist,shoe,sash,trousers,strip,mix,ink,skin,tan,brass} from './sculpt.js'
 import {portrait} from './portrait.js'
@@ -144,15 +144,21 @@ export function luffy(parent,parts,gear='base',look){
     }
     if(move&&specialLeg(p,parts,move,s,skin,blue,ratio))continue
     const skip=fifth&&!giant&&s<0&&!['baseball','muscle','cymbal','goggles'].includes(move)
-    const x=s*(giant?(s>0?.896:1.168):fifth?(skip?1.429:move?.813:.321):crouch?1.269:third?1.146:.834)
-    const z=giant?s*.853:skip?-.047:crouch?s*.792:third?s*.873:fifth?s*.222:0
-    const knee=giant?(s>0?[.902,2.067,1.174]:[-.682,2.089,-.379]):skip?[-1.075,3.551,1.039]:crouch?[s*1.013,s>0?3.527:1.482,z+.814]:third?[s*.953,s>0?2.51:1.82,z+.572]:[s*.642,2.117,z+.067]
-    const ankle=[x,skip?2.185:.201,z]
+    const x=golden?(s<0?-2.48:.96):s*(giant?(s>0?.896:1.168):fifth?(skip?1.429:move?.813:.321):crouch?1.269:third?1.146:.834)
+    const z=golden?(s<0?1.41:-1.52):giant?s*.853:skip?-.047:crouch?s*.792:third?s*.873:fifth?s*.222:0
+    const knee=golden?(s<0?[-1.24,4.54,1.14]:[-.25,1.83,-.25]):giant?(s>0?[.902,2.067,1.174]:[-.682,2.089,-.379]):skip?[-1.075,3.551,1.039]:crouch?[s*1.013,s>0?3.527:1.482,z+.814]:third?[s*.953,s>0?2.51:1.82,z+.572]:[s*.642,2.117,z+.067]
+    const ankle=[x,golden?(s<0?3.04:1.56):skip?2.185:.201,z]
     const leg=skin
-    if(night)limb(p,leg,ankle,knee,[[0,.139],[.17,.132],[.473,.207],[.694,.226],[.878,.178],[1.09,.194]])
+    if(crouch)pumpingShin(p,skin,ankle,knee)
+    else if(night)limb(p,leg,ankle,knee,[[0,.139],[.17,.132],[.473,.207],[.694,.226],[.878,.178],[1.09,.194]])
     else if(giant)limb(p,leg,ankle,knee,[[0,.127],[.186,.119],[.496,.158],[.707,.201],[.915,.164],[1.08,.175]])
     else limb(p,leg,ankle,knee,[[0,.106],[.207,.096],[.534,.134],[.731,.167],[.896,.145],[1.097,.157]])
     const foot=giant&&has('tech')?null:shoe(p,parts,x,z,s,leg,'sandal',giant?1.245:night?1.19:1)
+    if(golden){
+      foot.rotation.set(s<0?-.85:1.28,s<0?-.89:.25,s<0?-.33:.1)
+      foot.position.set(...ankle).sub(new Vector3(0,.216,-.008).applyQuaternion(foot.quaternion))
+      p.ball(skin,...knee,.17,.265,.17)
+    }
     if(giant&&s<0&&foot)foot.rotation.y=-.615
 
     if(has('tech')||has('north')){
@@ -274,7 +280,7 @@ export function luffy(parent,parts,gear='base',look){
     face.rotation.x=-.681
   }
   if(golden){
-    if(skyStrike)face.rotation.x=-.48
+    face.rotation.set(skyStrike?-.44:-.26,.87,.19)
     return goldenRifle(p,parts,skin,skyStrike)
   }
   if(move)return technique(p,parts,move,gear,face,skin,red,vest,look)

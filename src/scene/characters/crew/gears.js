@@ -1,9 +1,50 @@
 import {emit,hakiSparks} from '../effects.js'
 import {Color,Float32BufferAttribute,Vector3} from 'three'
 import {sides,shade,around,workshop} from '../shapes.js'
-import {form,sweep,fist,ink,mix,brass,sample} from './sculpt.js'
+import {surface,form,sweep,fist,ink,mix,brass,sample} from './sculpt.js'
 
 const mist=0xf5fbff
+// Cross sections of the same shin at successive stages of the Gear 2 pump.
+// The ankle and knee sockets stay fixed under the sandal and shorts cuff.
+export function pumpingShin(p,skin,ankle,knee){
+  const axis=new Vector3(...knee).sub(new Vector3(...ankle))
+  const length=axis.length()
+  const profile=[[0,.106],[.207,.096],[.534,.134],[.731,.167],[.896,.145],[1.097,.157]]
+  const shin=surface(p,skin,24,52,(u,t)=>{
+    const [y,r]=sample(profile,t)
+    return [r*Math.sin(2*Math.PI*u),length*y,r*Math.cos(2*Math.PI*u)]
+  })
+  shin.name='Gear 2 shin'
+  shin.position.set(...ankle)
+  shin.quaternion.setFromUnitVectors(new Vector3(0,1,0),axis.normalize())
+  const geometry=shin.geometry
+  const targets=geometry.morphAttributes
+  targets.position=[]
+  targets.normal=[]
+  const shape=geometry.clone()
+  for(let stage=0;stage<7;stage++){
+    const center=.18+.104*stage
+    const base=geometry.attributes.position
+    const points=base.clone()
+    for(let i=0;i<points.count;i++){
+      const t=base.getY(i)/length
+      if(t<=.07||t>=.97)continue
+      const d=(t-center)/.133
+      const swell=Math.exp(-d*d)
+      const dent=Math.exp(-((d-1.22)**2))
+      const taper=Math.min(1,(t-.07)/.1,(.97-t)/.11)
+      const scale=1+taper*(1.15*swell-.31*dent)
+      points.setXYZ(i,base.getX(i)*scale,base.getY(i),base.getZ(i)*scale)
+    }
+    shape.setAttribute('position',points)
+    shape.computeVertexNormals()
+    targets.position.push(points)
+    targets.normal.push(shape.attributes.normal.clone())
+  }
+  shape.dispose()
+  shin.updateMorphTargets()
+}
+
 export function gearBody(p,c){
   const w=1.105,d=w*.663
   p.drum(c,0,5.853,0,.291,.319,.76)

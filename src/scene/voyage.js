@@ -27,6 +27,18 @@ function bake(source,joints){
     const colors=new Float32Array(g.attributes.position.count*3)
     for(let i=0;i<colors.length;i+=3)o.material.color.toArray(colors,i)
     g.setAttribute('color',new T.BufferAttribute(colors,3))
+    // Morph targets share the shin's local coordinates. Keep them separate
+    // on land, and bake only the rest surface for single-draw deck figures.
+    if(o.name==='Gear 2 shin'){
+      if(joints){
+        for(const target of g.morphAttributes.position)target.applyMatrix4(o.matrixWorld)
+        const normal=new T.Matrix3().getNormalMatrix(o.matrixWorld)
+        for(const target of g.morphAttributes.normal)target.applyNormalMatrix(normal)
+        joints.set(o,[g])
+        return
+      }
+      g.morphAttributes={}
+    }
     if(joints){
       for(let node=o.parent;node&&node!==source;node=node.parent){
         if(!['Head','Portrait','Leopard tail'].includes(node.name))continue
@@ -55,7 +67,7 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
     geometry.computeBoundingBox()
     const box=geometry.boundingBox.clone()
     const parts=Array.from(joints,([node,geometries])=>{
-      const joint=mergeGeometries(geometries)
+      const joint=geometries.length===1?geometries[0]:mergeGeometries(geometries)
       joint.computeBoundingBox()
       box.union(joint.boundingBox)
       const pivot=node.getWorldPosition(new T.Vector3())
@@ -67,6 +79,10 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
     center.y=box.min.y
     for(const part of parts){
       part.geometry.scale(s,s,s)
+      for(const target of part.geometry.morphAttributes.position??[]){
+        target.applyMatrix4(new T.Matrix4().makeTranslation(-part.pivot.x,-part.pivot.y,-part.pivot.z))
+        target.applyMatrix4(new T.Matrix4().makeScale(s,s,s))
+      }
       part.pivot.sub(center).multiplyScalar(s)
     }
     // Bound the detailed geometry cache while visiting many islands.
@@ -92,10 +108,10 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
   actor.userData.span=span
   actor.userData.appearance=appearance
   actor.name=name;actor.position.set(x,y,z);actor.rotation.y=yaw;actor.scale.setScalar(height)
-  if(name==='Monkey D. Luffy')actor.animations.push(luffyIdle(actor,'base'))
+  const look=lookFor(name,appearance)
+  if(name==='Monkey D. Luffy')actor.animations.push(luffyIdle(actor,(look?.power??appearance)==='g2'?'g2':'base'))
   else if(crewModels[name])actor.animations.push(crewIdle(actor,name,'base'))
   else actor.animations.push(castIdle(actor,name,appearance))
-  const look=lookFor(name,appearance)
   if(look)outfitIdle(actor,name,look)
   parent.add(actor)
   return actor

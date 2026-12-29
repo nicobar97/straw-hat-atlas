@@ -125,6 +125,12 @@ export function modelScene(){
     }
     // Large attacks can extend beyond the normal orbit and near plane.
     if(character){
+      const sweep=mesh.userData.motionRadius
+      if(sweep){
+        target.x=target.z=0
+        size.x=Math.max(size.x,2*sweep)
+        size.y=Math.max(size.y,horizontal*7.5+2*sweep*elevation)
+      }
       size.multiplyScalar(mesh.userData.motionMargin??1)
       camera.position.setLength(Math.max(10,size.length()*.92))
     }

@@ -71,3 +71,12 @@ for(const [name,joint,prop] of [['Usopp','Raised arm','Slingshot'],['Roronoa Zor
   play(null)
   disposeCharacter(model)
 }
+
+for(const detailed of [false,true]){
+  const actor=placeCharacter(new Group(),'Monkey D. Luffy',1,2,3,.4,.6,'look-lobby-g2',detailed)
+  check(actor,'Gear 2 miniature')
+  const shins=actor.getObjectsByProperty('name','Gear 2 shin')
+  assert.equal(shins.length,detailed?2:0)
+  characterIdle(actor)(.5)
+  for(const shin of shins)assert(shin.morphTargetInfluences.some(weight=>weight>.5))
+}
