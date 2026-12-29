@@ -137,25 +137,42 @@ export const newWorld={
     flag(0,1.491,0,.228,0xa32242)
   },
   // Wano Country
-  32({parts,detail,pivot,box,ball,drum,rim,bend,circle,isle,woods,house,pagoda}){
-    isle();woods(14,.72,.17,pink)
-    drum(0,.17,-.121,.568,.405,stone,.398)
-    rim(0,.578,-.121,.365,.039,grass)
-    pagoda(0,-.121,.582,1.06,5,tile,0x184861)
-    for(const i of [-1,1]){house(i*.411,.313,.816,.17,ink);bend([[.163*i,.59,.22],[.166*i,.346,.37],[.192*i,.204,.48],[.168*i,.021,.954]],.044,sea);pivot(parts.length-1,0,0,0,'water',1,falls)}
-    circle(14,.767,(x,z,a,i)=>{
-      if(i<2||i>12)return
-      const h=.211+.138*Math.sin(3*a)**2
-      drum(x,.098,z,.178,h,0x756963,.097,8)
-      ball(x,h+.103,z,.107,.041,.09,i%2?leaf:grass)
-      if(detail)for(const k of [-1,1])drum(x+.072*k,.117,z,.074,h*.766,0x91857a,.043,6)
+  32({parts,detail,pivot,box,ball,drum,bend,circle,isle,house,pagoda}){
+    // The country sits inside a raised basin. Frame the single seaward
+    // spillway with two steep cliff faces, leaving the summit visible.
+    isle(0,0,1,.145,0x77615e,0x514b57,0x93806c)
+    drum(0,.14,0,.85,.39,0x74625c,.878,32)
+    drum(0,.529,0,.873,.018,0x399db6)
+    circle(26,.828,(x,z,a,i)=>{
+      if(!i)return
+      const h=.52+.045*Math.sin(7*a)+.135*Math.sin(3*a)**2
+      drum(x,.025,z,.151,h,0x605660,.102,7)
+      if(i%3)ball(x,h+.021,z,.109,.032,.103,i%2?leaf:grass)
+      if(i===1||i===25)drum(x,.063,z,.119,.712,0x726664,.066,8)
+      if(detail)for(const d of [-1,1]){
+        const u=x*1.093+d*.047*Math.cos(a),v=z*1.093-d*.047*Math.sin(a)
+        drum(u,.001,v,.075,h*(.78+.12*Math.cos(i+d)),0x90817c,.039,6)
+      }
     })
+    drum(0,.54,-.093,.568,.076,grass,.521,24)
+    drum(-.155,.606,-.355,.285,.977,0x5b6187,.092,13)
+    drum(-.155,1.347,-.355,.148,.244,snow,.095,13)
+    drum(-.155,1.589,-.355,.068,.004,0x737992)
+    pagoda(.157,-.012,.616,.578,5,tile,0x184861)
     for(const i of [-1,1]){
-      box(.114*i,.287,.614,.025,.236,.026,tile)
-      box(.114*i,.423,.614,.091,.022,.042,ink,0,i*.214)
+      house(i*.323,.164,.65,.616,ink)
+      for(let j=0;j<4;j++)ball(i*(.32+.118*Math.sin(j)),.699,-.25+j*.135,.077,.081,.069,pink)
+      box(.097*i,.655,.384,.022,.209,.022,tile)
     }
-    box(0,.347,.614,.281,.026,.027,tile)
-    box(0,.409,.614,.328,.032,.039,ink)
+    box(0,.72,.384,.247,.023,.03,tile)
+    box(0,.774,.384,.292,.027,.038,ink)
+    const start=parts.length
+    for(let i=-2;i<=2;i++){
+      const x=.033*i
+      bend([[x,.548,.68],[x,.547,.865],[x,.472,.93],[x,.141,.967],[x,.013,1.035]],.026,sea)
+    }
+    pivot(start,0,0,0,'water',1,falls)
+    if(detail)for(let k=0;k<12;k++)ball(.104*Math.sin(k*2),.016,1.04+.041*Math.cos(k),.035,.035,.034,snow)
   },
   // Egghead
   33({detail,box,ball,drum,rim,circle,isle,windows}){
@@ -183,16 +200,24 @@ export const newWorld={
     ball(.192,1.884,0,.054,.054,.054,tile)
   },
   // Elbaf
-  34({parts,detail,pivot,ball,drum,bend,circle,isle,tree,house,tower,canopy,beam,gable}){
-    isle();canopy(.17,1.01,0x208356)
+  34({parts,detail,pivot,ball,drum,bend,circle,isle,tree,house,tower,beam,gable}){
+    isle()
+    // Two distinct layers of foliage separated by a visible trunk.
+    drum(0,.17,0,.226,1.534,wood,.154,12)
+    circle(9,.534,(x,z,a,j)=>{
+      bend([[x*.77,.17,z*.77],[x*.23,.469,z*.23],[x*.18,1.421,z*.18],[x,1.719,z]],.055,wood)
+      ball(x,1.782+.047*Math.sin(j*4),z,.523,.175,.458,j%2?0x268650:0x368d44)
+    })
+    ball(0,1.851,0,.706,.201,.711,0x489e56)
     for(const i of [-1,1]){house(i*.421,.442,1.21,.17,wood);tower(i*.671,.148,.17,.452,.117,wood)}
-    circle(7,.47,(x,z,a,i)=>ball(x,1.143,z,.326,.219,.31,i%2?grass:leaf),.2);
+    circle(7,.47,(x,z,a,i)=>ball(x,1.042,z,.326,.107,.31,i%2?grass:leaf),.2);
     drum(0,.782,0,.558,.162,stone,.83,19)
     drum(0,.937,0,.839,.051,grass)
     for(const i of [-1,1]){
       gable(i*.421,.372,.442,.233,.139,.221,wood,0x77412e)
       for(const k of [-1,1])beam([i*.421,.508,.564],[i*.421+k*.057,.606,.564],.011,gold)
       const channel=parts.length
+      bend([[i*.839,1.79,-.062],[i*.893,1.68,-.051],[i*.878,1.235,-.029],[i*.793,1.005,.014]],.016,sea)
       bend([[i*.76,.977,.14],[i*.822,.876,.175],[i*.861,.433,.196],[i*.935,.004,.293]],.029,sea)
       pivot(channel,0,0,0,'water',1,falls)
       if(detail)for(let j=0;j<4;j++)tree(i*.683,j*.116-.192,.49,.973,leaf,true)

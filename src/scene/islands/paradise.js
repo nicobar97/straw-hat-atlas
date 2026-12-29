@@ -187,15 +187,18 @@ export const paradise={
     }
   },
   // Long Ring Long Land
-  16({detail,ball,drum,circle,isle}){
+  16({detail,ball,drum,bend,circle,isle}){
     // Sandbars skim the low-tide ring, leaving the central lagoon open.
     circle(10,.804,(x,z,a,i)=>{
       const h=.29+i*.038
       isle(x,z,.205,.083)
       drum(x,.083,z,.017,h,wood)
       ball(x,h+.083,z,.055,.139,.058,leaf)
-      const b=a+tau/20
-      ball(.767*Math.sin(b),-.008,.767*Math.cos(b),.166,.036,.047,0xeac683,0,b)
+      const bar=Array.from({length:7},(_,j)=>{
+        const b=a+(j+2)*tau/100,r=.8+.018*Math.sin(i*4+j*.79)
+        return [r*Math.sin(b),.007,r*Math.cos(b)]
+      })
+      bend(bar,.035,0xeac683)
       if(detail)for(let k=0;k<3;k++)ball(x+.062*Math.cos(k*2),.083,z+.061*Math.sin(k*2),.041,.033,.045,0x79a641)
     })
   },
@@ -216,6 +219,13 @@ export const paradise={
       if(detail)circle(30-j*7,w,(x,z,a)=>box(x,h+.11,z,.039,.096,.008,0x755847,a))
     }
     rim(0,1.126,0,.387,.019,snow)
+    const jet=parts.length
+    drum(0,1.136,0,.104,.489,sea,.021)
+    circle(6,.12,(x,z,a,j)=>{
+      const h=1.48+.089*Math.sin(j*3.97)
+      bend([[0,1.28,0],[x*.33,h,z*.33],[x*.65,h-.038,z*.65],[x,1.15,z]],.012,sea)
+    })
+    pivot(jet,0,0,0,'water',1,falls)
     circle(8,.923,(x,z,a)=>{
       const run=[[0,1.326,0],[x*.331,1.186,z*.331],[x*.422,1.134,z*.422],[x*.531,.86,z*.531],[x*.682,.692,z*.682],[x*.882,.47,z*.882],[x,.065,z]]
       const start=parts.length
@@ -229,8 +239,7 @@ export const paradise={
       pivot(start,0,0,0,'water',1,falls)
     })
     if(detail){
-      ball(0,1.319,0,.046,.16,.047,sea)
-      for(let i=0;i<22;i++)ball((rand()-.5)*.202,1.33+rand()*.193,(rand()-.5)*.193,.009,.021,.009,snow)
+      for(let i=0;i<22;i++)ball((rand()-.5)*.138,1.46+rand()*.228,(rand()-.5)*.138,.009,.021,.009,snow)
       ship(.63,.966,.414);dock(-.181,.906,.133,.73)
     }
     // Lower canal mouths alternate with the fountain's runoff.
