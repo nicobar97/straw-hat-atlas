@@ -8,6 +8,40 @@ import {sides,shade} from '../shapes.js'
 import {mantle} from './captains.js'
 
 export const featured={
+  'Yasopp':{width:1.074,leg:.945,spread:.615,pose:[[-1.077,4.293,.469],[.585,3.994,.425]],skin:0xbd7652,sash:0x81392a,turn:.24,
+    finish(p,q){
+      for(const s of sides)for(let i=0;i<6;i++)p.star(brass,s*(.415+.031*i),4.169+i*.213,.256,.052)
+      for(let j=0;j<13;j++){
+        const a=1.136+j*.329
+        sweep(q,'ochre',[[.58*Math.sin(a),.413,.607*Math.cos(a),.11],[.741*Math.sin(a),-.346,.759*Math.cos(a),.081],[.833*Math.sin(a),-1.529+.269*Math.sin(7*j),.833*Math.cos(a)-.209,.033]])
+      }
+      p.line('brown',.056,[-.491,5.431,.301],[-.038,4.898,.358],[.383,4.192,.287])
+    }},
+  'Lucky Roux':{width:1.689,leg:.653,spread:.438,pose:[[-1.088,5.024,.658],[.872,4.173,.575]],coat:0xbaa04e,size:.902,
+    finish(p,q){
+      for(let j=0;j<10;j++){
+        const rows=[]
+        for(let i=0;i<5;i++){
+          const a=(j+i*.25)*.21
+          rows.push([3.556+a,.859-.301*(a-.887)**2,.704-.233*(a-.846)**2])
+        }
+        form(p,j%2?'green':'cream',rows)
+      }
+      for(const s of sides){
+        q.ball('black',s*.264,-.023,.702,.221,.173,.058)
+        q.ring(brass,s*.264,-.023,.709,.196,.026)
+      }
+      p.ball('brown',-1.144,5.416,.695,.197,.256,.17)
+    }},
+  'Benn Beckman':{width:1.209,leg:.925,spread:.514,pose:[[-1.077,4.876,.617],[.629,3.892,.399]],shirt:'navy',coat:0x393a4c,skin:tan,turn:-.212,
+    marks({pen}){pen('wine',.009,[[.146,.23],[.181,.042],[.218,-.148]])},
+    finish(p,q){
+      q.rod('cream',[-.118,-.618,.608],[-.583,-.655,.934],.023)
+      q.ball('red',-.583,-.655,.934,.025)
+      for(let j=0;j<7;j++)p.rod(brass,[-.386+j*.115,3.789,.388],[-.386+j*.115,4.018,.388],.032)
+      q.ball('silver',0,.213,-.753,.192,.204,.221)
+      sweep(q,'silver',[[0,.121,-.841,.123],[.093,-.378,-.936,.15],[.229,-.936,-.968,0]])
+    }},
   'Imu':{silhouette:true},
   'Rocks D. Xebec':{width:1.381,leg:.837,spread:.692,pose:[[-1.126,4.783,.462],[1.016,3.994,.521]],skin:tan,sash:'red',coat:ink,turn:.24,
     marks({pen}){pen('wine',.014,[[.281,.218],[.155,.044],[.133,-.141]])},
