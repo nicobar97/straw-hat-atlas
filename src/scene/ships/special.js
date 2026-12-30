@@ -181,30 +181,63 @@ function castello(y){
   return [[.768,.16,.609],[.092,.341,.566],[-.137,-.29,.57],[.582,-.283,.566],[.39,.38,.285]]
 }
 function baratie(y){
-  y.hull(teal,gold,{length:1.92,beam:.79,depth:.63,rail:false})
+  // East Blue restaurant, before the floating annexes. The two yards
+  // carry gathered yellow and cream canvas, leaving the dining room visible.
+  const mint=0x70b997,rail=0x553751,roof=0xad462d
+  y.hull(roof,oak,{length:1.92,beam:.79,depth:.63,rail:false})
   for(let i=0;i<2;i++){
-    const w=1.05-i*.26,b=i*.489
-    y.rod(cream,[-.445,b,0],[-.445,b+.43,0],w,w,32)
-    y.rod(teal,[-.445,b+.43,0],[-.445,b+.49,0],w+.085,w+.081,32)
-    for(let j=0;j<18;j++){
-      const a=PI*j/9,x=-.445+w*cos(a),z=w*sin(a)
-      y.rod(brass,[x,b,z],[x,b+.43,z],.022)
-      y.ball(0x27616a,-.445+w*cos(a+.17),b+.204,w*sin(a+.17),.087,.148,.087)
+    const w=1.05-i*.123,b=i*.489
+    y.rod(mint,[-.445,b,0],[-.445,b+.43,0],w,w,32)
+    y.rod(cream,[-.445,b+.43,0],[-.445,b+.49,0],w+.085,w+.081,32)
+    const at=(a,h,r=w+.073)=>[-.445+r*cos(a),b+h,r*sin(a)]
+    for(let j=0;j<20;j++){
+      const a=PI*j/10,end=a+PI/10
+      y.rod(rail,at(a,0),at(a,.16),.013)
+      y.rod(rail,at(a,.16),at(end,.16),.013)
+      for(const h of [.015,.146])y.rod(rail,at(a,h),at(end,.161-h),.008)
+      if(j%2)continue
+      const x=-.445+w*cos(a),z=w*sin(a)
+      y.ball(gold,x,.231+b,z,.12,.17,.12)
+      y.ball(0x356789,...at(a,.229,w+.047),.095,.148,.095)
+      y.rod(cream,at(a,.086,w+.122),at(a,.376,w+.122),.009)
     }
   }
-  y.ball(0x389481,-.445,.99,0,.812,.41,.812)
-  y.rod(gold,[-.445,1.35,0],[-.445,1.76,0],.071,.026)
-  y.ball(gold,-.445,1.75,0,.072)
-  y.ball(0x5ca85b,1.69,-.03,0,.616,.452,.586)
-  y.ring(0xe77347,2.227,-.066,0,.229,.072,'x',1.33)
-  y.ball(ink,2.219,-.066,0,.044,.2,.29)
+  y.box(mint,-.445,1.173,0,1.37,.404,1.08)
+  y.box(mint,-.445,1.482,0,1.008,.245,1.08)
+  y.box(roof,-.445,1.61,0,1.06,.062,1.173)
+  y.box(iron,-.445,1.699,0,.24,.153,.213)
   for(const s of sides){
-    y.ball(cream,1.939,.17,s*.411,.154)
-    y.ball(ink,2.031,.176,s*.475,.072)
-    y.curve(gold,[[2.16,-.02,s*.235],[1.92,.04,s*.711],[1.6,.184,s*.837]],.024)
-    y.ball(teal,-1.869,.117,s*.24,.44,.114,.26,-.44)
-    y.rod(iron,[-.986,.914,s*.317],[-.986,1.546,s*.317],.084)
-    y.ring(red,-.986,1.529,s*.317,.092,.03,'y')
+    y.box(roof,-.445+s*.601,1.453,0,.457,.065,1.179,-s*1.024)
+    y.box(red,-.445,1.181,s*.543,.195,.386,.034)
+    for(const k of sides)y.ball(0x38608e,-.445+k*.392,1.181,s*.54,.074,.131,.035)
+    const x=-.283+s*1.286
+    y.rod(teal,[x,0,0],[x,2.4,0],.049,.021)
+    y.box(red,x+.138,2.314,0,.276,.153,.022)
+    y.box(cream,x+.133,2.314,0,.112,.145,.024)
+    for(const h of [1.451,2.061]){
+      y.rod(oak,[x,h,-.971],[x,h,.971],.023)
+      y.rod(oak,[x,h,0],[x,h+.075,0],.122,.145)
+      for(let j=0;j<15;j++){
+        const point=(u,v)=>{
+          const a=(j+u)/15
+          const drop=.223*Math.sqrt(Math.max(0,sin(PI*(a*3%1))))
+          return [x+.088*sin(PI*v),h-drop*v,1.884*(a-.5)]
+        }
+        y.surface(j%2?cream:yellow,4,4,point)
+      }
+    }
+    for(const k of sides){
+      y.rod(ink,[x,1.997,0],[x,0,k*.46],.009)
+      y.rod(ink,[x,1.419,0],[x,0,k*.202],.009)
+    }
+  }
+  y.ball(cream,1.759,-.03,0,.589,.582,.555)
+  y.ring(gold,2.257,-.066,0,.282,.076,'x',1.18)
+  y.ball(ink,2.29,-.066,0,.067,.265,.316)
+  for(const s of sides){
+    y.ball(ink,1.967,.207,s*.456,.084)
+    y.ball(cream,1.997,.236,s*.521,.022)
+    y.ball(oak,-1.842,.158,s*.21,.336,.102,.226,-.847)
   }
   // The restaurant's marquee wraps the forward edge of the upper balcony.
   const letters=['111101110101111','010101111101101','110101110101101','010101111101101','111010010010010','111010010010111','111100110100111']
@@ -217,7 +250,7 @@ function baratie(y){
       y.ball(cream,-.445+1.219*cos(u),.52+(2-Math.floor(j/3))*.04,1.219*sin(u),.026)
     }
   }
-  return [[1.112,.128,.709],[.757,.459,.586],[.826,-.368,.561],[-1.064,-.723,.509,.49]]
+  return [[1.118,.342,.619],[.682,.537,.586],[.77,-.44,.561],[-.445,.781,.509,.98]]
 }
 function thriller(y){
   const wall=0x48354b
