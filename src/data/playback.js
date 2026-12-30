@@ -48,7 +48,6 @@ const departures={
   32:['falls','Over the falls of Wano']
 }
 const arrivals={
-  4:['launch','Going Merry · A gift from Kaya'],
   19:['launch','Thousand Sunny · Franky joins'],
   25:['training','Rayleigh · Two years of training'],
   26:['reunion','Two years later · The crew reunites']

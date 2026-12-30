@@ -6,6 +6,8 @@ import {battleSet} from './battle-set.js'
 import {battleDress} from './characters/battle-dress.js'
 import {characterIdle} from './characters/idle.js'
 import {playbackShipScale} from '../data/playback.js'
+import {crewAt} from '../data/crew.js'
+import {voyage} from './voyage.js'
 import {environmentScene} from './route-environment.js'
 import {storyScene} from './story/index.js'
 import {fleetModel} from './ships/index.js'
@@ -240,7 +242,9 @@ export function routeStage(){
       return t=>{luffy.rotation.z=-t*pi*.6;luffy.userData.pose(t);wave.scale.setScalar(1.1+.12*Math.sin(t*22))}
     }
     const alternate=transport??({23:'marine-battleship',24:'polar-tang',25:'perfume-yuda'})[stop]
-    const vessel=alternate&&fleetModel('ship-'+alternate,[])
+    // At Syrup Village the new ship is still in the yard. The other
+    // arrivals use the correct vessel but haven't met the new recruits.
+    const vessel=stop===4&&kind==='visit'?voyage(3):alternate&&fleetModel('ship-'+alternate,[])
     const carrier=group()
     if(vessel){
       const size=new T.Box3().setFromObject(vessel.root).getSize(new T.Vector3())
@@ -250,6 +254,10 @@ export function routeStage(){
       cleanup.push(()=>vessel.dispose())
     }else{
       const parent=trip.root.parent
+      if(stop&&kind==='visit'){
+        const aboard=new Set(crewAt(stop,{arrival:true}).map(m=>m.name))
+        for(const m of trip.crew.children)m.visible=aboard.has(m.name)
+      }
       carrier.add(trip.root)
       carrier.rotation.set(.24,-.39,0)
       cleanup.push(()=>{parent.add(trip.root);trip.crew.visible=true;for(const m of trip.crew.children)m.visible=true;trip.tick(false,1,false)})

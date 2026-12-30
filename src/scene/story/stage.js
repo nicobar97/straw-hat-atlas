@@ -2,6 +2,7 @@ import * as T from 'three'
 import {outfitAt} from '../../data/wardrobe.js'
 import {backdrop,solidSet} from '../battle-set.js'
 import {buildModel} from '../models.js'
+import {voyage} from '../voyage.js'
 import {journey} from '../../data/places.js'
 
 export const {smoothstep:ease,lerp}=T.MathUtils
@@ -64,6 +65,15 @@ export function storyStage({stop,kind},{group,shape,actor,ring,cleanup}){
     cleanup.push(()=>site.traverse(o=>o.geometry?.dispose()))
     return site
   }
+  function ship(id=stop,size=1,x=0,y=-.76,z=-1,members=[]){
+    const vessel=voyage(id,undefined,false,members)
+    const mount=prop(vessel.title,x,y,z)
+    mount.scale.setScalar(size)
+    mount.rotation.set(.19,-.4,0)
+    mount.add(vessel.root)
+    cleanup.push(()=>vessel.dispose())
+    return mount
+  }
   function ball(parent,color,x,y,z,w,h=w,d=w,alpha=1){
     const m=shape(parent,new T.SphereGeometry(1,12,8),color,alpha)
     m.position.set(x,y,z)
@@ -102,7 +112,7 @@ export function storyStage({stop,kind},{group,shape,actor,ring,cleanup}){
     })
     return g
   }
-  return {root,group,shape,ring,cast,prop,model,ball,torus,line,shade,island,floor,drift,on,cleanup,
+  return {root,group,shape,ring,cast,prop,model,ball,torus,line,shade,island,ship,floor,drift,on,cleanup,
     animate(t){
       for(const a of castMembers)a.userData.pose(t)
       for(const f of updates)f(t)
