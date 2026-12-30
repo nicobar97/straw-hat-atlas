@@ -10,7 +10,7 @@ export const designs = {
   "Benn Beckman": "strong silver slick navy gray ochre cloak rifle scar smoke",
   "Lucky Roux": "round brown curls green white gold stripes goggles cape meat grin",
   "Yasopp": "strong ochre locs navy tan gold band rifle sash stars",
-  "Lord of the Coast": "sea olive",
+  "Lord of the Coast": "sea gray",
   "Roronoa Zoro": "strong mint crop pine pine wine robe open sash triple scarEye earrings stern boots",
   "Koby": "regular pink shag white white blue marine goggles specs scarf smile",
   "Rika": "kid black pony blue white rose apron bow blush",
