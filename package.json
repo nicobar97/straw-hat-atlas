@@ -34,7 +34,7 @@
     "test:lore": "node tests/island-cast.mjs && node tests/lore.mjs",
     "test:haki": "node tests/haki.mjs",
     "typecheck": "tsc",
-    "test:directory": "node tests/directory.mjs"
+    "test:directory": "node tests/directory.mjs && node tests/landmarks.mjs"
   },
   "type": "module",
   "dependencies": {

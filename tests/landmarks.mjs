@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict'
+import {webkit,chromium} from 'playwright'
+import {landmarksByView,landmarkForId,framingZoom} from '../src/scene/landmark-view.js'
+import {places} from '../src/data/places.js'
+
+assert.equal(new Set(landmarksByView.map(p=>p.key)).size,landmarksByView.length)
+for(const p of landmarksByView){
+  assert(p.id>=places.length)
+  assert.equal(landmarkForId(p.id),p)
+  assert.match(p.key,/^[a-z0-9-]+$/)
+  for(const [globe,v] of [[true,p.globe],[false,p.chart]]){
+    assert(Object.values(v).every(Number.isFinite),p.key)
+    if(p.kind==='district')assert(places[v.parent],p.key)
+    for(const [w,h] of [[378,820],[1200,725]]){
+      const zoom=framingZoom(v,w,h,Math.min(w,h)*.338,globe)
+      assert(zoom>(globe?3.1:1)&&zoom<=(globe?58:16))
+    }
+  }
+}
+
+const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
+for(const engine of [webkit,chromium]){
+  const browser=await engine.launch(engine===chromium?{args:['--disable-webgl']}: {})
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:812},reducedMotion:'reduce'})
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.goto(base)
+    await page.waitForSelector('#stop:not(:empty)')
+    const bookmark=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('atlas-v2')).bookmark)
+    let start=await bookmark()
+    async function locate(query,key){
+      await page.click('#search')
+      await page.fill('#query',query)
+      const first=page.locator('#directory-results button').first()
+      assert.equal(await first.getAttribute('data-landmark'),key)
+      await page.keyboard.press('Enter')
+      await page.waitForURL(u=>u.searchParams.get('landmark')===key)
+      await page.locator('#panel').waitFor({state:'hidden'})
+      assert.equal(await bookmark(),start)
+    }
+    await locate('Rocketman','sea-train')
+    if(engine===webkit){
+      await page.waitForSelector('#placeName:visible')
+      assert.equal(await page.textContent('#placeName'),'Sea Train')
+      await page.click('#placeName')
+      await page.click('[data-scene="sail"]')
+      await page.waitForSelector('.route-cue[data-event="sail"]')
+      assert.equal(new URL(page.url()).searchParams.get('place'),'17')
+      assert.equal(new URL(page.url()).searchParams.has('landmark'),false)
+      start=await bookmark()
+      assert.equal(start,17,'Starting a journey from the station takes the crew to Water 7')
+      await page.goBack()
+      await page.waitForSelector('#placeName:visible')
+      await page.click('#backMap')
+      await page.waitForSelector('#local',{state:'hidden'})
+      await locate('Lucy','corrida-colosseum')
+      await page.click('#placeName')
+      assert.equal(await page.locator('#panel.landmark [data-scene="corrida"]').count(),1)
+      await page.click('#close')
+      await page.click('#backMap')
+      await page.waitForSelector('#local',{state:'hidden'})
+      await page.click('#flat')
+    }
+    await locate('florian','florian-triangle')
+    await page.reload()
+    await page.waitForSelector('#stop:not(:empty)')
+    assert.equal(await bookmark(),start)
+    await page.click('#layers')
+    await page.check('[data-key="safe"]')
+    await page.click('#search')
+    await page.fill('#query','Florian')
+    assert.equal(await page.locator('[data-landmark]').count(),0)
+    assert.equal(new URL(page.url()).searchParams.has('landmark'),false)
+    assert.deepEqual(errors,[])
+    console.log(engine.name(), 'landmark navigation, history, bookmark and hidden stops OK')
+  }finally{await browser.close()}
+}

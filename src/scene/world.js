@@ -438,7 +438,7 @@ export function makeWorld(canvas,shipButton,createButton){
       }
       const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
-      const lift=playing?(playing.lift??0):(anchor+halfHeight)*tilt
+      const lift=playing?(playing.lift??0):(nav.landmarkLift??(anchor+halfHeight))*tilt
       if(playing)orbit.rotation.set(-.79+(playing.beat.kind==='sky'?-.13:.24)*playing.wide,0,0)
       else orbit.rotation.set(-nav.tilt*tilt,0,nav.yaw*tilt,'XYZ')
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)

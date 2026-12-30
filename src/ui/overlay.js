@@ -3,9 +3,10 @@ import {belt,chartPoint,reverseMountain} from '../data/chart.js'
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
 import {locale,placeName,t} from '../i18n/index.js'
+import {labelLandmarks} from './landmarks.js'
 const seaLabel=name=>t(name).toLocaleUpperCase(locale)
 const tau=Math.PI*2
-export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl,riverLift,hiddenStop,exclusions}){
+export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,landmark,webgl,riverLift,hiddenStop,exclusions}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
  const k=globe?r/545:scale,small=globe&&k<.37,compact=!globe&&k<.23
  const project=(u,v,lift=0)=>{
@@ -23,7 +24,9 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    const {x:tx,y:ty}=matrix.transformPoint({x:X,y:Y})
    const dx=(Math.abs(matrix.a)*width+Math.abs(matrix.c)*size*.6)/ratio
    const dy=(Math.abs(matrix.b)*width+Math.abs(matrix.d)*size*.6)/ratio
-   if(!clear([tx/ratio-dx,ty/ratio-dy,tx/ratio+dx,ty/ratio+dy],exclusions)){g.restore();return}
+   const bounds=[tx/ratio-dx,ty/ratio-dy,tx/ratio+dx,ty/ratio+dy]
+   if(!clear(bounds,exclusions)){g.restore();return}
+   occupied.push(bounds)
    g.lineJoin='round';g.lineWidth=Math.max(2.8,size*.19)
    g.strokeStyle='#04142fcc';g.shadowColor='#001932';g.shadowBlur=4;g.shadowOffsetY=1.5
    g.strokeText(text,X,Y);g.fillStyle=color;g.fillText(text,X,Y);g.restore()
@@ -38,7 +41,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    if(!small)for(const [txt,u,v] of lines.sort((a,b)=>Math.abs(wrap(a[1]-x))-Math.abs(wrap(b[1]-x)))){
      if(regionsDrawn.has(txt))continue
      const [a,b,d]=project(u,v);if(d<.29)continue
-     const f=compact?10:Math.min(34,Math.max(13,k*(globe?24:29)))
+     const f=compact?10:Math.min(34,Math.max(globe?13:16,k*(globe?24:34)))
      if(a<f*3.1||a>w-f*3.1||b<f||b>h-f)continue
      if(globe&&Math.hypot(Math.abs(a-cx)+f*3.1,Math.abs(b-cy)+f*.42)>r)continue
      regionsDrawn.add(txt);g.globalAlpha=Math.min(.94,d*2.15)
@@ -176,5 +179,6 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
    title(name,labelX,yy,fs,active?'#ffda80':'#fff9e6')
    hits.push({x:labelX,y:yy,w:len/2,h:fs*.7,id:p.id})
  }
+ labelLandmarks(g,{w,h,cx,cy,r,k,globe,landmark,hover,options,project,title,clear,occupied,exclusions,hits})
  return hits.reverse()
 }

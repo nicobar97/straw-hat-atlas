@@ -53,6 +53,13 @@ function settlements(cuts){
   }
   return villages
 }
+// A label and its camera should lead to the buildings, including when a
+// settlement has been moved just inland for the ship's passage.
+const lanes=shippingLanes()
+const villages=settlements(lanes)
+export function blueLanding(place){
+  return villages.find(p=>p.name===place.name&&p.region===place.region)
+}
 function hamlet(s,p,surf){
   const {x,y:z,kind}=p
   const r=kind==='glacier'?32:15
@@ -162,8 +169,7 @@ function landscape(poly,id,s,cuts,surf,villages){
 
 // Partition by sea for frustum culling and independent chart wrapping.
 export function blueSeas(world,flat){
-  const batches=new Map(),cuts=shippingLanes(),surf=[]
-  const sites=settlements(cuts)
+  const batches=new Map(),surf=[]
   const batch=(x,y)=>{
     const sea=(x<0?'W':'E')+(y<0?'N':'S')
     if(!batches.has(sea))batches.set(sea,scenery(1861+batches.size))
@@ -171,10 +177,10 @@ export function blueSeas(world,flat){
   }
   coastlines.forEach((poly,id)=>{
     const {x,y}=chartPoint(poly[0],poly[1])
-    landscape(poly,id,batch(x,y),cuts,surf,sites)
+    landscape(poly,id,batch(x,y),lanes,surf,villages)
   })
   const towns=scenery(871)
-  for(const p of sites){
+  for(const p of villages){
     hamlet(batch(p.x,p.y),p,surf)
     settlement(towns,p,5)
   }

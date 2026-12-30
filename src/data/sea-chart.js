@@ -129,7 +129,14 @@ export const totto=group('Totto Land',[
   ['Topping',815,1059],['Package',877,1072],['Flavor',934,1073],['Loving',982,1067]
 ].map(([name,x,y])=>[name.endsWith('Island')?name:name+' Island',x,y,'sweet',31,
   name==='Cacao'?'Chocolat Town':name==='Nuts'?'Nuts City':undefined]))
-export const landmarks=[...blueLands,...paradise,...newSeas,...totto].map((p,index)=>({...p,index}))
+const points=[...blueLands,...paradise,...newSeas,...totto]
+const slug=s=>s.toLowerCase().replace(/’/g,'').replace(/%/g,'-percent').replace(/[^a-z0-9]+/g,'-')
+// Keep links independent of the order of the four seas. XADS181 has
+// several alternate placements for the same kingdom.
+export const landmarks=points.map((p,index)=>{
+  const multiple=points.some(q=>q!==p&&q.name===p.name)
+  return {...p,index,key:slug((multiple?p.region+' ':'')+p.name)}
+})
 
 // A few berths overlap at miniature scale. Put these structures just
 // inland of the sailing line, keeping the measured positions above.

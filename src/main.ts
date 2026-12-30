@@ -4,6 +4,8 @@ import {createPanel} from './features/atlas/panel'
 import {showLayers} from './features/atlas/layers'
 import {showAbout} from './features/atlas/about.js'
 import {showDirectory} from './features/atlas/directory'
+import {showLandmark} from './features/atlas/landmark'
+import {framingZoom,landmarkForId,landmarksByView} from './scene/landmark-view.js'
 import {globeRotation} from './features/atlas/rotation.js'
 import {bindGestures} from './features/atlas/gestures.js'
 import {makeWorld,wrap,W,H} from './scene/world.js'
@@ -37,13 +39,15 @@ export function mount(initialLoad=false){
 
   localizePage(()=>{
     const url=new URL(location.href)
-    if(started||panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',String(selected))
+    if(landmark)url.searchParams.delete('place')
+    else if(started||panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',String(selected))
     else url.searchParams.delete('place')
     return url
   })
   $<HTMLAnchorElement>('.atlas-link').href=localizedHref('/')
   $<HTMLAnchorElement>('#models-link').href=localizedHref('/models/')
-  const nav={target:-1,landingZoom:5.2,zoom:1,yaw:.38,tilt:.97,panX:0,panY:0}
+  const nav={target:-1,landingZoom:5.2,zoom:1,yaw:.38,tilt:.97,panX:0,panY:0,landmarkLift:undefined as number|undefined}
+  let landmark:typeof landmarksByView[number]|undefined
   let lock=-1
   function resetOrbit(target=-1){
     lock=target;Object.assign(nav,{target,yaw:target===8?.83:.38,tilt:target===8?.5:.97,panX:0,panY:0})
@@ -98,11 +102,11 @@ export function mount(initialLoad=false){
     }
     const approaching=globe&&nav.target>=0&&z>nav.zoom&&z<3.1
     nav.zoom=z
-    if(globe&&world&&nav.target>=0)nav.landingZoom=idealZoom(nav.target)
-    const local=globe&&z>3.1&&nav.target>=0
+    if(globe&&world&&nav.target>=0&&!landmark)nav.landingZoom=idealZoom(nav.target)
+    const local=globe&&z>3.1&&(nav.target>=0||!!landmark)
     if($('#local').hidden===local)$('#local').hidden=!local
     if(local){
-      const name=placeName(places[nav.target])
+      const name=landmark?t(landmark.name):placeName(places[nav.target])
       if($('#placeName').textContent!==name)$('#placeName').textContent=name
     }
     if(world)world.draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav)
@@ -143,7 +147,7 @@ export function mount(initialLoad=false){
   function drawLabels(){
     if((timer||suspended)&&world||globe&&z>=3.1){hits=[];return}
     g.globalAlpha=globe?Math.min(1,(3.1-z)/.6):1
-    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl:!!world,riverLift:world?.riverLift,hiddenStop,exclusions})
+    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,landmark,webgl:!!world,riverLift:world?.riverLift,hiddenStop,exclusions})
     g.globalAlpha=1
   }
   function refreshLabels(){
@@ -162,6 +166,7 @@ export function mount(initialLoad=false){
   }
   function record(id:number,replace=false){
     const url=new URL(location.href)
+    url.searchParams.delete('landmark')
     if(url.searchParams.get('place')===String(id)&&!url.searchParams.has('scene'))return
     url.searchParams.delete('scene')
     url.searchParams.delete('animal')
@@ -185,6 +190,7 @@ export function mount(initialLoad=false){
     $('#revealStop').onclick=()=>choose(id,{advance:true})
   }
   function mode(b:boolean,initial=false){
+    clearLandmark()
     zoomButtons.cancel()
     if(!globe&&b&&z<=1){x=current?places[current].x:95;y=current?places[current].y:-88}
     cancelAnimationFrame(frame);frame=0;resetOrbit();globe=b&&!!world;z=1
@@ -227,6 +233,7 @@ export function mount(initialLoad=false){
   }
   function enter(id:number){
     if(!world||hiddenStop(places[id]))return
+    clearLandmark(false)
     record(id)
     pause();hide()
     if(!globe)mode(true)
@@ -243,11 +250,46 @@ export function mount(initialLoad=false){
   }
   function leave(){
     hide();pause()
+    clearLandmark()
     fly(x,y,1.25)
   }
   $('#backMap').onclick=leave
-  $('#placeName').onclick=()=>choose(nav.target)
+  $('#placeName').onclick=()=>landmark?landmarkDetails():choose(nav.target)
+  function clearLandmark(remove=true){
+    if(!landmark)return
+    landmark=undefined
+    nav.landmarkLift=undefined
+    resetOrbit()
+    if(remove){
+      const url=new URL(location.href)
+      url.searchParams.delete('landmark')
+      history.replaceState(history.state,'',url)
+    }
+  }
+  function landmarkDetails(){
+    if(!landmark||options.safe)return
+    showLandmark(landmark,{show,choose,play:playScene,search:q=>directory(false,q)})
+  }
+  function locate(id:number,restore=false){
+    const p=landmarkForId(id)
+    if(!p||options.safe)return
+    pause();hide();rotation.reset()
+    if(!options.extra){options.extra=true;save()}
+    landmark=p;hover=-1
+    const view=globe?p.globe:p.chart
+    const zoom=framingZoom(view,w,h,baseRadius,globe)
+    resetOrbit(globe?view.parent:-1)
+    Object.assign(nav,{landmarkLift:view.lift,yaw:view.yaw,tilt:view.tilt,landingZoom:zoom})
+    if(!restore){
+      const url=new URL(location.href)
+      for(const key of ['place','scene','animal'])url.searchParams.delete(key)
+      url.searchParams.set('landmark',p.key)
+      if(url.href!==location.href)history.pushState(history.state,'',url)
+    }
+    fly(view.x,view.y,zoom)
+  }
   function focusPlace(p:Pick<Place,"x"|"y">,zoomOverride?:number){
+    clearLandmark()
     const narrow=w<=650
     const zoom=zoomOverride??(globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?6:3,Math.min(9,z)))
     const sheet=narrow&&!panel.hidden
@@ -340,6 +382,7 @@ export function mount(initialLoad=false){
   $('#ship').onclick=()=>selectShip()
   const {show,hide,close:closePanel}=createPanel(panel,viewer,icons)
   function choose(id:number,{advance=false,replace=false,restore=false,reading=false,watch=false}={}){
+    clearLandmark(false)
     const p=places[id]
     if(!p.extra&&advance)mark(id)
     if(hiddenStop(p))return revealNext()
@@ -399,7 +442,9 @@ export function mount(initialLoad=false){
     unit=Math.max(16,Math.min(70,right/8.4,(bottom-top)/5.5))
   }
   function visit(id:number,start=0){
-    choose(id,{advance:true,replace:true,watch:true})
+    // Keep an inspected landmark in history when it launches a scene.
+    // Advancing the journey should then replace only the playing scene.
+    choose(id,{advance:true,replace:!landmark,watch:true})
     beats=playbackAt(id)
     index=start
     startBeat()
@@ -469,14 +514,14 @@ export function mount(initialLoad=false){
   $<HTMLButtonElement>('#prev').onclick=()=>{pause();step(-1)}
   $<HTMLButtonElement>('#next').onclick=()=>{pause();step(1)}
   $('#log').onclick=()=>{pause();choose(bookmark,{advance:true})}
-  $('#home').onclick=()=>{pause();if(globe&&z>3)enter(selected);else focusPlace(places[selected])}
-  $('#compass').onclick=()=>{pause();hide();fly(globe?95:0,globe?-88:0,1)}
+  $('#home').onclick=()=>{pause();if(landmark)locate(landmark.id);else if(globe&&z>3)enter(selected);else focusPlace(places[selected])}
+  $('#compass').onclick=()=>{pause();hide();clearLandmark();fly(globe?95:0,globe?-88:0,1)}
   $('#flat').onclick=()=>{pause();hide();mode(false)}
   $<HTMLButtonElement>('#sphere').onclick=()=>{pause();hide();mode(true)}
   function directory(route:boolean,initial=''){
     pause()
     if(panel.classList.contains(route?'route':'search'))return closePanel()
-    showDirectory(route,initial,{show,selected,pad,icons,bookmark,hiddenStop,choose:id=>choose(id,{advance:route})})
+    showDirectory(route,initial,{show,selected,pad,icons,bookmark,hiddenStop,locate:options.safe?undefined:locate,choose:id=>choose(id,{advance:route})})
   }
   $('#search').onclick=()=>directory(false)
   $('#list').onclick=()=>directory(true)
@@ -484,6 +529,10 @@ export function mount(initialLoad=false){
     if(panel.classList.contains('layers'))return closePanel()
     pause()
     showLayers({world,show,options,findAnimal,onChange(){
+      if(landmark&&(options.safe||!options.extra)){
+        clearLandmark()
+        focusPlace(places[bookmark],globe?1.85:3)
+      }
       if(hiddenStop(places[selected])){
         selected=current=bookmark
         record(bookmark,true);focusPlace(journey[bookmark])
@@ -499,7 +548,16 @@ export function mount(initialLoad=false){
   function zoomBy(n:number,idUnderPointer=-1,paint=draw){
     pause()
     cancelAnimationFrame(frame);frame=0
+    if(landmark){
+      z=Math.min(globe?58:16,Math.max(globe?.7:1,z*n))
+      if(z<(globe?3.1:2))clearLandmark()
+      paint();return
+    }
     if(!globe){z=Math.max(1,Math.min(16,z*n));paint();return}
+    if(idUnderPointer>=places.length){
+      if(z*n>2.65)return locate(idUnderPointer)
+      idUnderPointer=-1
+    }
     if(n>1&&lock===-1){
       const id=idUnderPointer
       if(id!==-1)resetOrbit(id)
@@ -531,9 +589,12 @@ export function mount(initialLoad=false){
   $('#plus').onclick=()=>zoomButtons.step(1.3)
   $('#minus').onclick=()=>zoomButtons.step(1/1.3)
   function pick(e:Point){
+    const label=hits.find(t=>Math.abs(t.x-e.clientX)<t.w&&Math.abs(t.y-e.clientY)<t.h)
+    if(label&&label.id>=places.length)return label.id
     const mesh=world?.pick(e.clientX,e.clientY)??-1
     if(mesh!==-1)return modelId(selected)===mesh?selected:mesh
-    return hits.find(t=>Math.abs(t.x-e.clientX)<t.w&&Math.abs(t.y-e.clientY)<t.h)?.id??-1}
+    return label?.id??-1
+  }
   const rotation=globeRotation()
   const accelerationEnabled=()=>options.motion&&options.acceleration
   function longitudeScale(){
@@ -565,6 +626,7 @@ export function mount(initialLoad=false){
         }
         scheduleInput();return
       }
+      clearLandmark()
       if(lock!==-1)resetOrbit()
       if(globe){
         const gain=accelerationEnabled()?rotation.drag(dx,dy,elapsed,e.timeStamp):1
@@ -598,6 +660,7 @@ export function mount(initialLoad=false){
       if(globe&&z>3.1)return hide()
       const id=pick(e)
       if(id<0)return hide()
+      if(id>=places.length)return landmark?.id===id?landmarkDetails():locate(id)
       if(globe)enter(id)
       else choose(id)
     }
@@ -669,11 +732,16 @@ export function mount(initialLoad=false){
   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{if(map.isConnected)refreshLabels()})
 
   function findAnimal(habitat:Pick<typeof seaLife[number],"sightings">){
+    clearLandmark()
     const {x,y}=habitat.sightings[0]
     options.wildlife=true
     hide();save();fly(x,y,globe?2.6:4.5)
   }
   function followLink(){
+    clearLandmark(false)
+    const key=new URLSearchParams(location.search).get('landmark')
+    const focus=key&&landmarksByView.find(p=>p.key===key)
+    if(focus&&!options.safe)return locate(focus.id,true)
     const animalId=new URLSearchParams(location.search).get('animal')
     const animal=seaLife.find(a=>a.model===animalId)
     if(animal&&world){world.sail(journey[current]);findAnimal(animal)}
