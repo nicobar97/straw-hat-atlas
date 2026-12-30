@@ -32,8 +32,8 @@ export function laboon(api,reprise=false){
       s.drum(-2.51,1.54,-1.5,.331,0,.296,red,16)
     })
   }
-  pier(api,-1.67,-1.21,.92,2.11)
-  surf(api,-1.28,1.91,3.35,0x2189af,.614)
+  pier(api,-1.67,-1.21,1.83,2.11)
+  surf(api,-1.369,1.91,3.35,0x2189af,.614)
   const end=new T.Vector3(),start=new T.Vector3(-.69,-.27,.53),tip=new T.Vector3()
   on(t=>{
     whale.rotation.y=-.45+.37*ease(t,.11,.73)

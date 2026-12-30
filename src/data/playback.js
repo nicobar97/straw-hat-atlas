@@ -81,6 +81,7 @@ const transport={
 export function playbackAt(stop){
   const beats=[]
   const add=(kind,label,duration,details={})=>beats.push({kind,label,duration,stop,...details})
+  moments('arrival')
   const arrival=arrivals[stop]
   add(arrival?.[0]??'visit',arrival?.[1]??'',arrival?2400:1850)
   function event(entry){
@@ -94,13 +95,14 @@ export function playbackAt(stop){
   moments('intro')
   event(beforeCombat[stop])
   moments('before')
-  for(const {hero,enemy,move,strike,key,opponent,defender,costume} of fights[stop]??[]){
+  for(const [index,{hero,enemy,move,strike,key,opponent,defender,costume}] of (fights[stop]??[]).entries()){
     const [power,slug]=key.split('~')
     const outfit=outfitAt(hero,stop,power)
     const dressed=slug?outfit+'~'+slug:outfit
     const appearance=slug&&!moveFor(hero,dressed)?key:dressed
     const duration=power==='bajrang'?4800:power==='redroc'?3600:power==='demonio'?3200:2600
     add('fight',move,duration,{hero,enemy,defender,opponent,strike,appearance,power,costume,authored:key!=='base'})
+    if(index===0)moments('afterFirst')
     if(power==='redroc')event(['split','Luffy and Kaido split the sky'])
   }
   moments('won')

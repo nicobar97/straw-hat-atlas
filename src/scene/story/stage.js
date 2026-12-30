@@ -3,7 +3,7 @@ import {outfitAt} from '../../data/wardrobe.js'
 import {backdrop,solidSet} from '../battle-set.js'
 import {buildModel} from '../models.js'
 import {voyage} from '../voyage.js'
-import {journey} from '../../data/places.js'
+import {places} from '../../data/places.js'
 
 export const {smoothstep:ease,lerp}=T.MathUtils
 export const {sin,cos,PI}=Math
@@ -57,7 +57,7 @@ export function storyStage({stop,kind},{group,shape,actor,ring,cleanup}){
     return mesh
   }
   function island(id=stop,size=1.87,x=0,y=-1.1,z=-4){
-    const site=buildModel(journey[id])
+    const site=buildModel(places[id])
     root.add(site)
     site.position.set(x,y,z)
     site.scale.setScalar(size)

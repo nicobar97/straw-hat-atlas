@@ -254,6 +254,7 @@ export function routeStage(){
       cleanup.push(()=>vessel.dispose())
     }else{
       const parent=trip.root.parent
+      if(stop===19&&kind==='launch')trip.crew.getObjectByName('Usopp').visible=false
       if(stop&&kind==='visit'){
         const aboard=new Set(crewAt(stop,{arrival:true}).map(m=>m.name))
         for(const m of trip.crew.children)m.visible=aboard.has(m.name)

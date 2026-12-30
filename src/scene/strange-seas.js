@@ -73,10 +73,9 @@ function tarai(){
   return {geo,material}
 }
 
-function silhouettes(s){
+export function florianShapes(s,{x,y:z},p){
   const {drum,loft,box}=s
   const dark=0x101329
-  const {x,y:z}=chartPoint(3654,982)
   for(const i of [-1,0,1]){
     const u=x+i*28,v=z+(i?4:-5),h=i===0?78:i<0?51:56
     loft(u,v,[[-3,13,dark],[8,11,dark],[h*.52,6,dark,i],[h*.87,4,dark,i*2],[h,0,dark,i*3]],11,0,.7,.13)
@@ -86,7 +85,6 @@ function silhouettes(s){
       box(eye,h*.81+.29,v+3.46,.75,1,.31,0xffdba8)
     }
   }
-  const p=chartPoint(3589,1030)
   loft(p.x,p.y,[[-2,10,midnight],[2,15,0x51363d],[3.4,15,0x88705d],[4.4,15.2,midnight]],12,.21,.39)
   for(let i=-1;i<=1;i++){
     const u=p.x+i*8,h=i?15:23
@@ -164,7 +162,7 @@ function mist(){
 
 export function strangeSeas(world,flat){
   const landmarks=scenery(451)
-  silhouettes(landmarks)
+  florianShapes(landmarks,chartPoint(3654,982),chartPoint(3589,1030))
   gates(landmarks)
   wingedShadows(landmarks,chartPoint(2990,971))
   const raised=district(world,flat,landmarks.geometry(),'Florian Triangle, Gates of Justice and Jaya')

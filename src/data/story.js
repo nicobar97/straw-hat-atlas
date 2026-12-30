@@ -25,9 +25,25 @@ export const story={
   15:{won:[['bell','The golden bell rings for Cricket',3400]]},
   16:{intro:[['race','Davy Back Fight · Chopper is claimed by Foxy',3100]],
     won:[['wager','Chopper returns to the crew',2200]]},
+  17:{intro:[['keel','Water 7 · The Merry’s broken keel',2900]]},
+  18:{afterFirst:[['burnFlag','Sogeking burns the World Government flag',3000],
+    ['robin','Robin asks the crew to take her back to sea',2600]]},
+  19:{arrival:[['shipwright','Franky chooses to sail on the ship he built',2900]],
+    intro:[['apology','Usopp apologizes and returns to the crew',3100]]},
+  20:{intro:[['florian','The Florian Triangle · Brook’s derelict ship',3400]],
+    after:[['pain','Zoro takes on Luffy’s pain',3000],
+      ['reprise','Brook joins the crew · Laboon is still waiting',3000]]},
+  21:{won:[['pacifista','PX-1 cuts off the crew’s retreat',2700],
+    ['rescue','Rayleigh blocks Borsalino · Luffy cannot save his crew',3100]]},
+  22:{won:[['secret','Luffy shields Sandersonia’s secret',3000]]},
+  23:{intro:[['venom','Magellan’s poison overwhelms Luffy',2800],
+    ['respite','Bon Clay brings Luffy to Ivankov’s refuge',3300]],
+    won:[['sacrifice','Bon Clay stays behind in Magellan’s disguise',2900]]},
   24:{won:[
     ['waxKey','Mr. 3’s wax key frees Ace',3300],
     ['ace','Ace shields Luffy from Sakazuki',5000],
     ['brothers','Marineford · The brothers’ farewell',3700]
-  ]}
+  ]},
+  25:{arrival:[['message','The Ox Bell · Three days become two years',3300],
+    ['scattered','Eight distant islands · One promise to reunite',4300]]}
 }
