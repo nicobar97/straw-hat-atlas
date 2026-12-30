@@ -1,12 +1,33 @@
 import {ace} from './ace.js'
 import {face} from './faces.js'
-import {joint,stance,form,sweep,fist,shoe,trousers,sash,ink,skin,tan,brass,mix} from './sculpt.js'
+import {joint,stance,form,sweep,strip,fist,shoe,trousers,sash,ink,skin,tan,brass,mix} from './sculpt.js'
 import {chest,jacket} from './east-blue.js'
 import {emperorPortrait} from './emperors.js'
 import {hairdo,headwear} from '../head.js'
 import {equipment} from '../props.js'
 import {sides,shade} from '../shapes.js'
 import {mantle} from './captains.js'
+
+// A fitted double-breasted front closes below the tie. Keep the two
+// rows of buttons on the panel so they follow the same chest motion.
+function admiralSuit(p,color,stripes){
+  const sections=[[3.69,.526,.394],[3.93,.529,.412],[4.32,.459,.37],
+    [4.75,.594,.382,0,0,.105],[5.16,.735,.416,0,0,.341],
+    [5.432,.724,.405,0,0,.419],[5.625,.331,.274,0,0,.651]]
+  form(p,color,sections)
+  for(const s of sides){
+    const seam=[[s*.211,5.641,.224],[s*.293,5.426,.389],[s*.241,5.15,.415],[s*.06,4.747,.392],[-s*.076,4.547,.388]]
+    const edge=[[s*.358,5.641,.178],[s*.427,5.426,.355],[s*.491,5.15,.33],[s*.212,4.747,.371],[-s*.068,4.547,.386]]
+    strip(p,shade(color,1.126),seam,edge)
+    p.line(shade(color,.49),.013,...seam)
+    for(let i=0;i<3;i++)p.ball(stripes?0x673c16:brass,s*(.184+i*.028),4.006+i*.28,i===1?.348:.377,.044)
+    if(stripes)for(let i=0;i<4;i++){
+      const angle=.13+i*.216
+      const path=sections.filter(row=>!(row[5]>angle)).map(([y,w,r])=>[s*w*Math.sin(angle),y,r*Math.cos(angle)+.004])
+      p.line(0xb28123,.012,...path)
+    }
+  }
+}
 
 export const featured={
   'Yasopp':{width:1.074,leg:.945,spread:.615,pose:[[-1.077,4.293,.469],[.585,3.994,.425]],skin:0xbd7652,sash:0x81392a,turn:.24,
@@ -220,8 +241,9 @@ export const featured={
         right.rod('ice',[1.083,4.637,.684],[1.085+.351*Math.sin(a),5.562+.29*Math.sin(j),.712+.376*Math.cos(a)],.143,0,5)
       }
     }},
-  'Borsalino':{width:1,leg:1.074,spread:.426,pose:[[-.542,3.713,.283],[.718,5.712,.704]],shirt:'cream',coat:'white',tie:'purple',skin:tan,turn:-.248,
+  'Borsalino':{width:1,leg:1.074,spread:.426,pose:[[-.542,3.713,.283],[.718,5.712,.704]],shirt:0x24583e,coat:'white',tie:'purple',skin:tan,turn:-.248,
     finish(p,q,d,legs,{right,kicking}){
+      admiralSuit(p,d.top,true)
       for(const s of sides){
         q.ball('gold',s*.256,-.064,.712,.204,.137,.028)
         q.ball(0x995227,s*.256,-.064,.73,.182,.119,.039)
@@ -233,7 +255,17 @@ export const featured={
     }},
   'Sakazuki':{width:1.291,leg:.898,spread:.59,pose:[[-.874,3.713,.321],[1.021,4.823,.784]],shirt:0x9d372b,coat:'white',skin:tan,turn:.217,
     finish(p,q,d,legs,{right}){
+      admiralSuit(p,0x9b2024,false)
+      q.drum('white',0,.68,0,.655,.779,.517)
+      q.ball('white',0,.899,0,.662,.174,.652)
+      q.ball('navy',0,.359,.621,.665,.049,.535)
       q.box('white',0,.627,.683,.729,.263,.083)
+      // Letter the curved Marine cap in the same tiny block style as the ships.
+      const letters=['101111111101101','010101111101101','110101110101101','111010010010111','101111111111101','111100110100111']
+      letters.forEach((bits,i)=>{
+        for(let j=0;j<15;j++)if(bits[j]==='1')q.box('navy',(i-2.5)*.114+(j%3-1)*.029,.637+(2-Math.floor(j/3))*.031,.731,.029,.031,.019)
+      })
+      for(const s of sides)for(let j=0;j<4;j++)p.ball(0xee7733,s*(.121+.03*j),5.226+.074*j,.335,.04,.05,.024)
       for(let j=0;j<7;j++)p.ball('rose',.469+.107*Math.cos(j*.897),5.24+.099*Math.sin(j*.897),.321,.069)
       for(let j=0;j<11;j++)right.ball(j%3?0x442528:0xf54b18,1.016+.197*Math.sin(j*2.39),4.588+j*.056,.773+.213*Math.cos(j*2.39),.142)
     }},
@@ -403,7 +435,7 @@ export function buildLead(parent,d){
   emperorPortrait(q,{...d,skin:c,marks:spec.marks})
   if(d.style!=='bald')q.ball(hair,0,.434,-.066,.675,.479,.655)
   hairdo(q,d)
-  headwear(q,{...d,skin:c})
+  if(name!=='Sakazuki')headwear(q,{...d,skin:c})
   spec.finish?.(p,q,d,legs,limbs)
 }
 
