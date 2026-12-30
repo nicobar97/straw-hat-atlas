@@ -52,8 +52,10 @@ assert.deepEqual(kinds(21).slice(2,5),['pacifista','rescue','scatter'])
 assert.deepEqual(kinds(23),['visit','venom','respite','fight','sacrifice','gate','sail'])
 assert.deepEqual(kinds(25),['message','scattered','training','sail'])
 assert.deepEqual(kinds(24),['visit','iceAge','fight','waxKey','ace','brothers','quake','sail'])
-assert.deepEqual(kinds(28),['visit','duel','fight','sail'])
-assert.deepEqual(kinds(29),['visit','cage','fight','fight','release','sail'])
+assert.deepEqual(kinds(26),['reunion','fight','coating','dive','sail'])
+assert.deepEqual(kinds(27).slice(-4),['noah','blood','surface','sail'])
+assert.deepEqual(kinds(28),['visit','duel','fight','children','sail'])
+assert.deepEqual(kinds(29),['visit','corrida','flame','cage','fight','fight','release','sail'])
 assert.deepEqual(kinds(33).slice(-4),['elders','escape','haki','sail'])
 assert.equal(timeline.flat().filter(b=>b.environment&&!b.story).length,16)
 const events=timeline.flat().filter(b=>b.environment).map(b=>b.kind)
@@ -121,6 +123,18 @@ for(let i=0;i<journey.length;i++){
        assert(!frame.getObjectByName('Magma arm'))
        assert.equal(ace.userData.costume,'freed')
        if(t===1)assert(ace.rotation.z<-.8,'Ace collapses')
+     }
+     if(beat.kind==='noah'){
+       for(const name of ['Shirahoshi','Striped Sea King','Whiskered Sea King','Noah'])assert(frame.getObjectByName(name))
+     }
+     if(beat.kind==='corrida'){
+       assert(frame.getObjectByName('Corrida Colosseum'))
+       assert.equal(frame.getObjectByName('Monkey D. Luffy').userData.appearance,'look-lucy')
+     }
+     if(beat.kind==='flame'){
+       assert.equal(frame.getObjectByName('Sabo').userData.costume,'finalist')
+       assert.equal(frame.getObjectByName('Flame-Flame Fruit').visible,t<.47)
+       assert.equal(frame.getObjectByName('First flame').visible,t>.47)
      }
      if(beat.kind==='duel'){
        const terrain=frame.getObjectByName('Punk Hazard').children[0]

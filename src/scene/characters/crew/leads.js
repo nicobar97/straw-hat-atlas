@@ -435,6 +435,14 @@ export const featured={
   'Sabo':{shirt:ink,width:1,leg:.946,spread:.451,pose:[[-1.064,4.76,.545],[.911,4.369,.669]],cuff:ink,
     marks({pen}){for(let i=0;i<4;i++)pen(0xa74938,.012,[[.139+i*.036,.18],[.218+i*.028,.066],[.167+i*.041,-.121]])},
     finish(p,q,d,legs,{left}){
+      if(d.costume==='finalist'){
+        // The disguise has come off in the ring. Leave the blond hair,
+        // scar and pipe visible, with Lucy's red cape behind the fighter.
+        form(p,0xb12129,[[2.17,1.31,.619,0,-.331,1.221],[3.3,1.08,.51,0,-.286,1.237],
+          [5.12,.913,.398,0,-.1,.97],[5.514,.746,.411,0,0,.457],[5.699,.297,.249,0,0,.481]],{folds:11,ripple:.057})
+        p.ball(brass,0,5.526,.437,.093)
+        return
+      }
       form(p,ink,[[1.31,.943,.521,0,-.139,1.14],[2.883,.649,.41,0,-.057,1.012],[3.898,.499,.354,0,0,.767]],{folds:11,ripple:.034})
       for(let i=0;i<4;i++)p.ball('white',0,5.559-i*.157,.321,.213-i*.026,.157,.088)
       p.ball('sky',0,5.483,.423,.088)
@@ -541,7 +549,7 @@ export function buildLead(parent,d){
   emperorPortrait(q,{...d,skin:c,marks:spec.marks})
   if(d.style!=='bald')q.ball(hair,0,.434,-.066,.675,.479,.655)
   hairdo(q,d)
-  if(name!=='Sakazuki')headwear(q,{...d,skin:c})
+  if(name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
   spec.finish?.(p,q,d,legs,limbs)
 }
 

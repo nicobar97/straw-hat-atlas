@@ -45,5 +45,11 @@ export const story={
     ['brothers','Marineford · The brothers’ farewell',3700]
   ]},
   25:{arrival:[['message','The Ox Bell · Three days become two years',3300],
-    ['scattered','Eight distant islands · One promise to reunite',4300]]}
+    ['scattered','Eight distant islands · One promise to reunite',4300]]},
+  26:{won:[['coating','Rayleigh coats the Sunny for the descent',3300]]},
+  27:{won:[['noah','Shirahoshi calls the Sea Kings to stop Noah',3900],
+    ['blood','Jinbe gives Luffy his blood',2700]]},
+  28:{won:[['children','Nami and Chopper lead the children out of the lab',3100]]},
+  29:{intro:[['corrida','Corrida Colosseum · Luffy enters as Lucy',3600],
+    ['flame','Sabo inherits Ace’s Flame-Flame Fruit',3800]]}
 }
