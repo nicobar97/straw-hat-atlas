@@ -1,6 +1,7 @@
 import {gearShapes} from '../src/data/gear-shapes.js'
 import {mainAppearance} from '../src/data/shapes.js'
 import assert from 'node:assert/strict'
+import {Raycaster,Vector3} from 'three'
 import {places,modelId} from '../src/data/places.js'
 import {lore} from '../src/data/lore.js'
 import {islandCast} from '../src/data/island-cast.js'
@@ -55,6 +56,29 @@ assert.equal(member(7,'Monkey D. Dragon').bounty.status,'unknown')
 assert.equal(member(33,'Dorry').bounty.amount,100e6)
 assert.equal(member(34,'Dorry').bounty.amount,1800e6)
 
+// Cast short rays from ankle height, so overhanging branches and bridges
+// don't mask an unsupported foot. Laboon swims outside the shoreline.
+const down=new Raycaster(new Vector3(),new Vector3(0,-1,0),0,.1)
+function checkSupport(place,terrain,pivot){
+  const actor=pivot.children[0]
+  if(actor.name==='Laboon')return
+  const label=place.name+' / '+actor.name
+  const {x,y,z}=pivot.position
+  const stance=Math.min(.028,actor.scale.y*.125)
+  for(const offset of [0,-stance,stance]){
+    down.ray.origin.set(x+offset*Math.cos(pivot.rotation.y),y+.05,z-offset*Math.sin(pivot.rotation.y))
+    const hit=down.intersectObject(terrain,false)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<(offset===0?.003:.011),label+' lacks support')
+  }
+  if(place.id===30){
+    assert.ok(y>1.29&&y<1.31&&Math.hypot(x,z-.381)<.1,label)
+    assert.ok(actor.scale.y<=.1&&actor.scale.y*actor.userData.span<=.061,label)
+  }
+  if([6,9,34,35].includes(place.id))assert.ok(y>=.16&&y<.21,label)
+  if([17,19].includes(place.id))assert.ok(y>.14&&y<.18,label)
+  if(place.id===32)assert.ok(y>.61&&y<.62,label)
+}
+
 let populated=0,records=0
 for(const place of places){
   const people=islandCast(place)
@@ -76,6 +100,7 @@ for(const place of places){
     assert.ok(person.base==='base'||choices[person.base],person.name)
   }
   const model=buildModel(place,true)
+  const terrain=model.children.at(-1)
   addLife(model,modelId(place.id),place.id)
   const actors=model.getObjectByName('Island cast')
   assert.equal(!!actors,!!people.length,place.name)
@@ -84,10 +109,15 @@ for(const place of places){
     assert.equal(actors.children.length,Math.min(3,people.length),place.name)
     for(const pivot of actors.children){
       const actor=pivot.children[0]
+      checkSupport(place,terrain,pivot)
       assert.equal(actor.userData.appearance,member(place.id,actor.name).appearance)
       assert.equal(pivot.position.y>0,actor.name!=='Laboon',place.name)
     }
     const size=name=>actors.getObjectByName(name).scale.y
+    if(place.id===30){
+      actors.userData.select('Zunesha')
+      for(const pivot of actors.children)checkSupport(place,terrain,pivot)
+    }
     if(place.id===24){
       const ace='Portgas D. Ace',whitebeard='Edward Newgate'
       const heights=[size(ace),size(whitebeard)]

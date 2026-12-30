@@ -106,7 +106,7 @@ for(const engine of [chromium,webkit]){
     assert.equal(await p.locator('.figure-viewer option[value="awakened"]').count(),0)
     await p.selectOption('.figure-visit','33')
     assert.equal(await p.inputValue('.figure-viewer .form-picker'),'awakened')
-    assert.deepEqual(await p.locator('.figure-info .character-stats span').allTextContents(),['Observation','Armament'])
+    assert.deepEqual(await p.locator('.figure-info .character-stats dt:text-is("Haki") + dd span').allTextContents(),['Observation','Armament'])
     await p.keyboard.press('Escape')
     await p.goto(new URL('/reference/#33',base).href)
     const luffy=p.locator('[data-character="Monkey D. Luffy"]')

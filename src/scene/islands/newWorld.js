@@ -103,7 +103,7 @@ export const newWorld={
     for(let j=0;j<4;j++)house(.392+j*.061,.292-j*.134,.643,.172,j%2?0x52a89b:tile)
   },
   // Zou
-  30({parts,detail,pivot,ball,drum,rim,bend,circle,woods,house,tower,windows}){
+  30({parts,detail,pivot,ball,drum,rim,bend,circle,tree,house,tower,windows}){
     for(const i of [-1,1])for(const j of [-1,1])drum(i*.266,-.12,j*.338,.116,.889,0x737f92,.156)
     ball(0,.709,0,.478,.407,.726,0x808c97)
     ball(0,.707,.609,.349,.321,.286,0x87929b)
@@ -114,7 +114,11 @@ export const newWorld={
     }
     bend([[0,.6,.81],[0,.299,1],[0,.047,.94]],.093,0x738399)
     pivot(parts.length-1,0,.60,.81,'trunk',1)
-    ball(0,1.039,0,.599,.185,.62,grass);woods(12,.43,1.13)
+    ball(0,1.039,0,.599,.185,.62,grass)
+    // Keep the five lookout platforms clear of the forest canopy.
+    for(const side of [-1,1]){
+      circle(5,.42,(x,z)=>tree(x,z,side===1?.79:.65,1.13),pi/5+side*.1)
+    }
     // The spreading crown and branching trunk rise behind the walled town.
     drum(0,1.145,-.113,.116,.391,wood,.058,9)
     circle(7,.19,(x,z,a,j)=>{

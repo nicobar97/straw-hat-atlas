@@ -56,9 +56,9 @@ export function islandPicker(canvas,model,place,controls,draw){
     }
     const height=high-low
     controls.target.y+=low+height*.48
-    const distance=Math.max(.98,height*2.06)
-    // Look across the bridge, clear of the two gate towers.
-    const direction=new Vector3(place.id===18?1.15:.35,.32,1).normalize()
+    const distance=Math.max(place.id===30?.32:.98,height*2.06)
+    // Look across the gate towers at Enies Lobby and over the sails at Rusukaina.
+    const direction=new Vector3(place.id===18?1.15:.35,place.id===25?.85:.32,1).normalize()
     camera.position.copy(controls.target).addScaledVector(direction,camera.isPerspectiveCamera?distance:10)
     if(camera.isOrthographicCamera)camera.zoom=Math.min(controls.maxZoom,camera.top/(distance*.38))
     camera.updateProjectionMatrix()
