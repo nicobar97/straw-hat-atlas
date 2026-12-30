@@ -85,6 +85,7 @@ function through([from,...points]){
   return {length,at}
 }
 export const legs=journey.map((p,i)=>i?course(journey[i-1],p):null)
+export const knockUp=chartPoint(...bends[15][1])
 
 // The government line, Shift Station and the commercial branches on
 // XADS181’s chart. Rocketman and both projections use the same centerline.
@@ -134,6 +135,14 @@ export function sailingCourse(from,to,width,river=null){
     const line=legs[18]
     const a=railOffset(from,width),b=1-railOffset(to,width)
     return {length:line.length*(b-a),at:t=>line.at(a+t*(b-a))}
+  }
+  if(from.id===14&&to.id===15){
+    // Arrive above the offshore geyser, then cross the White Sea. Avoid
+    // doubling back to Jaya between the rise and the eastward crossing.
+    const cloud=through([knockUp,chartPoint(3042,1054),chartPoint(3070,1064),chartPoint(3109,1057),end])
+    const sea=through([start,knockUp])
+    const length=sea.length+cloud.length,split=sea.length/length
+    return {length,sea,cloud,at:t=>t<split?sea.at(t/split):cloud.at((t-split)/(1-split))}
   }
   const line=course(from,to)
   const count=Math.ceil(line.length/4)

@@ -11,6 +11,7 @@ import {strangeSeas} from './strange-seas.js'
 import {archipelago} from './archipelago.js'
 import {blueSeas} from './blue-seas.js'
 import {seaTrain} from './sea-train.js'
+import {knockUpStream} from './knock-up.js'
 import {passages} from './passages.js'
 import {ridge,mountainRun} from './ridge.js'
 import {buildModel,modelId} from './models.js'
@@ -137,6 +138,7 @@ export function makeWorld(canvas,shipButton,createButton){
   }
   const traffic=passages(world,flat)
   const railway=seaTrain(world,flat)
+  const stream=knockUpStream(world,flat)
   const seaLife=wildlife(world,flat)
   const view={x:0,y:0,zoom:1,globe:true,closeBlend:0}
   const mountain=ridge('globe')
@@ -373,6 +375,7 @@ export function makeWorld(canvas,shipButton,createButton){
     islets.draw(view)
     mysteries(view)
     railway(view,playing)
+    stream(view,playing)
     traffic(view)
     seaLife(view)
     for(const {globeSite,chartSite} of models){
@@ -436,7 +439,7 @@ export function makeWorld(canvas,shipButton,createButton){
       const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
       const lift=playing?(playing.lift??0):(anchor+halfHeight)*tilt
-      if(playing)orbit.rotation.set(-.79+.24*playing.wide,0,0)
+      if(playing)orbit.rotation.set(-.79+(playing.beat.kind==='sky'?-.13:.24)*playing.wide,0,0)
       else orbit.rotation.set(-nav.tilt*tilt,0,nav.yaw*tilt,'XYZ')
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)
       orbit.position.z+=1

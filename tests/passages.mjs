@@ -5,6 +5,8 @@ import {journey} from '../src/data/places.js'
 import {railway,sailingCourse,sailingHeading,anchorage} from '../src/data/course.js'
 import {ridgeGeometry,mountainRun} from '../src/scene/ridge.js'
 import {seaTrain} from '../src/scene/sea-train.js'
+import {routeTrack,streamHeight} from '../src/scene/route-track.js'
+import {knockUpStream} from '../src/scene/knock-up.js'
 import {siteWidth} from '../src/scene/tide.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
@@ -72,4 +74,27 @@ for(const globe of [true,false]){
     assert(!engine.parent.visible)
   }
 }
-console.log('Verified both channel crossings, ship attitude, route joins and Rocketman alignment')
+const jet=knockUpStream(world,flat)
+for(const globe of [true,false]){
+  const approach=routeTrack({kind:'sky',stop:14},globe)
+  const exit=routeTrack({kind:'sail',stop:14},globe)
+  assert(distance(approach.at(0),anchorage(journey[14],siteWidth))<1e-6)
+  assert(distance(approach.at(1),exit.at(0))<1e-6)
+  assert(distance(exit.at(1),anchorage(journey[15],siteWidth))<1e-6)
+  let height=0
+  for(let i=0;i<=40;i++){
+    approach.progress=i/40
+    approach.wide=1
+    const surface=approach.at(i/40)
+    jet({...surface,globe},approach)
+    const jetRoot=(globe?world:flat).getObjectByName('Knock Up Stream')
+    const ship=jetRoot.getObjectByName('Merry on the stream')
+    assert(ship.visible)
+    const scale=globe?jetRoot.scale.y*536:jetRoot.matrix.elements[6]
+    assert(Math.abs(ship.position.y*scale-approach.altitude-1.35)<1e-5)
+    assert(approach.altitude>=height)
+    height=approach.altitude
+  }
+  assert.equal(height,streamHeight)
+}
+console.log('Verified both channel crossings, ship attitude, route joins, Rocketman and the Knock Up Stream')

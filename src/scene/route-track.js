@@ -2,6 +2,7 @@ import {MathUtils} from 'three'
 import {journey} from '../data/places.js'
 import {anchorage,sailingCourse,sailingHeading} from '../data/course.js'
 import {siteWidth} from './tide.js'
+export const streamHeight=128,cloudTilt=.72
 
 // Reuse one track while a beat is active. The globe, chart, train and
 // no-WebGL fallback sample the same position, orientation and easing.
@@ -22,6 +23,19 @@ export function routeTrack(beat,globe,getRiver){
       return point
     }
     if(kind==='farewell')return path.at(1)
+    if(stop===14&&(kind==='sky'||kind==='sail')){
+      const climb=kind==='sky',course=climb?path.sea:path.cloud
+      const f=climb?MathUtils.smoothstep(progress,0,.21):t
+      const point=course.at(f)
+      const rise=climb?MathUtils.smoothstep(progress,.19,.89):1-MathUtils.smoothstep(progress,.18,1)
+      this.heading=sailingHeading(course,f,globe)
+      this.altitude=rise*streamHeight
+      // Start with the base of the spout in frame. Catch up with the
+      // Merry as she clears the clouds. The column stays at sea level.
+      const center=this.altitude*(climb?.56+.44*MathUtils.smoothstep(progress,.66,.97):1)
+      this.lift=globe?center/536:0
+      return globe?point:{x:point.x,y:point.y-center*cloudTilt}
+    }
     if(kind==='sail'){
       this.heading=sailingHeading(path,t,globe)
       return path.at(t)

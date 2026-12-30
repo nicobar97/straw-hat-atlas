@@ -235,7 +235,7 @@ export function routeStage(){
       }
     }
     // Rocketman is drawn in world space with the rails.
-    if(transport==='train')return ()=>{}
+    if(transport==='train'||kind==='sky')return ()=>{}
     if(transport==='paw'||(stop===22&&kind==='visit')){
       const luffy=actor('Monkey D. Luffy','look-grove',1.8,stop)
       const wave=ring(luffy,foam)
@@ -298,7 +298,7 @@ export function routeStage(){
     })
     if(burn)trip.crew.visible=false
     const rapids=kind==='current'
-    const spray=rapids||kind==='sky'||kind==='falls'||beat.burst
+    const spray=rapids||kind==='falls'||beat.burst
     const mist=spray?Array.from({length:26},()=>shape(carrier,new T.SphereGeometry(.09,7,5),foam,.72)):[]
     const bolt=kind==='storm'?shape(carrier,new T.ConeGeometry(.166,3.4,4),0xffec8d):null
     return (t,heading)=>{
@@ -307,7 +307,7 @@ export function routeStage(){
       else trip.tick(true,kind==='escape'?t:sail?(beat.burst?Math.min(1,t*2.1):t):1,beat.burst)
       const rise=smoothstep(t,.08,.91)
       for(const [i,gate] of gates.entries())gate.position.x=(i?1:-1)*(1.18+rise*1.86)
-      carrier.position.y=-.19+(kind==='sky'||kind==='surface'?1.39*rise:
+      carrier.position.y=-.19+(kind==='surface'?1.39*rise:
         kind==='descent'?-.59*rise:kind==='dive'||kind==='falls'?1.19*(1-rise):
         burn?-.39*rise:0)
       carrier.position.x=kind==='launch'?-2*(1-rise):kind==='escape'?(west?-1:1)*3*rise:0
@@ -357,7 +357,7 @@ export function routeStage(){
         const age=(t*2+i/4)%1
         wave.rotation.x=pi/2
         wave.scale.set(1.14+age,.67+age,1)
-        wave.position.set(0,kind==='sky'?-age*1.51:0,0)
+        wave.position.set(0,0,0)
         wave.material.opacity=(1-age)*.69
       })
     }
