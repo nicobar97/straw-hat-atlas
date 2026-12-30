@@ -52,7 +52,7 @@ for(const form of ['base','ifrit','diable','look-raid-ifrit']){
     const hip=figure.getObjectByName('Haki anchor').getWorldPosition(new Vector3())
     const center=aura.root.localToWorld(new Vector3(0,.535,0))
     assert(center.distanceTo(hip)<1e-6,form)
-    assert.equal(aura.root.position.y,0)
+    assert(Math.abs(aura.root.position.y)<1e-12,form)
   }
   disposeCharacter(figure)
 }

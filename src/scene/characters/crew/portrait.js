@@ -1,7 +1,7 @@
 import {headwear} from './outfits.js'
 import {face} from './faces.js'
 import {pi,sides,shade,around} from '../shapes.js'
-import {form,ink,strip,sweep} from './sculpt.js'
+import {form,ink,sweep} from './sculpt.js'
 
 // The front surface is flatter than the cranium. Keep the ink strokes just above
 // that surface even at the outer corners of the eyes and along the jaw.
@@ -39,52 +39,48 @@ function oldHair(p){
 }
 
 function usoppFace(q,c,early){
-  const rows=[[-.507,.008,.01,0,.259],[-.47,.113,.156,0,.169],[-.342,.289,.312,0,.062],
-    [-.192,.371,.384,0,.016],[.012,.394,.409],[.237,.406,.409],[.398,.338,.331],[.518,.157,.171],[.545,0,0]]
-  form(q,c,rows,{distort:([x,y,z],a)=>[x,y,z+(z>0?.06*Math.sin(a)**2*Math.cos(a):0)]})
-  function front(x,y,offset=0){
-    const i=Math.max(1,rows.findIndex(r=>r[0]>=y)),a=rows[i-1],b=rows[i]
-    const t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0])))
-    const f=j=>(a[j]||0)*(1-t)+(b[j]||0)*t
-    const u=Math.min(.99,Math.abs(x)/f(1))
-    return f(4)+Math.sqrt(1-u*u)*(f(2)+.06*u*u)+.005+offset
-  }
-  const arc=(points,off=0)=>points.map(([x,y])=>[x,y,front(x,y,off)])
-  function stroke(col,w,points,off=.006){q.line(col,w,...arc(points,off))}
-  for(const s of sides){
-    q.ball(c,s*.396,-.085,.002,.078,.147,.079).rotation.z=-s*.222
-    q.line(shade(c,.47),.01,[s*.399,-.021,.075],[s*.438,-.039,.061],[s*.398,-.139,.072])
-    const ex=s*.185,ey=-.054
-    q.ball(ink,ex,ey,.369,.126,.118,.043).rotation.y=s*.352
-    q.ball('white',ex,ey,.371,.12,.112,.045).rotation.y=s*.352
-    q.ball(ink,ex,ey,.416,.033,.039,.011)
-    q.ball('white',ex-.011,ey+.017,.427,.008)
-    const brow=[[.043,.034],[.139,.083],[.278,.14],[.342,.114]]
-    stroke(ink,.012,brow.map(([x,y])=>[x*s,y]),.022)
-    if(!early)for(let i=0;i<5;i++){
-      const x=s*(.024+i*.023),y=-.424+.006*i
-      stroke(ink,.005,[[x,y],[x*.86,y-.031]])
+  face(q,'Usopp',c,({pen,oval,fill})=>{
+    for(const s of sides){
+      const x=s*.173,y=-.056
+      oval(ink,x,y,.091,.08,.004)
+      oval(0xfffdf8,x,y,.085,.074,.006)
+      oval(ink,x-s*.007,y,.022,.026,.008)
+      oval('white',x-s*.007-.006,y+.01,.005,.006,.011)
+      pen(ink,.012,[[s*.054,.038],[s*.121,.068],[s*.218,.096],[s*.295,.077]],.006)
+      pen(shade(c,.47),.003,[[s*.115,-.145],[s*.189,-.16],[s*.258,-.124]],.005)
+      if(!early)for(let i=0;i<5;i++){
+        const x=s*(.012+i*.019),y=-.439+.003*i
+        pen(ink,.004,[[x,y],[x*.86,y-.036]],.006)
+      }
     }
-  }
-  sweep(q,c,[[0,-.106,.371,.054],[0,-.124,.512,.047],[0,-.064,1.121,.029],[0,-.06,1.146,.001]])
-  const w=.288,h=.185
-  const edge=(amount,dy=0)=>Array.from({length:13},(_,i)=>{
-    const u=(i-6)/6,y=-.21+dy-(.038+amount*h)*(1-u*u)
-    return [u*w,y,front(u*w,y,.008+dy*.3)]
+    const grin=(u,t)=>{
+      const x=2*u-1
+      return [.226*x,-.247+.023*x-(1-x*x)*(.042+.087*t)]
+    }
+    fill(0x904635,(u,t)=>grin(u,t*1.52-.26),.004)
+    fill(ink,grin,.006)
+    fill('white',(u,t)=>grin(.018+.964*u,.072+.801*t),.008)
+    pen(ink,.0025,Array.from({length:11},(_,i)=>grin(i/10,.482)),.01)
   })
-  strip(q,0x561f28,edge(0),edge(1))
-  strip(q,'white',edge(.08,.005),edge(.371,.005))
-  strip(q,0xf2767b,edge(.703,.006),edge(.96,.006))
-  for(const a of [0,1])q.line(ink,.008,...edge(a))
+  for(const s of sides){
+    q.ball(c,s*.391,-.105,.002,.081,.129,.079).rotation.z=-s*.222
+    q.line(shade(c,.47),.008,[s*.399,-.021,.075],[s*.438,-.039,.061],[s*.398,-.139,.072])
+  }
+  sweep(q,c,[[0,-.117,.343,.066],[0,-.148,.436,.045],[0,-.137,.686,.035],[0,-.106,1.103,.029],[0,-.105,1.126,0]])
+
 }
 
 function hairSculpt(p,who,hair,parts,look,gear){
   const nami=who==='Nami',robin=who==='Robin',sanji=who==='Sanji',zoro=who==='Zoro',usopp=who==='Usopp'
   const long=nami||robin
   const tint=i=>shade(hair,1+.173*Math.sin(i*12.74))
-  p.ball(hair,0,.172,-.071,.443,.443,.431)
+  if(usopp){
+    p.ball(hair,0,.167,-.018,.413,.412,.402)
+    p.ball(hair,0,-.041,-.204,.41,.226,.306)
+  }
+  else p.ball(hair,0,.172,-.071,.443,.443,.431)
   if(zoro)p.ball(hair,0,.092,-.124,.422,.425,.362)
-  else p.ball(hair,0,.023,-.182,.44,.468,.342)
+  else if(!usopp)p.ball(hair,0,.023,-.182,.44,.468,.342)
   if(who==='Luffy'&&look?.has('boxing')){
     // A continuous cap curls down the temples and leaves the brow clear.
     form(p,hair,[[-.315,.026,.037,0,-.344],[-.194,.473,.387,0,-.324],
@@ -99,8 +95,11 @@ function hairSculpt(p,who,hair,parts,look,gear){
     return
   }
   if(usopp){
-    around(18,(x,z,i)=>{if(z<.38)p.ball(hair,x*.433,-.025,-.116+z*.5,.195,.227,.211)})
-    around(13,(x,z,i)=>p.ball(tint(i),x*.323,-.361+z*.22,-.525,.19))
+    around(20,(x,z,i)=>{
+      if(z>.38)return
+      p.ball(tint(i),x*.382,-.116+.027*Math.sin(i*7),-.115+z*.383,.154,.156,.159)
+    })
+    around(13,(x,z,i)=>p.ball(tint(i),x*.323,-.382+z*.159,-.525,.198))
     return
   }
   if(zoro){
@@ -182,10 +181,10 @@ function hairSculpt(p,who,hair,parts,look,gear){
     return
   }
   if(nami){
-    const tips=[-.343,-.208,-.061,.08,.189,.301]
+    const tips=[-.344,-.231,-.124,.043,.15,.248,.331]
     tips.forEach((x,i)=>{
-      const h=[.057,.128,.145,.096,.131,.091][i]
-      const a=x+.106
+      const h=[.007,.102,.164,.125,.18,.091,.028][i]
+      const a=x+(i<3?.129:-.072)
       const z=.441-.839*x*x
       sweep(p,tint(i),[[a*.41,.472,.171,.072],[a*.732,.353,.324-.473*x*x,.081],[(x+a)/2,.222,z-.029,.051],[x,h,z,.001]])
     })

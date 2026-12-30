@@ -10,7 +10,7 @@ import {specialShips} from './special.js'
 
 const vessels=new Map(fleet.map(ship=>[ship.id,ship]))
 // Resolve by ID even for the stripped-down records sent to preview workers.
-export function fleetModel(id,localCast){
+export function fleetModel(id,localCast,miniature=false){
   const ship=vessels.get(id)
   if(!ship)return
   const root=new Group(),yard=shipyard()
@@ -28,7 +28,7 @@ export function fleetModel(id,localCast){
   const unit=scales.length?Math.max(...positions.map(p=>p[2]))/Math.max(...scales):0
   deck.forEach((name,i)=>{
     const [x,z,,y=0,yaw=.65]=positions[i]
-    placeCharacter(crew,name,x,y,z,unit*scales[i],yaw)
+    placeCharacter(crew,name,x,y,z,unit*scales[i],yaw,'base',false,undefined,miniature)
   })
   // Deck figures share the existing voyage cache. Only the hull is owned here.
   const flying=ship.key==='maxim'

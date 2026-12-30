@@ -37,6 +37,7 @@ export function emperorPortrait(p,d){
       const x=s*.175,y=eyeLine-.046
       const h=clown?.065:mom?.054:teach?.045:young?.062:relaxed?.028:senior?.032:.041
       const arc=(u,t)=>[s*(.064+.225*u),y+(relaxed?.019:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
+      if(name==='Bon Clay')oval(0x169674,x,y+.04,.139,.085,.005)
       if(mom||clown)oval(mom?0x852456:0x256fa6,x,y+.019,.128,.09,.005)
       fill('white',(u,t)=>arc(u,t*2-1),.01)
       oval(ink,x,y,h*.51,h*.89,.014)
@@ -80,6 +81,27 @@ export function emperorPortrait(p,d){
       fill(ink,(u,t)=>edge(u,.171*t-.081),.013)
       if(shark)for(let i=0;i<11;i++)for(const s of sides){
         fill('white',(u,t)=>edge((i+u)/11,s*(.073-.079*t*(1-Math.abs(2*u-1)))),.021)
+      }
+    }else if(name==='Rocks D. Xebec'||name==='Bon Clay'){
+      const rocks=name==='Rocks D. Xebec'
+      const laugh=(u,t)=>{
+        const x=2*u-1
+        return [.274*x,mouth+.014+.119*x*x+t*(1-x*x)]
+      }
+      fill(rocks?ink:lipstick,(u,t)=>laugh(u,t*.207-.139),.015)
+      fill(ink,(u,t)=>laugh(u,t*.181-.125),.019)
+      fill('rose',(u,t)=>laugh(.18+.64*u,-.104+.054*Math.sin(Math.PI*u)*t),.022)
+      for(const row of [-.114,.002]){
+        fill('white',(u,t)=>laugh(.035+.93*u,row+.044*t),.024)
+        if(rocks)for(let i=1;i<8;i++){
+          const u=i/8
+          pen(ink,.002,[laugh(u,row),laugh(u,row+.044)],.027)
+        }
+      }
+      if(rocks)for(const s of sides)for(let i=1;i<=9;i++){
+        const x=.023*i,y=-.231+.051*(i/9)**2
+        pen(ink,.003,[[s*x,y],[s*(x+.007),y-.016]],.017)
+        pen(ink,.004,[[s*(.113+.014*i),-.457+.012*i],[s*(.119+.014*i),-.476+.012*i]])
       }
     }else if(clown||teach||mom||d.has?.('grin')){
       const smile=(u,t)=>{

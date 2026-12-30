@@ -1,14 +1,15 @@
-import {course} from '../data/course.js'
+import {routeStage} from './route-stage.js'
+import {anchorage,course,sailingCourse} from '../data/course.js'
 import {W,H} from '../data/chart.js'
 import * as T from 'three'
 import {extraIslands,siteWidth,chartTilt} from './tide.js'
-import {places} from '../data/places.js'
+import {places,journey} from '../data/places.js'
 import {addLife,animateModel,disposeModel} from './island-life.js'
 import {wildlife} from './wildlife.js'
 import {passages} from './passages.js'
 import {ridge} from './ridge.js'
 import {buildModel,modelId} from './models.js'
-import {addHarbor,behindIsland,pickVessel} from './ships/harbor.js'
+import {addHarbor,fitHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
 export {W,H}
@@ -29,6 +30,7 @@ function offshore(p){
 export function makeWorld(canvas,shipButton,createButton){
   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return null
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  if(import.meta.env?.PROD)renderer.debug.checkShaderErrors=false
   // Limit the offscreen pixel budget for the animated layer. HTML and type retain full device resolution.
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.01,10)
   const perspective=new T.PerspectiveCamera(36,1,.0005,120)
@@ -40,15 +42,62 @@ export function makeWorld(canvas,shipButton,createButton){
   const berth=new T.Group(),deck=new T.Group()
   berth.add(deck)
   let trip,port,origin,departure,track
+  let stage
+  let playing
+  // Keep the two coasts in full detail throughout the crossing. Harbor
+  // buttons and a second copy of the crew belong only to manual inspection.
+  const shores=new Map()
+  function detailRoute(ids){
+    for(const [id,mesh] of shores){
+      if(ids.includes(id))continue
+      mesh.parent.children[0].visible=true
+      mesh.removeFromParent()
+      disposeModel(mesh)
+      shores.delete(id)
+    }
+    for(const id of ids){
+      if(shores.has(id))continue
+      const model=models.find(m=>m.p.id===modelId(id))
+      if(!model)continue
+      const site=view.globe?model.globeSite:model.chartSite
+      const mesh=buildModel(model.p,true)
+      if(view.globe)mesh.rotation.x=pi/2
+      else{
+        mesh.matrixAutoUpdate=false
+        mesh.matrix.copy(site.children[0].matrix)
+      }
+      site.children[0].visible=false
+      site.add(mesh)
+      shores.set(id,mesh)
+    }
+  }
+  function stopTracking(){
+    stage?.reset()
+    detailRoute([])
+    playing=null
+    departure=undefined
+  }
+  function follow(beat,progress,unit,wide){
+    if(playing?.beat!==beat){
+      const destination=journey[beat.stop+1]
+      const start=anchorage(journey[beat.stop],siteWidth)
+      const path=destination?sailingCourse(journey[beat.stop],destination,siteWidth):null
+      playing={beat,start,path,west:path&&path.at(1).x<path.at(0).x}
+    }
+    Object.assign(playing,{progress,unit,wide})
+    if(beat.kind==='farewell')return playing.path.at(1)
+    return beat.kind==='sail'?playing.path.at(T.MathUtils.smoothstep(progress,0,1)):playing.start
+  }
   function sail(p){
     if(port?.id===p.id)return trip
+    if(playing){stage?.reset();playing=null}
     trip?.dispose()
     deck.clear()
     const destination=offshore(p)
     origin=port||destination
     port=destination
     track=course(origin,port)
-    trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id))
+    trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id),undefined,true)
     departure=performance.now()
     deck.add(trip.root)
     return trip
@@ -60,8 +109,8 @@ export function makeWorld(canvas,shipButton,createButton){
   function positionShip(){
     if(!trip)return
     // The local group has its own correctly scaled ship for this visit.
-    berth.visible=!focused
-    if(focused)return
+    berth.visible=!focused&&!playing
+    if(focused||playing)return
     const progress=sailingProgress()
     const {x,y}=track.at(progress)
     if(view.globe){
@@ -134,27 +183,61 @@ export function makeWorld(canvas,shipButton,createButton){
   channel.position.set(0,0,1).applyQuaternion(channel.quaternion)
   channel.scale.setScalar(.165)
   world.add(channel)
-  let focused=null
+  // One detached visit can pass from the preview to the globe, or survive
+  // a zoom reversal. Visit IDs distinguish return trips to the same island.
+  let focused=null,spare=null
+  function retainIsland(visit,mesh){
+    if(visit===8||focused?.visit===visit||spare?.visit===visit)return false
+    if(spare)disposeModel(spare.mesh)
+    spare={visit,mesh}
+    return true
+  }
+  // For a direct tap there may be no panel preview. Build the terrain,
+  // residents and harbor on separate approach frames. A cancelled approach
+  // leaves at most one detached model, with no active buttons or animations.
+  function prepareIsland(visit){
+    if(visit<0||visit===8||focused?.visit===visit)return
+    if(spare?.visit!==visit){
+      const next=models.find(m=>m.p.id===modelId(visit))
+      if(!next)return
+      retainIsland(visit,buildModel(next.p,true))
+      spare.phase=1
+    }else if(spare.phase===1){
+      addLife(spare.mesh,modelId(visit),visit)
+      spare.phase=2
+    }else if(spare.phase===2){
+      addHarbor(spare.mesh,visit)
+      spare.phase=0
+    }
+  }
   function highResolution(visit){
-    if(focused?.visit===visit)return
+    if(focused?.visit===visit||!focused&&visit<0)return
     if(focused){
       for(const {button} of focused.targets)button.remove()
       focused.mesh.removeFromParent()
       if(focused.overview)focused.overview.visible=true
-      disposeModel(focused.mesh)
+      const old=focused
       focused=null
+      if(spare?.visit===visit||!retainIsland(old.visit,old.mesh))disposeModel(old.mesh)
     }
     const next=models.find(m=>m.p.id===modelId(visit))
     if(!next&&visit!==8)return
     const globeSite=next?.globeSite??channel
     const overview=next?.globeSite.children[0]
-    const mesh=next?buildModel(next.p,true):new T.Group()
-    if(next){
-      addLife(mesh,next.p.id,visit)
-      overview.visible=false
+    while(spare?.visit===visit&&spare.phase)prepareIsland(visit)
+    const reuse=spare?.visit===visit
+    const mesh=reuse?spare.mesh:next?buildModel(next.p,true):new T.Group()
+    let harbor
+    if(reuse){
+      spare=null
+      harbor=mesh.children.find(node=>node.userData.life==='harbor')
+      fitHarbor(harbor,globeSite.scale.x)
+    }else{
+      if(next)addLife(mesh,next.p.id,visit)
+      harbor=addHarbor(mesh,visit,globeSite.scale.x)
     }
+    if(next)overview.visible=false
     mesh.rotation.x=pi/2
-    const harbor=addHarbor(mesh,visit,globeSite.scale.x)
     globeSite.add(mesh)
     const targets=[]
     if(createButton&&harbor)for(const mount of harbor.children){
@@ -179,6 +262,24 @@ export function makeWorld(canvas,shipButton,createButton){
     fragmentShader:'varying vec3 n;void main(){float a=abs(normalize(n).z);gl_FragColor=vec4(.27,.79,1.,pow(smoothstep(.0,.445,a),3.)*.63);}'
   }))
   scene.add(halo)
+  // Compile the island lighting variants after the first globe paint.
+  // Three gathers lights and shader keys synchronously, then polls the
+  // parallel compiler. Restore the overview settings before the next draw.
+  function warmIsland(){
+    if(!canvas.isConnected||focused||playing||!world.visible||
+      !renderer.extensions.has('KHR_parallel_shader_compile'))return
+    const fog=scene.fog,shadows=renderer.shadowMap.enabled
+    try{
+      scene.fog=new T.Fog(0x9bd3e9,1,2)
+      renderer.shadowMap.enabled=true
+      renderer.compileAsync(scene,perspective)
+    }finally{
+      renderer.shadowMap.enabled=shadows
+      scene.fog=fog
+      water.material.needsUpdate=true
+    }
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(warmIsland))
   const ray=new T.Raycaster(),pointer=new T.Vector2()
   const shipCenter=new T.Vector3(),normal=new T.Vector3()
   let width,height
@@ -237,14 +338,24 @@ export function makeWorld(canvas,shipButton,createButton){
     while(node&&node.userData.place==null)node=node.parent
     return node?.userData.place??-1
   }
-  let fence=null
+  // A GPU completion signal regularly arrives one refresh late on tablets.
+  // Leave one frame of overlap for interaction and playback. Ambient motion
+  // can wait for the newest frame and should never delay a gesture.
+  let previousFence=null,latestFence=null
+  // Keep the map and foreground at the same 2x density as the labels
+  // on Retina tablets, including a full 2816 × 2064 iPad Pro display.
+  // Limit oversized desktop buffers, never change resolution mid-scene.
+  function resize(w,h,dpr){
+    const ratio=Math.min(dpr,Math.sqrt(6291456/(w*h)))
+    renderer.setDrawingBufferSize(w,h,ratio)
+  }
   const gl=renderer.getContext()
+  const pending=fence=>!!fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED
+  const busy=()=>pending(previousFence)
   function render(ambient=false){
-    // Avoid queuing animation frames behind an in-flight render on slow GPUs.
-    if(fence){
-      if(ambient&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)return
-      gl.deleteSync(fence)
-    }
+    if(ambient?pending(latestFence):playing&&view.motion&&busy())return
+    if(previousFence)gl.deleteSync(previousFence)
+    previousFence=latestFence
     positionShip()
     traffic(view)
     seaLife(view)
@@ -254,27 +365,36 @@ export function makeWorld(canvas,shipButton,createButton){
     }
     if(focused?.globeSite===channel)animateModel(focused.mesh)
     renderer.render(scene,camera)
-    projectShip(ambient)
-    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+    if(playing){
+      const {beat,progress,unit}=playing
+      stage??=routeStage()
+      stage.draw(renderer,beat,progress,width,height,view.cx,view.cy,unit,trip,playing.west)
+      if(shipButton)shipButton.hidden=true
+    }else projectShip(ambient)
+    latestFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
   }
   return {
-    pick,sail,onShip,
+    pick,sail,onShip,follow,stopTracking,busy,retainIsland,prepareIsland,
     get port(){return port},
     get inHarbor(){return !!focused},
     tick:()=>render(true),
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
-    resize(w,h,dpr){renderer.setPixelRatio(Math.min(dpr,Math.max(1,Math.sqrt(2950000/(w*h)))));renderer.setSize(w,h,false)},
+    resize,
     draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav){
       width=w;height=h
-      Object.assign(view,{x,y,radius:r,scale,zoom:globe?nav.zoom:1,globe,motion:options.motion,wildlife:options.wildlife})
+      Object.assign(view,{x,y,cx,cy,radius:r,scale,zoom:playing?6:globe?nav.zoom:1,globe,motion:options.motion,wildlife:options.wildlife})
       const chosen=places[selected]
       // A searched location stays visible even when the optional layer is off.
       const showSelected=!options.extra&&chosen?.extra
       extraIslands.value.set(options.extra?1:0,showSelected?chosen.x/W:0,
         showSelected?-chosen.y/H:0,showSelected?siteWidth(chosen):0)
-      const t=globe?T.MathUtils.smoothstep(nav.zoom,2.7,5.2):0
+      const t=!globe?0:playing?1:T.MathUtils.smoothstep(nav.zoom,2.7,5.2)
       view.closeBlend=t
       const site=modelId(nav.target)
+      // Zoom is exponential. Spread orbit rotation over the approach in
+      // log space, independent of the shorter lens and detail transition.
+      const tilt=site>=0&&globe&&!playing
+        ?T.MathUtils.smoothstep(Math.log(nav.zoom),Math.log(2.7),Math.log(Math.min(10,nav.landingZoom||5.2))):t
       scene.fog=null
       const submerged=site===27?t:0
       water.material.uniforms.submerged.value=submerged
@@ -287,9 +407,10 @@ export function makeWorld(canvas,shipButton,createButton){
       }
       mountain.receiveShadow=true;mountain.castShadow=close&&site===8
       const anchor=site===8?.145:site===62?.109:0
-      const halfHeight=site===8?0:(focused?.globeSite.scale.x||0)*.4
-      const lift=(anchor+halfHeight)*t
-      orbit.rotation.set(-nav.tilt*t,0,nav.yaw*t,'XYZ')
+      const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
+      const lift=(anchor+halfHeight)*tilt
+      if(playing)orbit.rotation.set(-.79+.24*playing.wide,0,0)
+      else orbit.rotation.set(-nav.tilt*tilt,0,nav.yaw*tilt,'XYZ')
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)
       orbit.position.z+=1
       camera=t>.004?perspective:ortho
@@ -302,8 +423,10 @@ export function makeWorld(canvas,shipButton,createButton){
         // Enclose the actual scene so depth precision stays stable as the lens narrows.
         camera.near=Math.max(.002,dist-.48)
         camera.far=dist+3.6
-        camera.setViewOffset(w,h,nav.panX*t,h*.5-cy+nav.panY*t,w,h)
-        scene.fog=new T.Fog(new T.Color(0x9bd3e9).lerp(new T.Color(0x046080),submerged),dist+.065,dist+(.528-.342*submerged)/t)
+        camera.setViewOffset(w,h,playing?w*.5-cx:nav.panX*t,h*.5-cy+nav.panY*t,w,h)
+        // Avoid compiling a transient fog-only shader between globe and
+        // harbor. At this distance the fog range still exceeds the globe.
+        if(close||playing)scene.fog=new T.Fog(new T.Color(0x9bd3e9).lerp(new T.Color(0x046080),submerged),dist+.065,dist+(.528-.342*submerged)/t)
       }else{
       camera.position.z=globe?4:1000
       camera.near=globe?1:500
@@ -312,8 +435,12 @@ export function makeWorld(canvas,shipButton,createButton){
       }
       light.position.set(-2,globe?4:1.6,globe?3:6)
       world.visible=globe;halo.visible=globe&&t<.1;flat.visible=!globe
-      world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-t),'ZXY')
+      world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-tilt),'ZXY')
       if(!globe)(maps??=buildChart()).forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
+      if(playing){
+        const id=playing.beat.stop
+        detailRoute(journey[id+1]?[id,id+1]:[id])
+      }
       clickable.length=0
       for(const {p,globeSite,chartSite,horizon} of models){
         const enabled=!p.extra||options.extra||modelId(selected)===p.id

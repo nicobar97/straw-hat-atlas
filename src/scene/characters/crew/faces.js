@@ -7,6 +7,7 @@ export function face(q,who,c,features,gear,early,child){
   const luffy=who==='Luffy'&&!features,robin=who==='Robin',nami=who==='Nami'
   const zoro=who==='Zoro',sanji=who==='Sanji',angular=zoro||sanji
   const guided=zoro||robin
+  const usopp=who==='Usopp',navigator=nami&&!features
   const jaw=sanji?.292:who==='Luffy'?.275:.263
   const laughing=luffy&&gear==='laugh'
   if(laughing)gear='g5'
@@ -19,8 +20,14 @@ export function face(q,who,c,features,gear,early,child){
   const eyeLine=level(.5),noseBase=level(.75)
   // The drawings place the lip seam above the final eighth guide.
   const mouth=level(robin ? .832 : .824)
-  const tip=guided ? noseBase+.035 : sanji ? -.178 : -.158
-  const lower=guided?[
+  const tip=navigator ? -.19 : sanji ? -.193 : guided ? noseBase+.035 : -.158
+  const lower=usopp?[
+    [-.536,0,0,.261],[-.516,.093,.119,.177],[-.462,.177,.208,.122],
+    [-.377,.271,.293,.074],[-.26,.337,.353,.036],[-.136,.376,.39,.015],[-.035,.388,.402,.008]
+  ]:navigator?[
+    [-.489,0,0,.296],[-.478,.058,.079,.226],[-.441,.127,.148,.181],
+    [-.372,.218,.236,.123],[-.267,.312,.324,.064],[-.162,.365,.373,.026],[-.052,.389,.395,.009]
+  ]:guided?[
     [chin,0,0,.307],[-.482,zoro?.107:.068,.102,.227],
     [-.422,zoro?.216:.159,.176,.165],[-.359,zoro?.298:.224,.233,.126],
     [-.278,zoro?.344:.29,.295,.08],[noseBase,zoro?.353:.312,.315,.067],
@@ -40,7 +47,7 @@ export function face(q,who,c,features,gear,early,child){
     const smile=luffy?.021*Math.exp(-((y+.181)**2)/.008)*Math.sin(pi*u)**2:0
     const cheek=z+d*Math.sqrt(1-u*u)*(1+(luffy?.203:.267)*u*u)+smile
     // An angular anime nose with a shallow bridge and a narrow, blended tip.
-    const a=zoro?.097:robin?.087:sanji?.112:nami?.054:luffy?.075:.063
+    const a=usopp?0:zoro?.097:robin?.087:sanji?.097:navigator?.062:nami?.054:luffy?.075:.063
     const bridge=Math.max(0,1-Math.abs(y-tip)/(y>tip?.237:.038))
     const radius=angular ? .076 : robin ? .068 : .052
     const r=radius*(guided ? .78+.22*bridge : .57+.43*bridge)
@@ -50,7 +57,7 @@ export function face(q,who,c,features,gear,early,child){
     const [y,w,d,z]=sample(rows,t),x=w*Math.sin(u*2*pi)
     return [x,y,Math.cos(u*2*pi)<0?z+Math.cos(u*2*pi)*d:depth(x,y,w,d,z)]
   })
-  if(guided)skinSurface.name='Face surface'
+  if(guided||usopp||navigator||sanji)skinSurface.name='Face surface'
   const cache=new Map()
   function project(x,y,lift=.005){
     if(!cache.has(y)){
@@ -160,28 +167,27 @@ export function face(q,who,c,features,gear,early,child){
         pen(fifth?'white':ink,fifth?.014:.008,mirror(brow),.021)
       }
     }else{
-      const top=[[.077,-.063],[.114,.002],[.19,.042],[.267,.034],[.296,.008]]
-      const bottom=[[.077,-.063],[.114,-.103],[.19,-.12],[.267,-.09],[.296,.008]]
+      const top=[[.071,-.059],[.112,.003],[.178,.026],[.244,.018],[.293,-.013]]
+      const bottom=[[.071,-.059],[.112,-.096],[.178,-.112],[.244,-.094],[.293,-.013]]
       fill(0xfffdfb,(u,t)=>{
         const [x,y]=sample(top,u)
         return [s*x,y+(sample(bottom,u)[1]-y)*t]
-      })
-      const x=s*.187,y=-.039,r=.071,h=.077
-      oval(ink,x,y,r,h,.01)
-      oval(0x9a4220,x,y-.004,r*.823,h*.876,.014)
-      oval(ink,x,y+h*.152,r*.537,h*.704,.017)
-      oval('white',x+.019,y+h*.352,.019,.021,.021)
-      oval('cream',x-.025,y-h*.454,.006,.007,.021)
-      pen(ink,.011,mirror(top),.023)
-      pen(ink,.004,mirror(bottom))
-      const lashes=[[.246,.039],[.286,.025],[.32,.051]]
-      pen(ink,.009,mirror(lashes),.018)
+      },.004)
+      const x=s*.175,y=-.044
+      oval(ink,x,y,.058,.067,.006)
+      oval(0x96471f,x,y-.003,.047,.058,.008)
+      oval(0xd58639,x,y-.036,.031,.019,.01)
+      oval(ink,x,y+.009,.032,.046,.012)
+      oval('white',x-.016,y+.029,.016,.017,.014)
+      oval('cream',x+.019,y-.035,.007,.006,.014)
+      pen(ink,.009,mirror(top),.015)
+      pen(0x5c3029,.003,mirror(bottom.slice(1)),.009)
       for(let i=0;i<3;i++){
-        const [x,y]=sample(top,.605+i*.098)
-        pen(ink,.005,mirror([[x,y],[x+.015,y+.009],[x+.021,y+.026]]),.021)
+        const [x,y]=sample(top,.702+i*.114)
+        pen(ink,.005,mirror([[x,y],[x+.013,y+.009],[x+.021,y+.029-i*.003]]),.013)
       }
-      pen(0x724536,.0035,mirror(top.map(([x,y])=>[x,y+.036])))
-      pen(0x833615,.006,mirror([[.065,.086],[.137,.113],[.231,.129],[.299,.106]]))
+      pen(0x995738,.003,mirror([[.108,.033],[.174,.054],[.256,.039]]),.006)
+      pen(0x833615,.0055,mirror([[.068,.087],[.141,.112],[.218,.113],[.298,.084]]),.007)
     }
     if(luffy){
       q.ball(c,s*.404,-.113,.001,.085,.127,.067).rotation.z=-s*.328
@@ -191,24 +197,21 @@ export function face(q,who,c,features,gear,early,child){
       q.rod('gold',[s*.373,-.199,.126],[s*.369,-.268,.156],.01,.018)
     }
   }
+  if(nami){
+    pen(0x99503b,.0035,[[-.002,-.141],[-.016,-.182],[-.009,-.203]],.004)
+    oval(0x9b593e,.02,-.209,.006,.003,.004)
+    const smile=(u,t)=>{
+      const x=u*2-1
+      return [.122*x,-.276+.013*x-(1-x*x)*(.015+.067*t)]
+    }
+    fill(0x632633,smile,.004)
+    fill(0xfffaf3,(u,t)=>smile(.036+.928*u,.061+.348*t),.006)
+    fill(0xe98882,(u,t)=>smile(.19+.62*u,.83+Math.sin(pi*u)*(.29*t-.187)),.008)
+    return
+  }
   pen(0x754738,.004,[[.008,-.086],[-.004,-.109],[-.027,tip],[-.012,tip-.017]],.007)
   oval(0x944e38,.026,tip-.015,.007,.004,.009)
-  if(nami){
-    const top=[[-.153,-.239],[-.083,-.228],[0,-.222],[.082,-.217],[.153,-.215]]
-    const bottom=[[-.153,-.239],[-.083,-.338],[0,-.373],[.082,-.321],[.153,-.215]]
-    function band(color,a,b,off){
-      fill(color,(u,t)=>{
-        const [x,y]=sample(a,u)
-        return [x,y+(sample(b,u)[1]-y)*t]
-      },off)
-    }
-    band(0x571e2b,top,bottom,.007)
-    band('white',top,[[-.153,-.239],[-.083,-.272],[0,-.263],[.082,-.257],[.153,-.215]],.011)
-    band(0xf38083,[[-.1,-.321],[-.041,-.292],[.029,-.291],[.093,-.31]],
-      [[-.1,-.321],[-.041,-.358],[.029,-.364],[.093,-.31]],.014)
-    pen(ink,.005,top,.015)
-    pen(ink,.005,bottom,.015)
-  }else if(luffy&&['g5','base','nightmare'].includes(gear)){
+  if(luffy&&['g5','base','nightmare'].includes(gear)){
     const grin=(u,t)=>{
       const x=u*2-1
       const laugh=gear==='g5'
@@ -263,8 +266,8 @@ export function face(q,who,c,features,gear,early,child){
     pen(shade(c,.51),.004,[[-.061,-.313],[0,-.32],[.052,-.311]])
   }
   if(luffy){
-    pen(0x6b3225,.006,[[.113,-.166],[.188,-.179],[.257,-.159],[.302,-.128]])
-    for(const [x,y] of [[.166,-.177],[.246,-.162]])pen(0x6b3225,.005,[[x+.005,y-.019],[x-.006,y+.019]])
+    pen(0x6b3225,.006,[[.113,-.153],[.188,-.164],[.257,-.146],[.302,-.115]])
+    for(const [x,y] of [[.166,-.162],[.246,-.149]])pen(0x6b3225,.005,[[x+.005,y-.019],[x-.006,y+.019]])
   }
 }
 
@@ -291,16 +294,16 @@ function cookFace(q,c,{project,pen,oval,fill},early,child){
       pen(fold,.004,[[.083,-.033],[.158,.006],[.265,.028]])
     }
   }
-  pen(0x703732,.005,[[.012,.013],[-.009,-.092],[-.028,-.166],[-.008,-.185]])
-  pen(0x71352c,.005,[[.012,-.188],[.024,-.183],[.041,-.18]])
-  pen(fold,.004,[[-.062,-.321],[0,-.329],[.061,-.318]])
+  pen(0x703732,.005,[[.012,.013],[-.009,-.092],[-.028,-.191],[-.008,-.212]])
+  pen(0x71352c,.005,[[.012,-.213],[.024,-.208],[.041,-.207]])
+  pen(fold,.004,[[-.062,-.347],[0,-.355],[.061,-.344]])
   pen(ink,.008,[[.073,.092],[.064,.108],[.043,.098],[.049,.069],[.086,.066],[.107,.097],[.087,.133],[.041,.124]])
   pen(ink,.008,[[.058,.064],[.114,.061],[.21,.087],[.292,.088],[.337,.068]])
-  pen(ink,.006,[[-.131,-.249],[-.056,-.273],[.079,-.27],[.18,-.226]])
+  pen(ink,.006,[[-.131,-.302],[-.056,-.315],[.079,-.303],[.18,-.263]])
   if(child)return
   for(let i=-5;i<=5;i++){
-    const x=i*.021,y=-.229+.012*Math.abs(i/5)
-    if(!early)pen(0x542a22,.0034,[[x,y],[x+.005,y-.017]])
+    const x=i*.021,y=-.256+.012*Math.abs(i/5)
+    if(!early)pen(0x713b29,.0028,[[x,y],[x+.005,y-.017]])
     const h=-.433+.037*Math.abs(i/5)
     pen(ink,.005,[[x*.743,h],[x*.69,h-.045]])
   }
@@ -308,7 +311,7 @@ function cookFace(q,c,{project,pen,oval,fill},early,child){
     const x=i*.014
     sweep(q,ink,[[...project(x,-.471),.009],[x*.73,-.505,.248,.01],[x*.61,-.537+.009*Math.abs(i),.241,.001]])
   }
-  const lips=project(.113,-.26)
+  const lips=project(.113,-.293,.001)
   const cigaretteAt=length=>[lips[0]+.67*length,lips[1]-.085*length,lips[2]+.74*length]
   const tip=cigaretteAt(.31)
   q.rod('white',lips,tip,.015)

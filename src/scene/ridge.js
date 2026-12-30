@@ -102,7 +102,7 @@ const summit=places[8].y*pi/H
 const seam=id=>(places[id].x-Math.sign(places[id].x)*1800)*pi/1800
 // The mountain, the planar meridian and the circular globe ridge use one altitude field.
 export function ridgeGeometry(view,side=0,fine=false){
-  const local=view==='local', flat=view==='flat',N=local?(fine?140:46):92,M=local?(fine?210:70):flat?536:1072
+  const local=view==='local', flat=view==='flat',N=local?(fine?140:46):64,M=local?(fine?210:70):flat?384:768
   const p=[],col=[],idx=[],channel=[],rock=[]
   for(let i=0;i<=M;i++){
     const t=i/M,q=local?(t-.5)*3.24:flat?pi*(t-.5):2*pi*(t-.5)

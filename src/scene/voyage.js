@@ -58,10 +58,10 @@ function bake(source,joints){
 
 // One draw per deck figure. Keep articulated parts separate for close-ups
 // on land, preserving their original pivots in the normalized model.
-export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',articulated=false,stop){
-  const key=name+'|'+appearance+(name==='Roronoa Zoro'?'|'+stop:'')+(articulated?'|joints':'')
+export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',articulated=false,stop,deck=false){
+  const key=name+'|'+appearance+(name==='Roronoa Zoro'?'|'+stop:'')+(articulated?'|joints':'')+(deck?'|deck':'')
   if(!figures.has(key)){
-    const source=createCharacter(name,appearance,articulated,stop)
+    const source=createCharacter(name,appearance,articulated||deck,stop)
     const joints=new Map()
     const geometry=bake(source,articulated?joints:null)
     geometry.computeBoundingBox()
@@ -354,7 +354,7 @@ function windCloth(flag,main=false){
 }
 
 // These crossings begin with a powered escape, including Egghead to Elbaf.
-export const usesBurst=(from,to)=>to===from+1&&[19,31,33].includes(from)
+export {usesBurst} from '../data/playback.js'
 
 function coupDeBurst(root){
   const jet=new T.Group()
@@ -389,14 +389,14 @@ function coupDeBurst(root){
   return {fire,dispose(){ring.dispose();air.dispose();white.dispose();blue.dispose()}}
 }
 
-export function voyage(stop,progress=()=>1,launch=false,members=crewAt(stop)){
+export function voyage(stop,progress=()=>1,launch=false,members=crewAt(stop),deck=false){
   const root=new T.Group(),crew=new T.Group()
   const vessel=ship(stop)
   root.add(vessel,crew)
   const slots=[[.67,.17],[.37,.28],[.1,.29],[-.18,.29],[-.47,.24],[.54,.28],[-.72,.17],[.26,-.04],[-.66,-.09],[-.4,-.23]]
   for(const {name,slot:i,appearance,height} of members){
     const [x,z]=slots[i]
-    placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance,false,stop)
+    placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance,false,stop,deck)
   }
   const idles=crew.children.map((actor,i)=>characterIdle(actor,i*2.4))
   const flag=vessel.getObjectByName('Jolly Roger')

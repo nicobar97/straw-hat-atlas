@@ -53,9 +53,9 @@ Run `npm run build` to generate the static site, reading guide and sitemap in `d
 
 ## Credits and support
 
-Created by [Nicolò Bartelucci](https://github.com/nicobar97) as an unofficial tribute to Eiichiro Oda’s *One Piece*. Thanks to the readers who check the details, share sources and help make the atlas easier to explore.
+Straw Hat Atlas is an unofficial tribute to Eiichiro Oda’s *One Piece*. Thanks to the readers who check the details, share sources and help make the atlas easier to explore.
 
-[Follow on X](https://x.com/_Nicobar_) · [Buy Me a Coffee](https://buymeacoffee.com/nicobar) · [Contributors](https://github.com/nicobar97/straw-hat-atlas/graphs/contributors)
+[Buy Me a Coffee](https://buymeacoffee.com/nicobar)
 
 ## License
 

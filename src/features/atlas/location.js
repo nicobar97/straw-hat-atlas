@@ -73,7 +73,8 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
       }
       button.onclick=()=>display(true)
       $('#island').onclick=()=>display(false)
-      display(false)
+      if(watch)viewer.defer($('#viewer'),p)
+      else display(false)
     }else viewer.mount($('#viewer'),p)
     const host=$('#viewer')
     const aboard=()=>$('#aboard')?.getAttribute('aria-pressed')==='true'

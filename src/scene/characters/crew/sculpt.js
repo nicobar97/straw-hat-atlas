@@ -109,7 +109,7 @@ export function shoe(p,parts,x,z,s,c,kind='shoe',size=1){
   g.rotation.y=s*.245
   g.scale.setScalar(size)
   const bare=kind==='bare',sandal=bare||kind==='sandal',heel=kind==='heel'
-  if(!bare)q.ball(sandal?'tan':ink,0,.076,.137,.175,.064,.369)
+  if(!bare)q.ball(sandal?'tan':ink,0,.076,.137,.175,.076,.369)
   if(heel)q.rod(c,[0,.011,-.107],[0,.224,-.107],.021,.067)
   q.ball(sandal?c:shade(c,1.3),0,bare?.108:.153,.151,.163,.097,.325).rotation.x=heel?.21:.07
   q.ball(c,0,.216,-.008,.134,.157,.171)

@@ -1,4 +1,4 @@
-import {chartPoint,W} from './chart.js'
+import {chartPoint,W,H} from './chart.js'
 import {journey} from './places.js'
 
 // Intermediate dots from XADS181, indexed by arrival. Keep the two
@@ -47,8 +47,11 @@ export function course(from,to){
   const via=Math.abs(from.id-to.id)===1?bends[id]:[]
   const points=(via??[]).map(([x,y])=>chartPoint(x,y))
   if(from.id>to.id)points.reverse()
+  return through([from,...points,to])
+}
+function through([from,...points]){
   const stops=[{x:from.x,y:from.y,d:0}]
-  for(const p of [...points,to]){
+  for(const p of points){
     const a=stops.at(-1),dx=p.x-a.x
     const x=p.x-W*Math.round(dx/W)
     const length=Math.hypot(x-a.x,p.y-a.y)
@@ -65,3 +68,43 @@ export function course(from,to){
   return {length,at}
 }
 export const legs=journey.map((p,i)=>i?course(journey[i-1],p):null)
+
+// Chart bends were drawn to island centers. At deck scale, join the open
+// water part to each berth along the short arc around its coastline.
+export function anchorage(port,width){
+  // The tracking camera looks north. Berth in front of tall buildings.
+  const west=[0,13,21,25,26].includes(port.id)
+  const south=[3,4,7,18,22,23,24,28].includes(port.id)
+  const angle=south?Math.PI/2:west?Math.PI-.52:.52
+  const distance=width(port)+18
+  return {x:port.x+distance*Math.cos(angle)/Math.cos(port.y*Math.PI/H),
+    y:port.y+distance*Math.sin(angle),id:port.id}
+}
+export function sailingCourse(from,to,width){
+  const start=anchorage(from,width),end=anchorage(to,width)
+  const line=course(from,to)
+  const count=Math.ceil(line.length/4)
+  const points=Array.from({length:count+1},(_,i)=>line.at(i/count))
+  function approach(port,berth){
+    const cos=Math.cos(port.y*Math.PI/H)
+    const radius=width(port)+12
+    const dx=p=>(p.x-port.x-W*Math.round((p.x-port.x)/W))*cos
+    const edge=points.findIndex(p=>Math.hypot(dx(p),p.y-port.y)>=radius)
+    if(edge<0)return false
+    points.splice(0,edge)
+    const angle=p=>Math.atan2(p.y-port.y,dx(p))
+    const a=angle(berth),delta=angle(points[0])-a
+    const turn=Math.atan2(Math.sin(delta),Math.cos(delta))
+    const n=Math.ceil(Math.abs(turn)/.18)
+    const arc=Array.from({length:n},(_,i)=>{
+      const theta=a+turn*i/n
+      return {x:port.x+radius*Math.cos(theta)/cos,y:port.y+radius*Math.sin(theta)}
+    })
+    points.unshift(berth,...arc)
+    return true
+  }
+  if(!approach(from,start))return through([start,end])
+  points.reverse()
+  if(!approach(to,end))return through([start,end])
+  return through(points.reverse())
+}

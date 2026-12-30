@@ -189,7 +189,7 @@ function waterMaterial(defines,map){
 }
 
 export function ocean(flat,models){
- const geometry=flat?new T.PlaneGeometry(3600,H):new T.SphereGeometry(1,384,224)
+ const geometry=flat?new T.PlaneGeometry(3600,H):new T.SphereGeometry(1,224,128)
  const mesh=new T.Mesh(geometry,waterMaterial(flat?{PLANAR:1}:{},shelf(flat,models)))
  mesh.receiveShadow=true
  return mesh

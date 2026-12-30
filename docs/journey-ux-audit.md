@@ -91,4 +91,41 @@ The screenshots above document the original experience. Compare the updated [sta
 - “Hide future stops” in Layers limits labels, the log and search to revealed route stops, hides unrelated islands from the index and replaces autoplay with manual chapter reveals. It does not remove 3D terrain or censor the independent References and Models sections. See the [companion audit](references-models-audit.md).
 - Run `npm run test:journey` with the local server running for the new regression checks.
 
-Watch route now approaches each island in the detailed 3D view and pulls out between visits. The 2D chart stays in 2D and zooms closer. [Desktop arrival](journey-audit/autoplay-desktop.jpg) · [Phone arrival](journey-audit/autoplay-mobile.jpg)
+## Playback audit
+
+The old [desktop](journey-audit/autoplay-desktop.jpg) and [phone](journey-audit/autoplay-mobile.jpg) views zoomed into every island. Watch route tracks the ship at close range on both the globe and the chart. The departure and arrival islands use detailed terrain. The camera widens once for each group of consecutive story events and returns to sailing distance before departure. Pause keeps the current scene and elapsed time. Manual navigation leaves playback. With world animation disabled, each scene holds at its midpoint.
+
+The [timeline](../src/data/playback.js) covers 35 visits and 34 crossings. A full run takes about 6 minutes 50 seconds. Arrival, fight, departure and crossing share a clock so a fight cannot be cut short by an independent navigation timer.
+
+| Sequence | What to check |
+| --- | --- |
+| Syrup Village through Skypiea | Merry launches, the storm clears Loguetown, the route crosses Reverse Mountain, and the Knock Up Stream and balloon carry the ship up and down. |
+| Water 7 through Thriller Bark | The [Usopp duel](https://www.grandlinearchives.com/foreshadowing/usopp-quits-the-crew-and-challenges-luffy-to-a-duel-for-the-going-merry) precedes Rocketman. Merry sails back from Enies Lobby and burns without the crew. Sunny launches on the second Water 7 visit and uses Coup de Burst. |
+| Sabaody through Rusukaina | [Kuma separates the crew](https://onepiecewiki.org/chapters/one-piece-513) from Zoro to Luffy. The journey continues with Luffy, Marine vessels, the Polar Tang and the Perfume Yuda. The [Hannyabal](https://www.grandlinearchives.com/characters/hannyabal) and [Garp](https://onepiecewiki.org/chapters/one-piece-571) encounters are brief clashes. |
+| Return to Sabaody through Elbaf | Reunite the crew, dive in the coated Sunny, surface, escape Whole Cake, descend Wano’s falls and escape Egghead. Burst effects only play on forward departures from Back to Water 7, Whole Cake and Egghead. |
+
+The 43 fight scenes span 27 stops. Of these scenes, 24 use existing gallery techniques or forms. The remaining 19 use staged strikes with the available outfits. PX-5 uses Kuma’s model. Encounters can show a decisive hit without implying a knockout. The Island of Rare Animals, Loguetown, Reverse Mountain, Twin Cape, the return to Water 7, Rusukaina, Zou and Elbaf have no combat vignette.
+
+### Environment scenes
+
+Ships and Rocketman use 40% of their original playback scale. The camera keeps the same scale during crossings. The [environment renderer](../src/scene/route-environment.js) builds a temporary copy of each affected island. This keeps scene changes local to playback and allows replay from any stop.
+
+| Stops | Changes during playback |
+| --- | --- |
+| Drum, Alabasta, Skypiea | Pink snow, the return of rain and the dispersal of the Raigo. |
+| Water 7, Enies Lobby, Thriller Bark | Aqua Laguna, Buster Call shelling and the return of the shadows at dawn. |
+| Marineford | Kuzan freezes the waves before the bridge clash. Whitebeard’s quake opens a gap through the island. |
+| Punk Hazard | A flashback to [the admirals’ duel during the timeskip](https://thelibraryofohara.com/the-one-piece-timeline/) raises ice and volcanic terrain on opposite shores. The Straw Hats arrive after the duel. |
+| Dressrosa, Zou, Whole Cake | The Birdcage contracts and falls across two scenes. Zunesha showers Zou. Big Mom rides a wave. |
+| Wano | [The sky splits](https://oneplacethreads.com/list-of-chapters/chapter-1026/) above Luffy and Kaido. |
+| Egghead | Five separate forms appear. Mars leaves first. The Sunny launches before [Emet releases the stored Haki](https://onepiecewiki.org/chapters/one-piece-1122). Warcury, Nusjuro and Ju Peter disappear, leaving Saturn in human form. |
+
+Run `npm run test:route-render` against the Vite development server to compile the shaders and sample each environment at three times in WebKit. Set `ATLAS_CAPTURE` to an existing directory to save midpoint previews.
+
+Run `node tests/playback.mjs` to sample every scene and verify the ship and crew are restored. With the local server running, `npm run test:journey` checks the camera and pause behavior and `npm run test:travel` includes the voyage and crew checks.
+
+### Playback performance
+
+Run `node tests/playback-performance.mjs` with Vite running, or set `ATLAS_URL` to a production preview. The check starts at Arlong Park with a 1408 × 838 viewport and 2× device scale. On macOS, Chromium uses Metal so the test avoids comparing software rasterization to hardware WebKit. It reports intervals between submitted WebGL frames. This does not measure when a physical iPad displays them.
+
+During playback the story preview is deferred until pause. Map crew use miniature geometry and fighters group rigid costume pieces by material within each joint. The 3D map and foreground keep a fixed pixel ratio of up to 2× with a 6,291,456-pixel ceiling for larger displays. This covers the full Retina iPad Pro screen in both orientations. Busy frames can be skipped without reducing the drawing buffer.

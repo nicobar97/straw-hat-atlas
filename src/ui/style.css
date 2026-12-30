@@ -397,3 +397,15 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
+
+#panel.story.watch .detail>.route-cue:not(:empty) {
+  display:block;
+  border-left:3px solid #efb642;
+  padding:4px 10px;
+  color:inherit;
+  font-weight:650;
+  line-height:1.35;
+}
+.route-cue strong {display:block;font-size:.81em;letter-spacing:.025em;opacity:.78}
+#panel.watch .detail:has(.route-cue:not(:empty)) .lead {display:none}
+#panel:not(.watch) .route-cue {display:none}

@@ -21,9 +21,9 @@ export function localCrew(ship,place){
   return deck.map(name=>cast.find(member=>member.name===name)).filter(Boolean)
 }
 
-export function localVessel(ship,place){
-  if(ship.crewStop!=null)return voyage(place.id,undefined,false,crewAt(place.id,{arrival:true}))
-  return fleetModel(ship.id,localCrew(ship,place).map(member=>member.name))
+export function localVessel(ship,place,deck=false){
+  if(ship.crewStop!=null)return voyage(place.id,undefined,false,crewAt(place.id,{arrival:true}),deck)
+  return fleetModel(ship.id,localCrew(ship,place).map(member=>member.name),deck)
 }
 
 // Ignore weather, cast and other effects when testing the shoreline.
@@ -124,8 +124,17 @@ function deckGeometry(source){
   return result
 }
 
-// Only focused islands own a harbor. Keep its transforms outside the ship's
-// animation root so bobbing never overwrites the local waterline or heading.
+// Refit the flat preview to the curved sea without accumulating vertical drift.
+export function fitHarbor(harbor,globeScale){
+  if(!harbor)return
+  const shore=harbor.parent.userData.coasts?.length?Math.sqrt(1-globeScale**2):1
+  for(const mount of harbor.children){
+    const {x,z}=mount.position
+    const sea=globeScale?(Math.sqrt(1-globeScale**2*(x*x+z*z))-shore)/globeScale:0
+    mount.position.y=mount.userData.draft+sea
+  }
+}
+
 export function addHarbor(model,visit,globeScale=0){
   const entries=shipsAt(visit).filter(entry=>onWater(entry,visit))
   if(!entries.length)return
@@ -133,15 +142,9 @@ export function addHarbor(model,visit,globeScale=0){
   harbor.name='Harbor'
   harbor.userData.life='harbor'
   const vessels=[],figures=[]
-  // Globe sites with beaches are lowered by one radius of spherical curvature.
-  const shore=model.userData.coasts?.length?Math.sqrt(1-globeScale**2):1
-  function sea(x,z){
-    if(!globeScale)return 0
-    return (Math.sqrt(1-globeScale**2*(x*x+z*z))-shore)/globeScale
-  }
   for(const [i,{ship,note}] of entries.entries()){
     const [x,z,yaw]=berth(visit,i,entries.length,ship.id)
-    const vessel=localVessel(ship,places[visit])
+    const vessel=localVessel(ship,places[visit],true)
     const crew=vessel.crew??vessel.root.getObjectByName('Deck crew')
     for(const actor of crew.children){
       actor.geometry=deckGeometry(actor.geometry)
@@ -160,11 +163,12 @@ export function addHarbor(model,visit,globeScale=0){
     mount.add(vessel.root)
     const draft=ship.crewStop!=null?0:ship.key==='polar-tang'?.39:ship.key==='coffin-boat'?.18:.31
     const altitude=ship.key==='maxim'?.72:visit===27?.38:0
-    mount.position.set(x,sea(x,z)+draft*scale+altitude,z)
+    mount.position.set(x,draft*scale+altitude,z)
     if(note==='Wreck'){
       mount.rotation.z=-.49
       mount.position.y-=.14
     }
+    mount.userData.draft=mount.position.y
     harbor.add(mount)
     vessels.push(vessel)
     if(ship.crewStop!=null)harbor.userData.voyage=vessel
@@ -176,5 +180,6 @@ export function addHarbor(model,visit,globeScale=0){
     for(const figure of figures)figure.dispose()
   }
   model.add(harbor)
+  fitHarbor(harbor,globeScale)
   return harbor
 }

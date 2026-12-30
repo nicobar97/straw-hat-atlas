@@ -9,8 +9,8 @@ import {placeName,t} from '../i18n/index.js'
 import {addHarbor,pickVessel} from '../scene/ships/harbor.js'
 import {islandPicker} from './island-picker.js'
 
-export function inspector(canvas){
-  let ship,picker,fence,harbor
+export function inspector(canvas,retainIsland){
+  let ship,picker,fence,harbor,pending
   const ray=new T.Raycaster()
   let surface,renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
@@ -63,6 +63,7 @@ export function inspector(canvas){
   }
   function setup(){
     renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+    if(import.meta.env?.PROD)renderer.debug.checkShaderErrors=false
     renderer.setPixelRatio(Math.min(devicePixelRatio,2))
     renderer.shadowMap.enabled=true
     renderer.shadowMap.type=T.PCFShadowMap
@@ -89,6 +90,7 @@ export function inspector(canvas){
     }
   }
   function detach(){
+    pending=null
     zoom.cancel()
     picker?.remove()
     picker=null
@@ -103,7 +105,7 @@ export function inspector(canvas){
       surface.material.uniforms.depthMap.value.dispose()
       scene.remove(model)
       if(ship)ship=null
-      else disposeModel(model)
+      else if(!retainIsland?.(place.id,model))disposeModel(model)
       model=null
     }
   }
@@ -144,7 +146,10 @@ export function inspector(canvas){
     ray.setFromCamera({x:2*(e.clientX-left)/width-1,y:1-2*(e.clientY-top)/height},camera)
     return pickVessel(ray,harbor)
   }
-  return {mount,detach,shipAt,tick:()=>draw(true),reset(){
+  return {mount,detach,shipAt,
+    defer(el,p){pending=()=>mount(el,p)},
+    reveal(){pending?.()},
+    tick:()=>draw(true),reset(){
     zoom.cancel()
     picker?.reset()
     frame(true)

@@ -65,7 +65,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await section('people')
     await model('person-monkeydluffy')
     const stats=p.locator('.heading .character-stats')
-    assert.deepEqual(await stats.locator('dd span').allTextContents(),['Observation','Armament','Conqueror’s'])
+    assert.deepEqual(await stats.locator('dd > span').allTextContents(),['Observation','Armament','Conqueror’s'])
     assert.equal(await stats.locator('dd').first().textContent(),'฿ 3,000,000,000')
     assert.equal(await count()+animals-seaLife.length,cast.size)
     assert.deepEqual(new Set(await p.locator('nav a').allTextContents()),groupedNames)

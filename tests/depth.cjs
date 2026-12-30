@@ -17,6 +17,14 @@ const assert=require('node:assert/strict')
  const samples=await page.evaluate(async()=>{
     const wait=()=>new Promise(requestAnimationFrame)
     const chart=document.querySelector('#map'),view=document.querySelector('#globe')
+    // Gesture paints are coalesced. Read the framebuffer in the same
+    // refresh as the requested draw, before WebGL discards its contents.
+    const gl=WebGL2RenderingContext.prototype,submit=gl.fenceSync
+    let submitted=false
+    gl.fenceSync=function(...args){
+      if(this.canvas===view)submitted=true
+      return submit.apply(this,args)
+    }
     const scratch=document.createElement('canvas')
     scratch.width=260;scratch.height=370
     const ctx=scratch.getContext('2d',{willReadFrequently:true})
@@ -24,7 +32,10 @@ const assert=require('node:assert/strict')
     const results=[]
     for(const next of [2.65,2.77,2.79,2.8,2.82,2.84,2.87,2.9,2.95,3,3.04,3.1,3.3,3.8,4.2,3.35,3.05,2.89,2.84,2.815,2.795,2.74,2.62]){
       await wait()
+      submitted=false
       chart.dispatchEvent(new WheelEvent('wheel',{clientX:586,clientY:347,deltaY:-Math.log(next/z)/.0022,cancelable:true}))
+      for(let i=0;i<30&&!submitted;i++)await wait()
+      if(!submitted)throw Error('Missing zoom frame at '+next)
       z=next
       ctx.drawImage(view,view.width*.5-130,view.height*.49-185,260,370,0,0,260,370)
       const data=ctx.getImageData(0,0,260,370).data
@@ -35,6 +46,7 @@ const assert=require('node:assert/strict')
       }
       results.push({z,red,isolated})
     }
+    gl.fenceSync=submit
     return results
  })
  console.log(engine.name(), samples.length,'frames, minimum red pixels',Math.min(...samples.map(s=>s.red)), 'max isolated blue pixels',Math.max(...samples.map(s=>s.isolated)))

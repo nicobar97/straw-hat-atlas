@@ -20,6 +20,7 @@ import detailCSS from '../reference/detail.css?inline'
 import modelsCSS from '../models/models.css?inline'
 
 type Controller = {
+  finishStartup?(): void
   leave(): string | void
   resume(changed: boolean): void
 }
@@ -28,7 +29,7 @@ type Route = {
   css: string
   title: string
   View: ComponentType
-  load: () => Promise<{ mount: () => Controller }>
+  load: () => Promise<{ mount: (initialLoad?: boolean) => Controller }>
   controller?: Controller
   pending?: Promise<void>
   mount?: () => Controller
@@ -176,6 +177,11 @@ async function navigate(url: URL, push: boolean) {
     }
     if (!reduced.matches && document.startViewTransition) {
       transition = document.startViewTransition(update)
+      // Rapid navigation can skip the animation before its first frame.
+      // The DOM update still runs and updateCallbackDone reports its errors.
+      transition.ready.catch(error => {
+        if (error.name !== 'AbortError') console.warn('View transition unavailable', error)
+      })
       await transition.updateCallbackDone
     } else {
       update()
@@ -189,11 +195,26 @@ async function navigate(url: URL, push: boolean) {
 }
 
 configure(active)
-active.controller = (await active.load()).mount()
+active.controller = (await active.load()).mount(active.page === 'atlas')
+if (active.controller.finishStartup) {
+  const atlas = document.querySelector<HTMLElement>('#atlas')!
+  atlas.inert = true
+  document.documentElement.dataset.globePainted = ''
+  if (!document.hidden) await new Promise<void>((resolve) => {
+    const fallback = setTimeout(resolve, 120)
+    requestAnimationFrame(() => {
+      clearTimeout(fallback)
+      setTimeout(resolve, 0)
+    })
+  })
+  active.controller.finishStartup()
+  atlas.inert = false
+}
 active.url = location.href
 if (analytics) pageview({ route: active.page, path: location.pathname })
 header.inert = false
 document.documentElement.dataset.ready = ''
+delete document.documentElement.dataset.globePainted
 history.scrollRestoration = 'manual'
 // Warm only the destination the visitor is pointing at or focusing.
 function warm(event: Event) {

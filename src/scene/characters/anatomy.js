@@ -5,6 +5,17 @@ import {head} from './head.js'
 // The pelvis and shoulders are independent. Changing height alone stretches
 // the face, weapons and footwear on the old small and giant bodies.
 const proportions={
+  'Don Krieg':[1.62,1.52,1.114,.43],Pearl:[1.14,1.487,1.36,.428],
+  Kalifa:[2.11,.778,.722,.411],Jabra:[1.76,1.187,.839,.422],
+  'Basil Hawkins':[1.94,.994,.793,.424],Killer:[1.82,1.33,.87,.434],
+  'Capone Bege':[.935,1.48,1.793,.536],Kuroobi:[1.54,1.41,.917,.432],
+  Satori:[.741,1.684,2.079,.41],Foxy:[1.18,1.04,1.16,.592],
+  Wyper:[1.751,1.162,.891,.431],Paulie:[1.68,1.076,.923,.446],
+  Spandam:[1.82,.991,.868,.449],Shakuyaku:[1.964,.79,.747,.409],
+  'Mr. 3':[1.61,.91,.84,.454],'Jaygarcia Saturn':[1.17,1.39,1.58,.51],
+  'Marcus Mars':[2.05,.975,.86,.432],'Topman Warcury':[1.2,1.53,1.71,.518],
+  'Ethanbaron V. Nusjuro':[1.78,.98,.89,.451],'Shepherd Ju Peter':[1.71,1.25,1.03,.453],
+  'Figarland Garling':[1.73,1.09,.92,.452],
   'Gecko Moria':[1.16,1.51,2.24,.49],Magellan:[1.47,1.63,1.48,.5],
   'Hody Jones':[1.59,1.44,1.04,.569],Jack:[1.34,1.95,1.47,.66],
   'Caesar Clown':[1.85,.89,.764,.54],Trebol:[1.013,1.49,1.84,.564],
