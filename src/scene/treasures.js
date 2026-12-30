@@ -143,6 +143,13 @@ export function treasureModel(item){
   const root=new T.Group()
   if(item.kind==='fruit')fruit(root,item)
   else sword(root,swordFinish(item.name))
-  root.userData.surface=()=>{}
+  // Rock the display under the gallery lights without changing the saved
+  // blade angle or pivot. Derive each frame from time so pauses never drift.
+  const isFruit=item.kind==='fruit'
+  root.userData.surface=seconds=>{
+    const t=seconds??0
+    root.rotation.y=(isFruit?.23:.14)*Math.sin(t*.86)
+    root.position.y=(isFruit?.039:.024)*Math.sin(t*1.72)
+  }
   return root
 }
