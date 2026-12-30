@@ -15,6 +15,14 @@ export function inspector(canvas){
   let surface,renderer,controls,model,container,scene,camera,fit,place
   const size=new T.Vector3(),center=new T.Vector3()
   const resize=new ResizeObserver(()=>frame(false))
+  let observeFrame=0
+  function observeAfterMount(el){
+    // Let the dock and panel settle before WebKit delivers the nested
+    // observer's initial size. frame(true) paints the first view immediately.
+    observeFrame=requestAnimationFrame(()=>{
+      observeFrame=requestAnimationFrame(()=>resize.observe(el))
+    })
+  }
   function draw(ambient=false){
     if(!container||!renderer)return
     // Let input redraw immediately. Skip idle frames when the GPU is still
@@ -86,6 +94,7 @@ export function inspector(canvas){
     picker=null
     harbor=null
     if(renderer)renderer.domElement.style.cursor=''
+    cancelAnimationFrame(observeFrame)
     resize.disconnect()
     if(!renderer)return
     if(fence){renderer.getContext().deleteSync(fence);fence=null}
@@ -112,11 +121,11 @@ export function inspector(canvas){
     if(ship){
       el.dataset.model=ship.title
       delete el.dataset.triangles
-      resize.observe(el);frame(true);return
+      observeAfterMount(el);frame(true);return
     }
     el.dataset.model=String(modelId(place.id))
     el.dataset.triangles=String((model.children.at(-1).geometry.index?.count??model.children.at(-1).geometry.attributes.position.count)/3)
-    resize.observe(el)
+    observeAfterMount(el)
     addLife(model,modelId(place.id),place.id)
     harbor=addHarbor(model,place.id)
     frame(true)

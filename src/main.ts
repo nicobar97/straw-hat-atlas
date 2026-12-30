@@ -515,7 +515,13 @@ export function mount(){
   })
   window.onresize=()=>{if(map.isConnected)resize()}
   update();mode(globe,true);resize();syncClock()
-  const observer=new ResizeObserver(measureTools)
+  // Dock height controls the panel's max-height. Avoid resizing another
+  // observed element during WebKit's current delivery cycle.
+  let measureFrame=0
+  const observer=new ResizeObserver(()=>{
+    cancelAnimationFrame(measureFrame)
+    measureFrame=requestAnimationFrame(measureTools)
+  })
   for(const el of [panel,$('#dock'),map,$('header'),$('#local')])observer.observe(el)
   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{if(map.isConnected)refreshLabels()})
 
@@ -553,6 +559,7 @@ export function mount(){
       pause()
       cancelAnimationFrame(frame)
       cancelAnimationFrame(ambientFrame)
+      cancelAnimationFrame(measureFrame)
       zoomButtons.cancel()
     },
     resume(changed:boolean){
