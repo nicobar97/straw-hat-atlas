@@ -1,4 +1,5 @@
 import {fights} from './encounters.js'
+import {story} from './story.js'
 import {legs} from './course.js'
 import {journey} from './places.js'
 import {outfitAt} from './wardrobe.js'
@@ -81,7 +82,12 @@ export function playbackAt(stop){
     const [kind,label,duration=3100]=entry
     add(kind,label,duration,{environment:true})
   }
+  function moments(slot){
+    for(const [kind,label,duration] of story[stop]?.[slot]??[])add(kind,label,duration,{story:true,environment:true})
+  }
+  moments('intro')
   event(beforeCombat[stop])
+  moments('before')
   for(const {hero,enemy,move,strike,key,opponent,defender,costume} of fights[stop]??[]){
     const [power,slug]=key.split('~')
     const outfit=outfitAt(hero,stop,power)
@@ -91,7 +97,9 @@ export function playbackAt(stop){
     add('fight',move,duration,{hero,enemy,defender,opponent,strike,appearance,power,costume,authored:key!=='base'})
     if(power==='redroc')event(['split','Luffy and Kaido split the sky'])
   }
+  moments('won')
   event(afterCombat[stop])
+  moments('after')
   // Ch. 1121–1122: Sunny leaves the lab before the knot is untied.
   // Mars has already been launched away. Saturn stays on Egghead.
   if(stop===33){

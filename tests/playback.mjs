@@ -35,11 +35,13 @@ assert.equal(clashes(28)[0].defender,'shinokuni')
 assert.equal(clashes(29)[0].defender,'stone')
 assert.equal(clashes(5)[0].hero,'Dracule Mihawk')
 const kinds=stop=>timeline[stop].map(b=>b.kind)
-assert.deepEqual(kinds(24),['visit','iceAge','fight','quake','sail'])
+assert.deepEqual(kinds(24),['visit','iceAge','fight','waxKey','ace','brothers','quake','sail'])
 assert.deepEqual(kinds(28),['visit','duel','fight','sail'])
 assert.deepEqual(kinds(29),['visit','cage','fight','fight','release','sail'])
 assert.deepEqual(kinds(33).slice(-4),['elders','escape','haki','sail'])
-assert.equal(timeline.flat().filter(b=>b.environment).length,16)
+assert.equal(timeline.flat().filter(b=>b.environment&&!b.story).length,16)
+const events=timeline.flat().filter(b=>b.environment).map(b=>b.kind)
+assert.equal(new Set(events).size,events.length,'Each environment event has a stable key')
 for(const [i,from] of journey.slice(0,-1).entries()){
   const to=journey[i+1],leg=sailingCourse(from,to,siteWidth)
   for(const [t,p] of [[0,from],[1,to]]){
@@ -80,6 +82,22 @@ for(let i=0;i<journey.length;i++){
        if(beat.costume==='decoys')assert.equal(frame.getObjectsByProperty('name','Wax double').length,4)
      }
      if(beat.burst&&t===.28)assert(v.root.getObjectByName('Coup de Burst').visible)
+     if(beat.story)assert(frame.getObjectByName(beat.kind)?.children.length>0,beat.kind)
+     if(beat.kind==='waxKey')assert.equal(frame.getObjectByName('Wax key').visible,t<.84)
+     if(beat.kind==='ace'){
+       const arm=frame.getObjectByName('Magma fist'),mark=frame.getObjectByName('Scorched opening')
+       assert.equal(mark.visible,t>.4)
+       const fist=arm.getWorldPosition(arm.position.clone())
+       const chest=mark.getWorldPosition(mark.position.clone())
+       if(t===.55)assert(Math.abs(fist.distanceTo(chest)-.51)<.001,'Magma passes through the shield')
+       if(t===.84)assert(fist.distanceTo(chest)>1,'The arm retracts before the farewell')
+     }
+     if(beat.kind==='brothers'){
+       const ace=frame.getObjectByName('Portgas D. Ace')
+       assert(!frame.getObjectByName('Magma arm'))
+       assert.equal(ace.userData.costume,'freed')
+       if(t===1)assert(ace.rotation.z<-.8,'Ace collapses')
+     }
      if(beat.kind==='duel'){
        const terrain=frame.getObjectByName('Punk Hazard').children[0]
        assert.equal(terrain.geometry.morphAttributes.position.length,1)

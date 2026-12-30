@@ -251,6 +251,10 @@ export function face(q,who,c,features,gear,early,child){
     const muscle=sweep(q,0xe47276,[[0,0,0,.051,.035],[.061,-.012,.077,.064,.043],
       [.098,-.101,.126,.069,.043],[.107,-.216,.143,.056,.039],[.101,-.252,.132,0]])
     tongue.add(muscle)
+  }else if(luffy&&gear==='grief'){
+    oval(ink,0,-.254,.096,.073,.011)
+    oval(0xa04352,0,-.279,.069,.026,.02)
+    for(const d of sides)pen(0x9fe5fa,.014,[[.207*d,-.116],[.208*d,-.184],[.165*d,-.262]])
   }else if(luffy&&gear==='spent'){
     oval(ink,0,-.268,.133,.052,.014)
     oval(0x9b5051,0,-.288,.081,.017,.024)

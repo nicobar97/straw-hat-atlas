@@ -7,6 +7,7 @@ import {battleDress} from './characters/battle-dress.js'
 import {characterIdle} from './characters/idle.js'
 import {playbackShipScale} from '../data/playback.js'
 import {environmentScene} from './route-environment.js'
+import {storyScene} from './story/index.js'
 import {fleetModel} from './ships/index.js'
 
 const {smoothstep,clamp}=T.MathUtils
@@ -214,6 +215,7 @@ export function routeStage(){
 
   function prepare(beat,trip,west){
     const {kind,stop,transport}=beat
+    if(beat.story)return storyScene(beat,{group,shape,actor,ring,cleanup})
     if(beat.environment)return environmentScene(beat,{group,shape,actor,ring,cleanup})
     if(kind==='fight')return fight(beat)
     if(kind==='scatter')return separation(trip,beat.order)

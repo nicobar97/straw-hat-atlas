@@ -159,7 +159,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
       childhood(parts(root),parts,name,look)
       return root
     }
-    builder(parts(root),parts,form,look,stop)
+    builder(parts(root),parts,form,look&&costume?{...look,mood:costume}:look,stop)
     if(form==='giant'||form==='gigante'||form==='demonio')transform(root,name,form,look)
     if(name==='Monkey D. Luffy'){
       const animate=form==='small'||gearByKey.get(form)?.variant?gearMotion:luffyIdle

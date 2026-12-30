@@ -227,12 +227,13 @@ export function luffy(parent,parts,gear='base',look){
       if(look)trimTorso(p,look)
     }
   }
-  const styling=tired(move)?move:move==='partial'?'g3':giant?'g5':gear
+  const solemn=look?.mood==='solemn'||look?.mood==='grief'
+  const styling=solemn?look.mood:tired(move)?move:move==='partial'?'g3':giant?'g5':gear
   const face=portrait(p,parts,'Luffy',skin,[0,night?6.31:6.127,crouch?.155:.037],night?1.128:1.062,gear==='g5'&&fifth?'laugh':styling,look)
   face.rotation.y=giant?-.052:crouch?.295:third?-.658:0
   face.rotation.x=third?-.171:giant?.069:fifth?-.335:0
   face.rotation.z=giant?-.089:fifth?-.207:gear==='base'?-.051:0
-  const backHat=golden||move==='aged'||['beasts','armor','boxing','gladiator','north','bandage','desert'].some(has)
+  const backHat=solemn||golden||move==='aged'||['beasts','armor','boxing','gladiator','north','bandage','desert'].some(has)
   if(backHat){
     const depth=move==='aged'?.418:has('boxing')?.105:has('north')||has('beasts')?.57:has('armor')?.381:.249
     const back=p.group('Hat cord',0,move==='aged'?5.323:4.994,-depth)

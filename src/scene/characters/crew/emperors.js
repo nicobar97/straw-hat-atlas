@@ -69,7 +69,9 @@ export function emperorPortrait(p,d){
       }
     }
     d.marks?.({pen,oval,fill,eyeLine})
-    if(name==='Portgas D. Ace'){
+    if(name==='Portgas D. Ace'&&d.costume){
+      pen(ink,.012,[[-.156,mouth+.014],[0,mouth+.033],[.164,mouth+.009]])
+    }else if(name==='Portgas D. Ace'){
       fill('white',(u,t)=>[.39*(u-.5),mouth+.047*u+.053*(2*u-1)**2+t*.044*Math.sin(Math.PI*u)])
       pen(ink,.009,[[-.2,mouth+.058],[0,mouth+.019],[.197,mouth+.101]])
     }else if(name==='Arlong'||name==='Dr. Vegapunk'){
