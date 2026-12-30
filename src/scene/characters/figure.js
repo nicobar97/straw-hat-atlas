@@ -44,6 +44,29 @@ export function figure(root,d){
   const waistR=.334*waist/width
   const p=parts(torso)
   const {ball,box,profile,rod,drum,line}=p
+  if(has('chestBox')){
+    // The rim sits under Gaimon's beard. Only his arms and feet emerge.
+    base.box('brown',0,.82,0,1.64,1.25,1.08)
+    for(const y of [.265,1.327])base.box('ochre',0,y,0,1.69,.105,1.127)
+    for(const s of sides){
+      base.box('ochre',s*.581,.816,0,.127,1.275,1.117)
+      for(let i=0;i<5;i++)base.ball('gold',s*.581,.323+i*.239,.561,.024)
+      base.ball(skin,s*.454,.147,.122,.239,.147,.322)
+      const elbow=[s*.795,1.561,.428]
+      base.rod(skin,[s*.447,1.594,0],elbow,.21)
+      base.ball(skin,...elbow,.207)
+      base.rod(skin,elbow,[s*.141,1.53,.555],.201,.13)
+      base.ball(skin,s*.123,1.538,.551,.166,.117,.13)
+    }
+    base.box('gold',0,1.194,.584,.261,.337,.061)
+    base.ball('ink',0,1.242,.618,.048)
+    base.box('ink',0,1.167,.62,.053,.116,.018)
+    base.ball(top,0,1.539,0,.687,.309,.474)
+    const face=base.group('Head',0,2.13,.061)
+    face.scale.setScalar(.767)
+    head(face,d)
+    return
+  }
   if(has('mermaid')){
     sweep(base,bottom,[[0,leg+.03,0,.311],[.04,leg*.674,.051,.297],[.116,.591,.11,.257],
       [.436,.267,0,.199],[.679,.195,-.41,.138],[.706,.187,-.641,.077]],28)
@@ -53,13 +76,9 @@ export function figure(root,d){
       const t=(i+1)/6
       base.ring(accent,.116*t,leg+.03+(.591-leg-.03)*t,.11*t,.313-.052*t,.013,true).rotation.z=.125
     }
-  }else if(has('barrel chestBox')){
-    if(has('barrel'))base.drum('brown',0,.647,0,.813,.681,1.293)
-    else base.box('brown',0,.641,0,1.62,1.282,1.004)
-    for(const y of [.13,.886,1.18]){
-      if(has('barrel'))base.drum('ink',0,y,0,.709+.107*y,.709+.107*y,.097)
-      else base.box('gold',0,y,0,1.66,.092,1.046)
-    }
+  }else if(has('barrel')){
+    base.drum('brown',0,.647,0,.813,.681,1.293)
+    for(const y of [.13,.886,1.18])base.drum('ink',0,y,0,.709+.107*y,.709+.107*y,.097)
     base.box('gold',0,1,.536,.243,.319,.055)
   }else if(!d.animalBase){
     for(const s of sides){
@@ -139,6 +158,14 @@ export function figure(root,d){
     form(p,c,[[-h,.589,.477],[-h+.071,.61,.489],[-h*.53,.512,.383],[-.046,hips+.012,hips*.794],[.146,waistR+.031,waistR*.85]],{folds:16,ripple:.038})
     drum(accent,0,-h+.065,0,.615,.591,.061,.814)
     around(14,(x,z)=>rod(shade(c,.78),[x*waistR,.062,z*waistR*.81],[x*.606,-h+.038,z*.493],.014,.028))
+  }
+  if(name==='Crocus'){
+    for(const s of sides){
+      p.ring('gold',s*.115,.738,.385,.098,.019)
+      ball('ink',s*.115,.738,.385,.094,.094,.032)
+      line('brown',.017,[s*.208,.759,.382],[s*.263,.906,.232],[s*.13,.986,.036])
+    }
+    box('gold',0,.738,.392,.052,.022,.023)
   }
   const open=has('open vest')
   if(open||has('suit')){

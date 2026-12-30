@@ -3,6 +3,9 @@ import {chromium} from 'playwright'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {models} from '../../models/catalog.js'
 
+// Pass catalog keys to refresh only the sheets containing edited models.
+const keys=new Set(process.argv.slice(2))
+for(const key of keys)if(!models.some(item=>item.key===key))throw Error('Unknown model '+key)
 const target=new URL('../../models/previews/',import.meta.url)
 await mkdir(target,{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
@@ -14,6 +17,10 @@ try{
   const sheets=[]
   for(let i=0;i<models.length;i+=16){
     const batch=models.slice(i,i+16)
+    if(keys.size&&!batch.some(item=>keys.has(item.key))){
+      sheets.push(batch.map(item=>item.key))
+      continue
+    }
     const data=await page.evaluate(async batch=>{
       const sheet=document.createElement('canvas')
       sheet.width=4*364
@@ -32,7 +39,7 @@ try{
     sheets.push(batch.map(item=>item.key))
     console.log(i+batch.length,'/',models.length)
   }
-  await writeFile(new URL('index.json',target),'[\n'+sheets.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
+  if(!keys.size)await writeFile(new URL('index.json',target),'[\n'+sheets.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
 }finally{
   await browser.close()
 }

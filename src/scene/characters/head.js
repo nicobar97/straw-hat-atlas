@@ -116,7 +116,13 @@ export function head(parent,d){
         else ball('brown',s*x,-.237+(j===1?.036:0),.534-j*.021,.014)
       }
     }
-    if(has('beard goatee stubble')){
+    if(d.name==='Gaimon'){
+      for(let i=-6;i<=6;i++){
+        const x=i*.101
+        ball(0x655839,x,-.56+x*x*.78,.452-x*x*.76,.135,.323,.187)
+        rod(0x655839,[x,-.659+x*x*.78,.49-x*x*.76],[x*.87,-.927+x*x*.913,.49-x*x*.76],.094,.005)
+      }
+    }else if(has('beard goatee stubble')){
       if(has('stubble')){
         for(let i=-6;i<=6;i++)rod(shade(face,.31),[i*.068,-.516+i*i*.0035,.457-i*i*.0029],[i*.071,-.566+i*i*.0036,.416-i*i*.0029],.009)
       }else{
@@ -127,7 +133,7 @@ export function head(parent,d){
         }
       }
     }
-    if(has('mustache beard crescent'))for(const s of sides){
+    if(d.name!=='Gaimon'&&has('mustache beard crescent'))for(const s of sides){
       const c=has('crescent')?'white':hair
       const end=has('crescent')?[s*.95,.082,.52]:[s*.484,-.307,.46]
       line(c,.064,[0,-.296,.591],[s*.22,-.317,.595],end)
@@ -301,15 +307,15 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
     }
   }
   if(has('cap bucket spotted crossHat top hat brim fedora wide chef wizard bonnet')){
-    const c=has('chef spotted')?'white':has('crossHat')?'sky':has('top wide fedora')?'ink':top
+    const c=has('pinwheel')?'cream':has('chef spotted')?'white':has('crossHat')?'sky':has('top wide fedora')?'ink':top
     const radius=has('wide wizard')?1.237:has('brim hat')?1.01:.825
     const h=has('chef top wizard')?.72:.417
     drum(c,0,.408+h/2,0,has('wizard')?0:has('top chef')?.778:.625,.738,h)
     if(!has('wizard'))ball(c,0,.401+h,0,.624,has('top')?.039:.156,.63)
     if(has('chef'))around(9,(x,z)=>ball(c,x*.563,1.13,z*.563,.267))
-    if(has('cap'))ball(accent,0,.354,.572,.643,.056,.526)
+    if(has('cap'))ball(has('pinwheel')?'olive':accent,0,.354,.572,.643,.056,.526)
     else drum(has('crossHat')?'rose':c,0,.416,0,radius,radius*.98,.095)
-    drum(has('crossHat')?'pink':accent,0,.522,0,.729,.747,.121)
+    drum(has('pinwheel')?'pine':has('crossHat')?'pink':accent,0,.522,0,.729,.747,.121)
     if(has('spotted'))around(14,(x,z,i)=>ball('ink',x*.709,.562+.069*(i%3),z*.709,.072))
     if(has('crossHat nurse')){
       ball('pink',0,.664,.676,.282,.263,.083)
@@ -379,15 +385,34 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
   if(has('clown'))for(const s of sides)ball('rose',s*.375,-.24,.461,.086,.04,.031)
   if(has('hood veil'))ball(top,0,.067,-.354,.82,.836,.641)
   if(has('apple')){ball('red',0,.723,0,.412,.153,.411);rod('brown',[0,.747,0],[.061,1.069,0],.048)}
-  if(has('spikeHead antenna pinwheel')){
+  if(has('pinwheel')){
+    rod('silver',[0,.83,0],[0,1.31,0],.025)
+    around(4,(x,y,i)=>{
+      const blade=ball(i%2?'yellow':'red',x*.16,1.31+y*.16,.046,.09,.18,.029)
+      blade.rotation.z=.42-i*pi/2
+      blade.rotation.y=.35
+    })
+    ball('gold',0,1.31,.062,.058)
+  }else if(has('spikeHead antenna')){
     rod('silver',[0,.618,0],[0,1.14,0],.131,.02)
     ball(accent,0,1.155,0,.082)
-    if(has('pinwheel'))star('red',0,1.155,.044,.247)
   }
-  if(has('plume pins flower petals')){
+  if(has('petals')){
+    // Crocus has a bald crown with long lilac locks flaring behind the ears.
+    for(const s of sides){
+      for(let i=0;i<6;i++){
+        const y=.5-i*.139
+        const root=[s*.465,y,-.19],bend=[s*.771,y-.078,-.23]
+        rod('lilac',root,bend,.136,.154)
+        ball('lilac',...bend,.155)
+        rod('lilac',bend,[s*(1.025+.044*(i%2)),y-.197,-.252],.153,.005)
+      }
+      ball('white',s*.34,-.279,.599,.366,.081,.082).rotation.z=s*.054
+    }
+    for(let i=0;i<2;i++)ball('silver',0,-.629-i*.309,.612,.162-i*.05,.209,.154)
+  }else if(has('plume pins flower')){
     const c=has('plume')?'white':'rose'
-    const n=has('petals')?13:6
-    around(n,(x,z)=>ball(c,.55+x*.138,.383+z*.138,.474,.074,.073,.051))
+    around(6,(x,z)=>ball(c,.55+x*.138,.383+z*.138,.474,.074,.073,.051))
     ball('gold',.55,.383,.504,.077)
     if(has('plume pins'))for(let i=0;i<3;i++)rod(c,[.55,.383,.31],[.953+i*.112,1.237-i*.135,0],.093,.006)
   }
