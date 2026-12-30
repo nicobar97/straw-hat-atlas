@@ -81,6 +81,8 @@ export function modelScene(){
     if(mesh.userData.fixedBackdrop)turntable=false
     const direction=trip
       ? ({front:place.crewStop!=null?[.54,.36,1]:[.78,.44,1],dock:[1,.43,1],overhead:[0,1,.001],back:[-.58,.38,-1],overview:[0,.16,1]})[angle]
+      : place.kind==='fruit'&&place.style
+      ? ({front:[0,.13,1],overhead:[0,1,.001],back:[0,.13,-1],overview:[1,.32,.4]})[angle]
       : character
       ? ({front:[0,.09,1],overhead:[0,1,.001],back:[0,.09,-1],overview:[1,.1,0]})[angle]
       : place.model

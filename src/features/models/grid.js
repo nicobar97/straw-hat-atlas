@@ -1,3 +1,4 @@
+import {ownerLink} from './owners.js'
 import {cascade} from '../../ui/motion.js'
 import {collections} from '../../catalog/models.js'
 import {mainAppearance} from '../../data/shapes.js'
@@ -44,7 +45,18 @@ export function createGrid(grid,onChange){
         if(look.power!=='base')card.classList.add('powered')
       }
       cards.set(item,{card})
-      variants.append(card)
+      if(item.kind==='fruit'){
+        // Keep owner links outside the model link for keyboard and touch users.
+        const panel=document.createElement('div')
+        panel.className='fruit-card'
+        const names=document.createElement('small')
+        item.history.forEach(({owner},index)=>{
+          if(index)names.append(' · ')
+          names.append(ownerLink(owner))
+        })
+        panel.append(card,names)
+        variants.append(panel)
+      }else variants.append(card)
     }
     // Match the viewer's standard-outfit form picker, keeping shapes under their parent.
     const primary=base.type==='people'?entries.filter(item=>item===base||
@@ -57,7 +69,7 @@ export function createGrid(grid,onChange){
     const nodes=groups.map(({base,entries})=>{
       const {grouped,node,variants,primary}=sections.get(base)
       if(!grouped){
-        node.classList.toggle('match',hits.has(base))
+        cards.get(base).card.classList.toggle('match',hits.has(base))
         results.push(base)
         return node
       }

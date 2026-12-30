@@ -1,8 +1,10 @@
 // Canon names and forms cross-checked against Manga Horizon's fruit list.
 // Ranges include the acquisition stop and exclude the loss stop.
-// Design references https://otakusnotes.com/devil-fruit-designs-in-one-piece/
-// and One Piece Magazine 021 (Memo and Soru). Unreferenced designs are
-// labeled as interpretations in both galleries.
+// Keyed studies follow the manga and ONE PIECE magazine, vols. 6–21.
+// Illustration index by chapter/volume:
+// https://hebochans.com/one-piece-devil-fruits-picture-book/2/
+// https://one-piecewiki.com/wiki/devil-fruit/
+// Unkeyed fruits keep the separate interpretation label and seeded model.
 const entries=[]
 function add(kind,name,study,holders,style){
   const id=kind+'-'+name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')
@@ -22,41 +24,41 @@ function fruits(type,rows){
 }
 fruits('Paramecia',`
 Zushi:Issho
-Bara:Buggy:9548cf lobes
-Sube:Alvida@7:ff87bc peach
-Bomu:Mr. 5:512473 bomb
-Kiro:Miss Valentine:f995c1 pear
-Hana:Nico Robin:ff92bb flower
-Doru:Mr. 3:fff5db wax
-Baku:Wapol:783faa jaw
-Mane:Kurozumi Higurashi@0@1|Bon Clay
-Supa:Mr. 1
+Bara:Buggy:bara
+Sube:Alvida@7:sube
+Bomu:Mr. 5:bomu
+Kiro:Miss Valentine:kiro
+Hana:Nico Robin:hana
+Doru:Mr. 3:doru
+Baku:Wapol:baku
+Mane:Kurozumi Higurashi@0@1|Bon Clay:mane
+Supa:Mr. 1:supa
 Toge:Miss Doublefinger
 Ori:Hina
 Bane:Bellamy
 Noro:Foxy
 Doa:Blueno
-Awa:Kalifa@18:b078db bubbles
+Awa:Kalifa@18:awa
 Beri:Very Good
 Sabi:Shu
 Shari:Sharinguru
-Yomi:Brook:ffa732 skull
-Kage:Gecko Moria:312338 leaves
-Horo:Perona
+Yomi:Brook:yomi
+Kage:Gecko Moria:kage
+Horo:Perona:horo
 Suke:Absalom@0@32|Shiryu@32
-Nikyu:Bartholomew Kuma
+Nikyu:Bartholomew Kuma:nikyu
 Toshi:Jewelry Bonney
-Jiki:Eustass Kid:758392 metal
-Ope:Trafalgar Law:ec2446 heart
+Jiki:Eustass Kid:jiki
+Ope:Trafalgar Law:ope
 Shiro:Capone Bege
 Wara:Basil Hawkins
 Oto:Scratchmen Apoo
-Mero:Boa Hancock:d62b65 heart
+Mero:Boa Hancock:mero
 Doku:Magellan
 Horu:Emporio Ivankov
 Choki:Inazuma
-Gura:Edward Newgate@0@25|Marshall D. Teach@24
-Ito:Donquixote Doflamingo:e0c6ed thread
+Gura:Edward Newgate@0@25|Marshall D. Teach@24:gura
+Ito:Donquixote Doflamingo:ito
 Woshu:Tsuru
 Kira:Jozu
 Fuwa:Shiki
@@ -65,7 +67,7 @@ Fuku:Kin’emon
 Buki:Baby 5
 Guru:Buffalo
 Bari:Kurozumi Semimaru@0@1|Bartolomeo
-Nui:Leo
+Nui:Leo:nui
 Giro:Viola
 Ato:Giolla
 Jake:Kelly Funk
@@ -75,11 +77,11 @@ Ton:Machvise
 Hira:Diamante
 Ishi:Pica
 Beta:Trebol
-Hobi:Sugar
+Hobi:Sugar:hobi
 Nagi:Donquixote Rosinante@0@1
 Chiyu:Mansherry
-Fude:Kanjuro@0@33:292238 brush
-Soru:Mother Carmel@0@1|Charlotte Linlin:a249ba souls
+Fude:Kanjuro@0@33:fude
+Soru:Mother Carmel@0@1|Charlotte Linlin:soru
 Mira:Charlotte Brûlée
 Pero:Charlotte Perospero
 Bisu:Charlotte Cracker
@@ -87,8 +89,8 @@ Buku:Charlotte Mont-d’Or
 Kuri:Charlotte Opera
 Bata:Charlotte Galette
 Shibo:Charlotte Smoothie
-Memo:Charlotte Pudding:f8b52d film
-Mochi:Charlotte Katakuri:fff5ee rings
+Memo:Charlotte Pudding:memo
+Mochi:Charlotte Katakuri:mochi
 Hoya:Charlotte Daifuku
 Netsu:Charlotte Oven
 Kuku:Streusen
@@ -116,12 +118,12 @@ Iba:Sommers
 Unnamed-(damage-conversion):Urouge
 `)
 fruits('Logia',`
-Moku:Smoker:a3afbf bubbles
-Suna:Crocodile:d89e52 cactus
-Mera:Portgas D. Ace@1@25|Sabo@29:ff691c fire
-Goro:Enel
+Moku:Smoker:moku
+Suna:Crocodile:suna
+Mera:Portgas D. Ace@1@25|Sabo@29:mera
+Goro:Enel:goro
 Hie:Kuzan
-Yami:Marshall D. Teach@12:8344c9 spikes
+Yami:Marshall D. Teach@12:yami
 Pika:Borsalino
 Magu:Sakazuki
 Numa:Caribou
@@ -131,22 +133,22 @@ Mori:Aramaki@31
 Susu:Karasu
 `)
 fruits('Zoan',`
-Ushi Bison:Dalton:352d3b horns
-Hito:Tony Tony Chopper:e33739 mushroom
+Ushi Bison:Dalton:bison
+Hito:Tony Tony Chopper:hito
 Tori Falcon:Pell
 Inu Dachshund:Lassoo
 Mogu:Miss Merry Christmas
 Inu Jackal:Chaka
 Uma:Pierre
-Neko Leopard:Rob Lucci:fcb434 spots
+Neko Leopard:Rob Lucci:neko
 Inu Wolf:Jabra
 Zou:Funkfreed
-Ushi Giraffe:Kaku@18:ac243c bananas
+Ushi Giraffe:Kaku@18:giraffe
 Hebi King Cobra:Boa Marigold
 Hebi Anaconda:Boa Sandersonia
 Tama:Tamago
 Kame:Pekoms
-Sara Axolotl:Smiley@0@29:408def apple
+Sara Axolotl:Smiley@0@29:sara
 Mushi Rhinoceros Beetle:Kabu
 Mushi Hornet:Bian
 Tori Albatross:Morgans
@@ -167,23 +169,23 @@ Kumo Rosamygale grauvogeli:Black Maria
 Neko Saber Tiger:Who’s-Who
 `)
 fruits('Mythical Zoan',`
-Hito Nika:Monkey D. Luffy:9351cf round
-Tori Phoenix:Marco
+Hito Nika:Monkey D. Luffy:gomu
+Tori Phoenix:Marco:phoenix
 Hito Daibutsu:Sengoku
-Uo Seiryu:Kaido@0@33:287ac8 scales
+Uo Seiryu:Kaido@0@33:uo
 Inu Kyubi no Kitsune:Catarina Devon@32
-Hebi Yamata no Orochi:Kurozumi Orochi@0@33:8c46bd cluster
+Hebi Yamata no Orochi:Kurozumi Orochi@0@33:hebi
 Hito Onyudo:Onimaru
-Inu Okuchi no Makami:Yamato:ff8a2f pear
+Inu Okuchi no Makami:Yamato:inu
 Uma Pegasus:Stronger@33
 Ryu Kirin:Killingham
 Risu Ratatoskr:Ragnir
 Ryu Nidhöggr:Loki
 `)
 fruits('Artificial',`
-Artificial-Seiryu:Kozuki Momonosuke@28:ef80af dots
-Sheep-SMILE:Sheepshead:e03833 dots
-Elephant-SMILE:Babanuki:e34b32 dots
+Artificial-Seiryu:Kozuki Momonosuke@28:artificial
+Sheep-SMILE:Sheepshead:smile
+Elephant-SMILE:Babanuki:smile
 `)
 add('sword','Wado Ichimonji','Great Grade','Kuina@0@1|Roronoa Zoro','fff6df katana')
 add('sword','Sandai Kitetsu','Grade','Ipponmatsu@0@7|Roronoa Zoro@7','a42d30 katana')

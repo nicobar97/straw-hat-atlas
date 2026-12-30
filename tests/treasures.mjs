@@ -29,3 +29,21 @@ for(const item of [...devilFruits,...swords]){
   assert.ok(item.history.every(h=>h.owner&&h.start<h.end))
 }
 console.log(devilFruits.length,'fruits and',swords.length,'swords passed')
+
+// Exercise every published silhouette, including both users of the SMILE model.
+const {treasureModel}=await import('../src/scene/treasures.js')
+const {Box3,Vector3}=await import('three')
+const studies=devilFruits.filter(item=>item.style)
+assert.ok(studies.length>=43)
+for(const item of studies){
+  const root=treasureModel(item)
+  const size=new Box3().setFromObject(root).getSize(new Vector3())
+  assert.ok(size.toArray().every(n=>Number.isFinite(n)&&n>.2),item.name)
+  if(item.style==='hito'){
+    const measure=name=>new Box3().setFromObject(root.getObjectByName(name))
+    const cap=measure('Cap'),stalk=measure('Stalk'),sprout=measure('Sprout')
+    assert.ok(cap.intersectsBox(stalk)&&cap.intersectsBox(sprout))
+    assert.ok(cap.max.x>1.6*stalk.max.x&&sprout.max.y>cap.max.y)
+  }
+  root.traverse(node=>node.geometry?.dispose())
+}

@@ -53,6 +53,7 @@ function ModelDialog() {
         <div className="stage">
           <div id="preview"></div>
           <canvas hidden></canvas>
+          <div className="stage-fruits"></div>
           <button id="motion" hidden></button>
           <button id="conquerors-haki" className="haki-toggle" type="button" aria-pressed="false" hidden>
             <i data-lucide="crown" aria-hidden="true"></i>

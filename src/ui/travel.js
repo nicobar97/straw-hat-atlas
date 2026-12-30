@@ -193,7 +193,7 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
     const stats=[
       ['Age',age],['Height',height+' cm'],['Birthday',date.format(new Date('2000-'+birthday))],
       ['Joined',placeName(journey[join])],
-      ...member.fruits.map(item=>['Devil Fruits',current<32&&item.alias||item.name]),
+      ...member.fruits.map(item=>['Devil Fruits',`<a class="fruit-link" href="${localizedHref('/models/?type=fruits#'+item.id)}">${escapeText(current<32&&item.alias||item.name)}</a>`]),
       ...(member.swords.length?[['Swords',member.swords.map(item=>item.name).join(' · ')]]:[])
     ]
     preview.innerHTML=`
