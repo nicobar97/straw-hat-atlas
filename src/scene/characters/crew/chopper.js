@@ -4,7 +4,42 @@ import {form,sweep,strip,ink} from './sculpt.js'
 
 const fur=0xedb776,hoof=0x49332b,pink=0xe84666,aqua=0x21a8d1
 
+// The Elbaf helmet has four upright tines on each side and a swept
+// rear brim. Build a single shell instead of stacking it on the blue hat.
+function elbafHelmet(h){
+  const steel=0x94aabd,trim=0x435375
+  form(h,steel,[[.146,1.203,1.094],[.336,1.073,.966],[.731,.949,.881],[1.193,.652,.592],[1.409,.291,.27],[1.459,0,0]],
+    {distort:([x,y,z])=>[x,y+Math.max(0,z-.316)*Math.max(0,.61-y)*.826,z]})
+  for(const s of sides){
+    const seam=[]
+    for(let i=0;i<15;i++){
+      const a=i*pi/14,z=Math.cos(a)*1.094
+      seam.push([s*Math.sin(a)*1.203,.146+Math.max(0,z-.316)*.383,z])
+    }
+    h.line(trim,.034,...seam)
+    h.ball(trim,s*.954,.829,0,.235,.259,.252)
+    for(let i=0;i<4;i++){
+      const z=(i-1.5)*.176,flare=(i-1.5)*.222
+      const top=[s*(1.652+flare),2.119-.039*i,z*1.17]
+      sweep(h,'cream',[[s*.914,.819,z*.316,.12],[s*(1.351+.43*flare),.818,z,.133],[s*(1.529+.81*flare),1.105,z,.13],[...top,.111]])
+      h.ball('cream',...top,.111)
+      h.ball('gold',top[0],top[1]+.101,top[2],.043)
+    }
+    h.box('brown',s*.751,-.039,.594,.086,.564,.098)
+    h.box('gold',s*.751,-.204,.655,.131,.129,.039)
+    for(let i=0;i<4;i++){
+      const a=.483+i*.22
+      h.ball(trim,s*.944*Math.sin(a),.738,.881*Math.cos(a),.041)
+    }
+  }
+  const ridge=[[0,.452,1.078],[0,.824,.879],[0,1.196,.621],[0,1.436,.283],[0,1.458,0],[0,1.181,-.629],[0,.732,-.89],[0,.148,-1.093]]
+  h.line(trim,.088,...ridge)
+  for(const point of ridge.slice(1,-1))h.ball('gold',...point,.112)
+}
+
 function hatAndAntlers(head,key,look){
+  if(look?.has('north'))return elbafHelmet(head)
+  const green=look?.has('hat')||look?.has('ninja')
   const classic=look?.early||key==='arm'||key==='jump'
   if(look?.has('patient')){
     for(let i=0;i<4;i++)head.drum(i%2?'cream':'white',0,.232+.094*i,0,.842-.061*i,.849-.062*i,.112,.909).rotation.z=.081
@@ -13,18 +48,18 @@ function hatAndAntlers(head,key,look){
     head.ball(pink,0,.27,0,1.02,.105,1.02)
   }else{
     // A soft blue helmet fits over the old pink top hat.
-    head.ball(aqua,0,.547,-.161,1.048,.834,.94)
-    head.drum(pink,0,.431,0,.831,.879,.319)
-    head.ball(pink,0,.257,.388,.856,.086,.687)
+    head.ball(green?look.top:aqua,0,.547,-.161,1.048,.834,.94)
+    head.drum(green?look.top:pink,0,.431,0,.831,.879,.319)
+    head.ball(green?look.top:pink,0,.257,.388,.856,.086,.687)
     head.ball(0xfb7592,0,.712,.746,.526,.499,.154).rotation.x=-.255
   }
   for(const s of sides){
     if(!look?.has('patient')){
-    const stroke=head.box('white',0,.729,classic?.795:.926,.667,.128,.037)
-    stroke.rotation.set(classic?0:-.14,0,s*pi/4)
+      const stroke=head.box('white',0,look?.has('desert')?.923:.729,classic?.795:.926,.667,.128,.037)
+      stroke.rotation.set(classic?0:-.14,0,s*pi/4)
     }
     if(!classic){
-      head.ball(aqua,s*.812,-.063,-.174,.222,.561,.402).rotation.z=-s*.326
+      head.ball(green?look.top:aqua,s*.812,-.063,-.174,.222,.561,.402).rotation.z=-s*.326
       for(let j=0;j<3;j++){
         const a=.815+.242*j
         head.ball('white',s*Math.sin(a)*1.031,.574,Math.cos(a)*.936-.133,.062,.071,.071)
@@ -46,9 +81,10 @@ function hatAndAntlers(head,key,look){
 }
 
 function smallBody(p,look){
-  const shorts=look?.bottom??'orange'
-  const shirt=look?.has('classic')||look?.has('rage')?fur:look?.top??'white'
-  if(!look?.has('patient'))p.ball('blue',0,1.021,-.389,.526,.548,.316)
+  const north=look?.has('north')
+  const shorts=north?'cream':look?.bottom??'orange'
+  const shirt=north?fur:look?.has('classic')||look?.has('rage')?fur:look?.top??'white'
+  if(!north&&!look?.has('patient'))p.ball('blue',0,1.021,-.389,.526,.548,.316)
   form(p,shirt,[[.606,.434,.316],[.859,.457,.339],[1.179,.369,.306],[1.514,.308,.227],[1.687,.22,.21]])
   if(!look)for(let i=-5;i<=5;i++){
     const a=i*.557
@@ -57,7 +93,19 @@ function smallBody(p,look){
   }
   if(!look?.early)p.drum(look?.trim??'white',0,.719,0,.465,.454,.085,.782)
   if(look){
-    mantle(p,look,1.43,.461,.354,1.125)
+    if(north){
+      const clasp=p.group('Cape clasp',0,1.484,0)
+      const cape=form(p,0x78a747,[[-1.35,1.08,.762,0,-.418,1.55],[-.76,.898,.661,0,-.284,1.41],
+        [-.322,.603,.492,0,-.141,1.221],[0,.43,.364,0,0,.853]],{folds:12,ripple:.059})
+      clasp.add(cape)
+      p.drum('olive',0,1.431,0,.541,.492,.183,.898)
+      for(let i=0;i<12;i++){
+        const a=i*pi/6
+        p.line('blue',.018,[.457*Math.sin(a),.682,.354*Math.cos(a)],[.481*Math.sin(a),.516,.358*Math.cos(a)],[.39*Math.sin(a),.367,.302*Math.cos(a)])
+      }
+      p.drum('brown',0,.737,0,.472,.473,.101,.79)
+      p.box('gold',0,.737,.382,.181,.137,.037)
+    }else mantle(p,look,1.43,.461,.354,1.125)
     if(look.has('doctor')){
       p.box('white',0,1.041,.333,.352,.383,.059)
       p.box('red',0,1.041,.376,.242,.067,.042)
@@ -73,7 +121,7 @@ function smallBody(p,look){
     p.ball(shorts,s*.234,.423,0,.231,.193,.292)
     const end=s===-1?[-.835,1.613,.508]:[.633,.753,.13]
     p.rod(fur,[s*.269,1.321,.013],end,.097,.113)
-    p.line('blue',.031,[s*.309,1.446,-.218],[s*.263,1.302,.234],[s*.365,.904,.206],[s*.478,.93,-.083])
+    if(!north)p.line('blue',.031,[s*.309,1.446,-.218],[s*.263,1.302,.234],[s*.365,.904,.206],[s*.478,.93,-.083])
     for(const j of sides){
       p.ball(hoof,foot[0]+j*.063,foot[1],foot[2],.062,.096,.137)
       p.ball(hoof,end[0]+j*.064,end[1],end[2]+.057,.069,.084,.144).rotation.y=j*.302
@@ -250,8 +298,9 @@ export function chopper(p,parts,key,look){
     if(look.has('desert'))mount.scale.y=1.28
     const q=parts(mount)
     if(look.has('hat')){
-      h.drum(look.top,0,.632,0,1.126,1.173,.167)
-      h.ball(look.top,0,.96,-.074,.985,.603,.937)
+      h.drum(look.top,0,.269,0,1.126,1.173,.1)
+    }else if(look.has('ninja')){
+      for(const s of sides)h.rod(look.top,[.487,.375,-.833],[1.485,.184+s*.303,-1.316],.154,.013)
     }else if(look.has('rage')&&key==='base'){
       h.ball('yellow',-.796,-.691,.633,.128)
       h.ball('white',-.842,-.635,.742,.025)
@@ -263,7 +312,7 @@ export function chopper(p,parts,key,look){
       }
     }else if(look.has('rage')){
       for(const s of sides)h.line(hoof,.042,[s*.173,.027,.743],[s*.542,.14,.622])
-    }else headwear(q,look)
+    }else if(!look.has('north'))headwear(q,look)
     if(look.has('armor'))for(const s of sides){
       for(let j=0;j<3;j++)h.box('red',s*.984,.251-.197*j,0,.24,.221,1.104)
     }

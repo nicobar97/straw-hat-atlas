@@ -27,9 +27,10 @@ Use the same keys after a revision. Run `npm run capture:models -- person-crocus
 | Karoo and Hattori | An almost identical hat and orange bill hid their differences. Added a fitted blue helmet, goggles and flask to Karoo. Gave [Hattori](https://one-piece.com/character/Hattori/index.html) a pointed bill, tie and tall hat. |
 | Chouchou | Rounded muzzle and generic red collar. Split the muzzle and added metal studs. |
 | Laboon and Lord of the Coast | Removed shark anatomy from Laboon and followed the curve of the forehead with scars. Reworked the [sea monster](https://one-piece.com/character/Local_Sea_Monster/index.html) with a long jaw, raised eyes, fins and a lighter underside. |
+| Chopper | The Alabasta wrap, Whole Cake brim and Wano hood crossed the emblem. Moved the wrap clearance and fitted a single green shell. Rebuilt the Elbaf helmet, cape and shorts against [Toei’s official turnaround](https://store.toei-anim.co.jp/shop/g/gONP03894P1/). |
 | Baratie | The ship had a dome while its atlas stop had a gable. Used the earlier restaurant study, catalog image 7d3560378922c058.webp. Changed both builds and checked the crew against the new deck. |
 | Foosha, Jaya, Water 7, Thriller Bark, Lvneel, Baterilla, Hachinosu and Winner | Oval boats lacked a readable waterline. Rebuilt the shared hull with a tapered bow, deck, curved sail and detail-level rigging. |
 
 ## Remaining uncertainties
 
-The minor cast shares anatomy and poses. Hat overlap can obscure the emblem on Chopper variants. The largest attacks leave little room for facial detail at catalog scale. Several fruit and blade silhouettes are very similar. Avoid inferring canon colors or markings from those models. For location evidence gaps see [the island review](island-fidelity.md). The reference source images and full-resolution comparisons belong in the local study folder.
+The minor cast shares anatomy and poses. The largest attacks leave little room for facial detail at catalog scale. Several fruit and blade silhouettes are very similar. Avoid inferring canon colors or markings from those models. For location evidence gaps see [the island review](island-fidelity.md). The reference source images and full-resolution comparisons belong in the local study folder.
