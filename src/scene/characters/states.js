@@ -14,9 +14,6 @@ function flame(p,c,core,x,y,z,r){
   emit(p,'fire',x,y,z,r*1.35,r*4.63,c,core)
   emit(p,'spark',x+r*.23,y+r*2,z,r*.144,r*3.68,core)
 }
-function bolt(p,x,y,z,c){
-  emit(p,'bolt',x,y,z,.243,.83,c,'white')
-}
 // Keep contact effects on the hand or weapon. Use the measured body
 // for plumes that surround the entire figure.
 function element(p,key,root,parts){
@@ -402,11 +399,6 @@ export function state(root,name,key){
         const a=i*.32,r=.45-i*.016
         return [s*(.94+r*Math.cos(a)),-1.21+r*Math.sin(a),.31+i*.011,.133-i*.005]
       }))
-      break
-    case 'storm':
-      paint(root,'navy',c=>c.getHex()===0xfff9ef||c.r>1)
-      for(const s of sides)ball('yellow',s*.418,-.826,1.031,.137,.109,.066)
-      for(let i=-1;i<=1;i++)bolt(p,i*.56,-1.98,.61,'yellow')
       break
     case 'saber':
       sweep(p,'silver',[[0,-1,0,.51,.161],[1.89,-.97,0,.59,.144],[3.62,-.54,0,.47,.136],[5,.49,0,0]])

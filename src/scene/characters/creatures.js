@@ -16,7 +16,7 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       ball('white',s*x-r*.192,y+r*.294,z+r*1.041,r*.213)
     }
   }
-  if(is('sun','cloud','star','slime','bicorne','tree')){
+  if(is('sun','star','slime','bicorne','tree')){
     if(k==='star'){
       for(let i=0;i<5;i++){
         const a=i*2*pi/5
@@ -51,9 +51,8 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     }else line('ink',.033,[-.39,1,.689],[0,.852,.733],[.39,1,.689])
     if(k==='tree')for(let j=-4;j<=4;j++)line(0x532918,.019,[j*.138,.068,.871-j*j*.023],[j*.123,.421,.834-j*j*.024],[j*.124,.727,.803-j*j*.023])
     if(k==='star')ring('gold',0,1.286,.879,.137,.018)
-    if(k==='cloud')for(let i=-3;i<=3;i++)ball('white',i*.282,.617+.053*i*i,.429,.254,.198,.257)
     if(k==='bicorne')for(const s of sides)rod('cream',[s*.309,1.471,.633],[-s*.317,1.764,.633],.036)
-    if(k==='sun'||k==='slime'||k==='cloud')around(19,(x,z,i)=>{
+    if(k==='sun'||k==='slime')around(19,(x,z,i)=>{
       const r=.82+.129*Math.sin(i*12)
       sweep(p,k==='sun'?'yellow':shade(c,1.08),[[x*.611,1.12+z*.619,.329,.105],
         [x*r,1.12+z*r*.83,.227,.157],[x*r*1.22+.113,1.24+z*r,.031,0]])
@@ -65,7 +64,6 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       ball('cream',0,1.629,.57,.204,.186,.098)
       for(const s of sides)ball('ink',s*.074,1.647,.663,.049)
     }
-    if(k==='cloud'){drum('red',0,1.969,0,.377,.511,.224);ball('gold',0,2.151,0,.125)}
     if(k==='star')for(const s of sides)ball('ink',s*.29,1.281,.866,.24,.161,.064)
     return
   }

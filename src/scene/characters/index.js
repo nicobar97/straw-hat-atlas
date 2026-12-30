@@ -1,3 +1,4 @@
+import {zeus} from './zeus.js'
 import {moveFor} from '../../data/shapes.js'
 import {sculptMove} from './moves.js'
 import {outfitIdle} from './crew/outfit-idle.js'
@@ -62,6 +63,12 @@ function assemble(name,form,miniature,stop){
   }
   if(form!=='base'&&!Object.hasOwn(formsFor(name),form))throw new RangeError('Unknown form '+form+' for '+name)
   if(!Object.hasOwn(designs,name))throw new RangeError('Unknown character '+name)
+  if(name==='Zeus'){
+    const root=new Group(),parts=workshop(miniature)
+    root.name=name
+    zeus(parts(root),parts,form==='storm')
+    return root
+  }
   if(name==='Portgas D. Ace'&&form==='fire')return build(designs[name],form)
   if((name==='Loki'&&form==='beast')||(name==='Imu'&&form==='devil')){
     const root=new Group(),parts=workshop(miniature)

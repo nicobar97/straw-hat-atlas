@@ -1,3 +1,4 @@
+import {climaTact,discharge} from './zeus.js'
 import {around,pi,sides} from './shapes.js'
 import {fist} from './crew/sculpt.js'
 
@@ -86,16 +87,17 @@ export function strikeMove(ctx){
         if(c==='sky')palm([3.54,2.88,1.22],.91,'gray')
       }
       break
+    case 'zeus-strike':
+      // Discharge directly from the storm body without a second cloud.
+      discharge(p,[0,1.31,.51],4.8,1.29)
+      break
+    case 'zeus-cloud':case 'mace':
+      climaTact(p,parts,point,k==='mace',named('Hand'))
+      break
     case 'storm':case 'bolt':
-      cloud([1.66,6.76,.25],c??'gray')
-      if(c)face([1.66,6.67,.82],.95)
+      cloud([1.66,6.76,.25],'gray')
       for(let i=0;i<3;i++)bolt([1.68,6.61,.26],[1.97+i*.63,.15+i%2,1.1],'yellow',.14-i*.025)
       if(k==='storm')rod('sky',h,[1.34,6.32,.29],.052)
-      break
-    case 'mace':
-      rod('sky',h,tip,.086)
-      ball('navy',...tip,1.03);face(offset(tip,0,0,1),.85)
-      around(10,(x,y)=>rod('navy',tip,offset(tip,1.6*x,1.6*y,0),.32,0))
       break
     case 'knives':case 'claws':case 'fingers':case 'needles':case 'spikes':
       for(const s of sides){

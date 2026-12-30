@@ -29,7 +29,7 @@ const rows={
   'Nami':[
     ['base','thunderbolt-tempo','Thunderbolt Tempo','storm',13],
     ['base','mirage-tempo','Mirage Tempo','mirage',13],
-    ['base','zeus-breeze-tempo','Zeus Breeze Tempo','storm navy',31],
+    ['base','zeus-breeze-tempo','Zeus Breeze Tempo','zeus-cloud',31],
     ['base','zeus-mace','Zeus mace','mace',32],
   ],
   'Buggy':[
@@ -563,7 +563,7 @@ const rows={
     ['base','book-prison','Book prison','book',0],
   ],
   'Zeus':[
-    ['storm','thunder-strike','Thunder strike','bolt',0],
+    ['storm','thunder-strike','Thunder strike','zeus-strike',0],
   ],
   'Prometheus':[
     ['blaze','heavenly-fire','Heavenly Fire','flame',0],

@@ -59,3 +59,22 @@ assert(!moveFor('Tony Tony Chopper','look-lobby-monster~move-baby-geezer'))
 assert(!moveFor('Nami','base~move-oni-giri'))
 assert(!moveFor('Monkey D. Luffy','look-child~move-gum-gum-pistol'))
 console.log(count,'moves for',moves.size,'characters and',pairs,'outfit pairs checked')
+
+// Both of Nami's Zeus techniques replace her raised hand with a grip.
+// Ordinary weather attacks must stay independent of the living cloud.
+for(const mini of [false,true]){
+  for(const [name,value,clouds,grips] of [
+    ['Zeus','base',1,0],['Zeus','storm',1,0],['Zeus','storm~move-thunder-strike',1,0],
+    ['Nami','base~move-zeus-breeze-tempo',1,1],['Nami','base~move-zeus-mace',0,1],
+    ['Nami','base~move-thunderbolt-tempo',0,0]
+  ]){
+    const figure=createCharacter(name,value,mini)
+    const count=group=>figure.getObjectsByProperty('name',group).length
+    assert.equal(count('Zeus cloud'),clouds,value)
+    assert.equal(count('Striped cap'),clouds,value)
+    assert.equal(count('Clima-Tact grip'),grips,value)
+    if(name==='Nami')assert.equal(count('Hand')+grips,2,value)
+    assert.equal(count('Spiked mace head'),value.endsWith('zeus-mace')?1:0,value)
+    disposeCharacter(figure)
+  }
+}
