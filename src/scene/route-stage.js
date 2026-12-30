@@ -200,33 +200,6 @@ export function routeStage(){
     return t=>{kuma.userData.pose(t);crew.forEach(update=>update(t))}
   }
 
-  function train(){
-    const root=group()
-    const box=(x,y,w,h,c)=>{
-      const m=shape(root,new T.BoxGeometry(w,h,.57),c)
-      m.position.set(x,y,0)
-    }
-    root.scale.setScalar(playbackShipScale)
-    box(-.12,0,2.84,.59,0x284959)
-    box(-.91,.54,.91,.58,0xb44930)
-    box(-.91,.91,1.15,.16,0x202c37)
-    box(.73,.521,.31,.59,0x253444)
-    box(.73,.846,.45,.17,0xe29d4b)
-    box(.02,-.31,3.31,.14,0xcc4426)
-    for(let i=0;i<5;i++){
-      const wheel=ring(root,0xffcb74,.217)
-      wheel.position.set(-1.19+i*.59,-.34,.34)
-      wheel.scale.setScalar(.213)
-    }
-    const steam=Array.from({length:7},()=>shape(root,new T.SphereGeometry(.22,8,6),0xffffff,.64))
-    return t=>steam.forEach((v,i)=>{
-      const p=(t*3+i/7)%1
-      v.position.set(.73-p*2,.878+Math.sqrt(p),0)
-      v.scale.setScalar(.31+p)
-      v.material.opacity=1-p
-    })
-  }
-
   function prepare(beat,trip,west){
     const {kind,stop,transport}=beat
     if(beat.environment)return environmentScene(beat,{group,shape,actor,ring,cleanup})
@@ -245,7 +218,8 @@ export function routeStage(){
         student.rotation.z=-Math.sin(t*4*pi)*.18
       }
     }
-    if(transport==='train')return train()
+    // Rocketman is drawn in world space with the rails.
+    if(transport==='train')return ()=>{}
     if(transport==='paw'||(stop===22&&kind==='visit')){
       const luffy=actor('Monkey D. Luffy','look-grove',1.8,stop)
       const wave=ring(luffy,foam)
@@ -293,12 +267,19 @@ export function routeStage(){
     const bubble=kind==='dive'||kind==='surface'||stop===26&&kind==='sail'||stop===27&&kind==='visit'
     const shell=bubble?shape(carrier,new T.SphereGeometry(1.62,28,18),foam,.23):null
     if(shell)shell.position.y=.56
-    const wake=Array.from({length:4},()=>ring(carrier,foam,.023))
+    const moving=kind==='sail'||kind==='current'||kind==='escape'
+    const wake=Array.from({length:moving?12:4},(_,i)=>{
+      if(!moving)return ring(carrier,foam,.023)
+      const wave=shape(carrier,new T.SphereGeometry(1,9,5),foam,.75)
+      wave.rotation.y=(i%2?1:-1)*.31
+      return wave
+    })
     if(burn)trip.crew.visible=false
-    const spray=kind==='sky'||kind==='falls'||beat.burst
+    const rapids=kind==='current'
+    const spray=rapids||kind==='sky'||kind==='falls'||beat.burst
     const mist=spray?Array.from({length:26},()=>shape(carrier,new T.SphereGeometry(.09,7,5),foam,.72)):[]
     const bolt=kind==='storm'?shape(carrier,new T.ConeGeometry(.166,3.4,4),0xffec8d):null
-    return t=>{
+    return (t,heading)=>{
       const sail=kind==='sail'||kind==='escape'
       if(vessel)vessel.tick(true)
       else trip.tick(true,kind==='escape'?t:sail?(beat.burst?Math.min(1,t*2.1):t):1,beat.burst)
@@ -306,12 +287,18 @@ export function routeStage(){
       for(const [i,gate] of gates.entries())gate.position.x=(i?1:-1)*(1.18+rise*1.86)
       carrier.position.y=-.19+(kind==='sky'||kind==='surface'?1.39*rise:
         kind==='descent'?-.59*rise:kind==='dive'||kind==='falls'?1.19*(1-rise):
-        kind==='current'?Math.sin(t*pi):burn?-.39*rise:0)
+        burn?-.39*rise:0)
       carrier.position.x=kind==='launch'?-2*(1-rise):kind==='escape'?(west?-1:1)*3*rise:0
       if(kind==='reunion')trip.crew.children.forEach((member,i)=>{
         member.visible=t>.035+i*.084
       })
       carrier.rotation.z=kind==='storm'?.21*Math.sin(t*18):burn?-.16*rise:0
+      if(heading){
+        // Steer around the vertical axis. A screen-space roll would flip
+        // the Merry upside down on the southwest-facing inlet.
+        carrier.position.y=0
+        carrier.rotation.set(heading.tilt,heading.yaw,heading.pitch)
+      }
       for(const [i,fire] of flames.entries()){
         const heat=smoothstep(t+.09,i*.006,.34+i*.006)
         const height=heat*(.79+.31*Math.sin(t*19+i))*(1+i%4*.19)
@@ -325,24 +312,37 @@ export function routeStage(){
         bolt.rotation.z=-2.71
       }
       mist.forEach((drop,i)=>{
-        const age=(t*2+i*.283)%1
+        const age=(t*(rapids?8:2)+i*.283)%1
+        if(rapids){
+          drop.position.set(.56-age*2.35,.04+.42*Math.sin(age*pi),(i%2?1:-1)*(.31+age*.49))
+          drop.scale.set(1.7,.58,.7)
+          drop.material.opacity=1-age
+          return
+        }
         drop.position.set(sail?-1-age*1.92:Math.sin(i*3.71)*.81,
           sail?.21-age*age:-age*2.7,.39*Math.cos(i))
         drop.scale.set(.6+age,1+age*2,.71)
         drop.material.opacity=(1-age)*(sail?1-smoothstep(t,.22,.52):1)
       })
       wake.forEach((wave,i)=>{
+        if(moving){
+          const age=(t*beat.duration/1100+i*.418)%1
+          wave.position.set(.66-3.23*age,.024,(i%2?1:-1)*(.34+age*(rapids?.59:1.04)))
+          wave.scale.set(.19+age*.42,.026,.067+age*.033)
+          wave.material.opacity=.86*(1-age)
+          return
+        }
         const age=(t*2+i/4)%1
         wave.rotation.x=pi/2
         wave.scale.set(1.14+age,.67+age,1)
-        wave.position.set(sail?-age*1.11:0,kind==='sky'?-age*1.51:0,0)
+        wave.position.set(0,kind==='sky'?-age*1.51:0,0)
         wave.material.opacity=(1-age)*.69
       })
     }
   }
-  return {reset,draw(renderer,beat,t,w,h,cx,cy,unit,trip,west=false){
+  return {reset,draw(renderer,beat,t,w,h,cx,cy,unit,trip,west=false,heading){
     if(beat!==active){reset();animate=prepare(beat,trip,west);active=beat}
-    animate(t)
+    animate(t,heading)
     Object.assign(camera,{left:-cx/unit,right:(w-cx)/unit,top:cy/unit,bottom:(cy-h)/unit})
     camera.updateProjectionMatrix()
     const clear=renderer.autoClear

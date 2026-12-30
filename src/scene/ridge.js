@@ -3,6 +3,7 @@ import {places} from '../data/places.js'
 import * as T from 'three'
 import {time,swell} from './tide.js'
 const pi=Math.PI
+const inletSlope=.86
 const red=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.96})
 // Evaluate channel boundaries per fragment for smooth banks at any zoom.
 red.onBeforeCompile=shader=>{
@@ -12,7 +13,7 @@ red.onBeforeCompile=shader=>{
   shader.fragmentShader='uniform float clock; uniform sampler2D stoneMap; varying vec2 vChannel, vRock; varying float altitude;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     vec2 side=abs(vChannel);
-    float d=min(abs(side.y-side.x*.86),vChannel.x>=0.?side.y:80.);
+    float d=min(abs(side.y-side.x*${inletSlope}),vChannel.x>=0.?side.y:80.);
     float edge=max(.002,min(.04,fwidth(d)));
     // Warped strata run along the face. The cap is sunlit sandstone.
     vec4 stone=texture2D(stoneMap,vRock*vec2(.48,.27)+vec2(.5,.2));
@@ -35,7 +36,7 @@ red.onBeforeCompile=shader=>{
     sediment=mix(sediment,vec3(.58,.94,1.)*(.76+.22*sin(vChannel.y*28.+clock*2.)),coast);
     diffuseColor.rgb=mix(sediment,diffuseColor.rgb,.105);
     vec3 current=mix(vec3(.006,.43,.85),vec3(.67,.97,1.),smoothstep(.056-edge,.07+edge,d));
-    float outlet=step(0.,vChannel.x)*step(side.y,abs(side.y-side.x*.86));
+    float outlet=step(0.,vChannel.x)*step(side.y,abs(side.y-side.x*${inletSlope}));
     float flow=mix(-length(vChannel),side.x,outlet);
     vec4 rapids=texture2D(stoneMap,vec2(d*4.,flow*.93-clock*.23));
     float streak=sin(flow*51.-clock*10.+rapids.g*4.+d*35.);
@@ -62,7 +63,7 @@ function cliff(u,v,riverU=u,riverV=v){
   const apron=1-smooth(clamp((d-shelf-.11)/.17))
   const bank=wall*.75+apron*.25
   const mountain=Math.max(0,1-r/1.49)
-  const river=Math.min(Math.abs(a-Math.abs(riverU)*.86),riverU>=0?a:100)
+  const river=Math.min(Math.abs(a-Math.abs(riverU)*inletSlope),riverU>=0?a:100)
   const pass=1-smooth(clamp((river-.072)/.085))
   const teeth=noise(u*5+10,v*3.4+6)
   const ridge=Math.max(0,1-Math.abs(u+.16*Math.sin(v*4)+.097*Math.sin(v*11)))
@@ -164,3 +165,48 @@ export function ridgeGeometry(view,side=0,fine=false){
   return geo
 }
 export function ridge(view,side=0,fine=false){return new T.Mesh(ridgeGeometry(view,side,fine),red)}
+
+// Cut the actual triangles along the shader's East Blue and outlet axes.
+// Their spans, heights and even the bank at which they end differ by view.
+export function mountainRun(geometry,flat){
+  const {channel,position}=geometry.attributes
+  const indices=geometry.index.array
+  function branch(inlet){
+    const points=[]
+    const signed=i=>channel.getY(i)+(inlet?inletSlope:0)*channel.getX(i)
+    for(let i=0;i<indices.length;i+=3){
+      if(Math.abs(channel.getY(indices[i]))>2)continue
+      for(let j=0;j<3;j++){
+        const a=indices[i+j],b=indices[i+(j+1)%3]
+        const d=signed(a),e=signed(b)
+        if(d>0||e<=0)continue
+        const f=d/(d-e),u=lerp(channel.getX(a),channel.getX(b),f)
+        if(u<0)continue
+        const p=new T.Vector3().fromBufferAttribute(position,a)
+          .lerp(new T.Vector3().fromBufferAttribute(position,b),f)
+        points.push({p,u})
+      }
+    }
+    return points.sort((a,b)=>a.u-b.u).map(({p})=>p)
+  }
+  const line=new T.CurvePath()
+  const points=[...branch(true).reverse(),...branch(false)]
+  for(let i=1;i<points.length;i++){
+    if(points[i].distanceToSquared(points[i-1])>1e-14)line.add(new T.LineCurve3(points[i-1],points[i]))
+  }
+  function at(t){
+    const p=line.getPoint(t)
+    return flat?{x:p.x,y:-p.y,lift:0}:{x:Math.atan2(p.x,p.z)*1800/pi,
+      y:-Math.asin(p.y/p.length())*H/pi,lift:p.length()-1}
+  }
+  // The vessel's X axis is the bow. Turn it about its mast to steer
+  // and pitch along the grade. Look ahead an equal distance on both
+  // sides of the summit to smooth the sharp junction of the currents.
+  function heading(t){
+    const a=at(Math.max(0,t-.039)),b=at(Math.min(1,t+.039))
+    const dx=(b.x-a.x)*(flat?1:Math.cos(a.y*pi/H)),dy=b.y-a.y
+    const grade=Math.atan2((b.lift-a.lift)*536,Math.hypot(dx,dy))
+    return {yaw:Math.atan2(-dy,dx),pitch:grade*.76,tilt:flat?1.02:.96}
+  }
+  return {at,heading}
+}

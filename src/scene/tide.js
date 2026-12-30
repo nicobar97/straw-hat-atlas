@@ -26,7 +26,7 @@ swell.magFilter=T.LinearFilter;swell.minFilter=T.LinearMipmapLinearFilter;swell.
 
 export const chartTilt=.83
 // Closely spaced landmarks share the same scale in the surf and mesh.
-const widths={0:16,1:23,3:17,14:29,15:30,18:29,21:27,22:21,24:25,25:18,26:27,27:33,39:19,40:20,41:19,42:17,55:11,62:28}
+const widths={0:16,1:23,3:17,9:19,14:29,15:30,18:29,21:27,22:21,24:25,25:18,26:27,27:33,39:19,40:20,41:19,42:17,55:11,62:28}
 export function siteWidth(p){return widths[p.id]??(p.extra?24:p.id<8?29:36)}
 
 // Signed radial clearance in model units. Take the nearest shore so lagoons

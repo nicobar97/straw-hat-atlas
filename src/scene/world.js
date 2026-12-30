@@ -1,13 +1,15 @@
 import {routeStage} from './route-stage.js'
-import {anchorage,course,sailingCourse} from '../data/course.js'
+import {course} from '../data/course.js'
+import {routeTrack} from './route-track.js'
 import {W,H} from '../data/chart.js'
 import * as T from 'three'
 import {extraIslands,siteWidth,chartTilt} from './tide.js'
 import {places,journey} from '../data/places.js'
 import {addLife,animateModel,disposeModel} from './island-life.js'
 import {wildlife} from './wildlife.js'
+import {seaTrain} from './sea-train.js'
 import {passages} from './passages.js'
-import {ridge} from './ridge.js'
+import {ridge,mountainRun} from './ridge.js'
 import {buildModel,modelId} from './models.js'
 import {addHarbor,fitHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
@@ -77,16 +79,17 @@ export function makeWorld(canvas,shipButton,createButton){
     playing=null
     departure=undefined
   }
-  function follow(beat,progress,unit,wide){
-    if(playing?.beat!==beat){
-      const destination=journey[beat.stop+1]
-      const start=anchorage(journey[beat.stop],siteWidth)
-      const path=destination?sailingCourse(journey[beat.stop],destination,siteWidth):null
-      playing={beat,start,path,west:path&&path.at(1).x<path.at(0).x}
+  let globeRun,chartRun,chartMountain
+  function follow(beat,progress,unit,wide,globe=view.globe){
+    if(playing?.beat!==beat||playing.globe!==globe){
+      playing=routeTrack(beat,globe,()=>{
+        if(globe)return globeRun??=mountainRun(mountain.geometry,false)
+        maps??=buildChart()
+        return chartRun??=mountainRun(chartMountain.geometry,true)
+      })
     }
     Object.assign(playing,{progress,unit,wide})
-    if(beat.kind==='farewell')return playing.path.at(1)
-    return beat.kind==='sail'?playing.path.at(T.MathUtils.smoothstep(progress,0,1)):playing.start
+    return playing.at(progress)
   }
   function sail(p){
     if(port?.id===p.id)return trip
@@ -130,6 +133,7 @@ export function makeWorld(canvas,shipButton,createButton){
     trip.tick(view.motion,progress)
   }
   const traffic=passages(world,flat)
+  const railway=seaTrain(world,flat)
   const seaLife=wildlife(world,flat)
   const view={x:0,y:0,zoom:1,globe:true,closeBlend:0}
   const mountain=ridge('globe')
@@ -170,6 +174,7 @@ export function makeWorld(canvas,shipButton,createButton){
       chartSite.add(model)
     }
     const plane=ocean(true,models),a=ridge('flat'),b=ridge('flat',1)
+    chartMountain=a
     return [-1,0,1].map(i=>{
       const m=new T.Group(),edge=b.clone()
       edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
@@ -357,6 +362,7 @@ export function makeWorld(canvas,shipButton,createButton){
     if(previousFence)gl.deleteSync(previousFence)
     previousFence=latestFence
     positionShip()
+    railway(view,playing)
     traffic(view)
     seaLife(view)
     for(const {globeSite,chartSite} of models){
@@ -368,7 +374,7 @@ export function makeWorld(canvas,shipButton,createButton){
     if(playing){
       const {beat,progress,unit}=playing
       stage??=routeStage()
-      stage.draw(renderer,beat,progress,width,height,view.cx,view.cy,unit,trip,playing.west)
+      stage.draw(renderer,beat,progress,width,height,view.cx,view.cy,unit,trip,playing.west,playing.heading)
       if(shipButton)shipButton.hidden=true
     }else projectShip(ambient)
     latestFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
@@ -408,7 +414,7 @@ export function makeWorld(canvas,shipButton,createButton){
       mountain.receiveShadow=true;mountain.castShadow=close&&site===8
       const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
-      const lift=(anchor+halfHeight)*tilt
+      const lift=playing?(playing.lift??0):(anchor+halfHeight)*tilt
       if(playing)orbit.rotation.set(-.79+.24*playing.wide,0,0)
       else orbit.rotation.set(-nav.tilt*tilt,0,nav.yaw*tilt,'XYZ')
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)

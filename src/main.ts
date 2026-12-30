@@ -17,7 +17,8 @@ import {seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
 import {characterName,loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
 import {playbackAt,playbackShipScale,routeFraming} from './data/playback.js'
-import {course} from './data/course.js'
+import {routeTrack} from './scene/route-track.js'
+import {mountainRun,ridgeGeometry} from './scene/ridge.js'
 import {time} from './scene/tide.js'
 
 type Place = typeof places[number]
@@ -359,9 +360,10 @@ export function mount(initialLoad=false){
   // The camera and ship sample one distance-based course. Only commit the
   // next stop after the crossing so the outward crew and vessel stay aboard.
   let beats=playbackAt(0),index=0,elapsed=0,previous=0,unit=1,routeScale=1,wide=0
-  let fallback:ReturnType<typeof course>|undefined
+  let fallback:ReturnType<typeof routeTrack>|undefined,river:ReturnType<typeof mountainRun>|undefined
   function startBeat(){
     const beat=beats[index]
+    if(!world)fallback=routeTrack(beat,false,()=>river??=mountainRun(ridgeGeometry('flat'),true))
     elapsed=0;previous=0
     const cue=document.createElement('p')
     panel.querySelector('.route-cue')?.remove()
@@ -374,7 +376,6 @@ export function mount(initialLoad=false){
       cue.append(matchup,t(beat.label))
     }else if(beat.kind==='sail'){
       cue.textContent=(beat.label?t(beat.label)+' ':'')+'→ '+placeName(journey[current+1])
-      if(!world)fallback=course(journey[current],journey[current+1])
     }else cue.textContent=t(beat.label)
     panel.querySelector('.detail')?.prepend(cue)
     frameRoute()
@@ -409,7 +410,7 @@ export function mount(initialLoad=false){
     const beat=beats[index]
     const p=options.motion?elapsed/beat.duration:.5
     wide=routeFraming(beats,index,p)
-    const point=world?.follow(beat,p,unit,wide)??(beat.kind==='sail'?fallback!.at(p):beat.kind==='farewell'?journey[current+1]:journey[current])
+    const point=world?.follow(beat,p,unit,wide,globe)??fallback!.at(p)
     x=wrap(point.x);y=point.y
     if(options.motion||!previous)draw()
     previous=now

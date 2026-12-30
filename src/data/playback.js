@@ -66,7 +66,7 @@ const separationOrder=['Roronoa Zoro','Brook','Usopp','Sanji','Franky','Nami',
   'Tony Tony Chopper','Nico Robin','Monkey D. Luffy']
 const departures={
   7:['storm','A storm clears the way to the Grand Line'],
-  8:['current','Across the Red Line'],
+  8:['current','Reverse Mountain · Up the current and over the summit'],
   14:['sky','Knock Up Stream'],
   15:['descent','Octopus balloon · Return to the Blue Sea'],
   21:['scatter','Kuma · Paw-Paw Fruit'],
@@ -136,11 +136,11 @@ export function playbackAt(stop){
     event(['haki','Emet releases Joy Boy’s Haki',4900])
   }
   const exit=departures[stop]
-  if(exit)add(exit[0],exit[1],stop===21?4800:2400,stop===21?{order:separationOrder}:{})
+  if(exit)add(exit[0],exit[1],stop===21?4800:stop===8?8500:2400,stop===21?{order:separationOrder}:{})
   if(stop+1<journey.length){
     const burst=usesBurst(stop,stop+1)&&stop!==33
     const label=burst?'Coup de Burst':stop===17?'Rocketman':stop===24?'Polar Tang':stop===25?'Perfume Yuda':''
-    add('sail',label,Math.max(4200,Math.round(legs[stop+1].length*15)),{burst,transport:transport[stop]})
+    add('sail',label,Math.max(stop===17?6400:4200,Math.round(legs[stop+1].length*15)),{burst,transport:transport[stop]})
   }
   // Merry carries them away from the Buster Call. Her funeral comes
   // on the return crossing, just before the new ship is introduced.

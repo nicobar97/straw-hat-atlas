@@ -1,4 +1,4 @@
-import {legs} from '../data/course.js'
+import {legs,railway} from '../data/course.js'
 import {belt} from '../data/chart.js'
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
@@ -61,6 +61,26 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      if(a>62&&a<w-62&&d>.47&&(!globe||k>.46)&&(!globe||Math.hypot(Math.abs(a-cx)+45,Math.abs(b-cy)+10)<r)){g.globalAlpha=.87;title(seaLabel(u>0?(globe?'Grand Line':'Paradise'):'New World'),a,b,Math.min(23,Math.max(12,k*16)),'#ffeac4',2)}
    }
    g.globalAlpha=1
+ }
+ if(!webgl){
+   const trace=path=>{
+     g.beginPath()
+     for(let i=0;i<=60;i++){
+       const p=path.at(i/60),[a,b]=project(p.x,p.y)
+       g.lineTo(a,b)
+     }
+   }
+   for(const path of railway){
+     trace(path)
+     g.lineWidth=4;g.strokeStyle='#342d38';g.stroke()
+     g.setLineDash([2,3]);g.lineWidth=2;g.strokeStyle='#ead8a8';g.stroke();g.setLineDash([])
+   }
+   const [px,py]=project(journey[8].x,journey[8].y)
+   for(const s of [-1,1])for(const v of [-1,1]){
+     g.beginPath();g.moveTo(px,py);g.lineTo(px+s*115*k,py+v*231*k)
+     g.lineWidth=14*k;g.strokeStyle='#58bde5';g.stroke()
+   }
+   g.beginPath();g.moveTo(px,py);g.lineTo(px+166*k,py);g.stroke()
  }
  if(options.route){
    const paths=Array.from({length:4},()=>new Path2D())

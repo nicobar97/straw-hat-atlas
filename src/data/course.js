@@ -47,8 +47,25 @@ export function course(from,to){
   const via=Math.abs(from.id-to.id)===1?bends[id]:[]
   const points=(via??[]).map(([x,y])=>chartPoint(x,y))
   if(from.id>to.id)points.reverse()
-  return through([from,...points,to])
+  const path=[from,...points,to]
+  // Round the two rail bends so the front and rear axles stay on the
+  // same track. Never apply this to the sea return from Enies Lobby.
+  if(id===18&&points.length)return through(roundBends(path))
+  return through(path)
 }
+function roundBends(points){
+  const rail=[points[0]]
+  for(let i=1;i<points.length-1;i++){
+    const a=points[i-1],b=points[i],c=points[i+1]
+    const fraction=p=>Math.min(.4,18/Math.hypot(p.x-b.x,p.y-b.y))
+    for(let j=0;j<=12;j++){
+      const t=j/12,left=fraction(a)*(1-t)**2,right=fraction(c)*t*t
+      rail.push({x:b.x+(a.x-b.x)*left+(c.x-b.x)*right,y:b.y+(a.y-b.y)*left+(c.y-b.y)*right})
+    }
+  }
+  return [...rail,points.at(-1)]
+}
+
 function through([from,...points]){
   const stops=[{x:from.x,y:from.y,d:0}]
   for(const p of points){
@@ -69,19 +86,55 @@ function through([from,...points]){
 }
 export const legs=journey.map((p,i)=>i?course(journey[i-1],p):null)
 
+// The government line, Shift Station and the commercial branches on
+// XADS181’s chart. Rocketman and both projections use the same centerline.
+export const shiftStation=chartPoint(3413,1119)
+const poplar=chartPoint(3497,1163)
+export const railway=[
+  legs[18],
+  through([journey[17],shiftStation,chartPoint(3358,1067)]),
+  through([shiftStation,chartPoint(3381,1180)]),
+  through([shiftStation,poplar,journey[17]]),
+  through(roundBends([poplar,chartPoint(3574,1159),journey[18]]))
+]
+const railOffset=(port,width)=>(width(port)+14)/legs[18].length
+
 // Chart bends were drawn to island centers. At deck scale, join the open
 // water part to each berth along the short arc around its coastline.
 export function anchorage(port,width){
+  if(port.id===17||port.id===18){
+    const train=legs[18]
+    const offset=railOffset(port,width)
+    return {...train.at(port.id===17?offset:1-offset),id:port.id}
+  }
   // The tracking camera looks north. Berth in front of tall buildings.
   const west=[0,13,21,25,26].includes(port.id)
-  const south=[3,4,7,18,22,23,24,28].includes(port.id)
-  const angle=south?Math.PI/2:west?Math.PI-.52:.52
+  const south=[3,4,7,9,22,23,24,28].includes(port.id)
+  const angle=port.id===19?-.38:south?Math.PI/2:west?Math.PI-.52:.52
   const distance=width(port)+18
   return {x:port.x+distance*Math.cos(angle)/Math.cos(port.y*Math.PI/H),
     y:port.y+distance*Math.sin(angle),id:port.id}
 }
-export function sailingCourse(from,to,width){
+export function sailingCourse(from,to,width,river=null){
   const start=anchorage(from,width),end=anchorage(to,width)
+  if(river&&from.id===7&&to.id===8){
+    // Leave room between the headland and the ship until the entry gates.
+    const mouth=river.at(0)
+    const turns=bends[8].map(p=>chartPoint(...p)).filter(p=>p.y>start.y&&p.y<mouth.y-45)
+    return through(roundBends([start,...turns,{x:mouth.x+19,y:mouth.y-28},mouth]))
+  }
+  if(river&&from.id===8&&to.id===9){
+    // Twin Cape is right against the outlet on paper. Round its west
+    // shore before turning toward the lighthouse, in both projections.
+    const outlet=river.at(1)
+    const corner={x:Math.min(to.x-width(to)-8,outlet.x+24),y:end.y-10}
+    return through(roundBends([outlet,corner,end]))
+  }
+  if(from.id===17&&to.id===18){
+    const line=legs[18]
+    const a=railOffset(from,width),b=1-railOffset(to,width)
+    return {length:line.length*(b-a),at:t=>line.at(a+t*(b-a))}
+  }
   const line=course(from,to)
   const count=Math.ceil(line.length/4)
   const points=Array.from({length:count+1},(_,i)=>line.at(i/count))
@@ -107,4 +160,13 @@ export function sailingCourse(from,to,width){
   points.reverse()
   if(!approach(to,end))return through([start,end])
   return through(points.reverse())
+}
+
+// Follow the forward tangent in the ship’s local horizontal plane. Use
+// a finite lookahead to keep the bow steady around closely spaced bends.
+export function sailingHeading(path,t,globe){
+  const step=Math.min(.09,8/path.length)
+  const a=path.at(Math.max(0,t-step)),b=path.at(Math.min(1,t+step))
+  const dx=(b.x-a.x)*(globe?Math.cos(a.y*Math.PI/H)*2*H/W:1)
+  return {yaw:Math.atan2(a.y-b.y,dx),pitch:0,tilt:globe?.78:1.02}
 }
