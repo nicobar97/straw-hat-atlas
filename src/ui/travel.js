@@ -192,7 +192,9 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
     const training=member.haki.length&&current<=25?t(current===25?'In training':'Instinctive'):''
     const stats=[
       ['Age',age],['Height',height+' cm'],['Birthday',date.format(new Date('2000-'+birthday))],
-      ['Joined',placeName(journey[join])]
+      ['Joined',placeName(journey[join])],
+      ...member.fruits.map(item=>['Devil Fruits',current<32&&item.alias||item.name]),
+      ...(member.swords.length?[['Swords',member.swords.map(item=>item.name).join(' · ')]]:[])
     ]
     preview.innerHTML=`
       <button class="back-ship"><i data-lucide="arrow-left"></i>${t(vesselName(current))}</button>

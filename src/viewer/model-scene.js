@@ -1,3 +1,4 @@
+import {treasureModel} from '../scene/treasures.js'
 import * as T from 'three'
 import {createCharacter,disposeCharacter} from '../scene/characters/index.js'
 import {fleetModel} from '../scene/ships/index.js'
@@ -70,7 +71,7 @@ export function modelScene(){
       form=place.form
       character=place.character
       trip=place.crewStop!=null?voyage(place.crewStop):fleetModel(place.id)
-      mesh=trip?trip.root:character?createCharacter(character,form):place.model?animalStudy(place.model):buildModel(place,detail)
+      mesh=place.kind?treasureModel(place):trip?trip.root:character?createCharacter(character,form):place.model?animalStudy(place.model):buildModel(place,detail)
       scene.add(mesh)
       if(character&&!trip)fx=mountEffects(scene,mesh)
       id=place.id
@@ -95,7 +96,7 @@ export function modelScene(){
     const elevation=new T.Vector3(...direction).normalize().y
     const horizontal=Math.sqrt(1-elevation*elevation)
     const parts=[]
-    if(trip||character||place.model)mesh.traverse(obj=>{if(obj.isMesh)parts.push(obj)})
+    if(trip||character||place.model||place.kind)mesh.traverse(obj=>{if(obj.isMesh)parts.push(obj)})
     else parts.push(...mesh.children)
     for(const obj of parts){
       if(!obj.isMesh || obj.userData.life) continue

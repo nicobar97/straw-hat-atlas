@@ -30,14 +30,14 @@ import { builds, figure } from './figure.js'
 import { crew } from './crew/index.js'
 import { creature } from './creatures.js'
 
-export function createCharacter(name,form='base',miniature=false){
+export function createCharacter(name,form='base',miniature=false,stop){
   const move=moveFor(name,form)
   if(move){
-    if(move.sculpt==='baby')return createCharacter(name,move.source,miniature)
-    const body=assemble(name,move.source,miniature)
+    if(move.sculpt==='baby')return createCharacter(name,move.source,miniature,stop)
+    const body=assemble(name,move.source,miniature,stop)
     return sculptMove(body,move,miniature)
   }
-  const root=assemble(name,form,miniature)
+  const root=assemble(name,form,miniature,stop)
   if(!crew[name]){
     root.animations.push(castIdle(root,name,form))
   }else{
@@ -48,9 +48,9 @@ export function createCharacter(name,form='base',miniature=false){
   return root
 }
 
-function assemble(name,form,miniature){
+function assemble(name,form,miniature,stop){
   const kick=choreography[name]?.[form]?.split(' ').includes('kick')
-  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick)
+  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick,stop)
   const look=lookFor(name,form)
   if(look){
     const power=look.power
@@ -117,18 +117,18 @@ function assemble(name,form,miniature){
   if(form==='reversi')return state(build(designs[name],form),name,form)
   const variant=detailsFor(name,form)
   if(variant?.renderer==='study'){
-    const base=variant.design?build(variant.design,'base'):assemble(name,'base',miniature)
+    const base=variant.design?build(variant.design,'base'):assemble(name,'base',miniature,stop)
     return state(base,name,form)
   }
   if(form!=='base'&&form!=='sulong'&&name!=='Monkey D. Luffy'){
-    const root=form==='dragon'?new Group():assemble(name,'base',miniature)
+    const root=form==='dragon'?new Group():assemble(name,'base',miniature,stop)
     root.name=name
     return transform(root,name,form)
   }
   return build(designs[name],form)
 }
 
-function buildCharacter(name,form,design,look,miniature,kick){
+function buildCharacter(name,form,design,look,miniature,kick,stop){
   const [build,baseHair,style,top,bottom,accent,...details]=design.split(' ')
   const hair=form==='sulong'?'white':baseHair
   const humanoid=Object.hasOwn(builds,build)
@@ -147,7 +147,7 @@ function buildCharacter(name,form,design,look,miniature,kick){
       childhood(parts(root),parts,name,look)
       return root
     }
-    builder(parts(root),parts,form,look)
+    builder(parts(root),parts,form,look,stop)
     if(form==='giant'||form==='gigante'||form==='demonio')transform(root,name,form,look)
     if(name==='Monkey D. Luffy'){
       const animate=form==='small'||gearByKey.get(form)?.variant?gearMotion:luffyIdle

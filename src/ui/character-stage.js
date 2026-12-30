@@ -89,7 +89,7 @@ export function createCharacterStage(canvas,motion=true){
     seconds=null
     fx?.dispose()
     if(figure)disposeCharacter(figure)
-    figure=createCharacter(name,form)
+    figure=createCharacter(name,form,false,stop)
     // Leave room for the wide backswing and keep the lead foot clear of the controls.
     padding=figure.getObjectByName('Elephant Gun')?.63:.56*(figure.userData.motionMargin??1)
     scene.add(figure)

@@ -1,5 +1,5 @@
 import {cascade} from '../src/ui/motion.js'
-import {createIcons,MapPin,Users,PawPrint,Compass,Ship} from 'lucide'
+import {createIcons,MapPin,Users,PawPrint,Compass,Apple,Swords,Ship} from 'lucide'
 import {groups,memberships,cast,namedAnimals,regions,wildlife} from './catalog.js'
 import {places} from '../src/data/places.js'
 import {categories,subgroups,groupOptions} from '../src/ui/character-groups.js'
@@ -50,8 +50,8 @@ export function sectionLinks(){
     }
   }
   locationFilters=Array.from($('#filter').options)
-  const icons={places:'map-pin',people:'users',animals:'paw-print',regions:'compass',ships:'ship'}
-  for(const [key,title] of Object.entries({places:'Places',people:'People',animals:'Animals',regions:'Regions',ships:'Ships'})){
+  const icons={places:'map-pin',people:'users',animals:'paw-print',regions:'compass',ships:'ship',fruits:'apple',swords:'swords'}
+  for(const [key,title] of Object.entries({places:'Places',people:'People',animals:'Animals',regions:'Regions',ships:'Ships',fruits:'Devil Fruits',swords:'Swords'})){
     const a=document.createElement('a')
     a.href='#'+key
     a.textContent=t(title)
@@ -61,7 +61,7 @@ export function sectionLinks(){
     a.dataset.section=key
     $('#sections').append(a)
   }
-  createIcons({icons:{MapPin,Users,PawPrint,Compass,Ship}})
+  createIcons({icons:{MapPin,Users,PawPrint,Compass,Apple,Swords,Ship}})
 }
 export function selectSection(key){
   const isPlace=key==='places'
@@ -81,7 +81,7 @@ export function selectSection(key){
     $('#category').value=''
     groupOptions($('#subgroup'),'')
   }
-  filter.hidden=key==='regions'||key==='ships'
+  filter.hidden=key==='regions'||key==='ships'||key==='fruits'||key==='swords'
   filter.ariaLabel=t(isPlace?'Filter locations':key==='people'?'All locations':groups[key].title)
   if(isPlace)filter.replaceChildren(...locationFilters)
   else if(key==='animals')filter.replaceChildren(new Option(t('Animals'),''),new Option(t('Sea life'),'sea'),new Option(t('Sea Kings'),'kings'),new Option(t('Named animals'),'named'))
@@ -108,6 +108,7 @@ export function listEntries(entry){
       if(filter==='sea'&&!item.model||filter==='named'&&!item.animal||filter==='kings'&&!item.seaKing)continue
     }
     const names=[item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
+    if(item.history)names.push(item.study,...item.history.map(h=>h.owner),item.alias)
     if(item.deck)names.push(item.alias,...item.deck)
     if(term&&affiliations){
       for(const {label,category} of affiliations)names.push(label,t(label),category,t(category))
@@ -138,8 +139,8 @@ function groupLinks(heading,items,label,detail){
   h.textContent=t(heading)+' · '+items.length
   block.append(h)
   for(const item of items){
-    const link=document.createElement('a')
-    link.href='#'+item.id
+    const link=document.createElement(item.id==null?'div':'a')
+    if(item.id!=null)link.href='#'+item.id
     link.textContent=label(item)
     const note=document.createElement('small')
     note.textContent=detail(item)
@@ -154,6 +155,15 @@ export function describe(entry){
   $('h1').textContent=entry.label
   $('#region').textContent=t(group.title)+(entry.model?'   /   '+t(entry.waters):'')
   if(entry.study)$('#region').textContent+=' / '+t(entry.study)
+  if(entry.history){
+    for(const [label,past] of [['Current holders',false],['Past holders',true]]){
+      const rows=entry.history.filter(h=>(h.end!==Infinity)===past)
+      groupLinks(label,rows.map(h=>({...h,id:cast.get(h.owner)?.id})),
+        h=>cast.get(h.owner)?.label??h.owner,h=>h.start?placeName(places[h.start]):'')
+    }
+    const person=entry.history.map(h=>cast.get(h.owner)).find(Boolean)
+    return '/?place='+(person?.appearances[0]?.id??0)
+  }
   if(entry.deck){
     groupLinks('Deck crew',entry.deck.map(name=>cast.get(name)).filter(Boolean),p=>p.label,()=>entry.name)
   }

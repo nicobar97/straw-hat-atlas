@@ -1,3 +1,4 @@
+import {possessions,swordFinish} from '../../../data/treasures.js'
 import {lookFor} from '../../../data/wardrobe.js'
 import {goldenRifle} from './golden-rifle.js'
 import {emit,hakiSparks} from '../effects.js'
@@ -320,8 +321,10 @@ export function luffy(parent,parts,gear='base',look){
   }
 }
 
-function katana(p,parts,at,angle,c,drawn,bite=false){
+function katana(p,parts,at,angle,weapon,drawn,bite=false){
+  const {color:c,guard}=weapon?swordFinish(weapon):{color:ink}
   const g=p.group('Katana',...at),q=parts(g)
+  g.userData.weapon=weapon
   g.rotation.order='ZYX'
   g.rotation.z=angle
   g.rotation.x=drawn?.672:.59
@@ -330,11 +333,12 @@ function katana(p,parts,at,angle,c,drawn,bite=false){
     q.drum(bite?0xccc6b8:c,0,.059+i*.057,0,.079,.079,bite?.014:.038).rotation.z=i%2?.28:-.28
   }
   for(const y of [.022,.81,-.141])q.drum(brass,0,y,0,.082,.084,.063)
-  q.drum('gold',0,0,0,.209,.204,.059)
+  if(guard==='clover')around(3,(x,z)=>q.ball('gold',x*.115,0,z*.115,.14,.038,.14))
+  else q.drum('gold',0,0,0,.209,.204,.059)
   q.drum('brown',0,.034,0,.179,.179,.015)
   around(9,(x,z)=>q.ball('gold',x*.151,.049,z*.151,.028))
   if(drawn){
-    strip(q,0x35384b,[[.087,0,0],[.112,-1.384,0],[.292,-3.117,0]],[[-.077,0,0],[-.019,-1.384,0],[.292,-3.117,0]])
+    strip(q,guard==='black'?0x19152a:0x35384b,[[.087,0,0],[.112,-1.384,0],[.292,-3.117,0]],[[-.077,0,0],[-.019,-1.384,0],[.292,-3.117,0]])
     q.line('silver',.018,[-.077,0,0],[-.019,-1.384,0],[.292,-3.117,0])
   }else{
     sweep(q,c,[[0,0,0,.091],[.027,-1.45,0,.088],[.172,-2.841,0,.077],[.177,-2.907,0,.003]])
@@ -357,7 +361,8 @@ function zoroTorso(p,green,look,robe){
   form(p,0x597c34,[[4,.425,.324],[4.12,.484,.378],[4.555,.492,.372],[4.576,.404,.274]],{folds:28,ripple:.039})
 }
 
-export function zoro(parent,parts,key,look){
+export function zoro(parent,parts,key,look,stop=look?.stop??34){
+  const [,second,third]=possessions('Roronoa Zoro',stop).swords.map(item=>item.name)
   let [p,upper]=stance(parent,parts,3.96,0.79,1.125)
   const green=look?.top??0x214b3a
   const robe=!look||look.has('robe')||look.has('kimono')
@@ -380,7 +385,7 @@ export function zoro(parent,parts,key,look){
   }
   }
   p=upper
-  if(key==='asura')return asura(p,parts,look,green,sleeve,robe)
+  if(key==='asura')return asura(p,parts,look,green,sleeve,robe,second,third)
   zoroTorso(p,green,look,robe)
   if(!look?.early)sash(p,look?.has('sash')?look.trim:0x872137,3.921,.579,.398)
   const shoulder=[-.595,5.353,0],elbow=[-1.171,5.057,0],hand=[-.796,6.014,.127]
@@ -388,7 +393,7 @@ export function zoro(parent,parts,key,look){
   sweep(p,sleeve,[[...shoulder,.261],[...mix(shoulder,elbow,.614),.214],[...elbow,.206],[...mix(elbow,hand,.327),.205]],24)
   limb(p,tan,elbow,hand,[[.267,.154],[.436,.175],[.654,.146],[1,.093]])
   limb(p,sleeve,elbow,hand,[[.243,.211],[.321,.244],[.407,.229],[.418,.159]])
-  katana(p,parts,[-.581,5.802,-.062],.886,ink,true)
+  katana(p,parts,[-.581,5.802,-.062],.886,stop>=5&&stop<7?'Wado Ichimonji':second,true)
   fist(p,parts,hand,tan,1.08,-.816)
   p=upper
   sweep(p,sleeve,[[.489,5.395,0,.217],[.658,5.318,0,.235],[.791,4.691,0,.176],[.766,4.528,0,.226],[.757,4.402,0,.201]])
@@ -396,8 +401,8 @@ export function zoro(parent,parts,key,look){
   for(const j of sides)p.rod(ink,[.869,5.042,0],[1.228,5.016+.123*j,0],.111,.006)
   p.rod(tan,[.757,4.465,0],[.531,3.679,.255],.156,.091)
   fist(p,parts,[.535,3.569,.283],tan)
-  katana(p,parts,[-.463,3.938,.338],.654,'white')
-  katana(p,parts,[-.527,3.82,.383],1.012,look?.id==='raid'?0x723e9f:0x351e2b)
+  if(stop<5||stop>=7)katana(p,parts,[-.463,3.938,.338],.654,'Wado Ichimonji')
+  if(third||stop<5)katana(p,parts,[-.527,3.82,.383],1.012,third)
   portrait(p,parts,'Zoro',tan,[0,6.139,.021],1,key,look)
 }
 
@@ -469,7 +474,7 @@ export function sanji(parent,parts,key,look){
 
 // All three apparitions pivot at the same belt. Build complete upper bodies
 // before posing their arms so every shoulder stays on its own rib cage.
-function asura(p,parts,look,green,sleeve,robe){
+function asura(p,parts,look,green,sleeve,robe,second,third){
   const belt=3.96
   for(const side of [0,-1,1]){
     const pivot=p.group('Asura torso',side*.159,belt,side?-.143:.164)
@@ -486,7 +491,7 @@ function asura(p,parts,look,green,sleeve,robe){
     const bite=mouth.group('Bite',0,-.322,.379)
     bite.rotation.z=side?-side*.41:.095
     bite.rotation.y=side?-side*.48:-.12
-    const wado=katana(parts(bite),parts,[dir*.387,0,0],dir*pi/2,'white',true,true)
+    const wado=katana(parts(bite),parts,[dir*.387,0,0],dir*pi/2,'Wado Ichimonji',true,true)
     wado.rotation.x=0
     bite.scale.set(1,.741,.741)
     const inverse=pivot.quaternion.clone().invert()
@@ -509,7 +514,7 @@ function asura(p,parts,look,green,sleeve,robe){
       mount.quaternion.copy(inverse)
       mount.rotateY(x*(outer?-.39:side?.493:-.18))
       const held=parts(mount)
-      const wrap=s<0?ink:look?.id==='raid'?0x723e9f:0x592136
+      const wrap=s<0?second:third
       const blade=katana(held,parts,[.395*Math.sin(angle),-.395*Math.cos(angle),0],angle,wrap,true)
       blade.rotation.x=0
       fist(held,parts,[0,0,0],tan,1.103,angle)

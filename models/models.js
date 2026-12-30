@@ -1,5 +1,5 @@
 import {reveal} from '../src/ui/motion.js'
-import {createElement,createIcons,Map as MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown} from 'lucide'
+import {createElement,createIcons,Map as MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Apple,Swords,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown} from 'lucide'
 import {localizedHref,localizePage,t} from '../src/i18n/index.js'
 import {categories} from '../src/catalog/models.js'
 import {filterModels} from '../src/features/models/filter.js'
@@ -18,7 +18,7 @@ export function mount(){
   const initial=readFilters(new URL(location.href))
   let type=initial.type
   query.value=initial.q
-  const icons=['layout-grid','users','ship','paw-print','map-pin']
+  const icons=['layout-grid','users','ship','paw-print','map-pin','apple','swords']
   const filters=Object.entries({'':'All',...categories}).map(([key,title],index)=>{
     const button=document.createElement('button')
     button.dataset.type=key
@@ -47,7 +47,7 @@ export function mount(){
     filter()
   }
   $('#filters').append(wardrobe)
-  createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown}})
+  createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Apple,Swords,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown}})
 
   connectGridZoom(grid,$('#grid-zoom'))
   const compact=$('#compact')

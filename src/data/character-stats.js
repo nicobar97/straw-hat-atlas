@@ -1,3 +1,4 @@
+import {possessions} from './treasures.js'
 import {designs} from '../scene/characters/designs.js'
 import {crewAt} from './crew.js'
 import {journey} from './places.js'
@@ -212,7 +213,7 @@ const guildRanks=[
 ]
 
 export const characterStats=new Map(Object.keys(designs).map(name=>[name,{
-  name,
+  name,...possessions(name),
   haki:{status:'unconfirmed',types:[]},
   bounty:{status:'unconfirmed',amount:null},
   crossGuild:null

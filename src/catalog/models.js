@@ -4,7 +4,7 @@ import {places,modelId} from '../data/places.js'
 import {formName,placeName,t} from '../i18n/index.js'
 import {characterGroups} from '../data/character-groups.js'
 
-export const categories={people:'Characters',ships:'Ships',animals:'Animals',places:'Locations'}
+export const categories={people:'Characters',ships:'Ships',animals:'Animals',places:'Locations',fruits:'Devil Fruits',swords:'Swords'}
 export const collections=[]
 
 function add(item,type){
@@ -36,4 +36,5 @@ for(const animal of groups.animals.items){
 for(const place of places){
   if(place.id===modelId(place.id))add({...place,label:placeName(place)},'places')
 }
+for(const type of ['fruits','swords'])for(const item of groups[type].items)add(item,type)
 export const models=collections.flatMap(group=>group.entries)

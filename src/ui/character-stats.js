@@ -1,4 +1,6 @@
-import {createElement,Crown,Eye,Shield} from 'lucide'
+import {lookFor} from '../data/wardrobe.js'
+import {possessions} from '../data/treasures.js'
+import {createElement,Apple,Swords,Crown,Eye,Shield} from 'lucide'
 import {characterName,locale,t} from '../i18n/index.js'
 import {characterHeight} from '../data/character-heights.js'
 import './character-stats.css'
@@ -45,6 +47,20 @@ export function renderCharacterStats(list,stats,appearance=stats?.base){
   const height=field(estimated?'Estimated height':'Height')
   height.className='character-height'
   height.textContent=number.format(cm)+' cm'
+
+  const stop=stats.stop??lookFor(stats.name,appearance)?.stop
+  const equipment=stats.stop==null&&stop!=null?possessions(stats.name,stop):stats
+  for(const [items,label,Icon] of [[equipment.fruits,'Devil Fruits',Apple],[equipment.swords,'Swords',Swords]]){
+    if(!items?.length)continue
+    const row=field(label)
+    for(const item of items){
+      const badge=document.createElement('span')
+      const name=item.alias&&stop<32?item.alias:item.name
+      badge.append(createElement(Icon),name)
+      if(item.history.some(h=>h.owner===stats.name&&h.start&&h.start===stats.stop))badge.classList.add('new-stat')
+      row.append(badge)
+    }
+  }
 
   const types=field('Haki')
   if(haki.status!=='known'){
