@@ -16,6 +16,9 @@ for(const [engine,mobile] of [[chromium,false],[webkit,true]]){
     const click=selector=>mobile?$(selector).tap():$(selector).click()
     await page.goto(base,{waitUntil:'networkidle'})
     const ship=$('#mapShip'),dialog=$('#travel')
+    // Foosha starts on the far side of the globe. Bring the boat into view before testing keyboard access.
+    await click('#home')
+    await ship.waitFor()
     await ship.focus()
     await page.keyboard.press('Enter')
     await dialog.waitFor()
