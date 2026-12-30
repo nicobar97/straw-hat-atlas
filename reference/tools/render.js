@@ -7,7 +7,7 @@ renderer.setSize(840, 720)
 const study = modelScene()
 
 export function render(place, detail, angle) {
-  study.show(place,detail,angle)
+  study.show(place,detail,angle,false,true)
   study.fit(840/720)
   renderer.render(study.scene,study.camera)
   study.clear()

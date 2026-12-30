@@ -66,8 +66,8 @@ export function animateCards(cards,dialog,unavailable){
   })
   for(const [item,{card}] of cards){
     const tile=card.querySelector('.tile')
-    const {key,id,name,character,form,model,crewStop}=item
-    items.set(tile,{key,id,name,character,form,model,crewStop})
+    const {key,id,name,character,form,model,crewStop,kind,style}=item
+    items.set(tile,{key,id,name,character,form,model,crewStop,kind,style})
     observer.observe(tile)
   }
   if(typeof OffscreenCanvas!=='undefined'&&typeof Worker!=='undefined'){

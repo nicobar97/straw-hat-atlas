@@ -65,7 +65,7 @@ export function modelScene(){
     mesh=null
   }
 
-  function show(place,detail,angle,turntable=false){
+  function show(place,detail,angle,turntable=false,still=false){
     if(!mesh || id!==place.id || visit!==place.visit || form!==place.form || detailed!==detail){
       clear()
       form=place.form
@@ -121,13 +121,16 @@ export function modelScene(){
     bounds.getCenter(target)
     if(turntable) target.y/=horizontal
     else target.applyMatrix4(camera.matrixWorld)
+    // Bound the extra room for wisps in stills so a long trail cannot
+    // dwarf the subject. Playback retains the full effect envelope.
     if(fx){
+      const limit=still?Math.max(size.x,size.y)*1.18:Infinity
       const view=turntable?null:camera
-      size.x=Math.max(size.x,fx.width(target,view))
-      size.y=Math.max(size.y,fx.sparkHeight(target,view))
+      size.x=Math.max(size.x,Math.min(limit,fx.width(target,view)))
+      size.y=Math.max(size.y,Math.min(limit,fx.sparkHeight(target,view)))
     }
     // Large attacks can extend beyond the normal orbit and near plane.
-    if(character){
+    if(character&&!still){
       const sweep=mesh.userData.motionRadius
       if(sweep){
         target.x=target.z=0
@@ -135,8 +138,8 @@ export function modelScene(){
         size.y=Math.max(size.y,horizontal*7.5+2*sweep*elevation)
       }
       size.multiplyScalar(mesh.userData.motionMargin??1)
-      camera.position.setLength(Math.max(10,size.length()*.92))
     }
+    if(character)camera.position.setLength(Math.max(10,size.length()*.92))
     camera.position.add(target)
     return mesh
   }
