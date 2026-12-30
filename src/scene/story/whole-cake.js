@@ -158,7 +158,7 @@ function mirror(api){
   const aim=rubberArm(api,hero)
   const grip=prop('Grapple',-.307,.132,.247,enemy)
   const shards=many(24,i=>{
-    const shard=api.shape(root,new T.ConeGeometry(.173,.366,3),i%2?foam:0x77deed,.746)
+    const shard=api.shape(api.root,new T.ConeGeometry(.173,.366,3),i%2?foam:0x77deed,.746)
     return shard
   })
   on(t=>{
