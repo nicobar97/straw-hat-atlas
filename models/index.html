@@ -6,61 +6,8 @@
   <title>Models · Straw Hat Atlas</title>
   <link rel="icon" href="/icons/flag.svg">
   <link rel="stylesheet" href="/src/ui/base.css">
-  <script type="module" src="/src/navigation.js"></script>
+  <script type="module" src="/src/navigation.tsx"></script>
 </head>
 <body>
   <header data-masthead="models"></header>
-  <main>
-    <div class="toolbar">
-      <div class="heading">
-        <h1 data-i18n>Models</h1>
-        <div id="grid-zoom" role="group" aria-label="Model size" data-i18n-attrs="aria-label">
-          <button id="grid-out" aria-label="Zoom out" title="Zoom out" data-i18n-attrs="aria-label title"><i data-lucide="minus"></i></button>
-          <button id="grid-reset" aria-live="polite"><i data-lucide="layout-grid"></i><span></span></button>
-          <button id="grid-in" aria-label="Zoom in" title="Zoom in" data-i18n-attrs="aria-label title"><i data-lucide="plus"></i></button>
-        </div>
-        <button id="animate" hidden></button>
-        <label class="search">
-          <i data-lucide="search"></i>
-          <input id="query" type="search" aria-label="Search models" placeholder="Search models" data-i18n-attrs="aria-label placeholder" aria-keyshortcuts="/">
-          <kbd>/</kbd>
-        </label>
-      </div>
-      <div id="filters" role="group" aria-label="Models" data-i18n-attrs="aria-label"></div>
-    </div>
-    <div class="summary">
-      <span id="result-count" role="status"></span>
-      <button id="clear-outfits" data-i18n hidden>All appearances</button>
-      <label><input id="compact" type="checkbox"><span data-i18n>Compact view</span></label>
-    </div>
-    <p id="empty" hidden><span data-i18n>No results</span> · <button data-i18n>Clear filters</button></p>
-    <div id="grid"></div>
-    <footer data-i18n>Unofficial One Piece atlas · Contains story spoilers.</footer>
-  </main>
-  <dialog aria-labelledby="name">
-    <div class="heading">
-      <div aria-live="polite">
-        <small id="subtitle"></small><h2 id="name"></h2>
-      </div>
-      <button id="close" aria-label="Close" data-i18n-attrs="aria-label"><i data-lucide="x"></i></button>
-    </div>
-    <dl class="character-stats" aria-live="polite" hidden></dl>
-    <div class="stage">
-      <div id="preview"></div>
-      <canvas hidden></canvas>
-      <button id="motion" hidden></button>
-      <button id="conquerors-haki" class="haki-toggle" type="button" aria-pressed="false" hidden>
-        <i data-lucide="crown" aria-hidden="true"></i><span data-i18n>Haki</span>
-      </button>
-      <button id="burst" hidden>Coup de Burst</button>
-    </div>
-    <p id="controls"></p>
-    <div class="steps">
-      <button id="prev" aria-label="Previous model" data-i18n-attrs="aria-label"><i data-lucide="chevron-left"></i></button>
-      <span id="position"></span>
-      <button id="next" aria-label="Next model" data-i18n-attrs="aria-label"><i data-lucide="chevron-right"></i></button>
-      <a id="reference" data-i18n>View references ↗</a>
-    </div>
-  </dialog>
-</body>
-</html>
+</body></html>

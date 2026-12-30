@@ -1,9 +1,9 @@
 import {reveal,refreshView,zoomSteps} from './ui/motion.js'
 import {showLocation} from './features/atlas/location.js'
-import {createPanel} from './features/atlas/panel.js'
-import {showLayers} from './features/atlas/layers.js'
+import {createPanel} from './features/atlas/panel'
+import {showLayers} from './features/atlas/layers'
 import {showAbout} from './features/atlas/about.js'
-import {showDirectory} from './features/atlas/directory.js'
+import {showDirectory} from './features/atlas/directory'
 import {globeRotation} from './features/atlas/rotation.js'
 import {bindGestures} from './features/atlas/gestures.js'
 import {makeWorld,wrap,W,H} from './scene/world.js'
@@ -335,14 +335,14 @@ export function mount(){
   function directory(route,initial=''){
     pause()
     if(panel.classList.contains(route?'route':'search'))return closePanel()
-    showDirectory(route,initial,{panel,show,selected,pad,icons,bookmark,hiddenStop,choose:id=>choose(id,{advance:route})})
+    showDirectory(route,initial,{show,selected,pad,icons,bookmark,hiddenStop,choose:id=>choose(id,{advance:route})})
   }
   $('#search').onclick=()=>directory(false)
   $('#list').onclick=()=>directory(true)
   $('#layers').onclick=()=>{
     if(panel.classList.contains('layers'))return closePanel()
     pause()
-    showLayers({world,panel,show,options,findAnimal,onChange(){
+    showLayers({world,show,options,findAnimal,onChange(){
       if(hiddenStop(places[selected])){
         selected=current=bookmark
         record(bookmark,true);focusPlace(journey[bookmark])

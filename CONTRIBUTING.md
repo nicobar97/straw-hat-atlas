@@ -23,7 +23,7 @@ For example, a report about Water 7 should say whether it concerns the first vis
 | --- | --- | --- |
 | Story and cast | [Lore](src/data/lore.js), [places](src/data/places.js), [aliases](src/data/lore-search.js) | `npm run test:lore` |
 | Translation | [Messages](src/i18n/messages.js), [names](src/i18n/names.js) | `npm run test:language` |
-| Navigation | [Section routing](src/navigation.js), [features](src/features/) | `npm run test:navigation`, `npm run test:sections` |
+| Navigation | [Section routing](src/navigation.tsx), [features](src/features/) | `npm run test:navigation`, `npm run test:sections` |
 | Models | [Scene builders](src/scene/), [viewer](src/viewer/) | `npm run test:models` |
 | Guide and sitemap | [Guide generator](scripts/guide.mjs) | `npm run build` and inspect the affected pages in `dist/guide/` |
 

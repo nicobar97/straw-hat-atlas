@@ -1,10 +1,17 @@
 # Atlas UI guide
 
+## React and TypeScript
+
+Run `npm run typecheck` for strict checks on the TS and TSX files. The production build runs this check first. Vite compiles JSX. Existing JavaScript controllers, data and Three.js code are imported through `allowJs`.
+
+Each section mounts once. The router parks inactive containers in document fragments so returning to a tab preserves its canvas and controls. The page components supply stable DOM elements to the controllers. Keep frame updates outside React. The directory and layers panels use separate, short-lived React roots that the panel host unmounts on dismissal or replacement.
+
 ## Where changes belong
 
 | Change | Owner |
 | --- | --- |
-| Brand, links, language and header actions | `src/ui/masthead.html` and its partials, composed by `masthead.js` before localization |
+| Brand, links, language and header actions | `src/ui/Masthead.tsx` |
+| Section layout and routing | `src/ui/{Atlas,Models,References}.tsx` and `src/navigation.tsx` |
 | Type, space, focus, radius and shared palette | `src/ui/base.css` |
 | Reading surfaces and theme preference | `src/ui/catalog-theme.css` and `catalog-theme.js` |
 | Map, camera and journey state | `src/main.js` |
