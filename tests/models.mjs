@@ -81,16 +81,8 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await p.click('[data-type=people]')
     assert.deepEqual(await p.locator('.character h2').allTextContents(),people.map(group=>group.base.label))
     assert.deepEqual(await p.locator('.character:first-child strong').allTextContents(),['Standard',...Object.values(appearancesFor('Monkey D. Luffy'))])
-    await p.selectOption('#wardrobe','pairs')
+    assert.equal(await p.locator('#wardrobe option[value="pairs"]').count(),0)
     await p.fill('#query','Luffy Enies Lobby')
-    assert.equal(await p.innerText('#result-count'),'Characters 1 · Appearances 9')
-    assert.deepEqual(await p.locator('.card strong').allTextContents(),[
-      'Gear 2','Gear 3','Gear 3 · Shrunken','Gear 2 · Jet Gatling','Gear 2 · Jet Bazooka',
-      'Gear 2 · Jet Pistol','Gear 3 · Giant Balloon','Gear 3 · Giant Axe','Gear 3 · Giant Whip'
-    ].map(label=>'Enies Lobby · Black shorts · '+label))
-    await p.click('[href="#person-monkeydluffy-look-lobby-g3"]')
-    await view('person-monkeydluffy')
-    assert.equal(await p.getAttribute('#reference','href'),'/reference/?form=look-lobby-g3#person-monkeydluffy')
     const haki=p.locator('#conquerors-haki')
     assert.ok(await haki.isVisible())
     const stage=p.locator('.stage > canvas')

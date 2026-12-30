@@ -36,7 +36,7 @@ export function mount(){
   const wardrobe=document.createElement('select')
   wardrobe.id='wardrobe'
   wardrobe.setAttribute('aria-label',t('Outfits'))
-  for(const [key,title] of Object.entries({'':'All appearances',outfits:'Outfits',early:'Pre-timeskip outfits',late:'Post-timeskip outfits',pairs:'Transformed outfits'})){
+  for(const [key,title] of Object.entries({'':'All appearances',outfits:'Outfits',early:'Pre-timeskip outfits',late:'Post-timeskip outfits'})){
     wardrobe.add(new Option(t(title),key))
   }
   wardrobe.value=initial.wardrobe
