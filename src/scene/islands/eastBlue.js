@@ -245,9 +245,18 @@ export const eastBlue={
       flag(x,1.254,0,.167,tile)
       for(const y of [.898,1.178]){
         box(x,y,0,.48,.016,.018,wood)
-        for(let j=-3;j<=3;j++)box(x+j*.058,y-.061,.008,.06,.114-.013*Math.abs(j),.024,j%2?chalk:gold)
+        for(let j=-1;j<=1;j++)for(let k=-2;k<=2;k++){
+          const drop=.102*Math.sqrt(1-(k/2.5)**2)
+          box(x+j*.15+k*.03,y-drop/2,.008,.031,drop,.024,k%2?chalk:gold)
+        }
       }
       if(detail)for(const j of [-1,1])beam([x,1.245,0],[x*.87,.275,j*.38],.006,ink)
+    }
+    if(detail){
+      box(0,.881,.363,.319,.049,.015,wood)
+      for(let j=-3;j<=3;j++)box(j*.039,.882,.374,.019,.027,.009,chalk)
+      box(.089,1.125,0,.106,.114,.137,wood)
+      box(.089,1.188,0,.129,.017,.155,ink)
     }
     ball(-.865,.244,0,.197,.256,.334,chalk)
     for(const i of [-1,1]){
