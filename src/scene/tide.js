@@ -57,7 +57,7 @@ function depth(coasts,x,z){
   return Math.round(255*T.MathUtils.clamp((1.12-d)/1.28,0,1))
 }
 
-export function shelf(flat,models){
+export function shelf(flat,models,surf=[]){
   const w=2048,h=1024,values=new Uint8Array(w*h*2)
   for(const {p,coasts,globeSite} of models){
     if(p.id===62)continue
@@ -77,6 +77,16 @@ export function shelf(flat,models){
         const k=2*(j*w+(i+w)%w)+Number(!!p.extra)
         values[k]=Math.max(values[k],depth(coasts,x,z))
       }
+    }
+  }
+  // Shallow banks outside the physical shore. Only water depth enters
+  // this texture. Every beach and headland is raised geometry.
+  for(const {x,y,r,extra} of surf){
+    const cx=w*(.5+x/3600),cy=h*(.5-y/H),n=Math.ceil(2*r*w/3600)
+    for(let j=Math.max(0,Math.floor(cy-n));j<Math.min(h,cy+n);j++)for(let i=Math.floor(cx-n);i<cx+n;i++){
+      const d=Math.sqrt((i+.5-cx)**2+(j+.5-cy)**2)*3600/w
+      const k=2*(j*w+(i+w)%w)+Number(!!extra)
+      values[k]=Math.max(values[k],Math.min(225,Math.round((1-d/(r*2))*240)))
     }
   }
   return depthTexture(values,w,h)

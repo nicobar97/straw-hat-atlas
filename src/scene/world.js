@@ -7,6 +7,7 @@ import {extraIslands,siteWidth,chartTilt} from './tide.js'
 import {places,journey} from '../data/places.js'
 import {addLife,animateModel,disposeModel} from './island-life.js'
 import {wildlife} from './wildlife.js'
+import {blueSeas} from './blue-seas.js'
 import {seaTrain} from './sea-train.js'
 import {passages} from './passages.js'
 import {ridge,mountainRun} from './ridge.js'
@@ -162,7 +163,8 @@ export function makeWorld(canvas,shipButton,createButton){
     const horizon=-Math.sqrt(Math.max(0,globeSite.position.lengthSq()-Math.max(0,1-radius)**2))
     return {p,coasts,globeSite,chartSite,horizon}
   })
-  const water=ocean(false,models)
+  const seas=blueSeas(world,flat)
+  const water=ocean(false,models,seas.surf)
   world.add(water,mountain)
   let maps
   function buildChart(){
@@ -173,7 +175,7 @@ export function makeWorld(canvas,shipButton,createButton){
       model.matrix.set(1,0,0,0, 0,Math.cos(chartTilt),-Math.sin(chartTilt),0, 0,1,0,0, 0,0,0,1)
       chartSite.add(model)
     }
-    const plane=ocean(true,models),a=ridge('flat'),b=ridge('flat',1)
+    const plane=ocean(true,models,seas.surf),a=ridge('flat'),b=ridge('flat',1)
     chartMountain=a
     return [-1,0,1].map(i=>{
       const m=new T.Group(),edge=b.clone()
@@ -362,6 +364,7 @@ export function makeWorld(canvas,shipButton,createButton){
     if(previousFence)gl.deleteSync(previousFence)
     previousFence=latestFence
     positionShip()
+    seas.draw(view)
     railway(view,playing)
     traffic(view)
     seaLife(view)
@@ -388,7 +391,7 @@ export function makeWorld(canvas,shipButton,createButton){
     resize,
     draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav){
       width=w;height=h
-      Object.assign(view,{x,y,cx,cy,radius:r,scale,zoom:playing?6:globe?nav.zoom:1,globe,motion:options.motion,wildlife:options.wildlife})
+      Object.assign(view,{x,y,cx,cy,radius:r,scale,extra:options.extra&&!options.safe,zoom:playing?6:globe?nav.zoom:1,globe,motion:options.motion,wildlife:options.wildlife})
       const chosen=places[selected]
       // A searched location stays visible even when the optional layer is off.
       const showSelected=!options.extra&&chosen?.extra
