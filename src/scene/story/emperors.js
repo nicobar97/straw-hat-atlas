@@ -125,37 +125,14 @@ function elbaf(api){
   const {cast,island,ship,ball,torus,line,root,on,drift}=api
   api.shade(0x244370,.965)
   const tree=island(34,2,0,-1.69,-1.41)
-  const snow=miniature(api,34,'Underworld',s=>{
-    for(let i=0;i<34;i++){
-      const a=i*PI/17,r=.332+.463*s.rand()
-      const x=sin(a)*r,z=cos(a)*r
-      s.ball(x,.168,z,.186,.035,.149,0xc0e2e8)
-      if(i%3===0&&Math.abs(x)>.273)s.tree(x,z,.834,.169,foam,true)
-    }
-  })
-  tree.add(snow)
   const prison=cast('Loki',.541,0,.443,.022)
   tree.add(prison)
   prison.position.z=.544
   for(const d of [-1,1])for(let i=0;i<13;i++){
     const u=i/12
-    const link=torus(snow,i%2?0x4c5561:ink,d*(.033+.441*u),.436-.133*sin(u*PI),.64-.246*u,.031,.009)
+    const link=torus(tree,i%2?0x4c5561:ink,d*(.033+.441*u),.436-.133*sin(u*PI),.64-.246*u,.031,.009)
     link.rotation.set(i%2?.942:0,d*.426,-d*.847*cos(PI*u),'YZX')
   }
-  const town=miniature(api,34,'Sun World',s=>{
-    for(let i=-2;i<=2;i++){
-      const x=.252*i,z=.633-.062*i*i,h=.104+s.rand()*.129,y=1.094
-      s.box(x,y+.5*h,z,.169,h,.141,0xa45b36)
-      s.gable(x,y+h,z,.182,.098,.16,0xedc997,i%2?ink:0x803533)
-      s.box(x,y+.044,z+.074,.046,.09,.013,wood)
-      for(const d of [-1,1]){
-        s.box(x+d*.059,y+.068,z+.073,.027,.039,.013,gold)
-        s.beam([x+d*.082,y+h,z+.078],[x-d*.028,y+h+.143,z+.078],.009,cream)
-        s.tree(x+d*.108,z,.48,y-.021)
-      }
-    }
-  })
-  tree.add(town)
   const giants=['Dorry','Brogy'].map((name,i)=>{
     const a=cast(name,.371,(i?1:-1)*.233,1.235,(i?-.37:.37))
     tree.add(a)
@@ -168,18 +145,7 @@ function elbaf(api){
     line(tree,c,.017,path.map(([x,y,z])=>[x,y+.027*i,z+.019*i])))
   const sunny=ship(34,.224,0,0,0)
   tree.add(sunny)
-  // Keep the summit clouded. The chapter 1150 chart names the layer but
-  // does not locate a settlement on it.
-  const crown=miniature(api,34,'Heaven World',s=>{
-    for(let i=0;i<48;i++){
-      const a=2.399*i,r=.69*s.rand()
-      const x=r*sin(a),z=r*cos(a),h=1.816+.116*(1-r)+.083*sin(a)
-      s.tree(x,z,.49+s.rand()*.43,h,s.pick([0x4c9743,0x88af38,0xabc944,0x76ae58]))
-    }
-    for(const d of [-1,1]){
-      s.bend([[d*.671,1.675,.058],[d*.598,1.847,.178],[d*.439,1.99,.233],[d*.289,2.088,.321]],.036,wood)
-    }
-  })
+  const crown=api.prop('Summit clouds')
   tree.add(crown)
   const clouds=many(9,i=>{
     const cloud=miniature(api,34,'Mist',s=>{

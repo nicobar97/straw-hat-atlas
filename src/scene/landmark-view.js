@@ -16,16 +16,18 @@ const districts={
   'Sorbet Church':[.275,.392,.373,.415,.94],
   'Treasure Island':[0,.924,0,-.389,.93],
   'Cactus Island':[0,.561,0,.4,.842],
-  'Rainbase':[-.596,.265,-.368,-1.47,.702],
+  'Rainbase':[-.566,.284,-.278,.719,1.032],
+  'Yuba':[-.671,.232,.021,1.52,1.01],
   'Alubarna':[.236,.453,-.213,.21,.768],
-  'Erumalu':[-.505,.224,.333,-.725,.597],
-  'Nanohana':[.201,.237,.648,.34,.697],
-  'Tamarisk':[.725,.258,.224,.911,.713],
+  'Erumalu':[-.535,.224,.333,.8,.97],
+  'Nanohana':[.201,.237,.648,-.29,.976],
+  'Tamarisk':[.725,.258,.224,-1.11,.96],
   'Mock Town':[-.481,.22,.311,-.381,.694],
   'Upper Yard':[-.22,.55,-.482,-1.295,.58],
   'Angel Island':[.224,.415,.422,.434,.695],
   'Harahettania':[0,.383,0,.374,.694],
-  'Scrap Island':[-.17,.284,-.825,2.88,.715],
+  'Blue Station':[.848,.27,.604,-1.56,1.02],
+  'Scrap Island':[-.194,.245,-.969,2.859,.868],
   'Flower Hill':[-.361,.574,-.354,1.946,.794],
   'Royal Palace':[.168,1.227,-.166,.558,.887],
   'Acacia':[-.558,.257,.368,-.54,.622],
@@ -71,7 +73,7 @@ function frame(mark,globe){
     return {x,y,parent,yaw,tilt,size,lift:Math.hypot(east,south,up)-1}
   }
   const pos=blueLanding(mark)??landmarkPoint(mark)
-  const [height,size,yaw,tilt]=mark.name==='Shift Station'?[5,37,-.583,.869]:views[mark.kind]??[8,39,.381,.816]
+  const [height,size,yaw,tilt]=mark.name==='Shift Station'?[8,38,-.583,1.012]:views[mark.kind]??[8,39,.381,.816]
   return {x:pos.x,y:pos.y-(globe?0:height*.67),parent:-1,yaw,tilt,size,lift:height/536}
 }
 

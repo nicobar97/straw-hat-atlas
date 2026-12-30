@@ -1,4 +1,5 @@
 import {CylinderGeometry,ExtrudeGeometry,Path,Shape} from 'three'
+import {underworld,sunWorld,heavenWorld} from './elbaf.js'
 import {falls} from '../tide.js'
 import {pi,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow} from './palette.js'
 
@@ -330,8 +331,9 @@ export const newWorld={
     ball(.192,1.884,0,.054,.054,.054,tile)
   },
   // Elbaf
-  34({parts,detail,pivot,ball,drum,bend,circle,isle,tree,house,tower,beam,gable}){
-    isle()
+  34(tools){
+    const {parts,detail,pivot,ball,drum,bend,circle,isle,tree}=tools
+    isle(0,0,1,.17,0xd4e7e8,0x79849b)
     // Two distinct layers of foliage separated by a visible trunk.
     drum(0,.17,0,.226,1.534,wood,.154,12)
     circle(9,.534,(x,z,a,j)=>{
@@ -339,13 +341,13 @@ export const newWorld={
       ball(x,1.782+.047*Math.sin(j*4),z,.523,.175,.458,j%2?0x268650:0x368d44)
     })
     ball(0,1.851,0,.706,.201,.711,0x489e56)
-    for(const i of [-1,1]){house(i*.421,.442,1.21,.17,wood);tower(i*.671,.148,.17,.452,.117,wood)}
+    underworld(tools)
+    heavenWorld(tools)
     circle(7,.47,(x,z,a,i)=>ball(x,1.042,z,.326,.107,.31,i%2?grass:leaf),.2);
     drum(0,.782,0,.558,.162,stone,.83,19)
     drum(0,.937,0,.839,.051,grass)
+    sunWorld(tools)
     for(const i of [-1,1]){
-      gable(i*.421,.372,.442,.233,.139,.221,wood,0x77412e)
-      for(const k of [-1,1])beam([i*.421,.508,.564],[i*.421+k*.057,.606,.564],.011,gold)
       const channel=parts.length
       bend([[i*.839,1.79,-.062],[i*.893,1.68,-.051],[i*.878,1.235,-.029],[i*.793,1.005,.014]],.016,sea)
       bend([[i*.76,.977,.14],[i*.822,.876,.175],[i*.861,.433,.196],[i*.935,.004,.293]],.029,sea)

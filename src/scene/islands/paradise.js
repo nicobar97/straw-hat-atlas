@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {falls} from '../tide.js'
+import {sandora} from './sandy-island.js'
+import {blueStation,scrapIsland} from './shipyards.js'
 import {ridge} from '../ridge.js'
 import {pi,tau,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow} from './palette.js'
 
@@ -122,7 +124,8 @@ export const paradise={
     if(detail)for(let j=0;j<4;j++)box(0,1.237+j*.033,-.049,.101,.01,.02,0x86b9d1)
   },
   // Alabasta
-  13({parts,detail,box,ball,drum,bend,circle,isle,tower}){
+  13(tools){
+    const {parts,detail,box,ball,drum,bend,circle,isle,tower}=tools
     isle(0,0,1,.17,0xf6c66e,0xd38951)
     const city=parts.length
     drum(0,.17,-.053,.717,.238,0xbb7449,.708,36)
@@ -145,11 +148,7 @@ export const paradise={
     // around it. The river empties into the southern bay.
     for(const part of parts.slice(city))part.scale(.66,.84,.66).translate(.239,.027,-.116)
     bend([[-.358,.174,-.689],[-.415,.173,-.43],[-.301,.174,-.167],[-.396,.172,.181],[-.271,.172,.48],[-.19,.166,.822],[-.192,0,.958]],.036,0x439cac)
-    for(let j=0;j<6;j++){
-      const x=-.592+.056*Math.sin(2*j),z=-.384+.158*j
-      ball(x,.176,z,.118,.043,.089,0xe8a451,.04,j*.27)
-    }
-    for(let j=0;j<5;j++)box(.027+j*.084,.219,.651-.088*j/4,.061,.092,.069,j%2?chalk:0xd19a68)
+    sandora(tools)
   },
   // Jaya
   14({detail,ball,isle,tree,house,dock,ship,flag}){
@@ -247,7 +246,8 @@ export const paradise={
     })
   },
   // Water 7
-  17({parts,detail,rand,pivot,box,ball,drum,rim,bend,circle,isle,town,dock,ship,beam}){
+  17(tools){
+    const {parts,detail,rand,pivot,box,ball,drum,rim,bend,circle,isle,town,dock,ship,beam}=tools
     isle(0,0,1,.17,chalk,stone)
     for(let i=0;i<3;i++){
       const y=.17+i*.213,r=.78-i*.206
@@ -302,6 +302,8 @@ export const paradise={
         beam([x+i*.16,.611,.648],[x+i*.16,.331,.648],.005,ink)
       }
     }
+    blueStation(tools)
+    scrapIsland(tools)
   },
   // Enies Lobby
   18({detail,add,box,ball,drum,rim,circle,isle,town,tower,castle,arch}){

@@ -22,20 +22,44 @@ function tracks(){
       }
     }
   }
-  const {x,y}=shiftStation
-  yard.box(0x89543c,x,.81,y,16,1.58,10)
-  yard.box(0xe4c583,x,1.66,y,17,.4,11)
-  yard.box(cream,x-1,4,y,9,4.2,5)
-  yard.box(red,x-1,6.36,y,10,.64,6.2)
-  for(const d of sides)for(let j=-1;j<3;j++){
-    yard.box(ink,x-2+j*2,4.4,y+d*2.52,1.45,1.82,.22)
-    yard.box(0x74ccdc,x-2+j*2,4.55,y+d*2.68,.93,1.11,.16)
-  }
-  yard.rod(brass,[x+5,1.6,y],[x+5,13,y],.36)
-  yard.box(red,x+7.5,12,y,5,2.4,.4)
+  signalBox(yard)
   const mesh=yard.finish()
   mesh.name='Sea Train'
   return mesh
+}
+
+// The junction has four approaches. Keep the switches visible between
+// the piles and the windows high enough to see the sea from every side.
+function signalBox({box,ball,rod,ring}){
+  const {x,y:z}=shiftStation
+  for(const d of sides){
+    for(const k of sides){
+      rod(0x7d5037,[x+d*6,-1,z+k*2.6],[x+d*6,5,z+k*2.6],.52)
+      rod(iron,[x+d*6,1,z+k*2.6],[x+d*3.1,4.9,z+k*2.6],.23)
+      box(brass,x+d*6,4.4,z+k*2.6,1.28,.6,1.32)
+    }
+    box(cream,x+d*4.44,7.36,z,.45,4.25,5.5)
+    box(ink,x+d*4.71,7.52,z,.23,2.68,1.78)
+    box(0xe2a451,x+d*4.82,7.47,z,.17,2.12,1.29)
+    box(cream,x,6.13,z+d*2.53,8.94,1.89,.36)
+    box(iron,x,8.1,z+d*2.48,8.92,2.4,.42)
+    for(let i=-2;i<=2;i++)box(0x73c0cf,x+i*1.72,8.13,z+d*2.66,1.39,1.66,.25)
+    box(red,x,10.22,z+d*1.87,10.91,.54,4.51,0,d*.493)
+    box(brass,x,5.86,z+d*3.62,14,.18,.21)
+    for(let i=-3;i<=3;i++)rod(brass,[x+i*2,5,z+d*3.62],[x+i*2,5.92,z+d*3.62],.11)
+    ball(gold,x+d*6.9,6.2,z+3.54,.48)
+    ring(cream,x+d*4,4.81,z+4.22,.91,.23)
+  }
+  box(0x8c4a34,x,4.74,z,15,.71,8)
+  box(cream,x,5.16,z,15.25,.25,8.25)
+  box(brass,x,11.38,z,11.16,.5,.5)
+  rod(ink,[x+6,5,z],[x+6,16.75,z],.28)
+  box(red,x+8.45,15.49,z,5.63,1.25,.42,.26)
+  box(cream,x+10.41,16.01,z,.62,1.28,.49,.26)
+  for(const d of sides){
+    ball(ink,x+6,14+d,z,.85)
+    ball(d>0?red:0x45df81,x+6,14+d,z+.54,.52)
+  }
 }
 
 // A drive axle has two flanged wheels. Its spokes and crank rotate as
