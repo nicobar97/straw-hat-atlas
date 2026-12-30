@@ -21,6 +21,9 @@ assert.deepEqual(clashes(18).map(b=>b.defender),['base','hybrid','hybrid','hybri
 assert.deepEqual(clashes(27).map(b=>b.defender),['inflate','overdose','overdose'])
 assert.deepEqual(clashes(32).map(b=>b.defender),['base','spider','hybrid','base','dragon'])
 assert.deepEqual(clashes(33).map(b=>b.defender),['awakened','light','awakened'])
+assert.equal(clashes(6)[0].appearance,'look-arlong~move-dragon-twister')
+assert.equal(clashes(6)[2].appearance,'look-east~move-gum-gum-axe')
+assert.equal(clashes(16)[0].appearance,'look-afro')
 assert.equal(clashes(32)[0].appearance,'look-raid-redroc')
 assert.equal(clashes(32)[1].appearance,'look-raid-demonio')
 assert.equal(clashes(32)[3].costume,'unmasked')
@@ -95,7 +98,23 @@ for(let i=0;i<journey.length;i++){
    assert(beat.duration>0)
    for(const t of [0,.28,.55,.84,1]){
      stage.draw(renderer,beat,t,800,600,400,300,58,v,i%2===0)
+     if(beat.kind==='pain'||beat.kind==='scatter'){
+       assert.equal(frame.getObjectByName('Bartholomew Kuma').userData.costume,'warlord')
+     }
+     if(beat.costume==='six-swords'){
+       const swords=frame.getObjectsByProperty('name','Octopus sword')
+       assert.equal(swords.length,6)
+       assert.equal(swords.filter(s=>s.visible).length,t<=.28?6:0)
+       assert.equal(frame.getObjectByName('Broken blades').children.length,6)
+     }
+     if(beat.costume==='auction')assert.equal(frame.getObjectByName('Air bubble').visible,t<.54)
      if(beat.kind==='fight'&&t===.55){
+       const gear={
+         'axe-hand':['Axe hand',1],'cat-claws':['Cat claw',10],'iron-net':['Iron net',1],
+         'knuckles':['Brass knuckles',1],'ordeal':['Surprise clouds',1],'boxing':['Boxing glove',2],
+         'warden':['Blood Sucker',1],'shusui':['Flying Dragon Blaze',1]
+       }[beat.costume]
+       if(gear)assert.equal(frame.getObjectsByProperty('name',gear[0]).length,gear[1],beat.enemy)
        assert.equal(frame.getObjectByName(beat.enemy).userData.appearance,beat.defender)
        if(beat.costume==='pacifista')assert(frame.getObjectByName('Laser emitter'))
        if(beat.power==='redroc'){

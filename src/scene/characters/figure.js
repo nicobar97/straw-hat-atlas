@@ -393,7 +393,7 @@ export function figure(root,d){
     if(has('six'))for(let i=0;i<2;i++){
       const end=[s*(1.131+i*.18),.664-i*.661,-.119]
       a.line(skin,.092,start,[s*.881,.92-i*.345,-.276],end)
-      a.ball(skin,...end,.141)
+      parts(a.group('Octopus hand',...end)).ball(skin,0,0,0,.141)
     }
     if(has('tattoo')&&s===1){a.ring('navy',arm*.463,.655,.19,.068,.015);a.line('navy',.016,[arm*.449,.71,.188],[arm*.51,.771,.145],[arm*.42,.799,.15])}
     if(name==='Killer'){

@@ -177,7 +177,7 @@ export function routeStage(){
       }
       const point=action(t,hit,recover,recoil)
       stage(a,b,t)
-      const impact=clamp((t-.507)/.25,0,1)
+      const impact=clamp((t-(beat.costume==='iron-net'?.671:.507))/.25,0,1)
       flash.visible=impact>0&&impact<1
       flash.position.copy(point)
       flash.scale.setScalar(.23+impact*1.13)
@@ -185,12 +185,13 @@ export function routeStage(){
       for(const ray of streaks)ray.scale.y=Math.sin(pi*impact)
       slash.position.set(hero==='Dracule Mihawk'?.19:-.42,.09,1.6)
       slash.rotation.z=.76-hit*2.5
+      slash.visible=arc>.34
       slash.scale.setScalar(arc)
     }
   }
 
   function separation(trip,order){
-    const kuma=actor('Bartholomew Kuma','base',3.31,21)
+    const kuma=actor('Bartholomew Kuma','base',3.31,21,'warlord')
     kuma.position.set(-2.27,.13,-1)
     kuma.rotation.y=.71
     // Luffy is the last to disappear.

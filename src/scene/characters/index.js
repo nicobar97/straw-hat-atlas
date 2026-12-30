@@ -138,6 +138,12 @@ function assemble(name,form,miniature,stop,costume){
 function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
   // Temporary battle dress belongs to one scene, never the global catalog.
   if(costume==='unmasked')design='strong white long black black gray darkWings sword stern'
+  if(costume==='axe-hand')design=design.replace(' axeHand','')
+  if(costume==='cat-claws')design=design.replace(' claws','')
+  if(costume==='six-swords')design=design.replace(' swords','')
+  if(costume==='iron-net')design=design.replace(' spear','').replace(' armor','')
+  if(costume==='warden')design=design.replace(' spear','').replace(' grin','')
+  if(costume==='shusui')design=design.replace(' sword','')
   if(costume==='map-room')design=design.replace(' cap','')
   if(costume==='prisoner'||costume==='freed')design=design.replace(' cowboy','').replace(' grin','')
   if(costume==='pacifista')design=design.replace(' book paws','')

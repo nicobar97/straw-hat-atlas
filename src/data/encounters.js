@@ -5,20 +5,20 @@ function vs(hero,enemy,move,strike,defender,key='base',costume,opponent=enemy){
   return {hero,enemy,move,strike,defender,key,costume,opponent}
 }
 export const fights={
-  0:[vs(luffy,'Lord of the Coast','Gum-Gum Pistol','punch','base','base~move-gum-gum-pistol')],
-  1:[vs(zoro,'Morgan','Sword strike','cut','base')],
+  0:[vs(luffy,'Lord of the Coast','Gum-Gum Pistol','punch','base','base~move-gum-gum-pistol','breaker')],
+  1:[vs(zoro,'Morgan','Sword strike','cut','base','base','axe-hand')],
   2:[vs(luffy,'Buggy','Gum-Gum Bazooka','push','chop')],
-  4:[vs(luffy,'Kuro','Gum-Gum Bell','head','base')],
+  4:[vs(luffy,'Kuro','Gum-Gum Bell','head','base','base','cat-claws')],
   5:[
     vs('Dracule Mihawk',zoro,'Mihawk defeats Zoro','cut','look-east','base','duelist'),
-    vs(luffy,'Don Krieg','Gum-Gum Giant Gavel','throw','base')
+    vs(luffy,'Don Krieg','Gum-Gum Giant Gavel','throw','base','base','iron-net')
   ],
   6:[
-    vs(zoro,'Hatchan','Dragon Twister','spin','base','base~move-dragon-twister'),
-    vs(sanji,'Kuroobi','Mouton Shot','kick','base'),
+    vs(zoro,'Hatchan','Dragon Twister','spin','base','base~move-dragon-twister','six-swords'),
+    vs(sanji,'Kuroobi','Mouton Shot','kick','base','base','karate'),
     vs(luffy,'Arlong','Gum-Gum Axe','drop','base','base~move-gum-gum-axe','map-room')
   ],
-  10:[vs(zoro,'Miss Monday','Skull grip','grip','base')],
+  10:[vs(zoro,'Miss Monday','Skull grip','grip','base','base','knuckles')],
   // Mr. 3 has abandoned the wax suit by the time Luffy picks him out
   // of a forest of doubles. Wapol's last shot comes from his mouth.
   11:[vs(luffy,'Mr. 3','Gum-Gum Stamp','kick','base','base','decoys')],
@@ -30,19 +30,19 @@ export const fights={
   ],
   14:[vs(luffy,'Bellamy','One punch','punch','spring')],
   15:[
-    vs(sanji,'Satori','Concassé','kick','base','base~move-concasse'),
+    vs(sanji,'Satori','Concassé','kick','base','base~move-concasse','ordeal'),
     vs(luffy,'Enel','Gum-Gum Golden Rifle','punch','amaru','goldenrifle')
   ],
-  16:[vs(luffy,'Foxy','Gum-Gum Flail','spin','base')],
+  16:[vs(luffy,'Foxy','Gum-Gum Flail','spin','base','base','boxing')],
   17:[vs(luffy,'Usopp','Gum-Gum Bullet','punch','look-east','base','duel')],
   18:[
-    vs(luffy,'Blueno','Jet Bazooka','push','base','jetbazooka'),
+    vs(luffy,'Blueno','Jet Bazooka','push','base','jetbazooka','tekkai'),
     vs(sanji,'Jabra','Diable Jambe · Flambage Shot','kick','hybrid','diable~move-diable-jambe-flambage-shot'),
     vs(zoro,'Kaku','Asura · Ichibugin','cut','hybrid','asura'),
     vs(luffy,'Rob Lucci','Jet Gatling','barrage','hybrid','jetgatling')
   ],
   20:[
-    vs(zoro,'Ryuma','Flying Dragon Blaze','cut','base'),
+    vs(zoro,'Ryuma','Flying Dragon Blaze','cut','base','base','shusui'),
     vs(luffy,'Gecko Moria','Gigant Jet Shell','rush','asgard','jetshell')
   ],
   21:[vs(luffy,'Charlos','One punch','punch','base','base','auction')],

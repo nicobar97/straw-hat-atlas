@@ -156,7 +156,7 @@ function bark(kind,api){
     return
   }
   const swordsman=cast(zoro,2.727,.856,-.037,-.819)
-  cast('Bartholomew Kuma',3.21,-1.79,.187,.672)
+  cast('Bartholomew Kuma',3.21,-1.79,.187,.672,'base','warlord')
   api.floor(0x837986,0x41334d)
   const pain=prop('Paw of pain',0,.096,.841)
   const pulse=api.ring(pain,0xff5989)

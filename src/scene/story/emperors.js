@@ -125,17 +125,22 @@ function elbaf(api){
   const {cast,island,ship,ball,torus,line,root,on,drift}=api
   api.shade(0x244370,.965)
   const tree=island(34,2,0,-1.69,-1.41)
+  // Keep the moving cast and effects on their own levels. The static
+  // villages and treetops come from the same island mesh as the atlas.
+  const winter=api.prop('Underworld',0,0,0,tree)
+  const village=api.prop('Sun World',0,0,0,tree)
+  const crown=api.prop('Heaven World',0,0,0,tree)
   const prison=cast('Loki',.541,0,.443,.022)
-  tree.add(prison)
+  winter.add(prison)
   prison.position.z=.544
   for(const d of [-1,1])for(let i=0;i<13;i++){
     const u=i/12
-    const link=torus(tree,i%2?0x4c5561:ink,d*(.033+.441*u),.436-.133*sin(u*PI),.64-.246*u,.031,.009)
+    const link=torus(winter,i%2?0x4c5561:ink,d*(.033+.441*u),.436-.133*sin(u*PI),.64-.246*u,.031,.009)
     link.rotation.set(i%2?.942:0,d*.426,-d*.847*cos(PI*u),'YZX')
   }
   const giants=['Dorry','Brogy'].map((name,i)=>{
     const a=cast(name,.371,(i?1:-1)*.233,1.235,(i?-.37:.37))
-    tree.add(a)
+    village.add(a)
     a.position.z=.832
     return a
   })
@@ -145,8 +150,6 @@ function elbaf(api){
     line(tree,c,.017,path.map(([x,y,z])=>[x,y+.027*i,z+.019*i])))
   const sunny=ship(34,.224,0,0,0)
   tree.add(sunny)
-  const crown=api.prop('Summit clouds')
-  tree.add(crown)
   const clouds=many(9,i=>{
     const cloud=miniature(api,34,'Mist',s=>{
       for(let j=0;j<9;j++){

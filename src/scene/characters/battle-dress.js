@@ -1,4 +1,5 @@
 import {workshop,sides} from './shapes.js'
+import {fightGear} from './fight-gear.js'
 import {emit} from './effects.js'
 import {sweep} from './crew/sculpt.js'
 
@@ -9,6 +10,7 @@ export function battleDress(body,costume){
   if(!costume)return
   body.userData.costume=costume
   const parts=workshop(true)
+  fightGear(body,costume,parts)
   const head=body.getObjectByName('Head')
   if(costume==='swan-shoes'){
     for(const shoe of body.getObjectsByProperty('name','Footwear')){

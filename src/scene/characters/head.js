@@ -419,6 +419,7 @@ export function headwear({ball,box,rod,line,drum,ring,profile,star},d){
   }
   if(has('bubble')){
     const dome=ball('ice',0,.026,0,1.024)
+    dome.name='Air bubble'
     dome.material=dome.material.clone()
     Object.assign(dome.material,{transparent:true,opacity:.175,depthWrite:false})
     ring('gold',0,-.741,0,.702,.069,true)

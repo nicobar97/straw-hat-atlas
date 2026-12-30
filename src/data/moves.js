@@ -5,7 +5,7 @@ const rows={
     ['base','gum-gum-pistol','Gum-Gum Pistol','pistol',0],
     ['base','gum-gum-gatling','Gum-Gum Gatling','gatling',3],
     ['base','gum-gum-balloon','Gum-Gum Balloon','balloon',4],
-    ['base','gum-gum-axe','Gum-Gum Axe','axe',6],
+    ['base','gum-gum-axe','Gum-Gum Axe','axe',0],
     ['g4','kong-gun','Kong Gun','kong',29],
   ],
   'Shanks':[
@@ -17,7 +17,7 @@ const rows={
   'Roronoa Zoro':[
     ['base','oni-giri','Oni Giri','oni',2],
     ['base','three-thousand-worlds','Three Thousand Worlds','worlds',6],
-    ['base','dragon-twister','Dragon Twister','twister',13],
+    ['base','dragon-twister','Dragon Twister','twister',6],
     ['asura','dead-mans-game','Dead Man’s Game','asura',32],
     ['base','king-of-hell-dragon-damnation','King of Hell • Dragon Damnation','hell',32],
     ['base','enma-test-cut','Enma test cut','enma',32],

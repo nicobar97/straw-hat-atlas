@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fightResponse} from './fight-response.js'
 import {solidSet} from './battle-set.js'
 
 const {PI,sin,cos}=Math
@@ -138,22 +139,6 @@ export function combatMotion(beat,a,b,{shape,group,cleanup}){
       contact.set(.74,.08,2)
     })
   }
-  if(costume==='pacifista'){
-    const laser=b.getObjectByName('Laser emitter')
-    const star=shape(helpers,new T.OctahedronGeometry(.137),0xffed53)
-    const beam=shape(helpers,new T.CylinderGeometry(.024,.043,4.1,7),0xfff798)
-    beam.rotation.z=1.39
-    updates.push((t,hit)=>{
-      laser.getWorldPosition(star.position)
-      star.position.z+=.14
-      star.scale.set(.34+2.6*t,1+2*t,.79)
-      star.rotation.z=3*t
-      star.visible=t<.31
-      beam.visible=t>.21&&t<.31
-      beam.position.copy(star.position).add(new T.Vector3(-2.01,.36,0))
-      a.rotation.z+=.58*sin(PI*ease(t,.11,.39))
-    })
-  }
   if(beat.hero==='Monkey D. Luffy'&&!beat.authored&&['punch','push','rise','spin'].includes(strike)){
     const both=strike==='push'||strike==='rise'
     for(const dir of both?[-1,1]:[1]){
@@ -198,6 +183,8 @@ export function combatMotion(beat,a,b,{shape,group,cleanup}){
       b.position.y-=1.29*recoil
     })
   }
+  const response=fightResponse(beat,a,b,{shape,group},contact)
+  if(response)updates.push(response)
   return (t,hit,back,recoil)=>{
     contact.set(.61,strike==='kick'?.61:.28,2)
     for(const update of updates)update(t,hit,back,recoil)

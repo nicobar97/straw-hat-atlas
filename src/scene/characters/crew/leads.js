@@ -208,7 +208,7 @@ export const featured={
       for(const s of sides)for(let j=0;j<5;j++)p.ball('white',s*(.447+.027*j),3.817+j*.116,.326+.009*j,.044,.061,.031)
       p.ring('white',0,4.592,.569,.261,.029)
       for(const s of sides)p.line('white',.034,[s*.218,4.726,.584],[s*.413,4.871,.506],[s*.673,4.889,.367])
-      if(d.costume==='pacifista'||d.costume==='father'){
+      if(d.costume==='pacifista'||d.costume==='father'||d.costume==='warlord'){
         q.drum('white',0,.647,0,.753,.812,.53)
         q.ball('white',0,.865,0,.74,.211,.719)
         q.ball('white',0,.396,.489,.89,.074,.652)
@@ -217,7 +217,7 @@ export const featured={
           q.ball('white',s*.62,.927,0,.18)
           q.ball(ink,s*.62,.944,.069,.118,.123,.11)
           q.ball(ink,s*.26,-.063,.738,.211,.106,.064)
-          q.ball(d.costume==='father'?'white':'red',s*.26,-.063,.799,.068,.046,.039)
+          q.ball(d.costume==='pacifista'?'red':'white',s*.26,-.063,.799,.068,.046,.039)
           for(let j=0;j<4;j++)q.ball('black',s*(.591+.044*Math.sin(j)),.191-j*.177,.021,.246,.233,.251)
         }
       }
