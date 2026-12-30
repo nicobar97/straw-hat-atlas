@@ -1,3 +1,4 @@
+import {CylinderGeometry,ExtrudeGeometry,Path,Shape} from 'three'
 import {falls} from '../tide.js'
 import {pi,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow} from './palette.js'
 
@@ -76,7 +77,7 @@ export const newWorld={
     if(detail)for(let j=-3;j<=3;j++)box(.607+j*.029,.314,.498,.014,.056,.007,ink,0,-.43)
   },
   // Dressrosa
-  29({detail,box,ball,drum,rim,circle,isle,house,castle}){
+  29({detail,add,box,ball,drum,rim,circle,isle,house,castle,tree}){
     isle(0,0,1,.17,0x82ad54,0x9b775e,0xb98c6c)
     circle(39,.89,(x,z,a,j)=>{
       // Leave a break in the ring at the harbor.
@@ -90,16 +91,54 @@ export const newWorld={
       house(x,z,.736+.139*Math.sin(j*2.72),.172,j%4?tile:blue,chalk,a)
     })
     drum(.168,.17,-.166,.218,.863,stone,.284,12);drum(.168,1.033,-.166,.321,.046,grass)
+    circle(11,.224,(x,z,a,j)=>{
+      const height=.41+.28*Math.sin(j*4.6)**2
+      drum(x+.168,.17,z-.166,.056,height,j%3?0xa88160:0x9d755b,.043,6)
+      if(detail&&j%3===0)tree(x+.168,z-.166,.31,.16+height)
+    })
     castle(.168,-.166,1.081,.541,tile)
-    circle(17,.29,(x,z,a)=>box(x-.19,.348,z+.249,.091,.336,.052,chalk,a))
-    rim(-.19,.529,.249,.29,.042,0xd59e55);
-    for(const y of [.302,.432]){
-      rim(-.19,y,.249,.296,.019,0xc58a5a)
-      if(detail)circle(17,.289,(x,z,a)=>box(x-.19,y-.058,z+.249,.058,.081,.013,0x764942,a))
+    // Corrida Colosseum. A circular fighting platform stands clear of
+    // the water moat. Recess each arcade behind the outer buttresses.
+    const cx=-.19,cz=.249
+    drum(cx,.17,cz,.287,.067,0xb7744f,.287,36)
+    drum(cx,.236,cz,.264,.006,0x208fa6,.264,36)
+    drum(cx,.24,cz,.165,.062,0xa9754c,.165,32)
+    drum(cx,.302,cz,.165,.01,0xffd998,.165,32)
+    rim(cx,.313,cz,.142,.006,chalk)
+    for(const y of [.263,.353,.443,.533]){
+      rim(cx,y,cz,.286,.018,0xd39864)
+      rim(cx,y+.009,cz,.286,.012,chalk)
     }
-    drum(-.361,.17,-.354,.178,.362,0x92755e,.208,9)
-    ball(-.361,.524,-.354,.212,.064,.209,0xf2cc27)
-    if(detail)circle(25,.159,(x,z,a,j)=>ball(x-.361,.573,z-.354,.023,.019,.021,j%3?gold:snow))
+    // Punch the openings through one bay of the wall, then repeat it.
+    const bay=new Shape()
+    bay.moveTo(-.051,0);bay.lineTo(.051,0);bay.lineTo(.051,.35);bay.lineTo(-.051,.35);bay.closePath()
+    for(const y of [.01,.1,.19,.28]){
+      const arch=new Path()
+      arch.moveTo(-.03,y);arch.lineTo(-.03,y+.034)
+      arch.absarc(0,y+.034,.03,pi,0,true)
+      arch.lineTo(.03,y);arch.closePath()
+      bay.holes.push(arch)
+    }
+    const arcades=new ExtrudeGeometry(bay,{depth:.021,bevelEnabled:false,curveSegments:detail?5:2})
+    circle(18,.29,(x,z,a,j)=>{
+      const b=a+pi/18
+      add(arcades.clone(),j%3===0?0xe7b785:0xf9d39f,cx+.265*Math.sin(b),.18,cz+.265*Math.cos(b),0,b)
+      box(cx+x,.358,cz+z,.017,.358,.027,chalk,a)
+      if(j%3===0){
+        drum(cx+x,.53,cz+z,.006,.116,gold,.006,5)
+        box(cx+x+.041,.615,cz+z,.086,.041,.009,j%2?tile:blue)
+      }
+    })
+    arcades.dispose()
+    if(detail)for(let k=0;k<3;k++)rim(cx,.282+k*.047,cz,.216+.019*k,.018,k===1?tile:0xb26b44)
+    drum(-.361,.17,-.354,.223,.348,0xb38d5e,.183,13)
+    drum(-.361,.518,-.354,.187,.028,leaf,.199,20)
+    drum(-.361,.541,-.354,.186,.014,0xffdb29,.18,22)
+    drum(-.361,.555,-.354,.044,.004,grass)
+    tree(-.361,-.354,.32,.557)
+    if(detail)for(const radius of [.081,.123,.16])circle(21,radius,(x,z,a,j)=>{
+      drum(x-.361,.551,z-.354,.019,.014,j%3?gold:0xfff25c,.022,6)
+    },radius*12)
     for(let j=0;j<4;j++)house(.392+j*.061,.292-j*.134,.643,.172,j%2?0x52a89b:tile)
   },
   // Zou
@@ -178,7 +217,7 @@ export const newWorld={
     }
   },
   // Wano Country
-  32({parts,detail,pivot,box,ball,drum,bend,circle,isle,house,pagoda}){
+  32({parts,detail,add,pivot,box,ball,drum,bend,circle,isle,house,pagoda,tree,beam}){
     // The country sits inside a raised basin. Frame the single seaward
     // spillway with two steep cliff faces, leaving the summit visible.
     isle(0,0,1,.145,0x77615e,0x514b57,0x93806c)
@@ -195,18 +234,63 @@ export const newWorld={
         drum(u,.001,v,.075,h*(.78+.12*Math.cos(i+d)),0x90817c,.039,6)
       }
     })
-    drum(0,.54,-.093,.568,.076,grass,.521,24)
+    // Inland channels separate the capital from the provinces. Keep a
+    // clear crescent of water between the southern shore and the skull.
+    drum(.025,.54,-.033,.38,.076,0xa37e65,.343,16)
+    drum(.025,.612,-.033,.347,.012,grass,.338,16)
+    const districts=[[-.408,.174,.217,0x82ad54],[-.486,-.203,.163,0xc5a668],
+      [.01,-.437,.224,0x8ba461],[.393,-.321,.203,snow],[.498,.061,.17,0x916b52]]
+    for(const [x,z,r,c] of districts){
+      drum(x,.54,z,r,.086,0x987966,r*.91,9)
+      drum(x,.626,z,r*.91,.015,c,r*.86,9)
+      const a=Math.atan2(x,z)
+      box(x*.69,.646,z*.69,.056,.014,.173,wood,a)
+      if(detail)for(const d of [-1,1])box(x*.69+d*.027*Math.cos(a),.658,z*.69-d*.027*Math.sin(a),.008,.023,.174,tile,a)
+    }
+    // Snowy trees in Ringo and the stacks of the weapons works.
+    for(const [x,z,s] of [[.33,-.377,.59],[.448,-.289,.37],[.484,-.387,.42]])tree(x,z,s,.636,snow)
+    for(const [x,z] of [[.544,.042],[-.474,-.194]]){
+      drum(x,.641,z,.071,.074,0x645663,.057,7)
+      for(let j=0;j<3;j++){
+        drum(x+(j-1)*.033,.714,z,.014,.083+.013*j,0x3e3746,.01,6)
+        if(detail)drum(x+(j-1)*.033,.787+.013*j,z,.016,.018,stone,.016,6)
+      }
+    }
+    tree(-.48,.232,.54,.641)
+    tree(-.55,.168,.37,.641)
+    drum(-.155,.54,-.355,.295,.088,stone,.286,12)
     drum(-.155,.606,-.355,.285,.977,0x5b6187,.092,13)
     drum(-.155,1.347,-.355,.148,.244,snow,.095,13)
     drum(-.155,1.589,-.355,.068,.004,0x737992)
     pagoda(.157,-.012,.616,.578,5,tile,0x184861)
     for(const i of [-1,1]){
-      house(i*.323,.164,.65,.616,ink)
-      for(let j=0;j<4;j++)ball(i*(.32+.118*Math.sin(j)),.699,-.25+j*.135,.077,.081,.069,pink)
+      house(i<0?-.352:.215,i<0?.231:.179,.57,i<0?.641:.623,ink)
+      for(let j=0;j<3;j++)tree(i*(.21+.047*Math.sin(j)),.063-j*.134,.4+j*.071,.62,pink)
       box(.097*i,.655,.384,.022,.209,.022,tile)
     }
+    box(0,.609,.376,.258,.019,.212,wood)
+    for(const d of [-1,1])drum(.096*d,.545,.405,.016,.073,ink)
     box(0,.72,.384,.247,.023,.03,tile)
     box(0,.774,.384,.292,.027,.038,ink)
+    // Onigashima sits south of the capital, just east of the spillway.
+    const skull=0x594455
+    drum(.31,.543,.532,.187,.128,0x40394a,.159,12)
+    ball(.31,.768,.532,.176,.159,.133,skull)
+    box(.31,.685,.635,.172,.076,.073,skull)
+    for(const side of [-1,1]){
+      ball(.31+side*.073,.779,.643,.052,.04,.021,ink,side*.26)
+      ball(.31+side*.073,.777,.661,.031,.013,.008,0xff7431,side*.26)
+      bend([[.31+side*.121,.803,.543],[.31+side*.211,.84,.536],
+        [.31+side*.267,.912,.52],[.31+side*.269,.987,.507]],.039,0xe9c896)
+      add(new CylinderGeometry(.003,.042,.105,9),chalk,.31+side*.249,1.021,.498,-.15,0,side*.4)
+      if(detail)for(let i=0;i<3;i++)box(.31+side*(.014+i*.026),.68,.677,.018,.033,.011,chalk)
+    }
+    ball(.31,.739,.661,.02,.025,.014,ink)
+    // The giant katana emerges from the rocks beside the skull.
+    beam([.438,.59,.594],[.498,.921,.612],.017,0x928ba9)
+    beam([.495,.904,.612],[.521,1.035,.618],.023,0xb43732)
+    drum(.496,.909,.611,.053,.019,gold,.053,9)
+    if(detail)for(let i=0;i<5;i++)drum(.499+i*.005,.934+i*.023,.615,.024,.007,chalk,.024,8)
     const start=parts.length
     for(let i=-2;i<=2;i++){
       const x=.033*i
