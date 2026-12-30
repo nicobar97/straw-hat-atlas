@@ -15,6 +15,11 @@ Resume|Riprendi|Reprendre|Retomar|Fortsetzen|再開
 Start here|Inizia qui|Commencer ici|Empieza aquí|Hier starten|ここから開始
 Continue|Continua|Continuer|Continuar|Weiter|続き
 Watch route|Guarda il viaggio|Voir le trajet|Ver viaje|Reise ansehen|航路を再生
+Play a scene|Riproduci una scena|Lire une scène|Ver una escena|Szene abspielen|シーンを再生
+Scene {n} of {total}|Scena {n} di {total}|Scène {n} sur {total}|Escena {n} de {total}|Szene {n} von {total}|シーン {n} / {total}
+Next scene|Scena successiva|Scène suivante|Escena siguiente|Nächste Szene|次のシーン
+Previous scene|Scena precedente|Scène précédente|Escena anterior|Vorherige Szene|前のシーン
+Replay scene|Rivedi scena|Revoir la scène|Repetir escena|Szene wiederholen|もう一度再生
 Replay from Foosha|Riparti da Foosha|Repartir de Foosha|Repetir desde Foosha|Ab Foosha wiederholen|フーシャ村から再生
 Review journey|Rivedi viaggio|Revoir le voyage|Repasar viaje|Reiserückblick|旅を振り返る
 Latest mapped stop|Ultima tappa in mappa|Dernière escale connue|Última parada en el mapa|Letzte kartierte Station|最新の寄港地

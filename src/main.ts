@@ -16,7 +16,8 @@ import {merryStart,sunnyStart,vesselName} from './data/crew.js'
 import {seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
 import {characterName,loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
-import {playbackAt,playbackShipScale,routeFraming} from './data/playback.js'
+import {playbackAt,playbackShipScale,routeFraming,sceneKey} from './data/playback.js'
+import {scenePicker,sceneTitle} from './features/atlas/scene-picker.js'
 import {routeTrack} from './scene/route-track.js'
 import {mountainRun,ridgeGeometry} from './scene/ridge.js'
 import {time} from './scene/tide.js'
@@ -161,7 +162,8 @@ export function mount(initialLoad=false){
   }
   function record(id:number,replace=false){
     const url=new URL(location.href)
-    if(url.searchParams.get('place')===String(id))return
+    if(url.searchParams.get('place')===String(id)&&!url.searchParams.has('scene'))return
+    url.searchParams.delete('scene')
     url.searchParams.delete('animal')
     url.searchParams.set('place',String(id))
     history[replace?'replaceState':'pushState'](history.state,'',url)
@@ -299,6 +301,7 @@ export function mount(initialLoad=false){
     panel.classList.remove('watch')
     viewer.reveal()
     panel.querySelector('.route-cue')?.remove()
+    showScene?.(-1)
     cx=w/2;cy=h*.49
     update();draw()
   }
@@ -346,6 +349,7 @@ export function mount(initialLoad=false){
     const trip=world&&!p.extra?world.sail(p):null
     showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selectLocal,options,viewer,pause,directory,
       reading,watch:watch&&!!timer,detour:current!==bookmark,commit:()=>choose(id,{advance:true})})
+    showScene=options.safe||p.extra?undefined:scenePicker(panel,playbackAt(id),(i:number)=>playScene(id,i))
     update()
     if(watch)return
     if(globe&&nav.target===p.id&&z>3.1)return
@@ -360,6 +364,7 @@ export function mount(initialLoad=false){
   // The camera and ship sample one distance-based course. Only commit the
   // next stop after the crossing so the outward crew and vessel stay aboard.
   let beats=playbackAt(0),index=0,elapsed=0,previous=0,unit=1,routeScale=1,wide=0
+  let showScene:ReturnType<typeof scenePicker>|undefined
   let fallback:ReturnType<typeof routeTrack>|undefined,river:ReturnType<typeof mountainRun>|undefined
   function startBeat(){
     const beat=beats[index]
@@ -375,9 +380,13 @@ export function mount(initialLoad=false){
       matchup.textContent=characterName(beat.hero)+'  ×  '+characterName(beat.opponent)
       cue.append(matchup,t(beat.label))
     }else if(beat.kind==='sail'){
-      cue.textContent=(beat.label?t(beat.label)+' ':'')+'→ '+placeName(journey[current+1])
+      cue.textContent=sceneTitle(beat)
     }else cue.textContent=t(beat.label)
     panel.querySelector('.detail')?.prepend(cue)
+    showScene?.(index)
+    const url=new URL(location.href)
+    url.searchParams.set('scene',sceneKey(beat))
+    history.replaceState(history.state,'',url)
     frameRoute()
   }
   function frameRoute(){
@@ -389,11 +398,25 @@ export function mount(initialLoad=false){
     routeScale=Math.max(1.7,Math.min(6.6,right/161,(bottom-top)/99))
     unit=Math.max(16,Math.min(70,right/8.4,(bottom-top)/5.5))
   }
-  function visit(id:number){
+  function visit(id:number,start=0){
     choose(id,{advance:true,replace:true,watch:true})
     beats=playbackAt(id)
-    index=0
+    index=start
     startBeat()
+  }
+  function playScene(id:number,start=0){
+    if(options.safe)return
+    if(timer&&current===id){
+      index=start
+      startBeat()
+    }else{
+      suspended=false
+      cancelAnimationFrame(frame);frame=0;zoomButtons.cancel();rotation.reset();resetOrbit()
+      wide=0
+      z=globe?2.65:Math.min(9,Math.max(3,3900/w))
+      timer=requestAnimationFrame(playFrame)
+      visit(id,start)
+    }
   }
   function playFrame(now:number){
     if(!timer)return
@@ -435,15 +458,14 @@ export function mount(initialLoad=false){
       update();frameRoute()
       return
     }
-    cancelAnimationFrame(frame);frame=0;zoomButtons.cancel();rotation.reset();resetOrbit()
-    wide=0
-    z=globe?2.65:Math.min(9,Math.max(3,3900/w))
-    timer=requestAnimationFrame(playFrame)
-    visit(current===last?0:current)
+    playScene(current===last?0:current)
   }
-  panel.addEventListener('click',pause,true)
-  panel.addEventListener('keydown',pause)
-  panel.addEventListener('wheel',pause,{passive:true})
+  const stopUnlessPicker=(event:Event)=>{
+    if(!(event.target instanceof Element&&event.target.closest('.scene-picker')))pause()
+  }
+  panel.addEventListener('click',stopUnlessPicker,true)
+  panel.addEventListener('keydown',stopUnlessPicker)
+  panel.addEventListener('wheel',stopUnlessPicker,{passive:true})
   $<HTMLButtonElement>('#prev').onclick=()=>{pause();step(-1)}
   $<HTMLButtonElement>('#next').onclick=()=>{pause();step(1)}
   $('#log').onclick=()=>{pause();choose(bookmark,{advance:true})}
@@ -660,6 +682,11 @@ export function mount(initialLoad=false){
       const id=Number(deepLink)
       if(hiddenStop(places[id]))choose(bookmark,{replace:true})
       else {
+        const key=new URLSearchParams(location.search).get('scene')
+        if(key&&!options.safe&&journey[id]){
+          const scene=playbackAt(id).findIndex(beat=>sceneKey(beat)===key)
+          if(scene>=0)return playScene(id,scene)
+        }
         if(!started&&!places[id].extra)mark(id)
         choose(id,{restore:true})
       }

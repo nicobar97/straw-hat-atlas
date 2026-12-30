@@ -1,7 +1,7 @@
 import {sailingCourse,anchorage} from '../src/data/course.js'
 import {W,H} from '../src/data/chart.js'
 import {siteWidth} from '../src/scene/tide.js'
-import {elders,playbackAt,routeFraming} from '../src/data/playback.js'
+import {elders,playbackAt,routeFraming,sceneKey} from '../src/data/playback.js'
 import {routeStage} from '../src/scene/route-stage.js'
 import {voyage} from '../src/scene/voyage.js'
 import {Group} from 'three'
@@ -67,6 +67,7 @@ for(let i=0;i<journey.length;i++){
  const v=voyage(i),deck=new Group()
  deck.add(v.root)
  const beats=timeline[i]
+ assert.equal(new Set(beats.map(sceneKey)).size,beats.length,'Unique scene links at '+i)
  assert.equal(beats.filter(b=>b.kind==='sail').length,Number(i<journey.length-1))
  for(const beat of beats){
    assert(beat.duration>0)

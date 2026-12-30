@@ -11,7 +11,7 @@
     "test:depth": "node tests/depth.cjs",
     "test:motion": "node tests/motion.cjs && node tests/ui-motion.mjs",
     "test:navigation": "node tests/navigation.mjs",
-    "test:journey": "node tests/journey.mjs",
+    "test:journey": "node tests/journey.mjs && node tests/scene-picker.mjs",
     "test:route-render": "node tests/route-render.mjs",
     "test:travel": "node tests/voyage.mjs && node tests/passages.mjs && node tests/playback.mjs && node tests/travel.mjs",
     "test:sections": "node tests/sections.mjs",

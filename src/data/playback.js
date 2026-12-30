@@ -9,6 +9,13 @@ import {moveFor} from './shapes.js'
 // and Sabaody. A burst is an escape, never an arrival effect on the next ship.
 export const playbackShipScale=.40
 
+// Keep scene links stable as events are inserted or translated.
+export function sceneKey(beat){
+  if(beat.kind!=='fight')return beat.kind
+  if(beat.power!=='base')return beat.power
+  return beat.opponent.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+}
+
 // Stay close from port to port. Give consecutive story scenes a single
 // wide shot and ease back to the deck as the last one finishes.
 export function routeFraming(beats,index,progress){
