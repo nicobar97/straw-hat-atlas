@@ -2,6 +2,28 @@ import {CylinderGeometry,ExtrudeGeometry,Path,Shape} from 'three'
 import {falls} from '../tide.js'
 import {pi,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow} from './palette.js'
 
+// Share the skull, horns and sword between the Wano model and its descent.
+export function onigashima({detail,add,box,ball,drum,bend,beam}){
+  const skull=0x594455
+  drum(.31,.543,.532,.187,.128,0x40394a,.159,12)
+  ball(.31,.768,.532,.176,.159,.133,skull)
+  box(.31,.685,.635,.172,.076,.073,skull)
+  for(const side of [-1,1]){
+    ball(.31+side*.073,.779,.643,.052,.04,.021,ink,side*.26)
+    ball(.31+side*.073,.777,.661,.031,.013,.008,0xff7431,side*.26)
+    bend([[.31+side*.121,.803,.543],[.31+side*.211,.84,.536],
+      [.31+side*.267,.912,.52],[.31+side*.269,.987,.507]],.039,0xe9c896)
+    add(new CylinderGeometry(.003,.042,.105,9),chalk,.31+side*.249,1.021,.498,-.15,0,side*.4)
+    if(detail)for(let i=0;i<3;i++)box(.31+side*(.014+i*.026),.68,.677,.018,.033,.011,chalk)
+  }
+  ball(.31,.739,.661,.02,.025,.014,ink)
+  // The giant katana emerges from the rocks beside the skull.
+  beam([.438,.59,.594],[.498,.921,.612],.017,0x928ba9)
+  beam([.495,.904,.612],[.521,1.035,.618],.023,0xb43732)
+  drum(.496,.909,.611,.053,.019,gold,.053,9)
+  if(detail)for(let i=0;i<5;i++)drum(.499+i*.005,.934+i*.023,.615,.024,.007,chalk,.024,8)
+}
+
 export const newWorld={
   // Fish-Man Island
   27({detail,rand,pick,ball,drum,bend,bubble,circle,isle,castle,windows}){
@@ -273,24 +295,7 @@ export const newWorld={
     box(0,.72,.384,.247,.023,.03,tile)
     box(0,.774,.384,.292,.027,.038,ink)
     // Onigashima sits south of the capital, just east of the spillway.
-    const skull=0x594455
-    drum(.31,.543,.532,.187,.128,0x40394a,.159,12)
-    ball(.31,.768,.532,.176,.159,.133,skull)
-    box(.31,.685,.635,.172,.076,.073,skull)
-    for(const side of [-1,1]){
-      ball(.31+side*.073,.779,.643,.052,.04,.021,ink,side*.26)
-      ball(.31+side*.073,.777,.661,.031,.013,.008,0xff7431,side*.26)
-      bend([[.31+side*.121,.803,.543],[.31+side*.211,.84,.536],
-        [.31+side*.267,.912,.52],[.31+side*.269,.987,.507]],.039,0xe9c896)
-      add(new CylinderGeometry(.003,.042,.105,9),chalk,.31+side*.249,1.021,.498,-.15,0,side*.4)
-      if(detail)for(let i=0;i<3;i++)box(.31+side*(.014+i*.026),.68,.677,.018,.033,.011,chalk)
-    }
-    ball(.31,.739,.661,.02,.025,.014,ink)
-    // The giant katana emerges from the rocks beside the skull.
-    beam([.438,.59,.594],[.498,.921,.612],.017,0x928ba9)
-    beam([.495,.904,.612],[.521,1.035,.618],.023,0xb43732)
-    drum(.496,.909,.611,.053,.019,gold,.053,9)
-    if(detail)for(let i=0;i<5;i++)drum(.499+i*.005,.934+i*.023,.615,.024,.007,chalk,.024,8)
+    onigashima({detail,add,box,ball,drum,bend,beam})
     const start=parts.length
     for(let i=-2;i<=2;i++){
       const x=.033*i

@@ -56,7 +56,11 @@ assert.deepEqual(kinds(26),['reunion','fight','coating','dive','sail'])
 assert.deepEqual(kinds(27).slice(-4),['noah','blood','surface','sail'])
 assert.deepEqual(kinds(28),['visit','duel','fight','children','sail'])
 assert.deepEqual(kinds(29),['visit','corrida','flame','cage','fight','fight','release','sail'])
-assert.deepEqual(kinds(33).slice(-4),['elders','escape','haki','sail'])
+assert.deepEqual(kinds(30),['visit','shower','raizo','stone','jack','sail'])
+assert.deepEqual(kinds(31),['visit','lunch','wedding','mirror','fight','wave','sail'])
+assert.deepEqual(kinds(32),['visit','fight','split','fight','fight','fight','fight','landing','falls','sail'])
+assert.deepEqual(kinds(33),['visit','fight','fight','bonney','fight','elders','escape','haki','sail'])
+assert.deepEqual(kinds(34),['visit','elbaf'])
 assert.equal(timeline.flat().filter(b=>b.environment&&!b.story).length,16)
 const events=timeline.flat().filter(b=>b.environment).map(b=>b.kind)
 assert.equal(new Set(events).size,events.length,'Each environment event has a stable key')
@@ -136,6 +140,25 @@ for(let i=0;i<journey.length;i++){
        assert.equal(frame.getObjectByName('Flame-Flame Fruit').visible,t<.47)
        assert.equal(frame.getObjectByName('First flame').visible,t>.47)
      }
+     if(beat.kind==='raizo')for(const name of ['Raizo','Nekomamushi','Inuarashi'])assert(frame.getObjectByName(name))
+     if(beat.kind==='stone')assert(frame.getObjectByName('Road Poneglyph'))
+     if(beat.kind==='jack'&&t===.55)assert(frame.getObjectByName('Zunesha’s trunk').rotation.z>1)
+     if(beat.kind==='lunch')assert(frame.getObjectByName('Lunch basket'))
+     if(beat.kind==='wedding')assert.equal(frame.getObjectByName('Sanji').userData.appearance,'look-tea')
+     if(beat.kind==='mirror'){
+       assert.equal(frame.getObjectByName('Mirro-World').visible,t>.55)
+       assert.equal(frame.getObjectByName('Charlotte Katakuri').userData.appearance,'base')
+     }
+     if(beat.kind==='landing'){
+       assert.equal(frame.getObjectByName('Kozuki Momonosuke').userData.appearance,'dragon')
+       if(t>=.84)assert(frame.getObjectByName('Onigashima').position.y<-1.22)
+     }
+     if(beat.kind==='bonney'){
+       assert.equal(frame.getObjectByName('Jewelry Bonney').userData.appearance,'child')
+       assert.equal(frame.getObjectByName('Jaygarcia Saturn').userData.appearance,'gyuki')
+       assert.equal(frame.getObjectByName('Bartholomew Kuma').userData.costume,'father')
+     }
+     if(beat.kind==='elbaf')for(const level of ['Underworld','Sun World','Heaven World'])assert(frame.getObjectByName(level))
      if(beat.kind==='duel'){
        const terrain=frame.getObjectByName('Punk Hazard').children[0]
        assert.equal(terrain.geometry.morphAttributes.position.length,1)

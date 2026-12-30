@@ -103,6 +103,7 @@ export function playbackAt(stop){
     const duration=power==='bajrang'?4800:power==='redroc'?3600:power==='demonio'?3200:2600
     add('fight',move,duration,{hero,enemy,defender,opponent,strike,appearance,power,costume,authored:key!=='base'})
     if(index===0)moments('afterFirst')
+    if(stop===33&&enemy==='Borsalino')moments('rescue')
     if(power==='redroc')event(['split','Luffy and Kaido split the sky'])
   }
   moments('won')

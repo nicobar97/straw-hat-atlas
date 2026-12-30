@@ -208,13 +208,7 @@ export const featured={
       for(const s of sides)for(let j=0;j<5;j++)p.ball('white',s*(.447+.027*j),3.817+j*.116,.326+.009*j,.044,.061,.031)
       p.ring('white',0,4.592,.569,.261,.029)
       for(const s of sides)p.line('white',.034,[s*.218,4.726,.584],[s*.413,4.871,.506],[s*.673,4.889,.367])
-      if(d.costume==='pacifista'){
-        // A metal emitter in the palm replaces Kuma's paw pad and book.
-        const palm=d.parts(left.group('Laser emitter',-1.126,5.062,.779))
-        palm.ball('silver',0,0,0,.232,.235,.137)
-        palm.ring(ink,0,0,.119,.149,.032)
-        palm.ball('yellow',0,0,.151,.117,.123,.051)
-        palm.star('cream',0,0,.199,.116)
+      if(d.costume==='pacifista'||d.costume==='father'){
         q.drum('white',0,.647,0,.753,.812,.53)
         q.ball('white',0,.865,0,.74,.211,.719)
         q.ball('white',0,.396,.489,.89,.074,.652)
@@ -223,9 +217,18 @@ export const featured={
           q.ball('white',s*.62,.927,0,.18)
           q.ball(ink,s*.62,.944,.069,.118,.123,.11)
           q.ball(ink,s*.26,-.063,.738,.211,.106,.064)
-          q.ball('red',s*.26,-.063,.799,.068,.046,.039)
-          right.box('silver',.726+s*.098,4.27,.649,.071,.129,.15)
+          q.ball(d.costume==='father'?'white':'red',s*.26,-.063,.799,.068,.046,.039)
+          for(let j=0;j<4;j++)q.ball('black',s*(.591+.044*Math.sin(j)),.191-j*.177,.021,.246,.233,.251)
         }
+      }
+      if(d.costume==='pacifista'){
+        // A metal emitter in the palm replaces Kuma's paw pad and book.
+        const palm=d.parts(left.group('Laser emitter',-1.126,5.062,.779))
+        palm.ball('silver',0,0,0,.232,.235,.137)
+        palm.ring(ink,0,0,.119,.149,.032)
+        palm.ball('yellow',0,0,.151,.117,.123,.051)
+        palm.star('cream',0,0,.199,.116)
+        for(const s of sides)right.box('silver',.726+s*.098,4.27,.649,.071,.129,.15)
         q.ball(ink,0,-.394,.688,.18,.121,.072)
         q.ball('yellow',0,-.399,.736,.126,.083,.061)
         return
@@ -233,6 +236,16 @@ export const featured={
       left.ball(tan,-1.126,5.067,.721,.22,.346,.131)
       left.ball('pink',-1.126,5.082,.844,.122,.153,.036)
       for(let j=0;j<4;j++)left.ball('pink',-1.265+j*.092,5.279,.823,.039,.068,.025)
+      if(d.costume==='father'){
+        // After the climb and the attack at Mary Geoise, his face and
+        // coat are damaged and he has no book in his striking hand.
+        for(let i=0;i<5;i++){
+          q.ball(i%2?0x503839:0x282737,.462+.122*Math.sin(i),.079*i,.56,.154,.121,.094)
+          p.line(0x93534c,.025,[-.549+i*.093,5.197,.427],[-.419+i*.066,5.31,.506])
+        }
+        right.ball(ink,.739,4.217,.57,.204,.223,.201)
+        return
+      }
       right.box(0x693b38,.729,4.267,.684,.351,.736,.153)
       right.box(brass,.729,4.267,.776,.042,.431,.027)
       right.box(brass,.729,4.33,.776,.22,.052,.027)

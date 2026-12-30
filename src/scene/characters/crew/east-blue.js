@@ -444,14 +444,17 @@ export function sanji(parent,parts,key,look){
   for(const s of sides){
     const a=[s*.506,5.389,0],b=s===1?[.909,4.495,-.156]:[-.651,4.51,.028],e=[s*.398,4.104,.198]
     const casual=look?.id==='sky'||look?.id==='grove'
-    p.ball(suit,...a,.182,.161,.181)
+    const serving=look?.mood==='serving'
+    const sleeve=serving?joint(p,parts,'Serving arm',...a):p
+    sleeve.ball(suit,...a,.182,.161,.181)
     if(casual){
       sweep(p,suit,[[...a,.182],[s*.585,5.191,.01,.154],[...b,.136]])
       limb(p,skin,b,e,[[0,.127],[.32,.154],[.942,.091]])
       limb(p,suit,b,e,[[-.073,.168],[.082,.182],[look.id==='sky'?.28:.17,.166]])
-    }else sweep(p,suit,[[...a,.182],[s*.585,5.191,.01,.154],[...b,.127],[...mix(b,e,.143),.158],[...mix(b,e,.827),.098]],24)
-    if(!casual)limb(p,shirt,b,e,[[.808,.102],[.901,.097]])
-    p.ball(skin,...e,.092,.146,.069).rotation.z=-s*.473
+    }else sweep(sleeve,suit,[[...a,.182],[s*.585,5.191,.01,.154],[...b,.127],[...mix(b,e,.143),.158],[...mix(b,e,.827),.098]],24)
+    if(!casual)limb(sleeve,shirt,b,e,[[.808,.102],[.901,.097]])
+    if(serving)sleeve.group('Hand',...e)
+    sleeve.ball(skin,...e,.092,.146,.069).rotation.z=-s*.473
     p.line(shade(suit,2.4),.017,[s*.421,4.191,.176],[s*.271,3.949,.247])
     for(let j=0;j<3;j++)p.ball('gold',s*(.147+j*.011),4.102+j*.343,.245+.013*j,.045,.045,.019)
     strip(p,shirt,[[s*.138,5.821,.137],[s*.274,5.497,.341],[0,4.971,.327]],[[0,5.561,.322],[0,5.361,.354],[0,4.971,.327]])

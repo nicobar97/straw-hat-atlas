@@ -1,6 +1,5 @@
-import * as T from 'three'
 import {florianShapes} from '../strange-seas.js'
-import {luffy,zoro,PI,sin,cos,ease,wood,sand,cream,ink,gold,red,many,reachFor,up} from './stage.js'
+import {luffy,zoro,PI,sin,cos,ease,wood,cream,ink,gold,red,many,reachFor,rubberArm} from './stage.js'
 import {pier,surf,flag} from './harbor.js'
 import {laboon} from './paradise.js'
 
@@ -118,19 +117,8 @@ function apology(api){
   pier(api,1.72,-1.144,0,2.179)
   pier(api,-1.739,-1.161,0,2.12)
   surf(api,-1.44,.37)
-  const hand=hero.getObjectByName('Right shoulder')
-  const grab=reachFor(hand)
+  const grab=rubberArm(api,hero)
   const target=prop('Outstretched hand')
-  // Only the forearm lengthens. Keep the sleeve and fist at their
-  // original size while the rubber arm crosses the water.
-  const palm=hand.getObjectByName('Hand')
-  const length=new T.Vector3(),start=new T.Vector3()
-  const arm=api.model('Rubber forearm',s=>s.drum(0,0,0,.043,.039,1,0xfab781,12))
-  const fist=palm.clone()
-  target.add(fist)
-  fist.position.set(0,0,0)
-  fist.rotation.set(0,.82,1.2)
-  fist.scale.setScalar(.36)
   const other=sniper.getObjectByName('Raised arm')
   const join=reachFor(other)
   for(const d of [-1,1])line(api.root,0xb87a3c,.024,[[2.6*d,-1,.154],[1.84*d,-.891,.171],[.819*d,-1,.154]])
@@ -143,14 +131,7 @@ function apology(api){
     hero.position.x=-1.28-.37*aboard
     hero.rotation.z=-.18*catchUp+.29*aboard
     target.position.set(-.876+1.93*catchUp-2.049*aboard,.318+.483*sin(PI*aboard),.42)
-    grab(target,1)
-    palm.getWorldPosition(start)
-    length.subVectors(target.position,start)
-    arm.scale.y=length.length()
-    arm.position.copy(start)
-    arm.quaternion.setFromUnitVectors(up,length.normalize())
-    arm.visible=fist.visible=arm.scale.y>.12
-    palm.visible=!arm.visible
+    grab(target)
     join(target,catchUp,1.39)
   })
 }

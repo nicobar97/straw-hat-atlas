@@ -51,5 +51,14 @@ export const story={
     ['blood','Jinbe gives Luffy his blood',2700]]},
   28:{won:[['children','Nami and Chopper lead the children out of the lab',3100]]},
   29:{intro:[['corrida','Corrida Colosseum · Luffy enters as Lucy',3600],
-    ['flame','Sabo inherits Ace’s Flame-Flame Fruit',3800]]}
+    ['flame','Sabo inherits Ace’s Flame-Flame Fruit',3800]]},
+  30:{before:[['raizo','The Minks have kept Raizo safe',2900],
+    ['stone','Inside the Whale Tree · The Road Poneglyph',3200],
+    ['jack','Zunesha strikes Jack’s fleet',2900]]},
+  31:{intro:[['lunch','In the rain · Sanji brings Luffy his lunch',3400],
+    ['wedding','The wedding collapses · Escape from the château',3400],
+    ['mirror','Luffy takes Katakuri into the Mirro-World',2900]]},
+  32:{won:[['landing','Momonosuke lands Onigashima outside the capital',3500]]},
+  33:{rescue:[['bonney','Kuma protects Bonney from Saturn',3000]]},
+  34:{intro:[['elbaf','Elbaf · From the Underworld to the Sun World and Heaven World',6200]]}
 }

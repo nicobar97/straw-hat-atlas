@@ -118,3 +118,27 @@ export function storyStage({stop,kind},{group,shape,actor,ring,cleanup}){
       for(const f of updates)f(t)
     }}
 }
+// Keep the sleeve and fist at the actor's scale. Stretch only the exposed
+// part of the arm between the posed wrist and a moving target.
+export function rubberArm(api,actor,side='Right'){
+  const socket=actor.getObjectByName(side+' shoulder')
+  const aim=reachFor(socket),palm=socket.getObjectByName('Hand')
+  const start=new T.Vector3(),length=new T.Vector3(),end=new T.Vector3()
+  const arm=api.model('Rubber forearm',s=>s.drum(0,0,0,.043,.039,1,0xfab781,12))
+  const fist=palm.clone()
+  api.root.add(fist)
+  fist.rotation.set(0,.82,1.2)
+  return (target,progress=1)=>{
+    aim(target,progress)
+    palm.getWorldPosition(start)
+    target.getWorldPosition(end)
+    length.subVectors(end,start).multiplyScalar(progress)
+    arm.scale.y=length.length()
+    arm.position.copy(start)
+    fist.position.copy(start).add(length)
+    palm.getWorldScale(fist.scale)
+    arm.visible=fist.visible=arm.scale.y>.12
+    if(arm.visible)arm.quaternion.setFromUnitVectors(up,length.normalize())
+    palm.visible=!arm.visible
+  }
+}
