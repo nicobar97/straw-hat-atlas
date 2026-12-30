@@ -20,12 +20,14 @@ type Props = {
 
 function Directory({ route, initial, selected, pad, icons, choose, bookmark, hiddenStop }: Props) {
   const [q, setQuery] = useState(initial)
+  const input = useRef<HTMLInputElement>(null)
   const scroll = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const root = scroll.current!
     cascade(root)
     createIcons({ icons, root })
     if (route) root.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'center' })
+    else root.scrollTop = 0
   }, [q, route, icons])
   function results() {
     const unknown = norm(q)
@@ -55,7 +57,11 @@ function Directory({ route, initial, selected, pad, icons, choose, bookmark, hid
     if (!route && unknown) visible.sort((a, b) => Number(direct(b)) - Number(direct(a)))
     const hasDirect = unknown && visible.some(direct)
     if (!visible.length)
-      return <p style={{ padding: '0 12px' }}>{t('No matches. Try an island, sea or crew member.')}</p>
+      return (
+        <p role="status" style={{ padding: '0 12px' }}>
+          {t('No matches. Try an island, sea or crew member.')}
+        </p>
+      )
     return visible.map((p, i) => {
       const group = route && visible[i - 1]?.region !== p.region ? <h3>{t(p.region)}</h3> : ''
       const visit = [17, 21].includes(p.id) ? t('First visit') : [19, 26].includes(p.id) ? t('Return') : ''
@@ -94,7 +100,9 @@ function Directory({ route, initial, selected, pad, icons, choose, bookmark, hid
     <>
       <i data-lucide="search" />
       <input
+        ref={input}
         id="query"
+        aria-controls="directory-results"
         placeholder={label}
         aria-label={label}
         autoComplete="off"
@@ -102,15 +110,34 @@ function Directory({ route, initial, selected, pad, icons, choose, bookmark, hid
         value={q}
         onChange={(event) => setQuery(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === 'Enter' && !event.nativeEvent.isComposing)
-            scroll.current?.querySelector('button')?.click()
+          if (event.nativeEvent.isComposing) return
+          const first = scroll.current?.querySelector('button')
+          if (event.key === 'Enter') first?.click()
+          if (event.key === 'ArrowDown' && first) {
+            event.preventDefault()
+            first.focus()
+          }
         }}
       />
     </>
   )
   return (
     <PanelContent heading={heading}>
-      <div className="scroll" ref={scroll}>
+      <div
+        className="scroll"
+        ref={scroll}
+        id="directory-results"
+        onKeyDown={(event) => {
+          if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+          const buttons = Array.from(event.currentTarget.querySelectorAll('button'))
+          const index = buttons.findIndex((button) => button === event.target)
+          if (index < 0) return
+          event.preventDefault()
+          if (index === 0 && event.key === 'ArrowUp') input.current?.focus()
+          else buttons[index + (event.key === 'ArrowDown' ? 1 : -1)]?.focus()
+        }}
+      >
         {results()}
       </div>
     </PanelContent>

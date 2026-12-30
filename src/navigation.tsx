@@ -11,7 +11,8 @@ import { reveal } from './ui/motion.js'
 import { inject, pageview } from '@vercel/analytics'
 
 // This app performs client-side section swaps; page views are emitted in swap().
-inject({ disableAutoTrack: true })
+const analytics = !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+if (analytics) inject({ disableAutoTrack: true })
 import atlasCSS from './ui/style.css?inline'
 import catalogCSS from './ui/catalog-theme.css?inline'
 import galleryCSS from '../reference/gallery.css?inline'
@@ -140,7 +141,7 @@ function swap(route: Route, url: URL, push: boolean) {
   active = route
   document.title = route.title
   // The generic Vercel injector tracks the initial load; report SPA section changes explicitly.
-  pageview({ route: route.page, path: location.pathname })
+  if (analytics) pageview({ route: route.page, path: location.pathname })
   header.firstElementChild!.replaceWith(route.brand!)
   header.lastElementChild!.replaceWith(route.actions!)
   document.body.append(route.body!)
@@ -190,7 +191,7 @@ async function navigate(url: URL, push: boolean) {
 configure(active)
 active.controller = (await active.load()).mount()
 active.url = location.href
-pageview({ route: active.page, path: location.pathname })
+if (analytics) pageview({ route: active.page, path: location.pathname })
 header.inert = false
 document.documentElement.dataset.ready = ''
 history.scrollRestoration = 'manual'

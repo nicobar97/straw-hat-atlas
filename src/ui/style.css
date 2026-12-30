@@ -387,3 +387,13 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
   #dock .player #next {min-width:0;overflow-wrap:anywhere}
   #dock #play svg {flex:none}
 }
+
+#panel.search #query:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+#directory-results > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}

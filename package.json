@@ -31,7 +31,8 @@
     "test:catalog": "node tests/catalog-filters.mjs && node tests/catalog.mjs",
     "test:lore": "node tests/island-cast.mjs && node tests/lore.mjs",
     "test:haki": "node tests/haki.mjs",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test:directory": "node tests/directory.mjs"
   },
   "type": "module",
   "dependencies": {
