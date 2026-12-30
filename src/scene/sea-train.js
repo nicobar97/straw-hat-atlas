@@ -25,7 +25,12 @@ function tracks(){
   const {x,y}=shiftStation
   yard.box(0x89543c,x,.81,y,16,1.58,10)
   yard.box(0xe4c583,x,1.66,y,17,.4,11)
-  yard.cabin(x-1,1.88,9,4.2,5,cream,red)
+  yard.box(cream,x-1,4,y,9,4.2,5)
+  yard.box(red,x-1,6.36,y,10,.64,6.2)
+  for(const d of sides)for(let j=-1;j<3;j++){
+    yard.box(ink,x-2+j*2,4.4,y+d*2.52,1.45,1.82,.22)
+    yard.box(0x74ccdc,x-2+j*2,4.55,y+d*2.68,.93,1.11,.16)
+  }
   yard.rod(brass,[x+5,1.6,y],[x+5,13,y],.36)
   yard.box(red,x+7.5,12,y,5,2.4,.4)
   const mesh=yard.finish()
@@ -128,7 +133,6 @@ export function seaTrain(world,flat){
   let train
   return (view,playing)=>{
     // Tracks are part of the local seascape even when route dots are off.
-    globe.visible=view.zoom<3.1||!!playing
     chart.position.set(W*Math.round((view.x-shiftStation.x)/W)-view.x,view.y,0)
     frame.visible=playing?.beat.transport==='train'
     if(!frame.visible)return

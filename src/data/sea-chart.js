@@ -58,3 +58,87 @@ export const blueLands=[
     ['Sorbet Church',3666,1620,'district',49],['Treasure Island',3163,1424,'district',48]
   ])
 ]
+
+export const paradise=[
+  ...group('Paradise',[
+    ['Cactus Island',2348,999,'district',10],['Kyuka Island',2504,1017,'town'],
+    ['Renaisse',2641,1042,'village'],['Skull Island',2591,1113,'skull'],
+    ['{Bourgeois Kingdom}',2496,1150,'keep'],['Nanimonai Island',2746,991,'desert'],
+    ['Foolshout Island',2778,1102,'village'],['{Vodka Kingdom}',2806,1176,'keep'],
+    ['Sandy Island',2802,912,'region',13],['Rainbase',2779,933,'district',13,'Rain Dinners'],
+    ['Alubarna',2805,930,'district',13],['Erumalu',2783,957,'district',13],
+    ['Nanohana',2808,957,'district',13],['Tamarisk',2829,942,'district',13],
+    ['Ukkari Island',3045,918,'forest'],['{Birka}',3116,900,'sky',15],
+    ['Giant shadows',2990,974,'shadows',14,'Skypiean shadows'],
+    ['Mock Town',2966,1015,'district',14],['Knock Up Stream',3024,1053,'spout',14],
+    ['Upper Yard',3074,1005,'district',15,'Shandora'],['Angel Island',3099,1037,'district',15],
+    ['{Shade Port}',2981,1178,'town'],['{Aoi Kingdom}',3071,1133,'keep'],
+    ['G-8',3190,1036,'base'],['Kenzan Island',3180,1190,'forest'],
+    ['{Eigis Kingdom}',3250,976,'keep'],['Harahettania',3275,1157,'district',60],
+    ['{G-3}',3407,918,'base'],['{Rommel Kingdom}',3493,919,'keep'],
+    ['Banaro Island',3506,992,'mesa'],['Scrap Island',3485,1051,'district',17],
+    ['Sea Train',3569,1119,'rail',17,'Sea railway Rocketman Puffing Tom'],
+    ['Pucci',3358,1067,'pucci',17],['Shift Station',3413,1119,'rail',17],
+    ['San Faldo',3381,1180,'carnival',17],['St. Poplar',3497,1163,'poplar',17,'Saint Poplar'],
+    ['Guanhao',3604,1184,'base'],['Florian Triangle',3654,982,'florian',20,'Thriller Bark fog'],
+    ['Rumbar Pirates’ ship',3589,1030,'derelict',20,'Brook ghost ship'],
+    ['Flying Fish Riders base',3802,1044,'riders',21,'Rosy Life Riders'],
+    ['Lulusia Kingdom',3863,986,'keep'],['G-2',3905,939,'base'],
+    ['Tarai Current',3791,1171,'current',23,'Tub Current'],
+    ['Gates of Justice',3721,1152,'gate',18],['Red Port',3926,1128,'port',24]
+  ])
+]
+export const newSeas=[
+  ...group('New World',[
+    ['New Marineford',187,946,'base',null,'G-1'],['G-5',176,1149,'base'],
+    ['Mystoria Island',292,974,'forest'],['Risky Red Island',312,1025,'volcano'],
+    ['Raijin Island',291,1082,'thunder'],['{Porco Kingdom}',404,912,'keep'],
+    ['Coastal Ruins',417,972,'ruins'],['{Port Chibaralta Island}',469,1043,'town'],
+    ['Majitatsuka Kingdom',385,1168,'keep'],['Standing Kingdom',530,904,'keep'],
+    ['Mogaro Kingdom',491,955,'keep'],['Cartel Island',603,967,'village'],
+    ['Prodence Kingdom',552,1159,'keep'],['Broc Coli Island',679,906,'forest'],
+    ['Applenine Island',712,1029,'grove'],['Green Bit',667,1055,'bridge',29],
+    ['Flower Hill',616,1068,'district',29],['Royal Palace',625,1082,'district',29],
+    ['Acacia',601,1109,'district',29],['Corrida Colosseum',614,1094,'district',29,'Corrida Coliseum Lucy'],
+    ['Yukiryu Island',734,1194,'winter'],['{Baltigo}',894,1192,'ruins'],
+    ['{Pepe Kingdom}',954,1153,'keep'],['Karai Bari Island',1118,1172,'circus'],
+    ['Foodvalten Island',1178,1040,'forest'],['Balloon Terminal',1143,956,'balloon'],
+    ['Marine G5 General Hospital',1262,1118,'hospital'],['{Mount Kintoki}',1245,1185,'mesa'],
+    ['G-14',1310,1099,'base'],['Sphinx Island',1400,1084,'village'],
+    ['Doerena Kingdom',1433,1178,'keep'],['{Vira}',1631,1180,'village'],
+    ['Whale Tree',1041,1118,'district',30],['Onigashima',1266,949,'district',32,'Skull Dome'],
+    ['Kuri',1236,900,'district',32],['Kibi',1266,889,'district',32],
+    ['Ringo',1299,904,'district',32],['Flower Capital',1273,911,'district',32],
+    ['Udon',1257,929,'district',32],['Hakumai',1286,930,'district',32],
+    ['Heaven World',1464,937,'district',34],['Sun World',1463,973,'district',34],
+    ['Underworld',1463,1010,'district',34]
+  ])
+]
+
+// Radiating confectionery islands around Whole Cake, measured separately
+// from the central cake. Leave the southern shipping lane open to Zou.
+export const totto=group('Totto Land',[
+  ['Sanshoku',782,896],['Rokumitsu',831,891],['Kinko',895,882],['Fruits',938,884],
+  ['100% Island',984,883],['Milenge',1007,895],['Potato',1050,907],
+  ['Komugi',778,934],['Yakigashi',835,911],['Noko',884,914],['Margarine',874,932],
+  ['Cutlery',926,936],['Ice',961,930],['Kibo',1016,932],['Milk',1070,944],
+  ['Futoru',828,952],['Tanega',792,971],['Poripori',872,977],['Jelly',985,976],
+  ['Liqueur',1035,968],['Piepie',781,1004],['Black',827,997],['Biscuits',875,1011],
+  ['Nuts',929,1022],['Candy',969,1010],['Funwari',1037,1012],['Unique',813,1022],
+  ['Kimi',854,1045],['Cheese',904,1041],['Jam',958,1045],['Cacao',1004,1041],
+  ['Topping',815,1059],['Package',877,1072],['Flavor',934,1073],['Loving',982,1067]
+].map(([name,x,y])=>[name.endsWith('Island')?name:name+' Island',x,y,'sweet',31,
+  name==='Cacao'?'Chocolat Town':name==='Nuts'?'Nuts City':undefined]))
+export const landmarks=[...blueLands,...paradise,...newSeas,...totto].map((p,index)=>({...p,index}))
+
+// A few berths overlap at miniature scale. Put these structures just
+// inland of the sailing line, keeping the measured positions above.
+const inland={
+  'Kyuka Island':[6,6],'Nanimonai Island':[-2,5],'G-8':[3,-23],
+  'Flying Fish Riders base':[5,-17],'Red Port':[5,-2],'G-14':[1,3],
+  'Nuts Island':[2,11],'Candy Island':[6,-11],'Cacao Island':[-4,10]
+}
+export function landmarkPoint(p){
+  const [dx,dz]=inland[p.name]??[0,0]
+  return {x:p.x+dx,y:p.y+dz}
+}

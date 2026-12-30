@@ -7,6 +7,8 @@ import {extraIslands,siteWidth,chartTilt} from './tide.js'
 import {places,journey} from '../data/places.js'
 import {addLife,animateModel,disposeModel} from './island-life.js'
 import {wildlife} from './wildlife.js'
+import {strangeSeas} from './strange-seas.js'
+import {archipelago} from './archipelago.js'
 import {blueSeas} from './blue-seas.js'
 import {seaTrain} from './sea-train.js'
 import {passages} from './passages.js'
@@ -164,7 +166,10 @@ export function makeWorld(canvas,shipButton,createButton){
     return {p,coasts,globeSite,chartSite,horizon}
   })
   const seas=blueSeas(world,flat)
-  const water=ocean(false,models,seas.surf)
+  const islets=archipelago(world,flat)
+  const mysteries=strangeSeas(world,flat)
+  const surf=seas.surf.concat(islets.surf)
+  const water=ocean(false,models,surf)
   world.add(water,mountain)
   let maps
   function buildChart(){
@@ -175,7 +180,7 @@ export function makeWorld(canvas,shipButton,createButton){
       model.matrix.set(1,0,0,0, 0,Math.cos(chartTilt),-Math.sin(chartTilt),0, 0,1,0,0, 0,0,0,1)
       chartSite.add(model)
     }
-    const plane=ocean(true,models,seas.surf),a=ridge('flat'),b=ridge('flat',1)
+    const plane=ocean(true,models,surf),a=ridge('flat'),b=ridge('flat',1)
     chartMountain=a
     return [-1,0,1].map(i=>{
       const m=new T.Group(),edge=b.clone()
@@ -365,6 +370,8 @@ export function makeWorld(canvas,shipButton,createButton){
     previousFence=latestFence
     positionShip()
     seas.draw(view)
+    islets.draw(view)
+    mysteries(view)
     railway(view,playing)
     traffic(view)
     seaLife(view)
