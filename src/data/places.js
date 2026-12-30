@@ -1,4 +1,4 @@
-import {chartPoint} from './chart.js'
+import {chartPoint,reverseMountain} from './chart.js'
 const east='East Blue',north='North Blue',west='West Blue',south='South Blue',p='Paradise',n='New World',r='Red Line',c='Calm Belt'
 /** @typedef {[string, number, number, string, string, string?]} PlaceRow */
 /** @type {PlaceRow[]} */
@@ -11,7 +11,7 @@ const rows=[
 ['Baratie',2866,651,east,'At Zeff’s floating restaurant, Sanji feeds a starving pirate. He sets sail with Luffy in search of the All Blue.','Sea restaurant'],
 ['Arlong Park',2550,439,east,'Nami asks Luffy for help. He places his hat on her head before the crew march to the stronghold overlooking her home.','Cocoyasi Village · Conomi Islands'],
 ['Loguetown',2258,703,east,'The crew stock up in the town where Roger was born and executed. A storm and a mysterious intervention help them escape Smoker.','Polestar Islands'],
-['Reverse Mountain',2028,1059,r,'Four currents climb the Red Line and meet at its summit. The Merry shoots down the fifth channel into the first half of the Grand Line.','Grand Line entrance · Chapter 101'],
+['Reverse Mountain',reverseMountain.x,reverseMountain.y,r,'Four currents climb the Red Line and meet at its summit. The Merry shoots down the fifth channel into the first half of the Grand Line.','Grand Line entrance · Chapter 101'],
 ['Twin Cape',2250,1074,p,'At the lighthouse, Crocus explains the Log Pose. Luffy paints a mark on Laboon and promises the whale a rematch.'],
 ['Whisky Peak',2348,999,p,'A lavish welcome hides an island of bounty hunters. Vivi’s secret changes the course of the Merry.','Whiskey Peak · Cactus Island'],
 ['Little Garden',2462,963,p,'Dorry and Brogy have been dueling here for a century. The giants inspire Usopp to visit their homeland someday.'],

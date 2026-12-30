@@ -393,6 +393,10 @@ export function makeWorld(canvas,shipButton,createButton){
     pick,sail,onShip,follow,stopTracking,busy,retainIsland,prepareIsland,
     get port(){return port},
     get inHarbor(){return !!focused},
+    riverLift(x,inlet){
+      globeRun??=mountainRun(mountain.geometry,false)
+      return globeRun.liftAt(x,inlet)
+    },
     tick:()=>render(true),
     radius(id){return models.find(m=>m.p.id===modelId(id))?.globeSite.scale.x||.165},
     resize,
@@ -422,6 +426,13 @@ export function makeWorld(canvas,shipButton,createButton){
         water.material.needsUpdate=true
       }
       mountain.receiveShadow=true;mountain.castShadow=close&&site===8
+      // The mountain extends beyond the island-sized shadow frustum.
+      // Keep its edge out of the visible rapids when orbiting the summit.
+      const shadowZoom=mountain.castShadow?.3:1
+      if(light.shadow.camera.zoom!==shadowZoom){
+        light.shadow.camera.zoom=shadowZoom
+        light.shadow.camera.updateProjectionMatrix()
+      }
       const anchor=site===8?.145:site===62?.109:0
       const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
       const lift=playing?(playing.lift??0):(anchor+halfHeight)*tilt

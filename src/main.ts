@@ -143,7 +143,7 @@ export function mount(initialLoad=false){
   function drawLabels(){
     if((timer||suspended)&&world||globe&&z>=3.1){hits=[];return}
     g.globalAlpha=globe?Math.min(1,(3.1-z)/.6):1
-    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl:!!world,hiddenStop,exclusions})
+    hits=overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl:!!world,riverLift:world?.riverLift,hiddenStop,exclusions})
     g.globalAlpha=1
   }
   function refreshLabels(){

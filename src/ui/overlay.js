@@ -1,18 +1,18 @@
 import {legs,railway} from '../data/course.js'
-import {belt} from '../data/chart.js'
+import {belt,chartPoint,reverseMountain} from '../data/chart.js'
 import {places,journey} from '../data/places.js'
 import {wrap,H} from '../scene/world.js'
 import {locale,placeName,t} from '../i18n/index.js'
 const seaLabel=name=>t(name).toLocaleUpperCase(locale)
 const tau=Math.PI*2
-export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl,hiddenStop,exclusions}){
+export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,hover,webgl,riverLift,hiddenStop,exclusions}){
  const hits=[],labels=[],occupied=[],pi=Math.PI, lat=y*pi/H,sl=Math.sin(lat),cl=Math.cos(lat)
  const k=globe?r/545:scale,small=globe&&k<.37,compact=!globe&&k<.23
- const project=(u,v)=>{
+ const project=(u,v,lift=0)=>{
    if(!globe)return [cx+wrap(u-x)*scale,cy+(v-y)*scale,1]
    const a=(u-x)*pi/1800,b=v*pi/H,ca=Math.cos(a)*Math.cos(b),sb=Math.sin(b)
    const i=Math.sin(a)*Math.cos(b),j=sb*cl-ca*sl,cos=Math.cos(.21),sin=Math.sin(.21)
-   return [cx+r*(cos*i-sin*j),cy+r*(sin*i+cos*j),ca*cl+sb*sl]
+   return [cx+r*(1+lift)*(cos*i-sin*j),cy+r*(1+lift)*(sin*i+cos*j),ca*cl+sb*sl]
  }
  const clear=(box,areas=occupied)=>!areas.some(b=>box[0]<b[2]&&b[0]<box[2]&&box[1]<b[3]&&b[1]<box[3])
  function title(text,X,Y,size,color='#fffae9',track=0,weight=600){
@@ -76,11 +76,12 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      g.setLineDash([2,3]);g.lineWidth=2;g.strokeStyle='#ead8a8';g.stroke();g.setLineDash([])
    }
    const [px,py]=project(journey[8].x,journey[8].y)
-   for(const s of [-1,1])for(const v of [-1,1]){
-     g.beginPath();g.moveTo(px,py);g.lineTo(px+s*115*k,py+v*231*k)
+   const {north,inlet,west,south,outlet}=reverseMountain
+   for(const end of [north,inlet,west,south,outlet]){
+     const p=chartPoint(...end),[a,b]=project(p.x,p.y)
+     g.beginPath();g.moveTo(px,py);g.lineTo(a,b)
      g.lineWidth=14*k;g.strokeStyle='#58bde5';g.stroke()
    }
-   g.beginPath();g.moveTo(px,py);g.lineTo(px+166*k,py);g.stroke()
  }
  if(options.route){
    const paths=Array.from({length:4},()=>new Path2D())
@@ -95,7 +96,8 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      for(let j=0;j<=steps;j++){
        const t=j/steps
        const point=at(t)
-       const [px,py,d]=project(point.x,point.y)
+       const lift=globe&&riverLift&&(i===8||i===9)?riverLift(point.x,i===8):0
+       const [px,py,d]=project(point.x,point.y,lift)
        if(webgl&&Math.min(t,1-t)*length<Math.min(18,length*.14))continue
        if(d<.03||Math.abs(px-cx)>w/2+12){prev=null;continue}
        if(prev&&Math.abs(prev[0]-px)>w/2)prev=null
@@ -121,7 +123,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
  g.restore()
  const seen=new Set()
  const nodes=places.filter(p=>!hiddenStop(p)).map(p=>{
-   const [a,b,d]=project(p.x,p.y)
+   const [a,b,d]=project(p.x,p.y,globe&&riverLift&&p.id===8?riverLift(p.x,true):0)
    const active=p.id===selected,hot=p.id===hover
    const featured=[0,5,7,8,12,13,17,21,27,29,31,32,33,34].includes(p.id)
    const size=Math.min(192,(p.extra?82:globe&&p.id<8&&k<.8?87:featured?121:97)*k**.84)*(active?1.18:hot?1.1:1)*(.59+.41*d)

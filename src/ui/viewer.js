@@ -115,6 +115,7 @@ export function inspector(canvas,retainIsland){
     container=el;place=p
     ship=preview
     model=ship?.root||buildModel(place,true)
+    surface.material.uniforms.mountainPool.value=!ship&&place.id===8
     surface.material.uniforms.depthMap.value=poolShelf(model.userData.coasts||[])
     scene.add(model)
     el.prepend(renderer.domElement)

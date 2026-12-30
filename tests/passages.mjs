@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {Group,Vector3,Euler} from 'three'
+import {chartPoint,reverseMountain,belt} from '../src/data/chart.js'
 import {journey} from '../src/data/places.js'
 import {railway,sailingCourse,sailingHeading,anchorage} from '../src/data/course.js'
 import {ridgeGeometry,mountainRun} from '../src/scene/ridge.js'
@@ -17,10 +18,20 @@ for(const flat of [false,true]){
   assert(distance(exit.at(0),points.at(-1))<1e-6)
   assert(distance(exit.at(1),anchorage(cape,siteWidth))<1e-6)
   assert(sample(exit).every(p=>distance(p,cape)>siteWidth(cape)+4))
-  assert(points[0].y<pass.y-150&&points[0].x>pass.x+90)
+  const inlet=chartPoint(...reverseMountain.inlet),outlet=chartPoint(...reverseMountain.outlet)
+  assert(points[0].y < -belt-50&&points[0].x>pass.x)
+  assert(distance(points[0],inlet)<4)
+  assert(distance(points.at(-1),outlet)<5)
   assert(points.some(p=>distance(p,pass)<1))
   assert(points.at(-1).x>pass.x+90)
-  assert(points.slice(-130).every(p=>Math.abs(p.y-pass.y)<1))
+  // The junction moved north, while the outlet still meets Twin Cape.
+  // Check both arms against the same chart lines that the dots follow.
+  for(const p of points){
+    const end=p.y<pass.y?inlet:outlet
+    const dx=end.x-pass.x,dy=end.y-pass.y
+    assert(Math.abs((p.x-pass.x)*dy-(p.y-pass.y)*dx)/Math.hypot(dx,dy)<1)
+    assert(Math.abs(run.liftAt(p.x,end===inlet)-p.lift)<.002)
+  }
   assert(points.every((p,i)=>!i||distance(p,points[i-1])<2))
   if(!flat){
     assert(Math.max(...points.map(p=>p.lift))>.19)

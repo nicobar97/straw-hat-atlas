@@ -36,6 +36,13 @@ const floors={
 // Tight spaces on the ridge, Wano's inner island and Zou's lookout.
 const units={8:.115,30:.036,32:.105}
 
+// Laboon spans more than a ship length. Face along the shore so the
+// tail clears both the beach and the mooring throughout his dive.
+const laboon={
+  8:{position:[.90,-.17,.69],heading:.06,length:.88},
+  9:{position:[.73,-.19,.79],heading:-.55,length:1.16}
+}
+
 // Project the combined solid mesh onto a local height field. This also works
 // on decks, sky islands and bridges where a coastline cannot locate the floor.
 const seats=new Map()
@@ -147,17 +154,18 @@ export function addIslandActors(model,place){
     spots.slice(0,cast.length).forEach(({x,y,z,side},i)=>{
       const member=lineup[i]
       const pivot=new Group()
-      const whale=member.name==='Laboon'
-      if(whale) pivot.position.set(place.id===8?1.04:.75,-.10,place.id===8?.49:.72)
+      const whale=member.name==='Laboon'&&laboon[place.id]
+      const heading=whale?whale.heading:.35-side*1.12
+      if(whale) pivot.position.set(...whale.position)
       else pivot.position.set(x,y-unit*.01,z)
-      pivot.rotation.y=.35-side*1.12
+      pivot.rotation.y=heading
       group.add(pivot)
       const pose=i===0&&appearance?appearance:member.appearance
       const cm=miniatureHeight(member.name,pose,member.stop)
-      const height=whale?.44:unit*miniatureScale(cm)
+      const height=unit*miniatureScale(cm)
       const actor=placeCharacter(pivot,member.name,0,0,0,height,0,pose,true,member.stop)
       // Budget for wide poses, including articulated parts, independently of billing.
-      actor.scale.setScalar(Math.min(height,(whale?.54:maxSpan)/actor.userData.span))
+      actor.scale.setScalar(whale?whale.length/actor.userData.span:Math.min(height,maxSpan/actor.userData.span))
       actor.castShadow=true
       const idle=characterIdle(actor,i*2.35)
       const fighter=member.powers.some(p=>p.appearance===mainAppearance(member.name,pose))
@@ -165,7 +173,7 @@ export function addIslandActors(model,place){
         const phase=t*(fighter?1.65:1.04)+i*2.35
         const lean=Math.max(0,Math.sin(phase))**6
         idle(t)
-        pivot.rotation.y=.35-side*1.12+.18*Math.sin(phase*.72)
+        pivot.rotation.y=heading+(whale?.09:.18)*Math.sin(phase*.72)
         pivot.rotation.x=(fighter?.05:.025)*lean-.01
         pivot.rotation.z=.018*Math.sin(phase)
         if(whale){
