@@ -14,7 +14,7 @@ Each section mounts once. The router parks inactive containers in document fragm
 | Section layout and routing | `src/ui/{Atlas,Models,References}.tsx` and `src/navigation.tsx` |
 | Type, space, focus, radius and shared palette | `src/ui/base.css` |
 | Reading surfaces and theme preference | `src/ui/catalog-theme.css` and `catalog-theme.js` |
-| Map, camera and journey state | `src/main.js` |
+| Map, camera and journey state | `src/main.ts` |
 | Pointer gestures, panel lifetime and individual panels | `src/features/atlas/` |
 | Location results, return visits and public miniature | `src/features/references/` |
 | Model search, filters, route, grid and viewer navigation | `src/features/models/` |

@@ -63,7 +63,7 @@ const routes: Record<string, Route> = {
     css: atlasCSS,
     title: 'Straw Hat Atlas • One Piece World Map',
     View: Atlas,
-    load: () => import('./main.js'),
+    load: () => import('./main'),
   },
   '/reference/': {
     page: 'references',

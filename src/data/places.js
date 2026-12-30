@@ -1,5 +1,7 @@
 import {chartPoint} from './chart.js'
 const east='East Blue',north='North Blue',west='West Blue',south='South Blue',p='Paradise',n='New World',r='Red Line',c='Calm Belt'
+/** @typedef {[string, number, number, string, string, string?]} PlaceRow */
+/** @type {PlaceRow[]} */
 const rows=[
 ['Foosha Village',3604,397,east,'On Dawn Island, Shanks leaves his straw hat with Luffy. Ten years later, Luffy pushes a tiny boat out from this shore to find a crew of his own.','Windmill Village · Romance Dawn'],
 ['Shells Town',3465,327,east,'A swordsman tied to a post in Morgan’s Marine yard becomes Luffy’s first crewmate. His name is Roronoa Zoro.','Yotsuba Islands'],
@@ -38,6 +40,7 @@ const rows=[
 ['Elbaf',1463,975,n,'The giants guide the Sunny to their homeland, the island Usopp dreamed of visiting ever since Little Garden.','Elbaph · Land of Giants · Treasure Tree Adam']
 ]
 export const journey=rows.map(([name,x,y,region,story,hint],id)=>({name,...chartPoint(x,y),region,story,hint,id}))
+/** @type {PlaceRow[]} */
 const more=[
 ['Ohara',821,1434,west,'Robin’s home. Scholars in the Tree of Knowledge studied the history hidden in the Poneglyphs.'],
 ['Germa Kingdom',1613,283,north,'Sanji’s family rules a mobile kingdom assembled from giant snail ships. Its position changes.'],
@@ -71,6 +74,7 @@ const more=[
 ['Lodestar Island',1804,1046,n,'The last destination reached by following the Log Pose. Laugh Tale requires the Road Poneglyphs.'],
 ['Winner Island',1528,903,n,'The Heart Pirates encounter Blackbeard after leaving Wano.']
 ]
+/** @type {Array<Omit<typeof journey[number], 'hint'> & {hint?: string, extra?: boolean}>} */
 export const places=journey.concat(more.map(([name,x,y,region,story],i)=>({name,...chartPoint(x,y),region,story,id:journey.length+i,extra:true})))
 
 export const modelId=id=>id===19?17:id===26?21:id

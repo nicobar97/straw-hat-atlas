@@ -18,34 +18,40 @@ import {places,journey} from './data/places.js'
 import {loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
 import {time} from './scene/tide.js'
 
+type Place = typeof places[number]
+type Ship = { name: string; crewStop?: number }
+type Point = Pick<MouseEvent, 'clientX' | 'clientY'>
+type Hit = { x:number; y:number; w:number; h:number; id:number }
+
 await loadContent()
 export function mount(){
-  const $=q=>document.querySelector(q),icons={Map:MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Box,Info,Maximize2,Minimize2,RotateCcw,Languages}
+  const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!
+  const icons={Map:MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Box,Info,Maximize2,Minimize2,RotateCcw,Languages}
   createIcons({icons})
-  const map=$('#map'),g=map.getContext('2d'),sky=$('#sky'),bg=sky.getContext('2d')
-  let globe=true,x=95,y=-88,z=1,w,h,r,cx,cy,scale,dpr,baseRadius
+  const map=$<HTMLCanvasElement>('#map'),g=map.getContext('2d')!,sky=$<HTMLCanvasElement>('#sky'),bg=sky.getContext('2d')!
+  let globe=true,x=95,y=-88,z=1,w:number,h:number,r:number,cx:number,cy:number,scale:number,dpr:number,baseRadius:number
 
   localizePage(()=>{
     const url=new URL(location.href)
-    if(started||panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',selected)
+    if(started||panel.classList.contains('story')||places[selected].extra)url.searchParams.set('place',String(selected))
     else url.searchParams.delete('place')
     return url
   })
-  $('.atlas-link').href=localizedHref('/')
-  $('#models-link').href=localizedHref('/models/')
+  $<HTMLAnchorElement>('.atlas-link').href=localizedHref('/')
+  $<HTMLAnchorElement>('#models-link').href=localizedHref('/models/')
   const nav={target:-1,zoom:1,yaw:.38,tilt:.97,panX:0,panY:0}
   let lock=-1
   function resetOrbit(target=-1){
     lock=target;Object.assign(nav,{target,yaw:target===8?.83:.38,tilt:target===8?.5:.97,panX:0,panY:0})
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let selected=0,hover=-1,hits=[],options={route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true}
-  const mapShip=$('#mapShip'),travel=$('#travel')
-  const world=makeWorld($('#globe'),mapShip,createButton),viewer=inspector()
+  let selected=0,hover=-1,hits:Hit[]=[],options={safe:false,route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true}
+  const mapShip=$<HTMLButtonElement>('#mapShip'),travel=$<HTMLDialogElement>('#travel')
+  const world=makeWorld($<HTMLCanvasElement>('#globe'),mapShip,createButton),viewer=inspector()
   if(!world)globe=false
   function resize(){
     w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio,2)
-    for(const a of [map,sky]){a.width=w*dpr;a.height=h*dpr;a.getContext('2d').scale(dpr,dpr)}
+    for(const a of [map,sky]){a.width=w*dpr;a.height=h*dpr;a.getContext('2d')!.scale(dpr,dpr)}
     world?.resize(w,h,dpr)
     cx=w/2;cy=h*.49
     // Keep the compass ring clear of the header and journey controls.
@@ -81,11 +87,11 @@ export function mount(){
     }
     drawLabels()
   }
-  let exclusions=[]
+  let exclusions:number[][]=[]
   function measureTools(){
     if(!map.isConnected)return
     $('#atlas').style.setProperty('--dock-height',$('#dock').offsetHeight+'px')
-    exclusions=[...document.querySelectorAll('header,#dock,#panel,#zoom,#modes,#layers,#compass,#local')]
+    exclusions=[...document.querySelectorAll<HTMLElement>('header,#dock,#panel,#zoom,#modes,#layers,#compass,#local')]
       .filter(el=>!el.hidden&&el.offsetWidth).map(el=>{
         const {left,top,right,bottom}=el.getBoundingClientRect()
         return [left-5,top-5,right+5,bottom+5]
@@ -105,21 +111,21 @@ export function mount(){
   }
 
 
-  let current=0,bookmark=0,started=false,timer,frame
-  const panel=$('#panel'),pad=n=>String(n).padStart(2,'0')
+  let current=0,bookmark=0,started=false,timer:number|null=null,frame=0
+  const panel=$('#panel'),pad=(n:number)=>String(n).padStart(2,'0')
   const last=journey.length-1
-  const hiddenStop=p=>options.safe&&(p.extra||p.id>bookmark)
+  const hiddenStop=(p:Place)=>options.safe&&(p.extra||p.id>bookmark)
   function save(){
     try{localStorage.setItem('atlas-v2',JSON.stringify({globe,current,bookmark,started,options}))}catch{}
   }
-  function record(id,replace=false){
+  function record(id:number,replace=false){
     const url=new URL(location.href)
     if(url.searchParams.get('place')===String(id))return
     url.searchParams.delete('animal')
-    url.searchParams.set('place',id)
+    url.searchParams.set('place',String(id))
     history[replace?'replaceState':'pushState'](history.state,'',url)
   }
-  function mark(id){
+  function mark(id:number){
     bookmark=id
     started=true
   }
@@ -131,11 +137,11 @@ export function mount(){
       <button class="gold" id="revealStop">${t('Reveal stop')} ${pad(id+1)}</button></div>`)
     const chapters=$('#chapters')
     Promise.all([import('./data/lore.js'),import('./ui/lore.js')]).then(([{lore},{readingLabel}])=>{
-      chapters.textContent=readingLabel(lore[journey[id].name].reading)
+      chapters.textContent=readingLabel(lore[journey[id].name as keyof typeof lore].reading)
     })
     $('#revealStop').onclick=()=>choose(id,{advance:true})
   }
-  function mode(b,initial=false){
+  function mode(b:boolean,initial=false){
     zoomButtons.cancel()
     if(!globe&&b&&z<=1){x=current?places[current].x:95;y=current?places[current].y:-88}
     cancelAnimationFrame(frame);resetOrbit();globe=b&&!!world;z=1
@@ -146,20 +152,20 @@ export function mount(){
       x=current?places[current].x:Math.max(930,places[0].x-W*.405/z)
     }
     document.body.classList.toggle('chart',!globe)
-    $('#sphere').setAttribute('aria-pressed',globe)
-    $('#flat').setAttribute('aria-pressed',!globe)
-    refreshView(world?$('#globe'):map)
+    $<HTMLButtonElement>('#sphere').setAttribute('aria-pressed',String(globe))
+    $('#flat').setAttribute('aria-pressed',String(!globe))
+    refreshView(world?$<HTMLCanvasElement>('#globe'):map)
     if(!initial)draw()
     save()
   }
-  function fly(u,v,zoom,arrive){
+  function fly(u:number,v:number,zoom:number,arrive?:()=>void){
     zoomButtons.cancel()
     cancelAnimationFrame(frame)
     const start=performance.now(),ox=x,oy=y,oz=z,dx=wrap(u-x)
     const diving=zoom>3&&globe
     const rising=oz>3&&!diving
     const duration=diving?1180:rising?930:650
-    function tick(now){
+    function tick(now:number){
       const t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/duration)
       const m=t*t*(3-2*t)
       const q=diving?Math.min(1,t/.65):rising?Math.max(0,(t-.41)/.59):t
@@ -172,7 +178,7 @@ export function mount(){
     }
     frame=requestAnimationFrame(tick)
   }
-  function enter(id){
+  function enter(id:number){
     if(!world||hiddenStop(places[id]))return
     record(id)
     pause();hide()
@@ -184,9 +190,9 @@ export function mount(){
     resetOrbit(id)
     fly(p.x,p.y,idealZoom(id))
   }
-  function idealZoom(id){
+  function idealZoom(id:number){
     const extent=Math.min(w,h)/baseRadius
-    return Math.min(24,Math.max(4.85,extent*(id===8?.326:.26)/world.radius(id)))
+    return Math.min(24,Math.max(4.85,extent*(id===8?.326:.26)/world!.radius(id)))
   }
   function leave(){
     hide();pause()
@@ -194,7 +200,7 @@ export function mount(){
   }
   $('#backMap').onclick=leave
   $('#placeName').onclick=()=>choose(nav.target)
-  function watchIsland(p){
+  function watchIsland(p:Place){
     // Leave the previous harbor before swapping in the detailed island.
     const dive=()=>{
       if(selected!==p.id||(!timer&&p.id!==last)||!panel.classList.contains('story'))return
@@ -213,7 +219,7 @@ export function mount(){
     if(reduced.matches||nav.target===p.id&&z>3.1)dive()
     else fly(p.x,p.y,1.95,dive)
   }
-  function focusPlace(p,zoomOverride){
+  function focusPlace(p:Pick<Place,"x"|"y">,zoomOverride?:number){
     const narrow=w<=650
     const zoom=zoomOverride??(globe?Math.max(narrow?2.45:1.85,Math.min(3,z)):Math.max(w<821?6:3,Math.min(9,z)))
     const sheet=narrow&&!panel.hidden
@@ -224,7 +230,7 @@ export function mount(){
   }
   function update(){
     world?.sail(journey[current])
-    const icon=$('#ship img')
+    const icon=$<HTMLImageElement>('#ship img')
     const src=current<merryStart?'/icons/flag.svg':current<sunnyStart?'/icons/ship-going-merry.webp':'/icons/ship-thousand-sunny.webp'
     if(icon.getAttribute('src')!==src)icon.src=src
     for(const button of [mapShip,$('#ship')]){
@@ -233,21 +239,21 @@ export function mount(){
     }
     const name=placeName(journey[bookmark])
     if($('#stop').textContent!==name)reveal($('#log > span'))
-    $('#references').href=localizedHref('/reference/#'+selected)
+    $<HTMLAnchorElement>('#references').href=localizedHref('/reference/#'+selected)
     const end=current===last
     const detour=current!==bookmark||!!places[selected].extra
     $('#action').textContent=t(detour?'Resume':end?'Latest mapped stop':started?'Continue':'Start here')
     $('#stop').textContent=name
     $('#dock').classList.toggle('start',!started||detour)
-    $('#prev').title=current?t('Previous stop')+' · '+placeName(journey[current-1]):t('Previous stop')
-    $('#prev').setAttribute('aria-label',$('#prev').title)
+    $<HTMLButtonElement>('#prev').title=current?t('Previous stop')+' · '+placeName(journey[current-1]):t('Previous stop')
+    $<HTMLButtonElement>('#prev').setAttribute('aria-label',$<HTMLButtonElement>('#prev').title)
     $('#progress').textContent=pad(bookmark+1)+' / '+journey.length
     $('#log').title=t(detour?'Resume':started?'Continue':'Start here')+' · '+placeName(journey[bookmark])
-    $('#prev').disabled=current===0
-    $('#next').disabled=end
+    $<HTMLButtonElement>('#prev').disabled=current===0
+    $<HTMLButtonElement>('#next').disabled=end
     const next=end?t('Final stop'):hiddenStop(journey[current+1])?t('Next stop'):placeName(journey[current+1])
     $('#destination').textContent=next
-    $('#next').setAttribute('aria-label',t('Next stop')+' · '+next)
+    $<HTMLButtonElement>('#next').setAttribute('aria-label',t('Next stop')+' · '+next)
     const play=t(timer?'Pause journey':end?'Replay from Foosha':'Watch route')
     $('#play').hidden=!!options.safe
     $('#play').innerHTML=`<i data-lucide="${timer?'pause':'play'}"></i><span>${play}</span>`
@@ -259,7 +265,7 @@ export function mount(){
     createIcons({icons});save()
   }
   function pause(){if(timer){clearInterval(timer);timer=null;panel.classList.remove('watch');update()}}
-  function createButton(ship,place){
+  function createButton(ship:Ship,place:Place){
     const button=document.createElement('button')
     button.className='harbor-ship'
     button.hidden=true
@@ -271,17 +277,17 @@ export function mount(){
     return button
   }
   const shipViewer=world?inspector():null
-  async function selectLocal(ship,place){
+  async function selectLocal(ship:Ship,place:Place){
     if(ship.crewStop!=null)return selectShip(true)
     pause()
     const {openFleet}=await import('./ui/travel.js')
     if(!map.isConnected||travel.open||selected!==place.id)return
-    openFleet(travel,ship,place,shipViewer,name=>{
+    openFleet(travel,ship,place,shipViewer,(name:string)=>{
       travel.close()
       directory(false,name)
     })
   }
-  let openTravel
+  let openTravel:typeof import("./ui/travel.js").openTravel | undefined
   async function selectShip(arrival=false){
     if(panel.contains(document.activeElement))$('#ship').focus({preventScroll:true})
     pause();hide()
@@ -291,9 +297,9 @@ export function mount(){
     openTravel??=(await import('./ui/travel.js')).openTravel
     if(map.isConnected&&current===stop&&panel.hidden&&!travel.open)openTravel(travel,stop,shipViewer,options,arrival===true)
   }
-  $('#ship').onclick=selectShip
+  $('#ship').onclick=()=>selectShip()
   const {show,hide,close:closePanel}=createPanel(panel,viewer,icons)
-  function choose(id,{advance=false,replace=false,restore=false,reading=false,watch=false}={}){
+  function choose(id:number,{advance=false,replace=false,restore=false,reading=false,watch=false}={}){
     const p=places[id]
     if(!p.extra&&advance)mark(id)
     if(hiddenStop(p))return revealNext()
@@ -308,7 +314,7 @@ export function mount(){
     if(globe&&nav.target===p.id&&z>3.1)return
     focusPlace(p)
   }
-  function step(n){
+  function step(n:number){
     const id=current+n
     if(!journey[id]){pause();return}
     if(hiddenStop(journey[id]))return revealNext()
@@ -325,14 +331,14 @@ export function mount(){
   panel.addEventListener('click',pause,true)
   panel.addEventListener('keydown',pause)
   panel.addEventListener('wheel',pause,{passive:true})
-  $('#prev').onclick=()=>{pause();step(-1)}
-  $('#next').onclick=()=>{pause();step(1)}
+  $<HTMLButtonElement>('#prev').onclick=()=>{pause();step(-1)}
+  $<HTMLButtonElement>('#next').onclick=()=>{pause();step(1)}
   $('#log').onclick=()=>{pause();choose(bookmark,{advance:true})}
   $('#home').onclick=()=>{pause();if(globe&&z>3)enter(selected);else focusPlace(places[selected])}
   $('#compass').onclick=()=>{pause();hide();fly(globe?95:0,globe?-88:0,1)}
   $('#flat').onclick=()=>{pause();hide();mode(false)}
-  $('#sphere').onclick=()=>{pause();hide();mode(true)}
-  function directory(route,initial=''){
+  $<HTMLButtonElement>('#sphere').onclick=()=>{pause();hide();mode(true)}
+  function directory(route:boolean,initial=''){
     pause()
     if(panel.classList.contains(route?'route':'search'))return closePanel()
     showDirectory(route,initial,{show,selected,pad,icons,bookmark,hiddenStop,choose:id=>choose(id,{advance:route})})
@@ -355,7 +361,7 @@ export function mount(){
     pause()
     showAbout(show)
   }
-  function zoomBy(n,idUnderPointer=-1){
+  function zoomBy(n:number,idUnderPointer=-1){
     cancelAnimationFrame(frame)
     if(!globe){z=Math.max(1,Math.min(16,z*n));draw();return}
     if(n>1&&lock===-1){
@@ -364,7 +370,7 @@ export function mount(){
     }
     const old=z
     if(z*n>2.65&&lock===-1){
-      const distance=p=>Math.hypot(wrap(x-p.x)*Math.cos(y*Math.PI/H),p.y-y)
+      const distance=(p:Place)=>Math.hypot(wrap(x-p.x)*Math.cos(y*Math.PI/H),p.y-y)
       const nearest=places.filter(p=>!hiddenStop(p)&&(!p.extra||options.extra)).sort((a,b)=>distance(a)-distance(b))[0]
       resetOrbit(nearest.id)
     }
@@ -388,7 +394,7 @@ export function mount(){
   const zoomButtons=zoomSteps(zoomBy)
   $('#plus').onclick=()=>zoomButtons.step(1.3)
   $('#minus').onclick=()=>zoomButtons.step(1/1.3)
-  function pick(e){
+  function pick(e:Point){
     const mesh=world?.pick(e.clientX,e.clientY)??-1
     if(mesh!==-1)return modelId(selected)===mesh?selected:mesh
     return hits.find(t=>Math.abs(t.x-e.clientX)<t.w&&Math.abs(t.y-e.clientY)<t.h)?.id??-1}
@@ -397,22 +403,22 @@ export function mount(){
   function longitudeScale(){
     return r*Math.PI/1800*Math.max(.35,Math.cos(y*Math.PI/H))
   }
-  function rotate(dx,dy,scaleX=longitudeScale()){
+  function rotate(dx:number,dy:number,scaleX=longitudeScale()){
     x=wrap(x-(.978*dx+.208*dy)/scaleX)
     y=Math.min(H/2-5,Math.max(5-H/2,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
     draw()
   }
   const bindShip=bindGestures(map,mapShip,{
     selectShip:()=>selectShip(world?.inHarbor),
-    zoomBy(factor,id){zoomButtons.cancel();zoomBy(factor,id)},
-    target:e=>globe&&lock<0?pick(e):-1,
+    zoomBy(factor:number,id:number){zoomButtons.cancel();zoomBy(factor,id)},
+    target:(e:Point)=>globe&&lock<0?pick(e):-1,
     onStart(){rotation.reset();zoomButtons.cancel();cancelAnimationFrame(frame);pause()},
-    onHover(e){
+    onHover(e:PointerEvent){
       if(globe&&z>3){map.style.cursor=world?.onShip(e.clientX,e.clientY)?'pointer':'grab';return}
       const id=pick(e)
       if(id!==hover){hover=id;map.style.cursor=id<0?'grab':'pointer';refreshLabels()}
     },
-    onDrag(e,dx,dy,elapsed){
+    onDrag(e:PointerEvent,dx:number,dy:number,elapsed:number){
       hover=-1;map.style.cursor='grabbing'
       if(globe&&z>3.1){
         if(e.shiftKey||e.buttons===2){
@@ -434,13 +440,13 @@ export function mount(){
       y=Math.min(H/2-5,Math.max(5-H/2,y-dy/scale))
       draw()
     },
-    onRelease(e){
+    onRelease(e:PointerEvent){
       if(!globe||z>3.1||!accelerationEnabled())return
       const glide=rotation.release(e.timeStamp,performance.now())
       if(!glide)return
       // Keep angular momentum independent of latitude as the globe spins.
       const scaleX=longitudeScale()
-      function tick(now){
+      const tick=(now:number)=>{
         if(!accelerationEnabled())return
         const {dx,dy,done}=glide(now)
         if(dx||dy)rotate(dx,dy,scaleX)
@@ -448,7 +454,7 @@ export function mount(){
       }
       frame=requestAnimationFrame(tick)
     },
-    onTap(e){
+    onTap(e:PointerEvent){
       const hit=world?.onShip(e.clientX,e.clientY)
       if(hit)return hit===true?selectShip():selectLocal(hit,places[nav.target])
       if(globe&&z>3.1)return hide()
@@ -462,14 +468,14 @@ export function mount(){
     if(!map.isConnected)return
     if(e.isComposing||document.querySelector('dialog[open]'))return
     if(e.key==='Escape'){if(panel.hidden&&globe&&z>3){leave();return}if(panel.classList.contains('expanded'))$('#expand').click();else closePanel();pause();return}
-    if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return
+    if((e.target instanceof Element && e.target.matches('input,select'))||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.key==='/'){e.preventDefault();directory(false)}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pause();step(e.key==='ArrowRight'?1:-1)}
     if(e.key==='+'||e.key==='=')zoomButtons.step(1.25)
     if(e.key==='-')zoomButtons.step(.8)
   }
   try{
-    const memo=JSON.parse(localStorage.getItem('atlas-v2'))
+    const memo=JSON.parse(localStorage.getItem('atlas-v2')??'null')
     if(memo&&journey[memo.current]){
       bookmark=journey[memo.bookmark]?memo.bookmark:memo.current
       started=memo.started??true
@@ -479,17 +485,17 @@ export function mount(){
     }
   }catch{}
   if(!world){
-    $('#sphere').disabled=true
-    $('#sphere').title=t('WebGL unavailable in this browser')
-    $('#sphere').setAttribute('aria-label',$('#sphere').title)
+    $<HTMLButtonElement>('#sphere').disabled=true
+    $<HTMLButtonElement>('#sphere').title=t('WebGL unavailable in this browser')
+    $<HTMLButtonElement>('#sphere').setAttribute('aria-label',$<HTMLButtonElement>('#sphere').title)
     $('#sphere span').textContent=t('2D only')
   }
-  let ambientFrame,lastFrame=0,interval=1000/30-1
-  function animate(now){
+  let ambientFrame=0,lastFrame=0,interval=1000/30-1
+  function animate(now:number){
     if(now-lastFrame>=interval){
       if(lastFrame)time.value+=Math.min(.1,(now-lastFrame)*.001)
       lastFrame=now
-      if(now-lastDraw>17&&!travel.open&&!panel.classList.contains('expanded'))world.tick()
+      if(now-lastDraw>17&&!travel.open&&!panel.classList.contains('expanded'))world?.tick()
       if(travel.open)shipViewer?.tick()
       else viewer.tick()
     }
@@ -503,7 +509,7 @@ export function mount(){
   document.addEventListener('visibilitychange',syncClock)
   reduced.addEventListener('change',()=>{
     options.motion=!reduced.matches
-    const toggle=panel.querySelector('[data-key="motion"]')
+    const toggle=panel.querySelector<HTMLInputElement>('[data-key="motion"]')
     if(toggle)toggle.checked=options.motion
     syncClock()
   })
@@ -513,7 +519,7 @@ export function mount(){
   for(const el of [panel,$('#dock'),map,$('header'),$('#local')])observer.observe(el)
   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{if(map.isConnected)refreshLabels()})
 
-  function findAnimal(habitat){
+  function findAnimal(habitat:Pick<typeof seaLife[number],"sightings">){
     const {x,y}=habitat.sightings[0]
     options.wildlife=true
     hide();save();fly(x,y,globe?2.6:4.5)
@@ -523,7 +529,7 @@ export function mount(){
     const animal=seaLife.find(a=>a.model===animalId)
     if(animal&&world)findAnimal(animal)
     const deepLink=new URLSearchParams(location.search).get('place')
-    if(deepLink && places[deepLink]?.id===Number(deepLink)){
+    if(deepLink && String(Number(deepLink))===deepLink && places[Number(deepLink)]?.id===Number(deepLink)){
       const id=Number(deepLink)
       if(hiddenStop(places[id]))choose(bookmark,{replace:true})
       else {
@@ -549,7 +555,7 @@ export function mount(){
       cancelAnimationFrame(ambientFrame)
       zoomButtons.cancel()
     },
-    resume(changed){
+    resume(changed:boolean){
       document.body.classList.toggle('chart',!globe)
       resize()
       if(changed)followLink()

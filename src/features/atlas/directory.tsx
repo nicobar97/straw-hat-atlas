@@ -45,7 +45,7 @@ function Directory({ route, initial, selected, pad, icons, choose, bookmark, hid
       )
     }
     const person = characterFor(q)
-    const filtered = route
+    const filtered: Place[] = route
       ? journey
       : places
           .map((p) => ({ p, score: matchPlace(p, q) }))
@@ -70,7 +70,7 @@ function Directory({ route, initial, selected, pad, icons, choose, bookmark, hid
         ? p.id === bookmark
           ? t('Saved stop')
           : visit
-        : [!('extra' in p && p.extra) && pad(p.id + 1), related ? t('Related') : visit || t(p.region)]
+        : [!p.extra && pad(p.id + 1), related ? t('Related') : visit || t(p.region)]
             .filter(Boolean)
             .join(' · ')
       return (

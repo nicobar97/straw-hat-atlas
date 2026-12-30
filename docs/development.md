@@ -49,7 +49,7 @@ Character steam, flames, electrical arcs and other temporary effects render in t
 
 ## Repository layout
 
-- `src/main.js` connects the camera, journey, map controls and preferences.
+- `src/main.ts` connects the camera, journey, map controls and preferences.
 - `src/data/` contains locations, routes and story notes.
 - `src/catalog/` builds shared cast, group and model indexes without a DOM.
 - `src/features/` contains Atlas panels and map gestures, References lists and routes, and Models filtering, cards and dialog behavior.
