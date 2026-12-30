@@ -31,14 +31,14 @@ import { builds, figure } from './figure.js'
 import { crew } from './crew/index.js'
 import { creature } from './creatures.js'
 
-export function createCharacter(name,form='base',miniature=false,stop){
+export function createCharacter(name,form='base',miniature=false,stop,costume){
   const move=moveFor(name,form)
   if(move){
     if(move.sculpt==='baby')return createCharacter(name,move.source,miniature,stop)
-    const body=assemble(name,move.source,miniature,stop)
+    const body=assemble(name,move.source,miniature,stop,costume)
     return sculptMove(body,move,miniature)
   }
-  const root=assemble(name,form,miniature,stop)
+  const root=assemble(name,form,miniature,stop,costume)
   if(!crew[name]){
     root.animations.push(castIdle(root,name,form))
   }else{
@@ -49,9 +49,9 @@ export function createCharacter(name,form='base',miniature=false,stop){
   return root
 }
 
-function assemble(name,form,miniature,stop){
+function assemble(name,form,miniature,stop,costume){
   const kick=choreography[name]?.[form]?.split(' ').includes('kick')
-  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick,stop)
+  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick,stop,costume)
   const look=lookFor(name,form)
   if(look){
     const power=look.power
@@ -124,18 +124,23 @@ function assemble(name,form,miniature,stop){
   if(form==='reversi')return state(build(designs[name],form),name,form)
   const variant=detailsFor(name,form)
   if(variant?.renderer==='study'){
-    const base=variant.design?build(variant.design,'base'):assemble(name,'base',miniature,stop)
+    const base=variant.design?build(variant.design,'base'):assemble(name,'base',miniature,stop,costume)
     return state(base,name,form)
   }
   if(form!=='base'&&form!=='sulong'&&name!=='Monkey D. Luffy'){
-    const root=form==='dragon'?new Group():assemble(name,'base',miniature,stop)
+    const root=form==='dragon'?new Group():assemble(name,'base',miniature,stop,costume)
     root.name=name
     return transform(root,name,form)
   }
   return build(designs[name],form)
 }
 
-function buildCharacter(name,form,design,look,miniature,kick,stop){
+function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
+  // Temporary battle dress belongs to one scene, never the global catalog.
+  if(costume==='unmasked')design='strong white long black black gray darkWings sword stern'
+  if(costume==='map-room')design=design.replace(' cap','')
+  if(costume==='prisoner'||costume==='freed')design=design.replace(' cowboy','').replace(' grin','')
+  if(costume==='pacifista')design=design.replace(' book paws','')
   const [build,baseHair,style,top,bottom,accent,...details]=design.split(' ')
   const hair=form==='sulong'?'white':baseHair
   const humanoid=Object.hasOwn(builds,build)
@@ -164,7 +169,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop){
   }
   if(captains[name]||featured[name]){
     const sculpt=captains[name]?captain:buildLead
-    sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build,kick})
+    sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build,kick,costume})
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature

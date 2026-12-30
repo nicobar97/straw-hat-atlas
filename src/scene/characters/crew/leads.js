@@ -208,6 +208,28 @@ export const featured={
       for(const s of sides)for(let j=0;j<5;j++)p.ball('white',s*(.447+.027*j),3.817+j*.116,.326+.009*j,.044,.061,.031)
       p.ring('white',0,4.592,.569,.261,.029)
       for(const s of sides)p.line('white',.034,[s*.218,4.726,.584],[s*.413,4.871,.506],[s*.673,4.889,.367])
+      if(d.costume==='pacifista'){
+        // A metal emitter in the palm replaces Kuma's paw pad and book.
+        const palm=d.parts(left.group('Laser emitter',-1.126,5.062,.779))
+        palm.ball('silver',0,0,0,.232,.235,.137)
+        palm.ring(ink,0,0,.119,.149,.032)
+        palm.ball('yellow',0,0,.151,.117,.123,.051)
+        palm.star('cream',0,0,.199,.116)
+        q.drum('white',0,.647,0,.753,.812,.53)
+        q.ball('white',0,.865,0,.74,.211,.719)
+        q.ball('white',0,.396,.489,.89,.074,.652)
+        for(let i=0;i<11;i++)q.ball(ink,.778*Math.sin(i*2.39),.692+.107*Math.cos(i*3),.778*Math.cos(i*2.39),.069)
+        for(const s of sides){
+          q.ball('white',s*.62,.927,0,.18)
+          q.ball(ink,s*.62,.944,.069,.118,.123,.11)
+          q.ball(ink,s*.26,-.063,.738,.211,.106,.064)
+          q.ball('red',s*.26,-.063,.799,.068,.046,.039)
+          right.box('silver',.726+s*.098,4.27,.649,.071,.129,.15)
+        }
+        q.ball(ink,0,-.394,.688,.18,.121,.072)
+        q.ball('yellow',0,-.399,.736,.126,.083,.061)
+        return
+      }
       left.ball(tan,-1.126,5.067,.721,.22,.346,.131)
       left.ball('pink',-1.126,5.082,.844,.122,.153,.036)
       for(let j=0;j<4;j++)left.ball('pink',-1.265+j*.092,5.279,.823,.039,.068,.025)
@@ -220,6 +242,16 @@ export const featured={
       form(p,ink,[[3.844,.506,.349,0,0,.282],[4.511,.438,.307,0,0,.451],[5.042,.658,.366,0,0,.878],[5.404,.683,.379,0,0,.731],[5.502,.58,.333,0,0,.634]])
       for(let j=0;j<4;j++)p.line('wine',.033,[.116,5.189-j*.089,.314],[.321,5.066-j*.087,.316],[.411,5.119-j*.087,.287])
       for(let i=0;i<6;i++)left.rod('silver',[-.636-i*.046,5.261-i*.058,.033],[-.836-i*.058,5.467-i*.071,.061],.074,0)
+      if(d.costume==='mirror-world'){
+        // The scarf and trident are gone by the last exchange.
+        q.ball(0x571d33,0,-.394,.677,.484,.107,.095)
+        for(const s of sides){
+          q.line(0x702433,.023,[s*.34,-.32,.71],[s*.52,-.216,.542],[s*.645,-.172,.281])
+          for(let i=0;i<5;i++)q.rod('white',[s*(.041+i*.079),-.318,.743],[s*(.041+i*.079),-.45,.757],.045,.002)
+        }
+        p.line('wine',.033,[-.509,4.132,.141],[-.353,4.219,.281],[-.236,4.126,.294])
+        return
+      }
       for(let j=0;j<3;j++)for(let i=0;i<32;i++){
         const a=i*.196,r=.857-j*.141
         p.ball(i%4?'cream':'white',r*Math.sin(a),5.429+j*.197+.041*Math.cos(i*7),(.459+j*.024)*Math.cos(a),.173,.161,.163)

@@ -1,6 +1,9 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {createCharacter,disposeCharacter,mountEffects} from './characters/index.js'
+import {combatMotion} from './combat-motion.js'
+import {battleSet} from './battle-set.js'
+import {battleDress} from './characters/battle-dress.js'
 import {characterIdle} from './characters/idle.js'
 import {playbackShipScale} from '../data/playback.js'
 import {environmentScene} from './route-environment.js'
@@ -52,10 +55,11 @@ export function routeStage(){
   const sun=new T.DirectionalLight(0xfff4df,2.1)
   sun.position.set(-4,7,5)
   scene.add(sun,new T.HemisphereLight(0xfffaff,0xacc5ee,1.95))
-  let active,animate,cleanup=[]
+  let active,animate,cleanup=[],effects=[]
   function reset(){
     for(const release of cleanup)release()
     cleanup=[]
+    effects=[]
     active=animate=null
   }
   function group(parent=scene){
@@ -73,8 +77,12 @@ export function routeStage(){
   function ring(parent,color,r=.035){
     return shape(parent,new T.TorusGeometry(1,r,6,40),color,.85)
   }
-  function actor(name,key,height,stop){
-    const root=group(),body=createCharacter(name,key,true,stop)
+  function actor(name,key,height,stop,costume){
+    const root=group(),body=createCharacter(name,key,true,stop,costume)
+    battleDress(body,costume)
+    root.name=name
+    root.userData.appearance=key
+    root.userData.costume=costume
     batchCostume(body)
     const box=new T.Box3().setFromObject(body,true),size=box.getSize(new T.Vector3())
     const scale=height/Math.max(size.y,size.x*.74,size.z*.71)
@@ -84,7 +92,11 @@ export function routeStage(){
     pivot.add(body)
     const idle=characterIdle(body),fx=mountEffects(scene,body)
     cleanup.push(()=>{fx.dispose();disposeCharacter(body)})
-    root.userData.pose=t=>{idle(t*(body.animations[0]?.duration??2));fx.update(t*2.4)}
+    // Finalize emitters after all scripted offsets, rotations and joints.
+    // Sampling them in the middle of a pose left fire behind moving hands.
+    let seconds=0
+    root.userData.pose=t=>{idle(t*(body.animations[0]?.duration??2));seconds=t*2.4}
+    effects.push(()=>fx.update(seconds))
     return root
   }
 
@@ -106,15 +118,13 @@ export function routeStage(){
   }
   function fight(beat){
     const {hero,appearance,stop,enemy,strike}=beat
-    const a=actor(hero,appearance,2.65,stop),b=actor(enemy,beat.defender,2.52,stop)
-    const swords=hero==='Roronoa Zoro',kick=strike==='kick'
-    const shade=shape(scene,new T.CircleGeometry(1,64),0x071932,.61)
-    shade.scale.set(3.82,2.25,1)
-    shade.position.z=-5
-    const floor=shape(scene,new T.CircleGeometry(1,64),0x01202c,.6)
-    floor.scale.set(2.94,.286,1)
-    floor.position.set(0,-1.32,-3)
-    cleanup.push(()=>{shade.removeFromParent();floor.removeFromParent()})
+    const size={dragon:3.4,hybrid:3.11,awakened:2.99,amaru:3.18,asgard:3.3,inflate:3.23,stone:3.3,spider:3.25}
+    const a=actor(hero,appearance,2.65,stop)
+    const height=size[beat.defender]??(enemy==='Kaido'?3.26:2.52)
+    const b=actor(enemy,beat.defender,height,stop,beat.costume)
+    const swords=hero==='Roronoa Zoro'||hero==='Dracule Mihawk',kick=strike==='kick'
+    const stage=battleSet(beat,{group,shape,cleanup})
+    const action=combatMotion(beat,a,b,{shape,group,cleanup})
     const flash=group(),shock=ring(flash,0xfff8cf)
     const streaks=Array.from({length:13},(_,i)=>{
       const ray=shape(flash,new T.ConeGeometry(.062,.86,5),i%2?0xffbe47:0xfff9d1)
@@ -125,14 +135,14 @@ export function routeStage(){
     })
     const slash=group()
     if(swords||kick||strike==='spin'){
-      for(let i=0;i<(swords?3:1);i++){
+      for(let i=0;i<(hero==='Roronoa Zoro'?3:1);i++){
         const arc=shape(slash,new T.TorusGeometry(1.13+i*.11,.027,6,42,pi*1.35),kick?0xffb837:foam,.88)
         arc.rotation.x=.74+i*.109
       }
     }
     const burst=strike==='barrage'||strike==='rise'
     // Named techniques already animate the joints in their own local axes.
-    const shoulder=beat.authored?null:a.getObjectByName(swords?'Sword shoulder':'Right shoulder')
+    const shoulder=beat.authored?null:a.getObjectByName(swords?'Sword shoulder':'Right shoulder')??a.getObjectByName('Shoulder')
     const initial=shoulder?.rotation.clone()
     const other=!beat.authored&&(strike==='push'||strike==='rise')?a.getObjectByName('Left shoulder'):null
     const otherAngle=other?.rotation.x
@@ -144,10 +154,10 @@ export function routeStage(){
       const reach=hit-recover*.58,arc=Math.sin(pi*clamp((t-.23)/.56,0,1))
       const volley=burst?Math.sin(54*t)*arc:0
       a.position.set(-1.63-.23*wind+reach*1.28+volley*.14,
-        strike==='drop'?1.31*wind-.17*reach:kick?.53*arc:.16*arc,0)
+        strike==='drop'?1.31*wind-.17*reach:kick?.38*arc:.08*arc,0)
       a.rotation.set(strike==='head'?.65*reach:0,.68+(beat.authored?.38*arc:0)+(strike==='spin'?2*pi*hit:.45*wind),
         strike==='drop'?-1.03*reach:kick?.44*arc:.17*wind-.21*reach)
-      b.position.set(1.08+recoil*1.16,.52*Math.sin(pi*recoil)+(strike==='rise'?recoil*.76:0),-.35)
+      b.position.set(1.08+recoil*1.16,height*.5-1.32+.36*Math.sin(pi*recoil)+(strike==='rise'?recoil*.76:0),-.35)
       b.rotation.set(0,-.69,-recoil*(strike==='throw'?pi*1.4:.94))
       a.userData.pose(t)
       b.userData.pose(t)
@@ -162,13 +172,15 @@ export function routeStage(){
         b.position.x-=.4*arc
         b.position.y-=.53*recoil
       }
-      const impact=clamp((t-.49)/.29,0,1)
+      const point=action(t,hit,recover,recoil)
+      stage(a,b,t)
+      const impact=clamp((t-.507)/.25,0,1)
       flash.visible=impact>0&&impact<1
-      flash.position.set(.56,.22,2)
+      flash.position.copy(point)
       flash.scale.setScalar(.23+impact*1.13)
       shock.material.opacity=1-impact
       for(const ray of streaks)ray.scale.y=Math.sin(pi*impact)
-      slash.position.set(-.42,.09,1.6)
+      slash.position.set(hero==='Dracule Mihawk'?.19:-.42,.09,1.6)
       slash.rotation.z=.76-hit*2.5
       slash.scale.setScalar(arc)
     }
@@ -343,6 +355,7 @@ export function routeStage(){
   return {reset,draw(renderer,beat,t,w,h,cx,cy,unit,trip,west=false,heading){
     if(beat!==active){reset();animate=prepare(beat,trip,west);active=beat}
     animate(t,heading)
+    for(const sync of effects)sync()
     Object.assign(camera,{left:-cx/unit,right:(w-cx)/unit,top:cy/unit,bottom:(cy-h)/unit})
     camera.updateProjectionMatrix()
     const clear=renderer.autoClear

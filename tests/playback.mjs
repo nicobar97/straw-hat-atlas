@@ -15,7 +15,25 @@ assert.equal(timeline[19][0].kind,'launch')
 assert.deepEqual(timeline[21].slice(-2).map(b=>b.kind),['scatter','sail'])
 assert.equal(timeline[21].at(-1).transport,'paw')
 assert.equal(timeline[26][0].kind,'reunion')
-assert.deepEqual(timeline[32].filter(b=>b.kind==='fight').map(b=>b.opponent),['Queen','King','Kaido'])
+assert.deepEqual(timeline[32].filter(b=>b.kind==='fight').map(b=>b.opponent),['Kaido','Black Maria','Queen','King','Kaido'])
+const clashes=stop=>timeline[stop].filter(b=>b.kind==='fight')
+assert.deepEqual(clashes(18).map(b=>b.defender),['base','hybrid','hybrid','hybrid'])
+assert.deepEqual(clashes(27).map(b=>b.defender),['inflate','overdose','overdose'])
+assert.deepEqual(clashes(32).map(b=>b.defender),['base','spider','hybrid','base','dragon'])
+assert.deepEqual(clashes(33).map(b=>b.defender),['awakened','light','awakened'])
+assert.equal(clashes(32)[0].appearance,'look-raid-redroc')
+assert.equal(clashes(32)[1].appearance,'look-raid-demonio')
+assert.equal(clashes(32)[3].costume,'unmasked')
+assert.equal(clashes(32)[4].costume,'flaming-drum')
+assert.equal(clashes(26)[0].costume,'pacifista')
+assert.equal(clashes(26)[0].opponent,'PX-5')
+assert.equal(clashes(15)[1].defender,'amaru')
+assert.equal(clashes(31)[0].costume,'mirror-world')
+assert.equal(clashes(20)[1].defender,'asgard')
+assert.equal(clashes(22)[0].defender,'cobra')
+assert.equal(clashes(28)[0].defender,'shinokuni')
+assert.equal(clashes(29)[0].defender,'stone')
+assert.equal(clashes(5)[0].hero,'Dracule Mihawk')
 const kinds=stop=>timeline[stop].map(b=>b.kind)
 assert.deepEqual(kinds(24),['visit','iceAge','fight','quake','sail'])
 assert.deepEqual(kinds(28),['visit','duel','fight','sail'])
@@ -52,6 +70,15 @@ for(let i=0;i<journey.length;i++){
    assert(beat.duration>0)
    for(const t of [0,.28,.55,.84,1]){
      stage.draw(renderer,beat,t,800,600,400,300,58,v,i%2===0)
+     if(beat.kind==='fight'&&t===.55){
+       assert.equal(frame.getObjectByName(beat.enemy).userData.appearance,beat.defender)
+       if(beat.costume==='pacifista')assert(frame.getObjectByName('Laser emitter'))
+       if(beat.power==='redroc'){
+         assert(frame.getObjectByName('Skull Dome'))
+         assert(frame.getObjectByName('Ryuo').visible)
+       }
+       if(beat.costume==='decoys')assert.equal(frame.getObjectsByProperty('name','Wax double').length,4)
+     }
      if(beat.burst&&t===.28)assert(v.root.getObjectByName('Coup de Burst').visible)
      if(beat.kind==='duel'){
        const terrain=frame.getObjectByName('Punk Hazard').children[0]

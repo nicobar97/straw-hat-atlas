@@ -1,3 +1,4 @@
+import {fights} from './encounters.js'
 import {legs} from './course.js'
 import {journey} from './places.js'
 import {outfitAt} from './wardrobe.js'
@@ -24,43 +25,6 @@ export function routeFraming(beats,index,progress){
 const bursts=new Set([19,31,33])
 export const usesBurst=(from,to)=>to===from+1&&bursts.has(from)
 
-const luffy='Monkey D. Luffy',zoro='Roronoa Zoro',sanji='Sanji'
-// A move without a gallery key uses a choreographed strike in the period
-// outfit. Keep clashes distinct from victories, especially at Egghead.
-const fights={
-  0:[[luffy,'Lord of the Coast','Gum-Gum Pistol','punch','base~move-gum-gum-pistol']],
-  1:[[zoro,'Morgan','Sword strike','cut']],
-  2:[[luffy,'Buggy','Gum-Gum Bazooka','push']],
-  4:[[luffy,'Kuro','Gum-Gum Bell','head']],
-  5:[[luffy,'Don Krieg','Gum-Gum Giant Gavel','throw']],
-  6:[[zoro,'Hatchan','Dragon Twister','spin','base~move-dragon-twister'],[sanji,'Kuroobi','Mouton Shot','kick'],[luffy,'Arlong','Gum-Gum Axe','drop','base~move-gum-gum-axe']],
-  10:[[zoro,'Miss Monday','Skull grip','grip']],
-  11:[[luffy,'Mr. 3','Gum-Gum Stamp','kick']],
-  12:[[luffy,'Wapol','Gum-Gum Bazooka','push']],
-  13:[[sanji,'Bon Clay','Veau Shot','kick'],[zoro,'Mr. 1','Lion’s Song','cut'],[luffy,'Crocodile','Gum-Gum Storm','rise']],
-  14:[[luffy,'Bellamy','One punch','punch']],
-  15:[[sanji,'Satori','Concassé','kick','base~move-concasse'],[luffy,'Enel','Gum-Gum Golden Rifle','punch','goldenrifle']],
-  16:[[luffy,'Foxy','Gum-Gum Flail','spin']],
-  17:[[luffy,'Usopp','Gum-Gum Bullet','punch']],
-  18:[[luffy,'Blueno','Jet Bazooka','push','jetbazooka'],[sanji,'Jabra','Diable Jambe · Flambage Shot','kick','diable~move-diable-jambe-flambage-shot'],
-    [zoro,'Kaku','Asura · Ichibugin','cut','asura'],[luffy,'Rob Lucci','Jet Gatling','barrage','jetgatling']],
-  20:[[zoro,'Ryuma','Flying Dragon Blaze','cut'],[luffy,'Gecko Moria','Gigant Jet Shell','rush','jetshell']],
-  21:[[luffy,'Charlos','One punch','punch']],
-  22:[[luffy,'Boa Marigold','Jet Bazooka','push','jetbazooka']],
-  23:[[luffy,'Hannyabal','Jet Gatling','barrage','jetgatling']],
-  24:[[luffy,'Monkey D. Garp','Gear Second · Punch','punch','g2']],
-  26:[[luffy,'Bartholomew Kuma','Jet Pistol','punch','jetpistol','PX-5']],
-  27:[[sanji,'Wadatsumi','Hell Memories','kick','base~move-hell-memories'],
-    [zoro,'Hyouzou','Purgatory Oni Giri','cut'],[luffy,'Hody Jones','Elephant Gatling','barrage','elephantgatling']],
-  28:[[luffy,'Caesar Clown','Grizzly Magnum','push','grizzly']],
-  29:[[zoro,'Pica','Ichidai Sanzen Daisen Sekai','spin'],[luffy,'Donquixote Doflamingo','King Kong Gun','drop','kingkong']],
-  31:[[luffy,'Charlotte Katakuri','King Cobra','punch','kingcobra']],
-  32:[[sanji,'Queen','Ifrit Jambe · Bœuf Burst','kick','ifrit~move-ifrit-jambe-boeuf-burst'],
-    [zoro,'King','King of Hell · Dragon Damnation','cut','base~move-king-of-hell-dragon-damnation'],
-    [luffy,'Kaido','Bajrang Gun','drop','bajrang']],
-  33:[[luffy,'Rob Lucci','Dawn Rocket','punch','rocket'],[luffy,'Borsalino','White Star Gun','spin','star'],[zoro,'Rob Lucci','Hahava Hunt','cut']]
-}
-
 // Chapters 512–513. Keep the order independent of the crew's deck slots.
 const separationOrder=['Roronoa Zoro','Brook','Usopp','Sanji','Franky','Nami',
   'Tony Tony Chopper','Nico Robin','Monkey D. Luffy']
@@ -86,8 +50,7 @@ const beforeCombat={
   24:['iceAge','Marineford · Kuzan freezes the tidal waves'],
   28:['duel','Two years earlier · Sakazuki vs Kuzan · Ten days of fire and ice',5100],
   29:['cage','Doflamingo closes the Birdcage'],
-  30:['shower','Zunesha · Eruption Rain'],
-  32:['split','Luffy and Kaido split the sky']
+  30:['shower','Zunesha · Eruption Rain']
 }
 const afterCombat={
   12:['blossoms','Dr. Hiriluk’s cherry blossoms'],
@@ -119,13 +82,14 @@ export function playbackAt(stop){
     add(kind,label,duration,{environment:true})
   }
   event(beforeCombat[stop])
-  for(const [hero,enemy,move,strike,key='base',opponent=enemy] of fights[stop]??[]){
+  for(const {hero,enemy,move,strike,key,opponent,defender,costume} of fights[stop]??[]){
     const [power,slug]=key.split('~')
     const outfit=outfitAt(hero,stop,power)
     const dressed=slug?outfit+'~'+slug:outfit
     const appearance=slug&&!moveFor(hero,dressed)?key:dressed
-    const defender=enemy==='Usopp'?outfitAt(enemy,stop):'base'
-    add('fight',move,2400,{hero,enemy,defender,opponent,strike,appearance,authored:key!=='base'})
+    const duration=power==='bajrang'?4800:power==='redroc'?3600:power==='demonio'?3200:2600
+    add('fight',move,duration,{hero,enemy,defender,opponent,strike,appearance,power,costume,authored:key!=='base'})
+    if(power==='redroc')event(['split','Luffy and Kaido split the sky'])
   }
   event(afterCombat[stop])
   // Ch. 1121–1122: Sunny leaves the lab before the knot is untied.
