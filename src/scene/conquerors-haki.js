@@ -1,5 +1,5 @@
 import {
-  BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,PlaneGeometry,
+  Box3,BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,PlaneGeometry,
   ShaderMaterial,Vector2,Vector3
 } from 'three'
 
@@ -141,19 +141,33 @@ export function createConquerorsHaki({color=0xff1837,seed=19}={}){
   discharge.renderOrder=2
   const eye=new Vector3()
   let anchor
+  const offset=new Vector3()
   function follow(figure){
-    anchor=figure.getObjectByName('Haki anchor')
+    // Use the rest pose once. Weapons, capes and attack meshes can be many
+    // times larger than the body and must not pull the aura towards them.
+    const bounds=new Box3().setFromObject(figure,true)
+    const hip=figure.getObjectByName('Haki anchor')??figure.getObjectByName('Waist')
+    anchor=hip??figure
+    anchor.getWorldPosition(offset)
+    const height=bounds.max.y-bounds.min.y
+    const rise=offset.y-bounds.min.y
+    if(!hip||rise<height*.05||rise>height*.85){
+      offset.y=bounds.min.y+height*.535
+    }
+    root.scale.setScalar((offset.y-bounds.min.y)/.535)
+    anchor.worldToLocal(offset)
   }
   function update(seconds,camera,aspect=1.6){
     if(anchor){
-      anchor.getWorldPosition(root.position)
-      // The arcs radiate from 53.5% of the normalized aura height.
-      root.scale.setScalar(root.position.y/.535)
-      root.position.y=0
+      anchor.localToWorld(root.position.copy(offset))
+      root.parent?.worldToLocal(root.position)
+      root.position.y-=root.scale.y*.535
     }
     uniforms.seconds.value=seconds??0
     if(camera){
-      root.worldToLocal(camera.getWorldPosition(eye))
+      // Orthographic rays are parallel, even when the subject is off axis.
+      if(camera.isOrthographicCamera)camera.getWorldDirection(eye).negate()
+      else root.worldToLocal(camera.getWorldPosition(eye))
       arcs.rotation.y=Math.atan2(eye.x,eye.z)
     }
     arcs.scale.x=Math.min(1,aspect/1.6)

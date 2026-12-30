@@ -1,7 +1,7 @@
 import {heightGuide} from '../ui/height-guide.js'
 import {refreshView} from '../ui/motion.js'
 import {createConquerorsHaki} from '../scene/conquerors-haki.js'
-import {Box3,WebGLRenderer} from 'three'
+import {WebGLRenderer} from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {time} from '../scene/tide.js'
 import {modelScene} from './model-scene.js'
@@ -51,13 +51,6 @@ export function createViewer(canvas,motion,previews,hakiButton){
       hakiButton.setAttribute('aria-pressed','false')
     }
   }
-  function positionHaki(){
-    haki.follow(model)
-    const box=new Box3().setFromObject(model,true)
-    box.getCenter(haki.root.position)
-    haki.root.position.y=box.min.y
-    haki.root.scale.setScalar(box.max.y-box.min.y)
-  }
   if(hakiButton){
     hakiButton.title=t('Toggle Conqueror’s Haki effect')
     hakiButton.setAttribute('aria-label',hakiButton.title)
@@ -69,7 +62,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
       }else{
         haki=createConquerorsHaki()
         study.scene.add(haki.root)
-        positionHaki()
+        haki.follow(model)
       }
       hakiButton.setAttribute('aria-pressed',String(!!haki))
       draw()
@@ -152,7 +145,7 @@ export function createViewer(canvas,motion,previews,hakiButton){
       if(eligible){
         hakiOwner=place.character
         hakiButton.hidden=false
-        if(haki)positionHaki()
+        if(haki)haki.follow(model)
       }
     }
     siteId=place.id
