@@ -3,7 +3,7 @@ import {moveFor} from '../../data/shapes.js'
 import {models} from '../../catalog/models.js'
 import {renderCharacterStats} from '../../ui/character-stats.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
-import {localizedHref,t} from '../../i18n/index.js'
+import {characterName,localizedHref,t} from '../../i18n/index.js'
 
 const $=selector=>document.querySelector(selector)
 export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
@@ -31,7 +31,8 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     const results=getResults()
     navigation=results.includes(source)?results:[source,...results]
     $('#name').textContent=item.title
-    $('#subtitle').textContent=item.subtitle
+    const holders=item.history?.map(h=>characterName(h.owner))
+    $('#subtitle').textContent=[item.subtitle,...(holders??[])].join(' · ')
     renderCharacterStats($('dialog .character-stats'),item.stats,item.form)
     $('#position').textContent=(navigation.indexOf(source)+1)+' / '+navigation.length
     $('#prev').disabled=$('#next').disabled=navigation.length<2

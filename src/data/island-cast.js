@@ -1,3 +1,4 @@
+import {possessions} from './treasures.js'
 import {shapeGroup} from './shapes.js'
 import {journey} from './places.js'
 import {lore} from './lore.js'
@@ -184,7 +185,7 @@ function record(place,name){
     const shapes=group?.options.filter(option=>option.key===key||featured.includes(option.key))??[]
     return {key,label:formsFor(name)[key],appearance,shapes}
   })
-  return {name,stop,base,powers,appearance:powers[0]?.appearance??base,
+  return {...possessions(name,stop,id),name,stop,base,powers,appearance:powers[0]?.appearance??base,
     haki:{types,status,techniques:techniques[id]?.[name]??[]},
     bounty:localBounty(name,id,stop,crew,latest),crossGuild:stop>=32?latest.crossGuild:null}
 }

@@ -1,3 +1,4 @@
+import {possessions} from './treasures.js'
 import {outfitAt} from './wardrobe.js'
 import {formsFor} from './transformations.js'
 
@@ -111,7 +112,7 @@ export function crewAt(stop,{arrival=false}={}){
     const available=Object.entries(forms[name]??{})
       .filter(([key,[start,end=Infinity]])=>catalog[key]&&start<=stop&&stop<=end)
       .map(([key,[start]])=>[key,catalog[key],start])
-    return {join,name,role,age:trained?age:age-2,height:trained?height:before,birthday,slot,
+    return {...possessions(name,stop),join,name,role,age:trained?age:age-2,height:trained?height:before,birthday,slot,
       ...crewProgress(name,stop),appearance:outfitAt(name,stop),forms:available}
   })
 }

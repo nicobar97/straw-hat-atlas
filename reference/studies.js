@@ -32,9 +32,9 @@ function createStudies(){
   const setText = (selector,text)=>{$(selector).textContent=text}
   function view(){
     if(!site)return
-    if(site.character)renderCharacterStats($('.heading .character-stats'),site.stats,site.form)
+    renderCharacterStats($('.heading .character-stats'),site.stats,site.form)
     const live=showModel?.(site,angle)
-    const saved=!live&&!!site.character
+    const saved=!live&&!!(site.character||site.kind)
     portraitPreview.hidden=!saved
     $('.angles').hidden=saved
     preview.hidden=!!live||saved

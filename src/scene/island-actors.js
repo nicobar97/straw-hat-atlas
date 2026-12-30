@@ -124,7 +124,7 @@ export function addIslandActors(model,place){
       const pose=i===0&&appearance?appearance:member.appearance
       const cm=miniatureHeight(member.name,pose,member.stop)
       const height=whale?.44:.26*miniatureScale(cm)
-      const actor=placeCharacter(pivot,member.name,0,0,0,height,0,pose,true)
+      const actor=placeCharacter(pivot,member.name,0,0,0,height,0,pose,true,member.stop)
       // Budget for wide poses, including articulated parts, independently of billing.
       actor.scale.setScalar(Math.min(height,(whale?.54:.59)/actor.userData.span))
       actor.castShadow=true

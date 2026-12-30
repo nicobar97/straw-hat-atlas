@@ -1,3 +1,4 @@
+import {devilFruits,swords} from '../data/treasures.js'
 import {ships} from './ships.js'
 import {sabaodyReconstructions} from './island-ships.js'
 import {places,modelId} from '../data/places.js'
@@ -41,6 +42,8 @@ const regions=Array.from(new Set(places.map(p=>p.region)),name=>({
 const wildlife=seaLife.map(a=>({...a,label:t(a.name),refs:[]}))
 const vessels=ships.map(ship=>({...ship,label:ship.name,refs:[],appearances:ship.stops.map(id=>places[id]),related:sabaodyReconstructions.includes(ship.key)?[places[21]]:[]}))
 const groups={
+  fruits:{title:'Devil Fruits',start:devilFruits[0],items:devilFruits},
+  swords:{title:'Swords',start:swords[0],items:swords},
   ships:{title:'Ships',start:vessels[0],items:vessels},
   people:{title:'People',start:cast.get('Monkey D. Luffy'),items:people},
   animals:{title:'Animals',start:wildlife[0],items:[...wildlife,...namedAnimals]},

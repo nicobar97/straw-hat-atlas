@@ -1,3 +1,4 @@
+import {swordFinish} from '../../../data/treasures.js'
 import {ace} from './ace.js'
 import {face} from './faces.js'
 import {joint,stance,form,sweep,strip,fist,shoe,trousers,sash,ink,skin,tan,brass,mix} from './sculpt.js'
@@ -214,12 +215,20 @@ export const featured={
       for(let j=-4;j<=4;j++)q.rod('blond',[j*.093,.55,0],[j*.154,1.116-.067*Math.abs(j),-.076],.124,0)
     }},
   'Kozuki Oden':{width:1.381,leg:.79,spread:.649,shorts:true,sash:0x7962a8,pose:[[-1.126,4.676,.53],[1.182,4.419,.567]],skin:tan,
-    finish(p,q,d,legs,{right}){
+    finish(p,q,d,legs,{left,right}){
       for(const s of sides)p.ring('purple',s*.614,4.959,-.397,.646,.187).scale.y=1.293
       q.drum(ink,0,.681,0,1.071,.923,.446)
       form(p,'orange',[[2.865,.831,.523],[3.581,.572,.451],[3.842,.493,.338]],{folds:12,ripple:.039})
-      right.rod('silver',[1.148,4.217,.57],[2.114,6.192,.571],.068,.011,4)
-      right.drum(brass,1.29,4.663,.57,.17,.176,.052)
+      for(const [arm,name,x,y,z,s] of [[left,'Ame no Habakiri',-1.126,4.676,.53,-1],[right,'Enma',1.182,4.419,.567,1]]){
+        const {color}=swordFinish(name)
+        const grip=arm.group(name,x,y,z)
+        grip.rotation.z=-s*.47
+        const blade=d.parts(grip)
+        blade.drum(color,0,0,0,.066,.066,.61)
+        for(let i=-3;i<=3;i++)blade.drum(brass,0,i*.083,0,.072,.072,.018)
+        for(let i=0;i<3;i++)blade.ball(brass,.09*Math.cos(i*2.094),.31,.09*Math.sin(i*2.094),.113,.036,.113)
+        blade.rod('silver',[0,.32,0],[.09*s,2.14,0],.068,.011,4)
+      }
     }},
   'Yamato':{court:true,width:1.168,leg:.897,pose:[[-.967,4.717,.513],[.514,4.086,.378]],dress:'white',trim:'purple',turn:-.171},
   'Nefertari Vivi':{court:true,width:1.027,leg:.831,pose:[[-.291,4.982,.449],[.769,4.366,.424]],dress:0xf58ba8,trim:'cream',turn:.178},

@@ -86,7 +86,7 @@ export function mount(){
     if(entry){
       site=entry
       atlasLinks(describe(entry))
-      const modeled=!!(entry.model||entry.character||entry.section==='ships')
+      const modeled=!!(entry.kind||entry.model||entry.character||entry.section==='ships')
       $('#studies').hidden=!modeled
       if(modeled){
         if(studies)studies.show(entry)

@@ -3,6 +3,10 @@ import {formNames} from './form-names.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Devil Fruits|Frutti del diavolo|Fruits du démon|Frutas del diablo|Teufelsfrüchte|悪魔の実
+Swords|Spade|Sabres|Espadas|Schwerter|刀剣
+Current holders|Possessori attuali|Détenteurs actuels|Poseedores actuales|Aktuelle Besitzer|現在の所有者
+Past holders|Possessori precedenti|Anciens détenteurs|Poseedores anteriores|Frühere Besitzer|以前の所有者
 Crew|Ciurma|Équipage|Tripulación|Crew|一味
 Small boat|Barchetta|Barque|Bote|Ruderboot|小舟
 Hide future stops|Nascondi le tappe future|Masquer les prochaines escales|Ocultar futuras paradas|Künftige Stationen ausblenden|先の寄港地を隠す

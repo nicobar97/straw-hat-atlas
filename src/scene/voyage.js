@@ -58,10 +58,10 @@ function bake(source,joints){
 
 // One draw per deck figure. Keep articulated parts separate for close-ups
 // on land, preserving their original pivots in the normalized model.
-export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',articulated=false){
-  const key=name+'|'+appearance+(articulated?'|joints':'')
+export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',articulated=false,stop){
+  const key=name+'|'+appearance+(name==='Roronoa Zoro'?'|'+stop:'')+(articulated?'|joints':'')
   if(!figures.has(key)){
-    const source=createCharacter(name,appearance,articulated)
+    const source=createCharacter(name,appearance,articulated,stop)
     const joints=new Map()
     const geometry=bake(source,articulated?joints:null)
     geometry.computeBoundingBox()
@@ -396,7 +396,7 @@ export function voyage(stop,progress=()=>1,launch=false,members=crewAt(stop)){
   const slots=[[.67,.17],[.37,.28],[.1,.29],[-.18,.29],[-.47,.24],[.54,.28],[-.72,.17],[.26,-.04],[-.66,-.09],[-.4,-.23]]
   for(const {name,slot:i,appearance,height} of members){
     const [x,z]=slots[i]
-    placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance)
+    placeCharacter(crew,name,x,x<-.6?.54:.273,z,.36*miniatureScale(height),.28-x*.36,appearance,false,stop)
   }
   const idles=crew.children.map((actor,i)=>characterIdle(actor,i*2.4))
   const flag=vessel.getObjectByName('Jolly Roger')
