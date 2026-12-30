@@ -221,11 +221,40 @@ export function construction(id,detail,group,parts){
   }
   function ship(x,z,s,black=false){
     const start=parts.length
-    ball(x,.14*s,z,.31*s,.16*s,.64*s,black?ink:wood)
-    drum(x,.18*s,z,.022*s,.83*s,wood)
-    box(x,.66*s,z,.55*s,.48*s,.04*s,black?0x372b49:chalk)
-    box(x,.92*s,z,.66*s,.025*s,.025*s,wood)
+    // Build the hull from keel to sheer. A curved deck and a bright rail
+    // separate dark hulls from the water even at the overview scale.
+    const point=(u,v,side)=>{
+      const w=.287*(1-u*u)*(.939-.241*u)
+      return [x+s*side*w*(.317+.683*v),s*(-.032+.295*v+.091*u*u),z+s*u*(.48+.16*v)]
+    }
+    function sheet(color,n,at){
+      const g=new T.PlaneGeometry(1,1,n,1)
+      for(let j=0;j<=1;j++)for(let i=0;i<=n;i++)
+        g.attributes.position.setXYZ(j*(n+1)+i,...at(i*2/n-1,j))
+      g.computeVertexNormals()
+      add(g,color)
+    }
+    for(const side of [-1,1]){
+      sheet(black?ink:wood,8,(u,v)=>point(u,v,side))
+      sheet(black?gold:chalk,8,(u,v)=>point(u,.907+.093*v,side*1.012))
+      if(detail)beam([x,.92*s,z],point(.23,1,side),.006*s,ink)
+    }
+    sheet(wood,8,(u,v)=>point(u,1,2*v-1))
+    sheet(ink,8,(u,v)=>point(u,0,2*v-1))
+    drum(x,.18*s,z,.022*s,.89*s,wood)
+    sheet(black?0x372b49:chalk,8,(u,v)=>[
+      x+s*u*(.301-.04*v),s*(.426+.467*v-.053*(1-u*u)*(1-v)),z+s*(.026+.091*(1-u*u))
+    ])
+    box(x,.908*s,z,.624*s,.025*s,.025*s,wood)
     box(x+.092*s,1.02*s,z,.206*s,.105*s,.02*s,tile)
+    if(detail){
+      box(x,.353*s,z-.271*s,.301*s,.187*s,.214*s,black?ink:wood)
+      box(x,.455*s,z-.271*s,.351*s,.026*s,.251*s,black?tile:gold)
+      for(const side of [-1,1]){
+        box(x+side*.073*s,.36*s,z-.38*s,.079*s,.068*s,.013*s,gold)
+        beam([x,.932*s,z],point(-.56,1,side),.006*s,ink)
+      }
+    }
     const hull=pivot(start,x,.055*s,z,'boat',s)
     hull.position.y-=.056*s
     hull.userData.motion.y=hull.position.y
