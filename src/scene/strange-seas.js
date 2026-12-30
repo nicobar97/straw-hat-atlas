@@ -101,8 +101,7 @@ function silhouettes(s){
 
 // The Jaya figures have wings and spears, distinct from the featureless
 // columns rising out of the mist in the Florian Triangle.
-function shadows(s){
-  const p=chartPoint(2990,971)
+export function wingedShadows(s,p){
   const {loft,drum}=s
   for(const i of [-1,0,1]){
     const x=p.x+i*28,z=p.y+(i?3:-4),h=i?39:55
@@ -167,7 +166,7 @@ export function strangeSeas(world,flat){
   const landmarks=scenery(451)
   silhouettes(landmarks)
   gates(landmarks)
-  shadows(landmarks)
+  wingedShadows(landmarks,chartPoint(2990,971))
   const raised=district(world,flat,landmarks.geometry(),'Florian Triangle, Gates of Justice and Jaya')
   const current=tarai(),fog=mist()
   const swirl=district(world,flat,current.geo,'Tarai Current',current.material)
