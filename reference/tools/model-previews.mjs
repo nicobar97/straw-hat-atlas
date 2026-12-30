@@ -1,12 +1,15 @@
 // Run with the atlas dev server running. Pack 4 x 4 previews per request.
 import {chromium} from 'playwright'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
+import {previewSheets} from './preview-sheets.mjs'
 import {models} from '../../models/catalog.js'
 
 // Pass catalog keys to refresh only the sheets containing edited models.
 const keys=new Set(process.argv.slice(2))
-for(const key of keys)if(!models.some(item=>item.key===key))throw Error('Unknown model '+key)
 const target=new URL('../../models/previews/',import.meta.url)
+const index=new URL('index.json',target)
+const saved=keys.size?JSON.parse(await readFile(index,'utf8')):null
+const batches=previewSheets(models,keys,saved)
 await mkdir(target,{recursive:true})
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 try{
@@ -14,13 +17,8 @@ try{
   await page.routeWebSocket('**/*',()=>{})
   await page.goto(new URL('/reference/tools/blank.html',process.env.ATLAS_URL||'http://127.0.0.1:4187').href)
   await page.waitForFunction(()=>typeof window.renderAtlas==='function')
-  const sheets=[]
-  for(let i=0;i<models.length;i+=16){
-    const batch=models.slice(i,i+16)
-    if(keys.size&&!batch.some(item=>keys.has(item.key))){
-      sheets.push(batch.map(item=>item.key))
-      continue
-    }
+  for(const [sheet,batch] of batches.entries()){
+    if(!batch)continue
     const data=await page.evaluate(async batch=>{
       const sheet=document.createElement('canvas')
       sheet.width=4*364
@@ -35,11 +33,13 @@ try{
       }
       return sheet.toDataURL('image/webp',.86)
     },batch)
-    await writeFile(new URL(sheets.length+'.webp',target),Buffer.from(data.split(',')[1],'base64'))
-    sheets.push(batch.map(item=>item.key))
-    console.log(i+batch.length,'/',models.length)
+    await writeFile(new URL(sheet+'.webp',target),Buffer.from(data.split(',')[1],'base64'))
+    console.log('Captured sheet',sheet,'('+batch.length+' models)')
   }
-  if(!keys.size)await writeFile(new URL('index.json',target),'[\n'+sheets.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
+  if(!keys.size){
+    const sheets=batches.map(batch=>batch.map(item=>item.key))
+    await writeFile(index,'[\n'+sheets.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
+  }
 }finally{
   await browser.close()
 }

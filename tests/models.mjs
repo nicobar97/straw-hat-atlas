@@ -5,11 +5,25 @@ import sheets from '../models/previews/index.json' with {type:'json'}
 import {characterGroups} from '../src/data/character-groups.js'
 import {appearancesFor} from '../src/data/wardrobe.js'
 import {ships} from '../reference/ships.js'
+import {previewSheets} from '../reference/tools/preview-sheets.mjs'
 
 const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
 const keys=models.map(item=>item.key)
 assert.equal(new Set(keys).size,keys.length)
 assert.deepEqual(keys.sort(),sheets.flat().sort(),'Run npm run capture:models to refresh previews')
+// The gallery may be re-ranked between captures. A partial redraw must
+// preserve every neighbor's tile, including on sheets with fewer than 16.
+const reordered=models.toReversed()
+const partial=previewSheets(reordered,new Set(sheets.map(row=>row[0])),sheets)
+assert.deepEqual(partial.map(batch=>batch.map(item=>item.key)),sheets)
+const dressrosa='person-monkeydluffy-look-rosa'
+const refresh=previewSheets(reordered,new Set([dressrosa]),sheets)
+assert.deepEqual(refresh.map(batch=>batch?.map(item=>item.key)??null),
+  sheets.map(row=>row.includes(dressrosa)?row:null))
+assert.throws(()=>previewSheets(models,new Set([dressrosa]),[]),/No preview slot/)
+assert.throws(()=>previewSheets(models,new Set([dressrosa]),[[dressrosa,'missing']]),/Stale preview key/)
+assert.deepEqual(previewSheets(models,new Set()).flat(),models)
+
 const people=collections.filter(group=>group.base.type==='people')
 const crew=characterGroups.Pirates['Straw Hats']
 assert.deepEqual(people.slice(0,crew.length).map(group=>group.base.name),crew)
