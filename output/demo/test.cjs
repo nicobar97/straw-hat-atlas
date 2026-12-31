@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');
+(async()=>{let b=await chromium.launch({args:['--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',console.log);await p.goto('http://127.0.0.1:4187/?lang=en');let wait=t=>p.waitForTimeout(t),shot=async n=>{await wait(1900);await p.screenshot({path:'/tmp/'+n+'.jpg'})};
+await shot('start');console.log(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(e=>e.offsetWidth).map(e=>e.id)));await p.click('#search');await p.fill('#query','Water 7');await p.locator('#panel [data-id]').first().click();await shot('end');await b.close()})()

@@ -1,0 +1,60 @@
+1/5
+
+4 days. 200+ commits. 8 ChatGPT accounts.
+
+I wanted to see how far I could push multi-agent workflows, so I built Straw Hat Atlas.
+
+An interactive 3D One Piece world map tracking bounties, Devil Fruits, power-ups and Haki island by island.
+
+Here's what I learned 🧵
+
+2/5
+
+I orchestrated specialized agents in chat for research, 3D modeling, story progression, engineering and design.
+
+Biggest lesson? Stop making the master agent micromanage every subagent.
+
+Let them work in parallel, review at checkpoints and run targeted fixes.
+
+3/5
+
+One example: a refinement pass across 44 island models.
+
+• Define what to improve
+• Let agents work in parallel
+• Review at checkpoints
+• Run targeted fixes
+• Verify and move on
+
+Here's the globe across 202 commits.
+
+Map credits to u/xads181 👇
+
+https://www.reddit.com/r/OnePiece/comments/1lr2aby/updated_one_piece_world_map_with_luffys_full_path/
+
+4/5
+
+I became the "master of masters".
+
+Every few iterations I'd step back in to steer the architecture, introduce concepts the agents hadn't considered and prune things they assumed I wanted.
+
+Knowing when to intervene was the hardest part.
+
+5/5
+
+2,230 entries in the 3D catalog:
+
+• 1,917 character models & variants
+• 153 Devil Fruits
+• 64 locations
+• 46 animals
+• 32 ships
+• 18 swords
+
+5 languages and counting.
+
+Thanks to OpenAI for the free month of ChatGPT Business!
+
+A star is appreciated! ⭐
+
+https://github.com/nicobar97/straw-hat-atlas

@@ -1,0 +1,6 @@
+const {chromium}=require('playwright')
+;(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1024,height:900},deviceScaleFactor:2})
+await p.goto('file://'+__dirname+'/index.html')
+await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(e=>e.decode()))})
+await p.locator('main').screenshot({path:__dirname+'/globe-timeline.png'})
+await b.close()})()
