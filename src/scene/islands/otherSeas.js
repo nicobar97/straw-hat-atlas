@@ -264,7 +264,7 @@ export const otherSeas={
     }
   },
   // Minion Island
-  40({detail,box,ball,drum,circle,isle,tree,house,gable}){
+  40({detail,box,ball,drum,circle,isle,tree,house,gable,bend}){
     isle(0,0,.944,.17,snow)
     ball(-.136,.16,-.107,.604,.461,.59,0xbcc9da)
     ball(.336,.149,-.166,.401,.296,.456,snow)
@@ -302,6 +302,21 @@ export const otherSeas={
       ball(x,.326,z,.127,.067,.135,snow)
       tree(x,z,.547,.36,0x255156,true)
     }
+    for(const side of [-1,1]){
+      for(let j=0;j<2;j++){
+        const x=side*(.183+j*.231),z=.694-j*.116
+        box(x,.238,z,.146,.136,.121,0x746162)
+        gable(x,.306,z,.17,.084,.151,wood,snow)
+        box(x,.223,z+.062,.051,.104,.012,ink)
+        if(detail)box(x,.223,z+.073,.071,.016,.009,wood,0,.39)
+      }
+      for(let j=0;j<4;j++){
+        const x=side*(.243+j*.062)
+        box(x,.216,.79-j*.033,.016,.096,.018,wood,0,.15*j)
+        if(j!==1)box(x,.235,.79-j*.033,.082,.014,.017,wood,side*.48)
+      }
+    }
+    bend([[.112,.181,.627],[.023,.18,.741],[-.046,.173,.927]],.032,0x97adc7)
   },
   // Swallow Island
   41({detail,ball,drum,isle,tree,house,beam}){

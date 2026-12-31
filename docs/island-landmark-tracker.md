@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**34 of 44 models edited · 10 remaining · 0 fully verified**
+**35 of 44 models edited · 9 remaining · 0 fully verified**
 
-Next model is row 35, Minion Island (ID 40). Run `npm run catalog -- show 40` to resume.
+Next model is row 36, God Valley (ID 46). Run `npm run catalog -- show 46` to resume.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -58,7 +58,7 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 32 | Checking | [Germa Kingdom](http://localhost:4187/reference/#36) | Split the rear castle decks away from the forward hulls. Added stepped gangways, rails and a projecting tiled court at the main gate. |
 | 33 | Checking | [Flevance](http://localhost:4187/reference/#37) | Gave the intact family hospital twin iron gates, stone piers and arched windows from chapter 762. Its position east of the fountain is inferred. |
 | 34 | Checking | [Spider Miles](http://localhost:4187/reference/#39) | Raised the Donquixote hideout above a junk pile with a deep open upper window and broken shutters. The drop is interpreted at atlas scale. |
-| 35 | Planned | [Minion Island](http://localhost:4187/reference/#40) | Establish the abandoned settlement around the hideout and a route to the shore. Keep the fire tied to the chosen flashback. |
+| 35 | Checking | [Minion Island](http://localhost:4187/reference/#40) | Extended the snowbound village around a stepped shore path with shuttered cabins and a broken fence. Fire stays on the hilltop hideout. |
 | 36 | Planned | [God Valley](http://localhost:4187/reference/#46) | Widen the rocky base into irregular inland slopes and carry the town into the valley mouth. Verify event-specific sites separately before placing them. |
 | 37 | Planned | [Torino Kingdom](http://localhost:4187/reference/#48) | Identify the medicinal library through a small open room or local close-up near the village. Verify its exterior before inventing a monumental building. |
 | 38 | Planned | [Shimotsuki Village](http://localhost:4187/reference/#53) | Add a quiet burial plot for Kuina away from the training yard. Confirm the sightline and period before choosing its exact position. |
