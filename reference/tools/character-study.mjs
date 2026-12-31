@@ -1,3 +1,4 @@
+import {appearancesFor} from '../../src/data/wardrobe.js'
 import {formsFor} from '../../src/data/transformations.js'
 import {chromium} from 'playwright'
 import {mkdir,writeFile} from 'node:fs/promises'
@@ -61,7 +62,7 @@ try{
       return out.toDataURL('image/jpeg',.965).split(',')[1]
     }
   })
-  for(const name of names)for(const key of process.env.FORMS==='fourth'?['g4','tankman','snakeman']:variantsOnly?Object.keys(formsFor(name)):process.env.FORMS?['base',...Object.keys(formsFor(name))]:['base']){
+  for(const name of names)for(const key of process.env.OUTFITS?['base',...Object.keys(appearancesFor(name)).filter(k=>k.startsWith('look-'))]:process.env.FORMS==='fourth'?['g4','tankman','snakeman']:variantsOnly?Object.keys(formsFor(name)):process.env.FORMS?['base',...Object.keys(formsFor(name))]:['base']){
     const data=await page.evaluate(([name,close,key])=>window.inspectFigure(name,418,close?418:796,close,key),[name,!!process.env.FACE,key])
     await writeFile(folder+'/'+name.replaceAll(' ','-')+(key==='base'?'':'-'+key)+'.jpg',Buffer.from(data,'base64'))
     console.log(name)

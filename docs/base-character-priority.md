@@ -1,6 +1,6 @@
 # Scene priority
 
-Count each scripted story beat and fight once per named participant. Break ties by island appearances, then roster ID. Counts include alternate appearances. This pass edits the base only. The ten accepted crew members are excluded.
+Count each scripted story beat and fight once per named participant. Break ties by island appearances, then roster ID. Counts include alternate appearances. Check every appearance against the [outfit audit](character-outfits.csv). Include arc-specific clothes and expose each model in the gallery. The ten accepted crew members are excluded.
 
 | ID | Character | Story | Fights | Island stops | Status |
 |---:|---|---:|---:|---:|---|
@@ -32,10 +32,10 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 196 | [Jewelry Bonney](base-character-likeness.html#196) | 1 | 0 | 5 | needs correction |
 | 204 | [Boa Hancock](base-character-likeness.html#204) | 1 | 0 | 5 | needs correction |
 | 231 | [Donquixote Doflamingo](base-character-likeness.html#231) | 0 | 1 | 5 | needs correction |
-| 287 | [Sabo](base-character-likeness.html#287) | 1 | 0 | 5 | pending |
-| 10 | [Koby](base-character-likeness.html#10) | 1 | 0 | 4 | pending |
-| 51 | [Hatchan](base-character-likeness.html#51) | 0 | 1 | 4 | pending |
-| 58 | [Smoker](base-character-likeness.html#58) | 1 | 0 | 4 | pending |
+| 287 | [Sabo](base-character-likeness.html#287) | 1 | 0 | 5 | needs correction |
+| 10 | [Koby](base-character-likeness.html#10) | 1 | 0 | 4 | needs correction |
+| 51 | [Hatchan](base-character-likeness.html#51) | 0 | 1 | 4 | needs correction |
+| 58 | [Smoker](base-character-likeness.html#58) | 1 | 0 | 4 | needs correction |
 | 258 | [Caesar Clown](base-character-likeness.html#258) | 0 | 1 | 4 | pending |
 | 262 | [Kozuki Momonosuke](base-character-likeness.html#262) | 1 | 0 | 4 | pending |
 | 42 | [Dracule Mihawk](base-character-likeness.html#42) | 0 | 1 | 3 | pending |

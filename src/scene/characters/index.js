@@ -1,3 +1,5 @@
+import {battleDress} from './battle-dress.js'
+import {hatchan} from './crew/hatchan.js'
 import {zeus} from './zeus.js'
 import {moveFor} from '../../data/shapes.js'
 import {sculptMove} from './moves.js'
@@ -10,7 +12,7 @@ import {nidhogg,revealedImu} from './elbaf.js'
 import {bonney} from './crew/bonney.js'
 import {lucci} from './crew/lucci.js'
 import {childhood} from './crew/flashbacks.js'
-import {lookFor} from '../../data/wardrobe.js'
+import {castLook,lookFor} from '../../data/wardrobe.js'
 import {gearByKey} from '../../data/gear-shapes.js'
 import {gearMotion} from './crew/gear-motion.js'
 import {luffyIdle} from './crew/luffy-idle.js'
@@ -34,6 +36,25 @@ import { creature } from './creatures.js'
 
 export function createCharacter(name,form='base',miniature=false,stop,costume){
   const move=moveFor(name,form)
+  if(move?.costume){
+    const body=createCharacter(name,move.source,miniature,move.stop,move.costume)
+    battleDress(body,move.costume)
+    // The story stage supplies these props separately from the actor.
+    if(move.costume==='prisoner'){
+      const parts=workshop(miniature)
+      for(const hand of body.getObjectsByProperty('name','Hand')){
+        const cuff=parts(hand)
+        cuff.drum('ink',0,.172,0,.171,.172,.141)
+        cuff.ring('silver',0,.17,0,.172,.021,true)
+        for(let i=0;i<4;i++)cuff.ring('silver',0,.121-i*.137,-.174,.081,.021).rotation.y=(i%2)*1.571
+      }
+    }
+    if(move.costume==='serving'){
+      for(const arm of body.getObjectsByProperty('name','Serving arm'))arm.rotation.x=-.83
+    }
+    body.userData.appearance=form
+    return body
+  }
   if(move){
     if(move.sculpt==='baby')return createCharacter(name,move.source,miniature,stop)
     const body=assemble(name,move.source,miniature,stop,costume)
@@ -41,7 +62,7 @@ export function createCharacter(name,form='base',miniature=false,stop,costume){
   }
   const root=assemble(name,form,miniature,stop,costume,form==='base'&&!costume)
   if(!crew[name]){
-    root.animations.push(castIdle(root,name,form))
+    root.animations.push(castIdle(root,name,lookFor(name,form)?.power??form))
   }else{
     const look=lookFor(name,form)
     if(name!=='Monkey D. Luffy')root.animations.push(crewIdle(root,name,look?.power??form))
@@ -178,9 +199,14 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
     }
     return root
   }
+  const outfit=look??castLook(name,stop)
+  if(name==='Hatchan'&&(basePose||look)){
+    hatchan(parts(root),{parts,look:outfit})
+    return root
+  }
   if(captains[name]||featured[name]){
     const sculpt=captains[name]?captain:buildLead
-    sculpt(parts(root),{name,form,basePose,stop,parts,hair,style,top,bottom,accent,has,build,kick,costume})
+    sculpt(parts(root),{name,form,basePose:basePose&&!outfit,look:outfit,stop,parts,hair,style,top,bottom,accent,has,build,kick,costume})
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
@@ -193,7 +219,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
   if(form==='sulong')traits.delete('shades')
   const animalBase=animalBases.has(form)
   if(animalBase)traits.delete('spider')
-  model(root,{form,basePose,stop,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  model(root,{form,basePose,look:outfit,stop,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

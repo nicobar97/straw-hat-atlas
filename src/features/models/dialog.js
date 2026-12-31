@@ -1,6 +1,5 @@
 import {ownerLink} from './owners.js'
 import {dismiss,reveal} from '../../ui/motion.js'
-import {moveFor} from '../../data/shapes.js'
 import {models} from '../../catalog/models.js'
 import {renderCharacterStats} from '../../ui/character-stats.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
@@ -13,13 +12,9 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
   let viewer,current,carousel,navigation
   async function show(keepPicker=false){
     const key=location.hash.slice(1)
-    const parentKey=key.split('~')[0]
-    const source=byKey.get(parentKey)??byKey.get(parentKey.replace(/-base$/,''))
-    const formKey=source&&key.slice(source.id.length+1)
-    const move=source?.character&&moveFor(source.character,formKey)
-    const item=move?{...source,key,form:formKey,title:t(move.label),subtitle:source.label}:byKey.get(key)
+    const item=byKey.get(key)
     if(item&&dialog.open)reveal(dialog.querySelector('.heading > div'))
-    current=source
+    current=item
     if(!item){
       viewer?.clearHaki()
       carousel?.clear()
@@ -28,9 +23,9 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     }
     // An outfit can fall outside the grid's filters. Keep those filters intact
     // and include the open model in the dialog's navigation until we leave it.
-    revealItem(source)
+    revealItem(item)
     const results=getResults()
-    navigation=results.includes(source)?results:[source,...results]
+    navigation=results.includes(item)?results:[item,...results]
     $('#name').textContent=item.title
     $('#subtitle').textContent=item.subtitle
     const stats=$('dialog .character-stats')
@@ -61,11 +56,11 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
         }
       }
     }
-    $('#position').textContent=(navigation.indexOf(source)+1)+' / '+navigation.length
+    $('#position').textContent=(navigation.indexOf(item)+1)+' / '+navigation.length
     $('#prev').disabled=$('#next').disabled=navigation.length<2
     const form=item.form?'?form='+encodeURIComponent(item.form):''
     $('#reference').href=localizedHref('/reference/'+form+'#'+item.id)
-    $('#preview').replaceChildren(thumbnail(source,'eager'))
+    $('#preview').replaceChildren(thumbnail(item,'eager'))
     $('#preview').hidden=false
     canvas.hidden=$('#motion').hidden=$('#burst').hidden=$('#conquerors-haki').hidden=true
     $('#controls').textContent=''
@@ -74,7 +69,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
       const modules=await Promise.all([
         import('../../viewer/viewer.js'),import('../../viewer/form-carousel.js')
       ]).catch(error=>console.error(error))
-      if(!modules||current!==source)return
+      if(!modules||current!==item)return
       const [{createViewer},{createFormCarousel}]=modules
       carousel??=createFormCarousel(canvas)
       if(viewer===undefined)viewer=createViewer(canvas,$('#motion'),carousel.motion,$('#conquerors-haki'))

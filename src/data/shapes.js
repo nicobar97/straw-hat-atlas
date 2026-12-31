@@ -1,3 +1,4 @@
+import {scenesFor} from './scene-appearances.js'
 import {lookFor} from './wardrobe.js'
 import {gearByKey,gearShapes} from './gear-shapes.js'
 import {moves} from './moves.js'
@@ -6,8 +7,9 @@ import {moves} from './moves.js'
 function available(name,base){
   const look=lookFor(name,base)
   if(look?.has('child'))return []
-  return moves.get(name)?.filter(row=>row.parent===(look?.power??base)&&
+  const techniques=moves.get(name)?.filter(row=>row.parent===(look?.power??base)&&
     (!look||look.stop>=row.start&&!(row.sculpt==='depleted'&&!look.early)))??[]
+  return techniques.concat(scenesFor(name,base))
 }
 
 export function moveFor(name,value){

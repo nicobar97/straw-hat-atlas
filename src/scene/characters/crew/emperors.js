@@ -11,8 +11,8 @@ export function emperorPortrait(p,d){
   if(white)p.ball('black',0,.493,0,.712,.433,.688)
   if(mom||teach)for(const s of sides)for(let i=0;i<5;i++)
     p.ball(hair,s*(.622+.13*Math.sin(i*.8)),.31-i*.195,-.139,.218,.243,.336)
-  if(teach||clown||mom){
-    const trim=clown?'blue':mom?'rose':'red'
+  if(teach||mom){
+    const trim=mom?'rose':'red'
     for(const s of sides){
       p.line(trim,.035,[s*.18,.68,.746],[s*.462,.73,.752],[s*.793,.834,.671])
       if(teach){
@@ -24,7 +24,7 @@ export function emperorPortrait(p,d){
   const g=p.group('Portrait',0,-.045,.04)
   const senior=['Monkey D. Garp','Silvers Rayleigh','Benn Beckman','Sengoku','Issho','Sakazuki','Borsalino','Gol D. Roger','Dr. Vegapunk'].includes(name)
   const relaxed=['Kuzan','Marco','Borsalino'].includes(name)
-  const young=name==='Koby'||name==='Sabo'
+  const koby=name==='Koby',young=koby||name==='Sabo'
   const broad=teach||kaido||white||mom||['Bartholomew Kuma','Arlong','Monkey D. Garp','Lucky Roux','Sakazuki'].includes(name)
   g.scale.set(broad?1.716:young?1.524:1.59,relaxed?1.711:young?1.494:1.59,1.59)
   const q=parts(g)
@@ -36,8 +36,8 @@ export function emperorPortrait(p,d){
     }
     for(const s of sides){
       const x=s*.175,y=eyeLine-.046
-      const h=agent?.022:red?.026:clown?.065:mom?.054:teach?.045:young?.062:relaxed?.028:senior?.032:.041
-      const arc=(u,t)=>[s*(red?.084+.182*u:.064+.225*u),y+(red?.029:relaxed?.019:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
+      const h=agent?.022:red?.026:clown?.065:mom?.054:teach?.045:koby?.077:young?.062:relaxed?.028:senior?.032:.041
+      const arc=(u,t)=>[s*(red?.084+.182*u:.064+.225*u),y+(red?.029:relaxed?.019:koby?.006:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
       if(name==='Bon Clay')oval(0x169674,x,y+.04,.139,.085,.005)
       if(mom||clown)oval(mom?0x852456:0x256fa6,x,y+.019,.128,.09,.005)
       fill('white',(u,t)=>arc(u,t*2-1),.01)
@@ -47,7 +47,8 @@ export function emperorPortrait(p,d){
       oval('white',x-.006,y+.009,.005,.006,.023)
       pen(ink,.009,[0,.3,.65,1].map(u=>arc(u,1)),.016)
       pen(ink,.004,[0,.4,.7,1].map(u=>arc(u,-1)),.014)
-      if(red)pen(ink,.011,[[s*.064,.002],[s*.154,.027],[s*.278,.068]])
+      if(koby)pen(ink,.008,[[s*.069,.079],[s*.166,.104],[s*.28,.082]])
+      else if(red)pen(ink,.011,[[s*.064,.002],[s*.154,.027],[s*.278,.068]])
       else pen(ink,kaido?.029:.018,[[s*.042,.031],[s*.14,.075],[s*.264,.127],[s*.324,.106]])
       if(mom)for(let i=0;i<4;i++)pen(ink,.007,[[s*(.21+i*.024),.055],[s*(.232+i*.026),.105]])
       if(!red&&!clown){
@@ -71,7 +72,9 @@ export function emperorPortrait(p,d){
       }
     }
     d.marks?.({pen,oval,fill,eyeLine})
-    if(name==='Portgas D. Ace'&&d.costume){
+    if(koby){
+      pen(ink,.007,[[-.113,mouth],[0,mouth+.014],[.113,mouth]])
+    }else if(name==='Portgas D. Ace'&&d.costume){
       pen(ink,.012,[[-.156,mouth+.014],[0,mouth+.033],[.164,mouth+.009]])
     }else if(name==='Portgas D. Ace'){
       fill('white',(u,t)=>[.39*(u-.5),mouth+.047*u+.053*(2*u-1)**2+t*.044*Math.sin(Math.PI*u)])

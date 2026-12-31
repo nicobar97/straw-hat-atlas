@@ -1,3 +1,4 @@
+import {shapeGroup} from '../src/data/shapes.js'
 import assert from 'node:assert/strict'
 import {chromium,webkit} from 'playwright'
 import {collections,models} from '../models/catalog.js'
@@ -29,7 +30,11 @@ const crew=characterGroups.Pirates['Straw Hats']
 assert.deepEqual(people.slice(0,crew.length).map(group=>group.base.name),crew)
 for(const {base,entries} of collections){
   assert.equal(entries[0],base)
-  assert.deepEqual(entries.slice(1).map(item=>item.form),Object.keys(appearancesFor(base.character)))
+  const expected=new Set(['base',...Object.keys(appearancesFor(base.character))])
+  for(const key of [...expected]){
+    for(const shape of shapeGroup(base.character,key)?.options??[])expected.add(shape.value)
+  }
+  assert.deepEqual(new Set(entries.map(item=>item.form??'base')),expected)
 }
 for(const [engine,width] of [[chromium,1340],[webkit,390]]){
   const browser=await engine.launch()
@@ -80,8 +85,21 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     assert.equal(await p.locator('[data-type=forms]').count(),0)
     await p.click('[data-type=people]')
     assert.deepEqual(await p.locator('.character h2').allTextContents(),people.map(group=>group.base.label))
-    assert.deepEqual(await p.locator('.character:first-child strong').allTextContents(),['Standard',...Object.values(appearancesFor('Monkey D. Luffy'))])
+    assert.deepEqual(await p.locator('.character:first-child strong').allTextContents(),['Standard',...people[0].entries.slice(1).map(item=>item.title)])
     assert.equal(await p.locator('#wardrobe option[value="pairs"]').count(),0)
+    for(const [mode,key,form] of [
+      ['shapes','person-monkeydluffy','base~move-gum-gum-pistol'],
+      ['scenes','person-king','base~scene-unmasked'],
+      ['outfits','person-buggy','look-east-chop']
+    ]){
+      await p.selectOption('#wardrobe',mode)
+      await p.click('[href="#'+key+'-'+form+'"]')
+      await view(key)
+      assert.equal(await p.getAttribute('dialog[open] .stage > canvas','data-form'),form)
+      assert.equal(await p.getAttribute('#reference','href'),'/reference/?form='+form+'#'+key)
+      await p.click('#close')
+      await p.waitForSelector('dialog',{state:'hidden'})
+    }
     await p.selectOption('#wardrobe','outfits')
     await p.fill('#query','Luffy Enies Lobby')
     const lobby=Object.keys(appearancesFor('Monkey D. Luffy')).filter(key=>key.startsWith('look-lobby'))
@@ -182,7 +200,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await p.fill('#query','Luffy gear 5')
     await p.waitForSelector('[href="#person-monkeydluffy-g5"]')
     await p.fill('#query','Luffy')
-    assert.equal(await p.locator('.card[href^="#person-monkeydluffy-"]').count(),Object.keys(appearancesFor('Monkey D. Luffy')).length)
+    assert.equal(await p.locator('.card[href^="#person-monkeydluffy-"]').count(),people[0].entries.length-1)
     assert.equal(await p.locator('.tile canvas').count(),0)
     await p.fill('#query','Gear 5')
     await p.locator('[href="#person-monkeydluffy-g5"].match').scrollIntoViewIfNeeded()

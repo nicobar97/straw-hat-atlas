@@ -90,3 +90,35 @@ assert.equal(storyAppearance('Nico Robin',{name:'Ohara',id:35}),'look-child')
 assert.equal(storyAppearance('Brook',{name:'Twin Cape',id:9}),'look-living')
 assert.equal(storyAppearance('Usopp',{name:'Boin Archipelago',id:57}),'look-training')
 assert.equal(storyAppearance('Shanks',{name:'Foosha Village',id:0}),'base')
+
+// A stop may reuse another stop's outfit without duplicating a gallery entry.
+for(const [name,stops] of Object.entries({
+  Buggy:{2:'east',3:'east',7:'east',23:'prison',24:'war'},
+  Koby:{1:'shells',19:'cadet',24:'cadet'},
+  Hatchan:{6:'arlong'},Smoker:{7:'east',13:'east',24:'east'},
+  Tashigi:{7:'east',13:'east',24:'east'},
+  Kaku:{17:'dock',18:'cp9'},'Rob Lucci':{17:'dock',18:'cp9'}
+})){
+  const signatures=new Set()
+  for(const [id,outfit] of Object.entries(stops))assert.equal(storyAppearance(name,{id:+id}),'look-'+outfit)
+  assert.equal(storyAppearance(name,{id:33}),'base')
+  for(const row of outfitOptions(name)){
+    for(const [power,key] of row.forms){
+      if(row.key==='base'&&power!=='base')continue
+      const model=createCharacter(name,key)
+      const bounds=new Box3().setFromObject(model,true)
+      assert.ok(Number.isFinite(bounds.min.y)&&Math.abs(bounds.min.y)<.04,name+' '+key+' '+bounds.min.y)
+      assert.ok(model.animations.length)
+      const meshes=[]
+      model.traverse(o=>{if(o.isMesh)meshes.push([o.material.color.getHex(),o.geometry.attributes.position.count,...o.matrixWorld.elements])})
+      const signature=JSON.stringify([meshes,effectSources(model).map(e=>e.sources)])
+      assert(!signatures.has(signature),name+' duplicate '+key)
+      signatures.add(signature)
+      if(name==='Buggy'){
+        assert.equal(model.getObjectsByProperty('name','Throwing knife').length,['look-east','look-war'].includes(row.key)?6:0)
+        if(power==='chop')assert(model.getObjectByName('Head').position.y>7)
+      }
+      disposeCharacter(model)
+    }
+  }
+}

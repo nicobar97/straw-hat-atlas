@@ -1,10 +1,10 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 29 needs correction · 436 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 33 needs correction · 432 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
-Rebuild or refine each base model to match the original character **1:1 in face, body proportions and special characteristics**. Match the colors, clothing, posture and equipment of the selected appearance. Review one character at a time in [scene priority order](base-character-priority.md), skipping the ten Straw Hats accepted by the user. Include named animals. Keep alternate outfits, moves and transformations outside this pass unless they are needed to identify the correct base appearance.
+Rebuild or refine each base model to match the original character **1:1 in face, body proportions and special characteristics**. Match the colors, clothing, posture and equipment of the selected appearance. Review one character at a time in [scene priority order](base-character-priority.md), skipping the ten Straw Hats accepted by the user. Include named animals. Check the [outfit audit](character-outfits.csv) before each review. Compare all relevant story visits, including flashbacks, rank changes, disguises and prison scenes. Add missing outfits, pair compatible powers and test scene selection. Every modeled appearance must be accessible in the model gallery, including shapes, moves, story variants and transformations. Regenerate the audit with `node reference/tools/wardrobe-audit.mjs`. Its automated inventory does not establish visual accuracy.
 
 Every entry starts pending. Earlier decisions carry no approval into this iteration. A recognizable silhouette, a changed render, a successful export or a passing test cannot establish likeness. A visible difference in any required category keeps the character open.
 
@@ -96,7 +96,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 9 | Roronoa Zoro | `person-roronoazoro` | [study](https://one-piecewiki.com/wiki/roronoa-zoro/) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 10 | Koby | `person-koby` | [study](https://one-piecewiki.com/wiki/koby/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 10 | Koby | `person-koby` | [study](https://one-piecewiki.com/wiki/koby/) | needs correction | Rounder eyes, level brows and short pink hair | Captain coat, cadet uniform and Shells Town clothes | Head 59/400 as captain and 119/400 at Shells Town | Glasses, goggles, scarf and medal | Lowered hands, both feet at zero | Hair fringe, scar, civilian shirt and prisoner appearance | [record](likeness-koby.md) |
 | pending |  |  |  |  |  |  |  |
 | 11 | Rika | `person-rika` | [study](https://one-piecewiki.com/wiki/rika/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -178,7 +178,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 50 | Nezumi | `person-nezumi` | [study](https://one-piecewiki.com/wiki/nezumi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 51 | Hatchan | `person-hatchan` | [study](https://one-piecewiki.com/wiki/hatchan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 51 | Hatchan | `person-hatchan` | [study](https://one-piecewiki.com/wiki/hatchan/) | needs correction | Spiked hair, forehead mark and tubular mouth | Striped suit and separate Arlong Park swordsman | Head with spikes 116/400 in striped suit | Six arms with suckers, sandals and ankle rings | Raised right hand and five bent arms | Finger poses, suckers, vendor outfit and disguise | [record](likeness-hatchan.md) |
 | pending |  |  |  |  |  |  |  |
 | 52 | Kuroobi | `person-kuroobi` | [study](https://one-piecewiki.com/wiki/kuroobi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -192,7 +192,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 57 | Alvida | `person-alvida` | [study](https://one-piecewiki.com/wiki/alvida/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 58 | Smoker | `person-smoker` | [study](https://one-piecewiki.com/wiki/smoker/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 58 | Smoker | `person-smoker` | [study](https://one-piecewiki.com/wiki/smoker/) | needs correction | Dark glasses and forehead scar on later model | Open jacket and separate Marine coat | Head 68/400 including weapon in total height | Back-mounted jitte, belt and fur collar | Standing with both soles at zero | Glove, cigar grip, collar and hand pose | [record](likeness-smoker.md) |
 | pending |  |  |  |  |  |  |  |
 | 59 | Tashigi | `person-tashigi` | [study](https://one-piecewiki.com/wiki/tashigi/) | needs correction | Red rectangular glasses, dark tied hair and side locks | Flowered blouse, pink coat, cropped jeans and boots | Head 62/400 including tie vs about 33/243 | White patterned scabbard and green hilt | Right hand at glasses, left at hip, crossed ankles | Hands, flowers, sword guard, collar and heel details differ | [record](likeness-tashigi.md) |
 | pending |  |  |  |  |  |  |  |
@@ -650,7 +650,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 286 | Mansherry | `person-mansherry` | [study](https://one-piecewiki.com/wiki/mansherry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 287 | Sabo | `person-sabo` | [study](https://one-piecewiki.com/wiki/sabo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 287 | Sabo | `person-sabo` | [study](https://one-piecewiki.com/wiki/sabo/) | needs correction | Wide eyes, left burn and blond side curls | Blue waistcoat, cravat, brown gloves and black coat | Boot height 75/400 vs 55/310. Ankles 100/400 vs 76/310 | Angular blue goggles, top hat and bent pipe | Low fists and bent knees, grounded boots | Repeated curls, stiff ruffles, high hem and inferred pipe angle | [record](likeness-sabo.md) |
 | pending |  |  |  |  |  |  |  |
 | 288 | Koala | `person-koala` | [study](https://one-piecewiki.com/wiki/koala/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

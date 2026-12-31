@@ -9,7 +9,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 7,Yasopp,person-yasopp,https://one-piecewiki.com/wiki/yasopp/,pending,,,,,,,
 8,Lord of the Coast,animal-lordofthecoast,https://one-piecewiki.com/wiki/lord-of-the-coast/,needs correction,"Slanted red eyes, dark brow and projecting muzzle","Brown hide, blue and ivory stripe",Head width 85/222 of render height,Paired lateral fangs and striped fan,"Arched neck, raised tail, grounded coil","Grin, creases, water streaks and tip differ. Lower coil unseen",likeness-lord-of-the-coast.md
 9,Roronoa Zoro,person-roronoazoro,https://one-piecewiki.com/wiki/roronoa-zoro/,accepted by user,,,,,,,
-10,Koby,person-koby,https://one-piecewiki.com/wiki/koby/,pending,,,,,,,
+10,Koby,person-koby,https://one-piecewiki.com/wiki/koby/,needs correction,"Rounder eyes, level brows and short pink hair","Captain coat, cadet uniform and Shells Town clothes",Head 59/400 as captain and 119/400 at Shells Town,"Glasses, goggles, scarf and medal","Lowered hands, both feet at zero","Hair fringe, scar, civilian shirt and prisoner appearance",likeness-koby.md
 11,Rika,person-rika,https://one-piecewiki.com/wiki/rika/,pending,,,,,,,
 12,Ririka,person-ririka,https://one-piecewiki.com/wiki/ririka/,pending,,,,,,,
 13,Helmeppo,person-helmeppo,https://one-piecewiki.com/wiki/helmeppo/,pending,,,,,,,
@@ -50,14 +50,14 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 48,Genzo,person-genzo,https://one-piecewiki.com/wiki/genzo/,pending,,,,,,,
 49,Bell-mère,person-bellmere,https://one-piecewiki.com/wiki/bell-mere/,pending,,,,,,,
 50,Nezumi,person-nezumi,https://one-piecewiki.com/wiki/nezumi/,pending,,,,,,,
-51,Hatchan,person-hatchan,https://one-piecewiki.com/wiki/hatchan/,pending,,,,,,,
+51,Hatchan,person-hatchan,https://one-piecewiki.com/wiki/hatchan/,needs correction,"Spiked hair, forehead mark and tubular mouth",Striped suit and separate Arlong Park swordsman,Head with spikes 116/400 in striped suit,"Six arms with suckers, sandals and ankle rings",Raised right hand and five bent arms,"Finger poses, suckers, vendor outfit and disguise",likeness-hatchan.md
 52,Kuroobi,person-kuroobi,https://one-piecewiki.com/wiki/kuroobi/,pending,,,,,,,
 53,Chew,person-chew,https://one-piecewiki.com/wiki/chew/,pending,,,,,,,
 54,Nako,person-nako,https://one-piecewiki.com/wiki/nako/,pending,,,,,,,
 55,Momoo,animal-momoo,https://one-piecewiki.com/wiki/momoo/,pending,,,,,,,
 56,Gol D. Roger,person-goldroger,https://one-piecewiki.com/wiki/gol-d-roger/,pending,,,,,,,
 57,Alvida,person-alvida,https://one-piecewiki.com/wiki/alvida/,pending,,,,,,,
-58,Smoker,person-smoker,https://one-piecewiki.com/wiki/smoker/,pending,,,,,,,
+58,Smoker,person-smoker,https://one-piecewiki.com/wiki/smoker/,needs correction,Dark glasses and forehead scar on later model,Open jacket and separate Marine coat,Head 68/400 including weapon in total height,"Back-mounted jitte, belt and fur collar",Standing with both soles at zero,"Glove, cigar grip, collar and hand pose",likeness-smoker.md
 59,Tashigi,person-tashigi,https://one-piecewiki.com/wiki/tashigi/,needs correction,"Red rectangular glasses, dark tied hair and side locks","Flowered blouse, pink coat, cropped jeans and boots",Head 62/400 including tie vs about 33/243,White patterned scabbard and green hilt,"Right hand at glasses, left at hip, crossed ankles","Hands, flowers, sword guard, collar and heel details differ",likeness-tashigi.md
 60,Ipponmatsu,person-ipponmatsu,https://one-piecewiki.com/wiki/ipponmatsu/,pending,,,,,,,
 61,Monkey D. Dragon,person-monkeyddragon,https://one-piecewiki.com/wiki/monkey-d-dragon/,needs correction,"Stern eyes, stubble and pointed hairline",Closed green cloak with rust lining,Ankles 106/335 vs 94/277,Linked red diamonds over left eye,"Hands concealed, both shoes grounded","Tattoo depth, head turn, repeating hair and drapery remain open",likeness-monkey-d-dragon.md
@@ -286,7 +286,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 284,Riku Doldo III,person-rikudoldoiii,https://one-piecewiki.com/wiki/riku-doldo-iii/,pending,,,,,,,
 285,Leo,person-leo,https://one-piecewiki.com/wiki/leo/,pending,,,,,,,
 286,Mansherry,person-mansherry,https://one-piecewiki.com/wiki/mansherry/,pending,,,,,,,
-287,Sabo,person-sabo,https://one-piecewiki.com/wiki/sabo/,pending,,,,,,,
+287,Sabo,person-sabo,https://one-piecewiki.com/wiki/sabo/,needs correction,"Wide eyes, left burn and blond side curls","Blue waistcoat, cravat, brown gloves and black coat",Boot height 75/400 vs 55/310. Ankles 100/400 vs 76/310,"Angular blue goggles, top hat and bent pipe","Low fists and bent knees, grounded boots","Repeated curls, stiff ruffles, high hem and inferred pipe angle",likeness-sabo.md
 288,Koala,person-koala,https://one-piecewiki.com/wiki/koala/,pending,,,,,,,
 289,Hack,person-hack,https://one-piecewiki.com/wiki/hack/,pending,,,,,,,
 290,Bartolomeo,person-bartolomeo,https://one-piecewiki.com/wiki/bartolomeo/,pending,,,,,,,

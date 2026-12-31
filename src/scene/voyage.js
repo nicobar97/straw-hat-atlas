@@ -111,8 +111,8 @@ export function placeCharacter(parent,name,x,y,z,height,yaw=0,appearance='base',
   const look=lookFor(name,appearance)
   if(name==='Monkey D. Luffy')actor.animations.push(luffyIdle(actor,(look?.power??appearance)==='g2'?'g2':'base'))
   else if(crewModels[name])actor.animations.push(crewIdle(actor,name,'base'))
-  else actor.animations.push(castIdle(actor,name,appearance))
-  if(look)outfitIdle(actor,name,look)
+  else actor.animations.push(castIdle(actor,name,look?.power??appearance))
+  if(look&&crewModels[name])outfitIdle(actor,name,look)
   parent.add(actor)
   return actor
 }

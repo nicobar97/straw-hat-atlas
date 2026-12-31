@@ -356,6 +356,7 @@ const forms={
 }
 
 function modelHeight(name,appearance,stop){
+  if(name==='Koby'&&(appearance==='look-shells'||appearance==='base'&&stop===1))return 140
   if(stop===0&&(name==='Portgas D. Ace'||name==='Sabo'))return 135
   const look=lookFor(name,appearance)
   const key=look?.power??appearance

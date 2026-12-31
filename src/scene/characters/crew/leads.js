@@ -1,3 +1,5 @@
+import {kobySpec} from './koby.js'
+import {sabo} from './sabo.js'
 import {doflamingo} from './doflamingo.js'
 import {hancock} from './hancock.js'
 import {dragon} from './dragon.js'
@@ -194,22 +196,51 @@ export const featured={
     }},
   'Smoker':{width:1.266,leg:.847,spread:.589,pose:[[-1.056,4.059,.417],[.762,3.718,.413]],cuff:0x485644,skin:tan,
     marks({pen}){pen('wine',.009,[[.237,.164],[.156,.027],[.218,-.141]])},
-    finish(p,q){
+    finish(p,q,d){
+      if(!d.look){
+        for(const s of sides){
+          q.box(ink,s*.249,-.041,.706,.413,.153,.069).rotation.z=s*.211
+          q.rod(ink,[s*.442,0,.7],[s*.661,.037,.021],.019)
+          for(let i=0;i<5;i++){
+            const t=i*.027
+            q.line(0x65382f,.01,[s*(.199-t),.197-t,.671],[s*(.228-t),.166-t,.677])
+          }
+        }
+        q.rod(ink,[-.061,-.074,.71],[.061,-.074,.71],.022)
+        mantle(p,'white',brass,.847)
+        for(const [x,y,z] of [[-.677,4.234,-1.04],[.402,5.699,-.786]]){
+          p.rod('brown',[x,y,z],[x,y,-.269],.093)
+          p.ring('brown',x,y,z,.082,.022).rotation.y=1.57
+        }
+        p.rod('silver',[-1.056,3.719,-1.126],[.941,6.488,-.671],.068)
+        p.rod('brown',[.941,6.488,-.671],[1.472,7.213,-.61],.072)
+        p.line('silver',.048,[.911,6.432,-.679],[1.081,6.31,-.61],[.819,5.948,-.61])
+      }
+      p.ball('navy',0,3.698,0,.447,.228,.255)
+      p.box(brass,0,3.85,.374,.219,.156,.044)
+      p.box(ink,0,3.85,.396,.161,.099,.022)
       for(const s of sides)q.rod('brown',[s*.079,-.598,.597],[s*.227,-.693,1.221],.042)
       for(let j=0;j<20;j++){
         const a=j*.314
-        p.ball(0x648476,.599*Math.sin(a),5.557-.171*Math.cos(a),.291*Math.cos(a),.136)
+        p.ball(d.look?0x648476:0x15494a,.599*Math.sin(a),5.557-.171*Math.cos(a),.291*Math.cos(a),d.look?.136:.207)
       }
       for(let j=0;j<5;j++)p.rod('brown',[.401+j*.057,4.748,.279],[.411+j*.057,5.121,.306],.027)
     }},
   'Rob Lucci':{width:1.074,leg:.986,spread:.459,pose:[[-.566,3.682,.273],[.802,4.539,.695]],shirt:'white',tie:ink,turn:.262,belt:ink,
     finish(p,q,d){
+      const dock=d.look?.id==='dock'
+      if(d.look)p.ball(dock?'brown':ink,0,3.681,0,.441,.246,.243)
+      if(dock)for(const s of sides){
+        p.line(ink,.04,[s*.271,3.916,.263],[s*.24,4.57,.246],[s*.351,5.24,.294],[s*.352,5.512,.227],[s*.321,5.527,-.17],[s*.211,4.51,-.212],[s*.243,3.891,-.259])
+        p.box(brass,s*.27,3.997,.288,.105,.147,.036)
+      }
       const hat=d.basePose?'white':ink
       q.rod(ink,[0,-.644,.509],[0,-.988,.405],.099,.003)
       p.ball('white',-.702,5.739,.041,.163,.241,.15)
       p.ball('white',-.683,5.959,.095,.116)
       p.rod('orange',[-.683,5.946,.167],[-.683,5.929,.311],.056,0)
       for(const s of sides)p.ball(ink,-.683+s*.071,5.972,.177,.019)
+      if(dock)return
       p.drum(hat,-.683,6.072,.095,.156,.154,.031)
       p.drum(hat,-.683,6.148,.095,.114,.111,.144)
       if(d.basePose){
@@ -373,17 +404,7 @@ export const featured={
       for(let j=0;j<7;j++)p.ball('rose',.469+.107*Math.cos(j*.897),5.24+.099*Math.sin(j*.897),.321,.069)
       for(let j=0;j<11;j++)right.ball(j%3?0x442528:0xf54b18,1.016+.197*Math.sin(j*2.39),4.588+j*.056,.773+.213*Math.cos(j*2.39),.142)
     }},
-  'Koby':{width:.901,leg:.871,spread:.424,pose:[[-.67,4.432,.61],[.983,5.396,.499]],shirt:'white',cuff:'blue',belt:ink,
-    finish(p,q){
-      for(const s of sides){
-        q.ring(ink,s*.27,-.052,.692,.174,.017)
-        p.rod('blue',[s*.052,5.533,.31],[s*.165,5.062,.375],.069,.104)
-        p.box('gold',s*.617,5.503,.028,.399,.086,.371)
-        for(let j=0;j<4;j++)p.ball(brass,s*.214,4.192+j*.224,.309,.031)
-      }
-      q.rod(ink,[-.096,-.052,.692],[.096,-.052,.692],.014)
-      p.drum('blue',0,5.649,0,.313,.362,.151)
-    }},
+  'Koby':kobySpec(),
   'Monkey D. Garp':{width:1.415,leg:.796,spread:.626,pose:[[-1.056,5.193,.825],[.917,3.664,.386]],coat:'white',shirt:'blue',tie:ink,skin:tan,size:.719,
     marks({pen}){pen('wine',.009,[[.25,.148],[.196,.021],[.129,-.14]])},
     finish(p,q,d,legs,{left}){
@@ -526,6 +547,7 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Sabo')return sabo(parent,d)
   if(d.basePose&&d.name==='Donquixote Doflamingo')return doflamingo(parent,d)
   if(d.basePose&&d.name==='Boa Hancock')return hancock(parent,d)
   if(d.basePose&&d.name==='Monkey D. Dragon')return dragon(parent,d)
@@ -540,7 +562,20 @@ export function buildLead(parent,d){
   const {name,parts,top,bottom,has,accent,hair}=d
   const agent=d.basePose&&name==='Rob Lucci'
   const travel=d.basePose&&name==='Portgas D. Ace'
-  const spec=agent?{...featured[name],size:.476,turn:-.117,shirt:0xcbd8ee,tie:null,belt:'white',cuff:'white',baseHands:[[-.741,3.664,.113],[.48,3.703,.572]]}:featured[name]
+  const dock=name==='Rob Lucci'&&d.look?.id==='dock'
+  let spec=featured[name],pants=bottom
+  if(agent){
+    spec={...spec,size:.476,turn:-.117,shirt:0xcbd8ee,tie:null,belt:'white',cuff:'white',baseHands:[[-.741,3.664,.113],[.48,3.703,.572]]}
+    pants='white'
+  }else if(dock){
+    spec={...spec,bare:true,tie:null}
+    pants='brown'
+  }else if(name==='Rob Lucci'&&d.look?.id==='cp9'){
+    spec={...spec,tie:'white',shirt:ink}
+  }else if(name==='Koby'){
+    if(d.look)spec=kobySpec(d.look)
+    if(d.look?.id!=='cadet')pants='navy'
+  }
   const {width,leg,spread,pose}=spec,c=spec.skin??skin
   if(spec.silhouette)return throne(parent)
   const [legs,p]=stance(parent,parts,3.78,travel?.937:leg,width)
@@ -568,7 +603,7 @@ export function buildLead(parent,d){
     trousers(kicking,parts,bottom,{spread,legs:[1]})
     limbs.kicking=kicking
   }else if(['Enel','Eustass Kid','Donquixote Doflamingo'].includes(name))printedTrousers(legs,parts,name,spread)
-  else trousers(legs,parts,agent?'white':bottom,{spread})
+  else trousers(legs,parts,pants,{spread})
   if(name==='Charlotte Katakuri')for(const s of sides){
     const x=s*spread
     legs.drum(ink,x,.786,0,.239,.206,1.234)
@@ -613,13 +648,13 @@ export function buildLead(parent,d){
     p.rod(spec.cuff??shade(sleeve),mix(elbow,hand,.693),mix(elbow,hand,.867),.154,.139)
     fist(p,parts,hand,c,1.049,s*.124)
     if(spec===ace&&s>0)ace.lettering(p,arm)
-    if(spec!==ace)equipment(p.parent,s,hand,{...d,has:k=>!['pigeon gull','vines snakes','wings darkWings batWings swans','drums','book paper cards scroll','swords'].includes(k)&&has(k)})
+    if(spec!==ace&&!(name==='Smoker'&&!d.look))equipment(p.parent,s,hand,{...d,has:k=>!['pigeon gull','vines snakes','wings darkWings batWings swans','drums','book paper cards scroll','swords'].includes(k)&&has(k)})
   }
   const g=p.group('Head',0,6.148,.036),q=parts(g),k=travel?.542:spec.size??.65
   g.scale.set(k/width,k,k/width)
   g.rotation.y=travel?-.055:spec.turn??-.123
   if(travel)g.position.y-=.162
-  emperorPortrait(q,{...d,skin:c,marks:spec.marks})
+  emperorPortrait(q,{...d,skin:c,marks:name==='Smoker'&&d.look?undefined:spec.marks})
   if(d.style!=='bald')q.ball(hair,0,.434,-.066,.675,.479,.655)
   hairdo(q,d)
   if(agent){
@@ -634,7 +669,7 @@ export function buildLead(parent,d){
       q.line(ink,.031,[s*.243,-.661,.439],[s*.135,-.734,.488],[0,-.733,.506])
     }
     q.rod(ink,[0,-.691,.512],[0,-1.254,.488],.092,.014)
-  }else if(name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
+  }else if(!dock&&name!=='Koby'&&name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
   spec.finish?.(p,q,d,legs,limbs)
 }
 

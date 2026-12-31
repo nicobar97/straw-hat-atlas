@@ -80,6 +80,8 @@ Pre-timeskip|Prima del salto|Avant l’ellipse|Antes del salto|Vor dem Zeitsprun
 Post-timeskip|Dopo il salto|Après l’ellipse|Después del salto|Nach dem Zeitsprung|2年後
 Use standard outfit|Usa abito standard|Utiliser la tenue standard|Usar atuendo estándar|Standardoutfit verwenden|標準衣装に戻す
 Outfits|Abiti|Tenues|Atuendos|Outfits|衣装
+Shapes and techniques|Forme e tecniche|Formes et techniques|Formas y técnicas|Formen und Techniken|形態と技
+Story appearances|Aspetti nella storia|Apparences dans le récit|Apariencias de la historia|Auftritte in der Geschichte|物語での姿
 All appearances|Tutti gli aspetti|Toutes les apparences|Todas las apariencias|Alle Varianten|すべての姿
 Pre-timeskip outfits|Abiti prima del salto temporale|Tenues avant l’ellipse|Atuendos antes del salto temporal|Outfits vor dem Zeitsprung|2年前の衣装
 Post-timeskip outfits|Abiti dopo il salto temporale|Tenues après l’ellipse|Atuendos después del salto temporal|Outfits nach dem Zeitsprung|2年後の衣装

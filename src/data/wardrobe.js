@@ -234,8 +234,45 @@ register('Jinbe',[
   ['elbaf',34,'Elbaf · Helmsman','cream brown gold','north']
 ])
 
+// Repeated stops reuse one selectable outfit, including its compatible powers.
+register('Buggy',[
+  ['east',2,'East Blue · Pirate captain','red teal purple','','chop'],
+  ['prison',23,'Impel Down · Prisoner','white black gray','','chop'],
+  ['war',24,'Marineford · Salvaged Marine coat','white teal purple','','chop']
+])
+register('Koby',[
+  ['shells',1,'Shells Town · Cabin boy','white navy blue'],
+  ['cadet',19,'Water 7 · Marine uniform','white white blue']
+])
+register('Hatchan',[
+  ['arlong',6,'Arlong Park · Six swords','brown navy gold']
+])
+register('Smoker',[
+  ['east',7,'Loguetown · Marine jacket','white navy green','','smoke']
+])
+register('Tashigi',[
+  ['east',7,'Loguetown · Fur-trimmed jacket','blue navy white']
+])
+register('Rob Lucci',[
+  ['dock',17,'Water 7 · Galley-La shipwright','white brown black'],
+  ['cp9',18,'Enies Lobby · CP9','black black white']
+])
+register('Kaku',[
+  ['dock',17,'Water 7 · Galley-La foreman','orange blue white'],
+  ['cp9',18,'Enies Lobby · CP9','black black white']
+])
+const repeatStops={
+  Buggy:{3:2,7:2},Koby:{24:19},Smoker:{13:7,24:7},Tashigi:{13:7,24:7},
+  Hatchan:{},'Rob Lucci':{},Kaku:{}
+}
+export function castLook(name,stop,power='base'){
+  if(!Object.hasOwn(repeatStops,name))return
+  return sceneLooks(name,stop,power)[0]
+}
+
 export const lookFor=(name,key)=>wardrobes.get(name)?.get(key)
 export function sceneLooks(name,stop,power){
+  stop=repeatStops[name]?.[stop]??stop
   return [...wardrobes.get(name)?.values()??[]].filter(a=>a.stop===stop&&a.power===power)
 }
 export function appearancesFor(name){
@@ -258,6 +295,7 @@ const defaults={
   Jinbe:{23:'prison',32:'raid'}
 }
 export function outfitAt(name,stop,power='base'){
+  if(Object.hasOwn(repeatStops,name))return castLook(name,stop,power)?.key??power
   const looks=[...wardrobes.get(name)?.values()??[]].filter(a=>a.power===power&&!a.has('child'))
   const preferred=defaults[name]?.[stop]
   const match=looks.find(a=>a.id===preferred)??looks.find(a=>a.stop===stop)

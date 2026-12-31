@@ -38,12 +38,14 @@ function bisento(p,at){
 
 export function captain(parent,d){
   if(d.name==='Kaido'&&d.basePose)return kaidoBase(parent,d)
-  if(d.name==='Buggy'&&d.basePose&&d.stop!==7)return emperorBuggy(parent,d)
+  if(d.name==='Buggy'&&d.basePose&&!d.look)return emperorBuggy(parent,d)
   const {name,parts,bottom}=d
   const {width,leg,scale,coat,belt,spread}=captains[name]
   const [legs,p]=stance(parent,parts,3.81,leg,width)
   if(name==='Charlotte Linlin')return linlin(legs,p,d,width,scale)
   const buggy=name==='Buggy'
+  const prison=buggy&&d.look?.id==='prison'
+  const war=buggy&&d.look?.id==='war'
   const teach=name==='Marshall D. Teach'
   const kaido=name==='Kaido'
   const skin=teach?0xb6663e:kaido?0xc27a54:tan
@@ -51,6 +53,13 @@ export function captain(parent,d){
     const x=s*spread,z=s*.16
     shoe(legs,parts,x,z,s,ink,'shoe',1.17)
     sweep(legs,ink,[[x,.154,z,.15],[x,.38,z,.161],[x,.949,z,.2],[x,1.25,z,.218],[x,1.3,z,.174]])
+    if(prison){
+      for(let i=0;i<8;i++){
+        const point=t=>[s*(spread-.324*t),1.09+2.82*t,z*(1-t),.265+.046*t]
+        sweep(legs,i%2?ink:'white',[point(i/8),point((i+1)/8)])
+      }
+      continue
+    }
     sweep(legs,bottom,[[x,1.11,z,.17],[x,1.25,z,.271],[x,1.42,z,.249],[x*.87,1.99,z,.224],
       [s*.363,3.17,0,.334],[s*.236,3.69,0,.298],[s*.209,3.91,0,.222]],28)
     for(let i=0;i<3;i++)legs.line(shade(bottom),.014,[x-.15,1.34+i*.114,z+.2],[x,1.29+i*.117,z+.267],[x+.156,1.37+i*.092,z+.18])
@@ -63,7 +72,13 @@ export function captain(parent,d){
       p.line(shade(skin,.589),.012,[s*.093,5.008,.289],[s*.322,4.991,.258],[s*.574,5.066,.191])
     }
   }
-  if(buggy){
+  if(prison){
+    p.ball(ink,0,3.728,0,.47,.242,.292)
+    for(let i=0;i<8;i++){
+      const row=t=>[3.77+t*.237,.56+.21*Math.sin(t*.34),.425]
+      form(p,i%2?ink:'white',[row(i),row(i+1)])
+    }
+  }else if(buggy){
     for(let i=0;i<8;i++){
       const y=3.875+i*.213,w=.456+i*.041
       form(p,i%2?'white':'red',[[y,w,.355],[y+.214,w+.042,.355]])
@@ -88,7 +103,7 @@ export function captain(parent,d){
       q.ring(brass,.07,.092,.03,.067,.017)
     }
   }
-  sash(p,belt,3.923,teach?.829:.52,teach?.699:.368)
+  if(!prison)sash(p,belt,3.923,teach?.829:.52,teach?.699:.368)
   if(kaido){
     for(let i=0;i<32;i++){
       const a=i*.202
@@ -98,7 +113,7 @@ export function captain(parent,d){
       sweep(p,i%2?ink:0x332448,[[x*.64,5.63,z,.142],[x,5.43,z,.219],[x*1.14,5.078,z-.03,.149],[x*1.33,4.73-.186*(i%3),z-.225,0]])
     }
   }
-  if(coat)mantle(p,coat,0xbd852e,leg)
+  if(coat&&!prison)mantle(p,war?'white':coat,0xbd852e,leg)
   const body=p
   for(const s of sides){
     const p=joint(body,parts,'Shoulder',s*.46,5.387,0)
@@ -106,7 +121,10 @@ export function captain(parent,d){
     const hand=buggy?[s*1.305,4.939+s*.414,.647]:teach?[s*1.249,4.114+s*.426,.677]:kaido&&s<0?[-1.11,4.98,.67]:s<0?[-1.28,4.78,.65]:[.955,3.716,.421]
     sweep(p,skin,[[s*.46,5.387,0,.212],[s*.699,5.31,0,.296],[s*.887,4.979,.04,.252],
       [...elbow,.179],[...mix(elbow,hand,.32),.222],[...mix(elbow,hand,.86),.128],[...hand,.104]],26)
-    fist(p,parts,hand,skin,1.26,s*.16)
+    if(buggy){
+      for(let j=0;j<3;j++)p.rod(j===1?(prison?ink:'red'):'white',mix([s*.61,5.35,0],elbow,j*.21),mix([s*.61,5.35,0],elbow,(j+1)*.21),.31-j*.02,.29-j*.02)
+    }
+    fist(p,parts,hand,buggy&&!prison?'white':skin,1.26,s*.16)
     if(kaido){
       const wrist=mix(elbow,hand,.74)
       p.rod(ink,mix(elbow,hand,.61),mix(elbow,hand,.88),.19,.176)
@@ -126,6 +144,7 @@ export function captain(parent,d){
         q.rod(0x696778,[0,y,0],[.332*Math.sin(a),y+.031,.332*Math.cos(a)],.119,0)
       }
     }else if(buggy){
+      if(prison)continue
       for(let j=-1;j<=1;j++){
         const blade=p.group('Throwing knife',hand[0]+j*.112,hand[1],hand[2]+.086),q=parts(blade)
         blade.rotation.z=-j*.33
@@ -145,7 +164,14 @@ export function captain(parent,d){
   }
   const g=p.group('Head',0,6.214,.063)
   g.scale.set(scale/width,scale,scale/width)
-  head(g,{...d,skin,emperor:true,has:key=>!(kaido&&key.startsWith('horns '))&&d.has(key)})
+  head(g,{...d,top:war?'white':buggy?0xe87924:d.top,skin,emperor:true,has:key=>!(prison&&key.split(' ').includes('pirate'))&&!(kaido&&key.startsWith('horns '))&&d.has(key)})
+  if(prison){
+    const q=parts(g)
+    q.ball('blue',0,.41,-.134,.73,.61,.702)
+    q.drum('white',0,.423,0,.768,.764,.235)
+    for(let i=0;i<12;i++)q.ball('red',.762*Math.sin(i*Math.PI/6),.42,.763*Math.cos(i*Math.PI/6),.055)
+  }
+  if(war)for(const s of sides)parts(g).line('red',.036,[-.264,.704-s*.146,.778],[0,.704,.792],[.264,.704+s*.146,.778])
   if(kaido)for(const s of sides)sweep(parts(g),'cream',[[s*.611,.34,.087,.211],[s*1.04,.412,.12,.19],[s*1.45,.699,.072,.126],[s*1.619,1.31,-.166,0]])
 }
 

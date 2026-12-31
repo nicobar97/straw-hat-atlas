@@ -1,3 +1,4 @@
+import {shapeGroup} from '../data/shapes.js'
 import {groups,memberships} from './index.js'
 import {appearancesFor} from '../data/wardrobe.js'
 import {places,modelId} from '../data/places.js'
@@ -15,6 +16,19 @@ function add(item,type){
   for(const [form,originalTitle] of Object.entries(appearancesFor(item.character))){
     const title=formName(originalTitle)
     entries.push({...base,form,key:base.key+'-'+form,title,originalTitle,subtitle:item.label,label:item.label+' · '+title})
+  }
+  // A move's parent can itself be an outfit or a transformation. Gear
+  // shapes already have independent form entries in the appearance list.
+  if(item.character)for(const parent of [...entries]){
+    const form=parent.form??'base'
+    const group=shapeGroup(item.character,form)
+    if(group?.parent!==form)continue
+    for(const {value,label,category} of group.options){
+      if(!value.includes('~'))continue
+      const title=parent===base?t(label):parent.title+' · '+t(label)
+      entries.push({...base,form:value,key:base.key+'-'+value,title,originalTitle:label,
+        subtitle:item.label,label:item.label+' · '+title,category,parent:form})
+    }
   }
   collections.push({base,entries})
 }

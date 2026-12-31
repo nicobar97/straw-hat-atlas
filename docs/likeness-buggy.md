@@ -9,3 +9,9 @@ The linked appearance has a huge red garment, striped hat with a skull, blue cur
 [Revised face](../reference/.work/cast/v2-after-face/Buggy.jpg) · [Revised body](../reference/.work/cast/v2-after/Buggy.jpg)
 
 Inspected two passes from four angles. Brim width is now approximately 79/19 of the face. The second pass connected both blue tails under the striped hat and lengthened the curls. Rebuilt the grin, nose, makeup, skull, layered collar, cravat, robe and hands. Checked the earlier head and body still load at stop 7 and for Chop at stop 2. GLB export and reload passed. The curls need less regular spacing, the cravat needs pleats and the feet and rear need matching references. Viewer checks remain open.
+
+## Story outfits
+
+[East Blue](../reference/.work/cast/v2-after/Buggy-look-east.jpg) · [Impel Down](../reference/.work/cast/v2-after/Buggy-look-prison.jpg) · [Marineford](../reference/.work/cast/v2-after/Buggy-look-war.jpg)
+
+Each outfit supports Chop. East Blue has an orange hat, striped sleeves, gloves and six knives. Impel Down removes the blades and coat and adds prison stripes and a dotted headband. Marineford has a white coat and hat. Refine the crossed insignia, blue tails and socks. Check Mini Buggy on the Island of Rare Animals. The Emperor remains the standard gallery model.
