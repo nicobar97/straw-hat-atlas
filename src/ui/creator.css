@@ -24,3 +24,17 @@
 }
 .creator a:hover { text-decoration: underline }
 footer .creator { margin-bottom: 12px }
+.creator a.repo {
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: none;
+}
+.creator a.repo:hover { background: var(--soft); text-decoration: underline }
+@media (max-width: 360px) {
+  .creator { column-gap: var(--space-1) }
+  .creator a:is(.coffee, .repo) { padding-inline: var(--space-2) }
+}
