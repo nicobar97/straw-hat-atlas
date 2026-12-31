@@ -1,3 +1,4 @@
+import {dorryHead,dorryClothes} from './crew/dorry.js'
 import {blouse,cradle} from './crew/makino.js'
 import {baseFits,armPose} from './base-fits.js'
 import {frame} from './anatomy.js'
@@ -51,6 +52,8 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  const dorry=d.basePose&&d.name==='Dorry'
+  if(dorry)d={...d,top:'skin'}
   const galdino=d.basePose&&d.name==='Mr. 3'
   const makino=d.basePose&&d.name==='Makino'
   if(makino)d={...d,top:blouse,hair:0x203218}
@@ -386,7 +389,8 @@ export function figure(root,d){
       }
     }
   }
-  if(has('fur boa'))around(32,(x,z,i)=>{
+  if(dorry)dorryClothes(p)
+  else if(has('fur boa'))around(32,(x,z,i)=>{
     const c=has('boa')||['Cindry','Byron'].includes(name)?accent:name==='Jack'?'brown':name==='Charlotte Cracker'?'wine':'cream'
     const y=.941-z*.101+.018*Math.sin(i*17)
     const radius=.093+.023*Math.sin(i*7)
@@ -422,7 +426,7 @@ export function figure(root,d){
     }else emblem.star(accent,0,.582,.359,.127)
   }
   if(has('rope'))around(22,(x,z,i)=>ball(i%2?'purple':'white',x*.478,.174,z*.363,.105))
-  if(!merry){
+  if(!merry&&!dorry){
     const belt=name==='Figarland Shamrock'?'wine':has('council')&&!has('robe')?top:has('sash robe')?accent:'brown'
     drum(belt,0,.152,0,waistR+.034,waistR+.036,.167,.81)
     for(const y of [.096,.208])drum(shade(belt),0,y,0,waistR+.041,waistR+.041,.016,.817)
@@ -550,7 +554,12 @@ export function figure(root,d){
   }
   if(name==='Gecko Moria')face.position.y+=.326
   if(name==='Hyogoro')face.position.z+=.128
-  head(face,d)
+  if(dorry){
+    face.position.y+=.109
+    face.rotation.y=0
+    dorryHead(parts(face),d)
+  }
+  else head(face,d)
   if(has('threeHeads'))for(const s of sides){
     const side=face.clone()
     side.position.x=s*size*1.193

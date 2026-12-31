@@ -53,6 +53,14 @@ export function equipment(parent,s,fist,d,grip=parent){
       p.line('silver',.022,[-.216,.901,.176],[-.267,.571,.319],[-.044,.378,.359],[.243,.561,.328],[.191,.917,.175])
       p.ball('silver',-.049,.369,.381,.095,.095,.026)
     }
+    if(d.basePose&&d.name==='Dorry'){
+      prop.rotation.set(-1.01,0,2.69)
+      rod('brown',[0,-.309,0],[0,.294,0],.066)
+      drum(0xb39462,0,.298,0,.23,.22,.069)
+      box('silver',0,.968,0,.198,1.295,.056)
+      rod('silver',[0,1.616,0],[0,1.926,0],.104,.003,4)
+      return
+    }
     if(has('triple sword dagger saber swords greatSword knife blade blades')){
       const n=has('triple')?3:has('swords')?2:1
       for(let i=0;i<n;i++){

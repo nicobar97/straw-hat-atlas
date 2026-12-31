@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 7 needs correction · 458 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 8 needs correction · 457 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -224,7 +224,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 73 | Nico Robin | `person-nicorobin` | [study](https://one-piecewiki.com/wiki/nico-robin/) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 74 | Dorry | `person-dorry` | [study](https://one-piecewiki.com/wiki/dorry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 74 | Dorry | `person-dorry` | [study](https://one-piecewiki.com/wiki/dorry/) | needs correction | Teeth and long beard added | Cowl and boots need work | Head narrowed | Helmet and belt plates added | Blade clears ground. Shield rim open | Cropped legs | [record](likeness-dorry.md) |
 | pending |  |  |  |  |  |  |  |
 | 75 | Brogy | `person-brogy` | [study](https://one-piecewiki.com/wiki/brogy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
