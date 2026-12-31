@@ -126,7 +126,8 @@ function JourneyDock() {
         <div id="scrub" role="slider" aria-label="Journey log" data-i18n-attrs="aria-label"
           tabIndex={0} aria-valuemin={1} aria-valuenow={1}><i /></div>
         <div id="peek" aria-hidden="true">
-          <canvas /><span /><strong />
+          <div className="islands"><canvas /></div>
+          <small /><strong />
         </div>
       </div>
     </>

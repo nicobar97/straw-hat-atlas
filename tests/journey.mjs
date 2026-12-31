@@ -31,6 +31,29 @@ for(const engine of [chromium,webkit]){
       await page.mouse.wheel(0,100)
       await page.waitForURL('**/?place=17')
       assert.equal(await text('stop'),'Water 7')
+      for(const viewport of [320,390]){
+        await page.setViewportSize({width:viewport,height:844})
+        const box=await rail.boundingBox()
+        assert(box.height>=44)
+        for(const [key,name] of [['Home','Foosha Village'],['End','Elbaf']]){
+          await rail.press(key)
+          const focused=await page.locator('#peek .focus').boundingBox()
+          const thumb=await page.locator('#scrub i').boundingBox()
+          assert.equal(await page.textContent('#peek strong'),name)
+          assert(Math.abs(focused.x+focused.width/2-viewport/2)<1)
+          assert(thumb.x>=0&&thumb.x+thumb.width<=viewport&&thumb.y+thumb.height<=844)
+          await rail.press('Escape')
+        }
+      }
+      await page.tap('#scrub i')
+      await page.waitForSelector('#peek.open')
+      const strip=await page.locator('#peek .islands').boundingBox()
+      await page.mouse.move(strip.x+strip.width*.65,strip.y+40)
+      await page.mouse.down()
+      await page.mouse.move(strip.x+strip.width*.34,strip.y+40)
+      await page.mouse.up()
+      assert.equal(await text('stop'),'Enies Lobby')
+      await tap('prev')
     }
     await tap('sheet')
     assert.equal(await page.getAttribute('#sheet','aria-expanded'),'true')
