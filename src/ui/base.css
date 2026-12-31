@@ -149,7 +149,11 @@ kbd {
 .locale:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px }
 #language { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; color-scheme: dark; font-size:16px }
 @supports (appearance: base-select) {
-  #language, #language::picker(select) { appearance: base-select }
+  /* The phone sheet puts this control at the bottom of the viewport.
+     Let the native picker choose its placement on narrow and touch screens. */
+  @media (min-width: 651px) and (pointer: fine) and (hover: hover) {
+    #language, #language::picker(select) { appearance: base-select }
+  }
   #language::picker(select) {
     inset: auto;
     top: calc(anchor(bottom) + 8px);

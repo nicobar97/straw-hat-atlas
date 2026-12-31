@@ -146,6 +146,21 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
     await $('.route-cue[data-event=fight]').waitFor()
     assert.match(await $('.route-cue').textContent(),/カイドウ.*業火拳銃・流桜/)
     assert.equal(new URL(page.url()).searchParams.get('scene'),'redroc')
+    const phone=await browser.newPage({viewport:{width:390,height:810},hasTouch:true,isMobile:true})
+    await phone.goto(new URL('/?lang=it',base).href)
+    await phone.tap('#mapSettings')
+    const picker=phone.locator('.phone-tools #language')
+    await picker.waitFor()
+    assert.notEqual(await picker.evaluate(el=>getComputedStyle(el).appearance),'base-select')
+    assert.equal(await picker.locator('option').count(),6)
+    await Promise.all([
+      phone.waitForURL(url=>url.searchParams.get('lang')==='ja'),
+      picker.selectOption('ja')
+    ])
+    await phone.tap('#mapSettings')
+    assert.equal(await picker.inputValue(),'ja')
+    assert.equal(await phone.locator('.phone-tools .locale span').innerText(),'日本語')
+    await phone.close()
     assert.deepEqual(errors,[])
     console.log(engine.name(),labels.size,'distinct form names, language switching and search OK')
   }finally{await browser.close()}
