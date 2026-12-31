@@ -162,7 +162,7 @@ export function overlay(g,{w,h,cx,cy,globe,x,y,r,scale,selected,current,options,
      g.fillText(String(p.id+1).padStart(2,'0'),a,b+.5)
    }
    g.restore()
-   hits.push({x:a,y:b-s*.06,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id})
+   hits.push({x:a,y:b-s*.06,w:Math.max(s*.46,12),h:Math.max(s*.46,12),id:p.id,pinY:active?b:undefined})
  }
  for(const {p,a,b,d,size,rank,active,hot} of labels){
    if(!hot&&(compact||!options.names||!active&&(d<.24||rank<2&&k<(globe?.74:.50)||p.extra&&k<.7||small&&rank<8)))continue

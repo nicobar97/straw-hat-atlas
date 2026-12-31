@@ -41,7 +41,7 @@ export function bindGestures(map,mapShip,{onStart,onHover,onDrag,onRelease,onTap
   }
   function bindShip(button,select){
     for(const key of ['onpointerdown','onpointermove','onpointerup','onpointercancel','onwheel'])button[key]=map[key]
-    button.onclick=e=>{if(!e.detail||!drag)select()}
+    button.onclick=e=>{if(!e.detail||!drag)select(e)}
   }
   bindShip(mapShip,selectShip)
   return bindShip

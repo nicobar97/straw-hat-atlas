@@ -76,7 +76,12 @@ async function verify(engine,mobile) {
  await click('#home')
  await p.waitForTimeout(100)
  const x=viewport.width/2,y=viewport.height*.49
- await p.mouse.click(x,y)
+ // The Sunny lies just south of the pin. Its minimum touch target used to
+ // intercept the island center on both desktop and narrow phone screens.
+ const point=(u,v)=>mobile?p.touchscreen.tap(u,v):p.mouse.click(u,v)
+ const ship=await p.locator('#mapShip').boundingBox()
+ assert.ok(ship&&Math.hypot(ship.x+ship.width/2-x,ship.y+ship.height/2-y)>ship.width/2)
+ await point(x,y)
  await p.waitForSelector('#local:not([hidden])')
  assert.equal(await txt('#placeName'),'Fish-Man Island')
  await click('#placeName')
@@ -86,6 +91,16 @@ async function verify(engine,mobile) {
  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+140,y+20,{steps:5});await p.mouse.up()
  await click('#backMap')
  await p.waitForSelector('#local',{state:'hidden'})
+ // On the wider overview the targets overlap. Both centers still work.
+ await point(x,y)
+ await p.waitForSelector('#local:not([hidden])')
+ assert.equal(await txt('#placeName'),'Fish-Man Island')
+ await click('#backMap')
+ await p.waitForSelector('#local',{state:'hidden'})
+ await click('#mapShip')
+ await p.waitForSelector('#travel[open]')
+ assert.equal(await p.getAttribute('.travel-stage','data-model'),'Thousand Sunny')
+ await click('.dismiss')
  await click('#compass');await click('#brand');assert.match(await txt('h2'),/Straw Hat/)
  await click('#close')
  await click('#log')

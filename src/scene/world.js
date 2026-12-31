@@ -22,7 +22,9 @@ import {below,submergeIsland,undersea} from './undersea.js'
 export {W,H}
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
-const shipScale=17
+// The two close berths sit within a ship length of the island pin. Use a
+// smaller overview vessel there and ease its size along the crossing.
+const shipScale=p=>sunnyBerths[p.id]?siteWidth(p)*.3:17
 
 // Keep the ship out of the label below each island. Use the north or west
 // shore where a neighbouring island or sea creature occupies the east side.
@@ -128,16 +130,17 @@ export function makeWorld(canvas,shipButton,createButton){
     if(focused||playing)return
     const progress=sailingProgress()
     const {x,y}=(view.globe?track:chartTrack).at(progress)
+    const size=T.MathUtils.lerp(shipScale(origin),shipScale(port),progress)
     if(view.globe){
       if(berth.parent!==world)world.add(berth)
       berth.rotation.set(y*pi/H,x*pi/1800,0,'YXZ')
       berth.position.set(0,0,T.MathUtils.lerp(1.003,1,view.closeBlend)).applyQuaternion(berth.quaternion)
-      berth.scale.setScalar(shipScale/536)
+      berth.scale.setScalar(size/536)
     }else{
       if(berth.parent!==flat)flat.add(berth)
       berth.rotation.set(0,0,0)
       berth.position.set(wrap(x-view.x),view.y-y,4)
-      berth.scale.setScalar(shipScale)
+      berth.scale.setScalar(size)
     }
     // Fade out the overview tilt so the mast follows the sea normal up close.
     const tilt=view.globe?T.MathUtils.lerp(.76,pi/2,view.closeBlend):chartTilt
@@ -335,7 +338,7 @@ export function makeWorld(canvas,shipButton,createButton){
     const active=visibleVoyage()
     if(!active){shipButton.hidden=true;return}
     const radius=focused?view.radius*focused.globeSite.scale.x*active.root.parent.scale.x
-      :view.globe?view.radius*shipScale/536:view.scale*shipScale
+      :(view.globe?view.radius:view.scale)*berth.scale.x
     projectButton(shipButton,active.root,radius)
   }
   function projectButton(button,root,radius){
@@ -459,7 +462,8 @@ export function makeWorld(canvas,shipButton,createButton){
         light.shadow.camera.updateProjectionMatrix()
       }
       const anchor=site===8?.145:site===62?.109:0
-      const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*.4
+      // Frame Elbaf around the Sun World village, between the roots and canopy.
+      const halfHeight=site===8||site<0?0:(models.find(m=>m.p.id===site)?.globeSite.scale.x||0)*(site===34?.92:.4)
       const lift=playing?(playing.lift??0):(nav.landmarkLift??(anchor+halfHeight))*tilt
       if(playing)orbit.rotation.set(-.79+(playing.beat.kind==='sky'?-.13:.24)*playing.wide,0,0)
       else orbit.rotation.set(-nav.tilt*tilt,0,nav.yaw*tilt,'XYZ')
