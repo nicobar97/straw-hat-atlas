@@ -458,7 +458,7 @@ export const outposts={
     for(let j=0;j<6;j++)box(0,.307-j*.022,.487+j*.04,.151,.023,.052,wood)
   },
   // Mary Geoise
-  62({detail,box,ball,circle,drum,rim,isle,tower,arch}){
+  62({detail,box,ball,circle,drum,rim,isle,tower,arch,beam}){
     isle(0,0,1,.379,grass,cliff)
     // Pangaea Castle: stepped wings, deep window bays and a tall central spire.
     for(let j=-2;j<=2;j++){
@@ -523,6 +523,23 @@ export const outposts={
     }
     arch(0,.394,.72,.271,.267,.043,0xc9a972)
     ball(0,.635,.743,.034,.034,.011,gold)
+    // Project the station beyond the clouds to keep the cable car visible.
+    box(0,.365,.917,.313,.068,.296,stone)
+    box(0,.401,.919,.303,.012,.293,chalk)
+    for(const side of [-1,1]){
+      beam([side*.162,.586,.744],[0,.734,.744],.027,stone)
+      box(side*.158,.491,.742,.051,.212,.077,stone)
+      const x=side*.121
+      drum(x,.406,1.015,.018,.218,ink)
+      beam([x,.608,1.015],[x,.114,1.332],.008,ink)
+      if(detail)ball(x,.621,1.015,.024,.024,.024,gold)
+    }
+    box(0,.609,1.015,.293,.034,.039,gold)
+    box(0,.349,1.18,.261,.021,.033,ink)
+    drum(0,.271,1.18,.018,.079,ink)
+    ball(0,.229,1.18,.118,.089,.092,0x668eb3)
+    drum(0,.25,1.18,.118,.033,gold,.107,16)
+    if(detail)for(let j=-2;j<=2;j++)box(.039*j,.218,1.266-.009*j*j,.021,.037,.012,chalk)
   },
   // Hachinosu
   63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship,gable}){
