@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**43 of 44 models edited · 1 remaining · 0 fully verified**
+**44 of 44 models edited · 0 remaining · 0 fully verified**
 
-Next model is row 44, Hachinosu (ID 63). Run `npm run catalog -- show 63` to resume.
+Geometry is complete. Finish verification for rows marked Checking.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -67,4 +67,4 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 41 | Checking | [Karakuri Island](http://localhost:4187/reference/#58) | Cut a corridor between the factories to a separate armored laboratory portal with a snow hood and approach stairs. Preserved the pre-explosion summit. |
 | 42 | Checking | [Momoiro Island](http://localhost:4187/reference/#59) | Opened the front grove for the anime palace, with heart-shaped tower crowns, red roofs and a circular forecourt under the canopy. |
 | 43 | Checking | [Mary Geoise](http://localhost:4187/reference/#62) | Gave the Celestial Dragon Gate a pointed stone surround and extended the avenue to the Bondola landing. The short cable descent indicates the direction of Red Port. |
-| 44 | Planned | [Hachinosu](http://localhost:4187/reference/#63) | Distinguish the tied bandana on the skull from a plain ochre cap. Break up the circular housing rows into climbing streets and a denser harbor. |
+| 44 | Checking | [Hachinosu](http://localhost:4187/reference/#63) | Tied the ochre bandana at the skull’s temple, broke the housing rings into staggered terraces and added a stepped harbor street and cargo. |

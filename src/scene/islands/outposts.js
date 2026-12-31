@@ -542,7 +542,7 @@ export const outposts={
     if(detail)for(let j=-2;j<=2;j++)box(.039*j,.218,1.266-.009*j*j,.021,.037,.012,chalk)
   },
   // Hachinosu
-  63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship,gable}){
+  63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship,gable,bend}){
     isle(0,0,1,.177,0x89724a,0x675a4b)
     // Carve the sockets directly into the rock and shade their inner walls.
     {
@@ -582,11 +582,11 @@ export const outposts={
       tree(i*.499,.297,.752,.176)
     }
     for(let j=0;j<2;j++)circle(17,.563+j*.137,(x,z,a,k)=>{
-      if(z>.526&&Math.abs(x)<.16)return
-      const h=.173+(1-j)*.098
-      if(!j)box(x,.218,z,.111,.101,.112,stone,a)
+      if((z>0&&Math.abs(x)<.161)||z<-.44||k===4+j||k===13-j)return
+      const h=.177+(1-j)*(.088+.061*Math.sin(k*1.72))
+      if(!j)box(x,(h+.17)/2,z,.129,h-.17,.13,stone,a)
       house(x,z,.617+.139*Math.sin(k*2),h,k%3===0?tile:ink,k%2?stone:chalk,a)
-    },j*.185)
+    },j*.109)
     dock(-.033,.823,.146,.688);ship(.654,.692,.511,true)
     // Vertical pirate shanties spill down the rear slope into a second quay.
     for(let j=-4;j<=4;j++){
@@ -599,6 +599,19 @@ export const outposts={
       dock(side*.259,.807,.132,.512)
       box(side*.242,.24,.723,.184,.168,.127,0x835338)
       gable(side*.242,.324,.723,.211,.087,.148,wood,ink)
+    }
+    // Follow the sloping brow to a knot and two wind-swept cloth ends.
+    bend([[-.47,1.126,-.094],[-.34,1.148,.174],[0,1.153,.314],[.34,1.139,.182],[.471,1.112,-.013]],.022,0xb87b29)
+    ball(.481,1.132,-.016,.093,.092,.081,0xd19332)
+    ball(.589,1.216,-.047,.169,.048,.077,0xe7ae43,.49)
+    ball(.607,1.142,.022,.163,.043,.058,0xc48625,-.136)
+    for(let j=0;j<7;j++){
+      const z=.633-.046*j
+      box(.014*Math.sin(j),.177+.009*j,z,.134,.023+.018*j,.051,stone)
+    }
+    for(const side of [-1,1]){
+      box(side*.397,.221,.622,.107,.099,.149,wood)
+      if(detail)for(let j=0;j<3;j++)drum(side*(.341+.052*j),.175,.743,.025,.064,0x996645)
     }
   },
   // Lodestar Island
