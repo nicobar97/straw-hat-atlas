@@ -11,8 +11,8 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 ## Verification
 
 - All edited rows have four comparison views. Baselines and inspection notes are in `reference/.work/landmarks/` in the original checkout.
-- Red models passed live story, globe, zoom, orbit and chart checks. The build, depth and motion checks passed. Reverse Mountain was recaptured after restoring the ridge as the last mesh for cast placement. Harbor and cast tests passed.
-- For pending rows check the local story, globe, both zoom directions, left and right orbits and chart. Refresh affected public preview sheets. Run build, atlas, depth, motion, catalog, cast and harbor checks. Record verified IDs in the catalog and update this table.
+- All 44 passed live story, globe, zoom, orbit and chart checks. Public sheets 41–45 were regenerated. The build, catalog, cast and harbor checks passed. Kuraigana was rechecked after filling the paving joints. Little Garden includes the giant scale adjustment.
+- Finish the browser checks with `npm run test:depth`, `npm run test:motion` and `npm test` on a stable dev server. Earlier runs encountered page reloads and timeouts. Record verified IDs in the catalog and update this table.
 - Run `npm run --silent catalog -- queue landmarks-v3` and match IDs below. Ignore out-of-scope entries.
 
 ## Red · layout
