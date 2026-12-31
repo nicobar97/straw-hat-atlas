@@ -139,12 +139,12 @@ export const landmarks=points.map((p,index)=>{
   return {...p,index,key:slug((multiple?p.region+' ':'')+p.name)}
 })
 
-// A few berths overlap at miniature scale. Put these structures just
-// inland of the sailing line, keeping the measured positions above.
+// A few berths overlap at miniature scale. Leave open water around Whole
+// Cake and the ship's course, keeping the measured positions above.
 const inland={
   'Kyuka Island':[6,6],'Nanimonai Island':[-2,5],'G-8':[3,-23],
   'Flying Fish Riders base':[5,-17],'Red Port':[5,-2],'G-14':[1,3],
-  'Nuts Island':[2,11],'Candy Island':[6,-11],'Cacao Island':[-4,10]
+  'Cutlery Island':[0,-4],'Nuts Island':[2,11],'Candy Island':[13,-9],'Cacao Island':[-4,10]
 }
 export function landmarkPoint(p){
   const [dx,dz]=inland[p.name]??[0,0]

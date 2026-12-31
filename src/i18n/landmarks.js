@@ -152,20 +152,20 @@ Hakumai|Hakumai|Hakumai|Hakumai|Hakumai|白舞
 Heaven World|Mondo celeste|Monde céleste|Mundo celestial|Himmelswelt|天界
 Sun World|Mondo del sole|Monde du Soleil|Mundo del sol|Sonnenwelt|陽界
 Underworld|Mondo sotterraneo|Monde souterrain|Inframundo|Unterwelt|冥界
-Sanshoku Island|Isola di Sanshoku|Île de Sanshoku|Isla de Sanshoku|Sanshoku-Insel|サンショク島
+Sanshoku Island|Isola di Sanshoku|Île de Sanshoku|Isla de Sanshoku|Sanshoku-Insel|三色島
 Rokumitsu Island|Isola di Rokumitsu|Île de Rokumitsu|Isla de Rokumitsu|Rokumitsu-Insel|ロクミツ島
 Kinko Island|Isola di Kinko|Île de Kinko|Isla de Kinko|Kinko-Insel|キンコ島
 Fruits Island|Isola della frutta|Île aux fruits|Isla de las Frutas|Früchteinsel|フルーツ島
 100% Island|Isola 100%|Île 100 %|Isla 100 %|100-Prozent-Insel|100％島
 Milenge Island|Isola di Milenge|Île de Milenge|Isla de Milenge|Milenge-Insel|ミレンゲ島
 Potato Island|Isola delle patate|Île aux pommes de terre|Isla de las Patatas|Kartoffelinsel|ポテト島
-Komugi Island|Isola di Komugi|Île de Komugi|Isla de Komugi|Komugi-Insel|小麦島
-Yakigashi Island|Isola di Yakigashi|Île de Yakigashi|Isla de Yakigashi|Yakigashi-Insel|焼き菓子島
-Noko Island|Isola di Noko|Île de Noko|Isla de Noko|Noko-Insel|ノーコ島
+Komugi Island|Isola di Komugi|Île de Komugi|Isla de Komugi|Komugi-Insel|コムギ島
+Yakigashi Island|Isola di Yakigashi|Île de Yakigashi|Isla de Yakigashi|Yakigashi-Insel|ヤキガシ島
+Noko Island|Isola di Noko|Île de Noko|Isla de Noko|Noko-Insel|濃厚島
 Margarine Island|Isola della margarina|Île de la margarine|Isla de la Margarina|Margarineinsel|マーガリン島
 Cutlery Island|Isola delle posate|Île aux couverts|Isla de los Cubiertos|Besteckinsel|カトラリー島
 Ice Island|Isola del gelato|Île de la glace|Isla del Helado|Eisinsel|アイス島
-Kibo Island|Isola di Kibo|Île de Kibo|Isla de Kibo|Kibo-Insel|キボ島
+Kibo Island|Isola di Kibo|Île de Kibo|Isla de Kibo|Kibo-Insel|キーボ島
 Milk Island|Isola del latte|Île du lait|Isla de la Leche|Milchinsel|ミルク島
 Futoru Island|Isola di Futoru|Île de Futoru|Isla de Futoru|Futoru-Insel|フトル島
 Tanega Island|Isola di Tanega|Île de Tanega|Isla de Tanega|Tanega-Insel|タネガ島

@@ -58,7 +58,16 @@ const views={
   gate:[13,65,-.972,.741],derelict:[9,41,-.43,.968],rail:[2,136,-.14,.757],
   spout:[15,55,1.127,.928],bridge:[7,54,-2.34,.84],wall:[8,66,-.174,.83],
   region:[7,198,.289,.416],sky:[30,49,.435,.932],balloon:[31,53,.493,.948],
-  sweet:[5,19,.467,.886],glacier:[6,109,.42,.711],thunder:[14,94,.31,.89]
+  sweet:[5.5,17,.25,.886],glacier:[6,109,.42,.711],thunder:[14,94,.31,.89]
+}
+// Look across the open side of each channel to see the sails, handle,
+// chocolate storefronts and cutlery clear of the main chateau.
+const approach={
+  'Shift Station':[8,38,-.583,1.012],
+  'Komugi Island':[5.5,17,-.16,.97],
+  'Black Island':[5,17,-.3,.88],
+  'Cacao Island':[5.5,18,-.45,.83],
+  'Cutlery Island':[5.5,17,-.83,.89]
 }
 
 function frame(mark,globe){
@@ -82,7 +91,7 @@ function frame(mark,globe){
     return {x,y,parent,yaw,tilt,size,lift:Math.hypot(east,south,up)-1}
   }
   const pos=blueLanding(mark)??landmarkPoint(mark)
-  const [height,size,yaw,tilt]=mark.name==='Shift Station'?[8,38,-.583,1.012]:views[mark.kind]??[8,39,.381,.816]
+  const [height,size,yaw,tilt]=approach[mark.name]??views[mark.kind]??[8,39,.381,.816]
   return {x:pos.x,y:pos.y-(globe?0:height*.67),parent:-1,yaw,tilt,size,lift:height/536}
 }
 
@@ -93,5 +102,6 @@ export const landmarkForId=id=>landmarksByView[id-places.length]
 export function framingZoom(frame,w,h,baseRadius,globe){
   const span=Math.min(w*.81,h*.574)
   if(!globe)return Math.max(2.42,Math.min(16,span*W/(frame.size*w)))
-  return Math.max(4.786,Math.min(44,span*536/(frame.size*baseRadius)))
+  const limit=frame.parent===-1&&frame.size<20?50:44
+  return Math.max(4.786,Math.min(limit,span*536/(frame.size*baseRadius)))
 }

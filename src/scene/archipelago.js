@@ -1,65 +1,12 @@
 import {landmarkPoint,newSeas,paradise,totto} from '../data/sea-chart.js'
 import {places} from '../data/places.js'
 import {scenery,district} from './scenery.js'
+import {treats} from './totto-land.js'
 import {settlement,roofs} from './settlements.js'
 
 const {sin,cos,PI}=Math
-const icing=0xfff4da,berry=0xcf295d,chocolate=0x6a382d,lemon=0xffc530,mint=0x75dfbc
+const icing=0xfff4da,berry=0xcf295d,lemon=0xffc530,mint=0x75dfbc
 const iron=0x314469,cream=0xfff0d7,red=0xc94b38,wood=0x95623c
-
-// One baked mesh for the surrounding islands of Totto Land. The profile of
-// each sweet is readable both from the deck and from directly overhead.
-function treats(s,x,z,name,i){
-  const {drum,loft,box}=s
-  const flavor=[berry,mint,lemon,0xe68ecb,0x9660bd,0x62bbeb][i%6]
-  const glaze=name==='Cacao Island'?chocolate:name==='Nuts Island'?0xcc7740:flavor
-  const r=['Cacao Island','Nuts Island','Candy Island'].includes(name)?7:5.7
-  loft(x,z,[[-1,r,0xbc845c],[1,r,0xde8f58],[1.8,r*.94,icing],[2.5,r*.88,glaze]],10,i,.95,.18)
-  if(name==='Cacao Island'){
-    for(let j=-1;j<2;j++)for(let k=-1;k<2;k++){
-      const h=3+((k+4*j+5)%4)*1.7,u=x+j*3,v=z+k*2.7
-      box(u,2.4,v,2.86,h,2.56,chocolate)
-      box(u,2.4+h,v,2.5,.4,2.2,(j+k)%2?0xa05637:icing)
-      box(u,3,v+1.3,1,.95,.18,lemon)
-    }
-    drum(x,7,z,2.6,0,6,berry)
-  }else if(name==='Nuts Island'){
-    for(let j=-1;j<=1;j++){
-      const h=j?6:9,v=z+(j?1:-2),u=x+j*3.1
-      loft(u,v,[[2,1.4,0x935435],[h-1,2.1,0xd39844],[h,2.5,chocolate],[h+1.7,1.3,chocolate],[h+2.7,0,wood,.5]],8)
-    }
-  }else if(name==='Candy Island'||name==='Loving Island'){
-    for(let j=-1;j<=1;j++){
-      const u=x+j*3.2,v=z+j*j*2,h=j?5:9
-      drum(u,2.5,v,.42,.42,h,icing)
-      loft(u,v,[[h+1,1,berry],[h+2.3,2.4,icing],[h+3.1,2.5,berry],[h+4.4,1.8,icing],[h+5,0,berry]],10,0,.62)
-    }
-  }else if(name==='Cheese Island'){
-    drum(x,2.4,z,4.8,4.8,5,lemon,7)
-    for(let j=0;j<4;j++)drum(x+sin(j*3.8)*2,7.39,z+cos(j*3.8)*2,1,.9,.18,0xc98523)
-  }else if(name==='Ice Island'||name==='Milk Island'){
-    drum(x,2,z,1.7,3.8,6,0xe6a45e)
-    loft(x,z,[[8,4,icing],[10,3.4,0xb6efff],[12,2.1,icing],[13,0,icing,-.82]],8)
-  }else if(name==='Jelly Island'||name==='Jam Island'){
-    loft(x,z,[[2.4,4.8,0xda3871],[6,4.1,0xff6497],[7,3.7,berry],[8,2.5,0xffacc7]],12)
-  }else if(i%3===0){
-    for(let j=0;j<3;j++){
-      const h=2.4+2.4*j,r=4-j*.85
-      drum(x,h,z,r,r,1.8,glaze,9)
-      drum(x,h+1.8,z,r+.27,r,.72,icing,9)
-    }
-    drum(x,9.5,z,1,0,2.8,berry)
-  }else if(i%3===1){
-    for(const j of [-1,0,1]){
-      const a=x+j*2.4,b=z+2*j*j
-      loft(a,b,[[2.4,1.9,icing],[j?5:8,1.8,flavor],[j?7:10,0,icing]],7)
-    }
-  }else{
-    for(let j=0;j<4;j++)drum(x,2.4+j*1.3,z,3.6,3.4,1.24,j%2?icing:glaze,9)
-    drum(x,7.5,z,1.2,.51,2,berry)
-  }
-  return r
-}
 
 function terminus(s,x,z,kind){
   const {drum,box,loft}=s
