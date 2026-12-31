@@ -2,7 +2,7 @@ import {pi,chalk,tile,ink,sea,gold,wood,leaf,stone,blue,pink,snow} from './palet
 
 export const otherSeas={
   // Ohara
-  35({detail,box,ball,drum,circle,isle,tree,house,town,canopy,gallery,arch,dock}){
+  35({detail,box,ball,drum,circle,isle,tree,house,canopy,gallery,arch,dock}){
     isle(0,0,1,.17,0x75ad42,0xba936a)
     canopy(.17,.883,0x70ae36)
     circle(13,.661,(x,z,a,j)=>{
@@ -20,7 +20,7 @@ export const otherSeas={
       box(x*1.045,.492,z*1.045,.068,.123,.039,gold,a)
       if(detail)box(x*1.11,.492,z*1.11,.009,.125,.012,wood,a)
     })
-    town(6,.71,.17,wood)
+    for(let j=-1;j<=1;j++)house(j*.39,-.691+.122*j*j,.86,.17,wood)
     // Intact Ohara. Smaller islands rise just offshore of the library tree.
     for(const i of [-1,1]){
       isle(i*.899,-.437,.164,.149,0x68a552)
@@ -29,7 +29,7 @@ export const otherSeas={
     }
     gallery(0,.353,0,.313,.068,0x684831)
     arch(0,.17,.277,.135,.18,.019,chalk)
-    if(detail)for(let j=0;j<7;j++)box(0,.176,.354+j*.068,.089,.009,.071,0xecc78d)
+    for(let j=0;j<8;j++)box(0,.178,.378+j*.068,.089,.014,.071,0xecc78d)
     // Ohara's library overlooks a low, curving street and a waterfront.
     for(let j=-4;j<=4;j++){
       const x=j*.124,z=.656-.009*j*j
@@ -37,7 +37,18 @@ export const otherSeas={
       box(x,.176,z-.075,.136,.013,.047,0xecc78d)
     }
     dock(.018,.888,.14,.739)
-    for(const side of [-1,1])tree(side*.546,.302,.741,.177,leaf)
+    for(const side of [-1,1])tree(side*.691,.357,.741,.177,leaf)
+    // Leave a clear path from the pier to the Tree of Knowledge.
+    box(0,.263,.332,.157,.181,.028,ink)
+    for(const side of [-1,1]){
+      box(.033*side,.252,.35,.059,.151,.012,wood)
+      drum(.09*side,.17,.351,.019,.183,chalk)
+      if(detail)ball(.018*side,.25,.36,.009,.009,.009,gold)
+    }
+    box(0,.357,.342,.237,.026,.097,chalk)
+    ball(.47,.172,.143,.209,.017,.155,sea)
+    ball(.568,.173,.238,.126,.013,.106,sea)
+    if(detail)for(let j=0;j<5;j++)ball(.362+j*.051,.182,.014-.013*Math.sin(j),.031,.02,.025,stone)
   },
   // Germa Kingdom
   36({detail,box,ball,drum,rim,tower,castle,flag,arch}){
