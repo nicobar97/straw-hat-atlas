@@ -1,3 +1,4 @@
+import {katakuri} from './katakuri.js'
 import {admiralBorsalino} from './borsalino.js'
 import {rayleigh} from './rayleigh.js'
 import {bonClay} from './bon-clay.js'
@@ -521,6 +522,7 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Charlotte Katakuri')return katakuri(parent,d)
   if(d.basePose&&d.name==='Borsalino')return admiralBorsalino(parent,d)
   if(d.basePose&&d.name==='Silvers Rayleigh')return rayleigh(parent,d)
   if(d.basePose&&d.name==='Bon Clay')return bonClay(parent,d)

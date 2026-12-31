@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 21 needs correction · 444 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 22 needs correction · 443 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -716,7 +716,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 319 | Charlotte Pudding | `person-charlottepudding` | [study](https://one-piecewiki.com/wiki/charlotte-pudding/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 320 | Charlotte Katakuri | `person-charlottekatakuri` | [study](https://one-piecewiki.com/wiki/charlotte-katakuri/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 320 | Charlotte Katakuri | `person-charlottekatakuri` | [study](https://one-piecewiki.com/wiki/charlotte-katakuri/) | needs correction | Dark sockets, red eyes, short wine spikes | Striped scarf, open vest, black gloves and studded boots | Belt 237/378 vs 172/272 of visible height | Vertical tattoo, skull buckle, asymmetric guards and thigh straps | Lowered trident in right fist, both soles at zero | Cuff overlap, tip height, skull motifs, hair and fur still differ | [record](likeness-charlotte-katakuri.md) |
 | pending |  |  |  |  |  |  |  |
 | 321 | Charlotte Brûlée | `person-charlottebrulee` | [study](https://one-piecewiki.com/wiki/charlotte-brulee/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

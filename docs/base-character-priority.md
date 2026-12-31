@@ -23,7 +23,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 8 | [Lord of the Coast](base-character-likeness.html#8) | 1 | 1 | 1 | needs correction |
 | 70 | [Miss Monday](base-character-likeness.html#70) | 1 | 1 | 1 | needs correction |
 | 216 | [Magellan](base-character-likeness.html#216) | 2 | 0 | 1 | needs correction |
-| 320 | [Charlotte Katakuri](base-character-likeness.html#320) | 1 | 1 | 1 | pending |
+| 320 | [Charlotte Katakuri](base-character-likeness.html#320) | 1 | 1 | 1 | needs correction |
 | 1 | [Shanks](base-character-likeness.html#1) | 1 | 0 | 7 | needs correction |
 | 166 | [Monkey D. Garp](base-character-likeness.html#166) | 0 | 1 | 7 | pending |
 | 214 | [Emporio Ivankov](base-character-likeness.html#214) | 1 | 0 | 7 | pending |
