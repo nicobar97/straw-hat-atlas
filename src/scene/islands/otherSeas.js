@@ -553,9 +553,9 @@ export const otherSeas={
     }
   },
   // Torino Kingdom
-  48({detail,ball,drum,rim,bend,circle,isle,town,beam}){
+  48({detail,ball,drum,rim,bend,circle,isle,house,beam,box}){
     isle(0,0,.797,.16,0x66823e)
-    town(6,.504,.16,wood,chalk,.668)
+    circle(6,.504,(x,z,a,j)=>{if(j)house(x,z,.668,.16,wood,chalk,a)})
     bend([[0,.174,0],[.051,.586,.015],[-.043,.938,0],[.051,1.356,.009],[0,1.824,0]],.112,0x695a4a)
     circle(7,.389,(x,z)=>beam([x,.137,z],[0,.49,0],.061,0x605341))
     circle(11,.556,(x,z,a,j)=>{
@@ -586,9 +586,25 @@ export const otherSeas={
       ball(x,y+.071,.073,.051,.072,.054,chalk)
     }
     for(let j=-2;j<=2;j++){
+      if(Math.abs(j)<2)continue
       const x=.141*j,z=.525-.017*j*j
       drum(x,.163,z,.062,.1,0xc68a54)
       drum(x,.263,z,.081,.099,wood,.009,7)
+    }
+    // An open section through the library, nestled among the huts.
+    box(0,.197,.54,.339,.067,.182,stone)
+    box(0,.329,.474,.317,.206,.037,wood)
+    for(const side of [-1,1])box(.148*side,.327,.55,.027,.212,.147,wood)
+    box(0,.444,.535,.362,.035,.206,0xa47649)
+    for(let j=0;j<3;j++){
+      box(0,.235+.063*j,.51,.28,.011,.054,0xe3b572)
+      if(detail)for(let k=-5;k<=5;k++){
+        box(k*.024,.264+.063*j,.514,.021,.051-.009*Math.sin(k*j),.028,[ink,tile,leaf,chalk][(k+j+5)%4])
+      }
+    }
+    if(detail){
+      for(const x of [.046,.094])beam([x,.227,.612],[x,.426,.541],.005,chalk)
+      for(let j=1;j<=4;j++)box(.07,.227+j*.04,.612-j*.014,.057,.007,.008,chalk)
     }
   },
   // Sorbet Kingdom

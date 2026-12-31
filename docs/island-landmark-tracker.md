@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**36 of 44 models edited · 8 remaining · 0 fully verified**
+**37 of 44 models edited · 7 remaining · 0 fully verified**
 
-Next model is row 37, Torino Kingdom (ID 48). Run `npm run catalog -- show 48` to resume.
+Next model is row 38, Shimotsuki Village (ID 53). Run `npm run catalog -- show 53` to resume.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -60,7 +60,7 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 34 | Checking | [Spider Miles](http://localhost:4187/reference/#39) | Raised the Donquixote hideout above a junk pile with a deep open upper window and broken shutters. The drop is interpreted at atlas scale. |
 | 35 | Checking | [Minion Island](http://localhost:4187/reference/#40) | Extended the snowbound village around a stepped shore path with shuttered cabins and a broken fence. Fire stays on the hilltop hideout. |
 | 36 | Checking | [God Valley](http://localhost:4187/reference/#46) | Widened the twin rocks with staggered foothills and extended the port between them along a narrow valley road. Kept event sites unspecified. |
-| 37 | Planned | [Torino Kingdom](http://localhost:4187/reference/#48) | Identify the medicinal library through a small open room or local close-up near the village. Verify its exterior before inventing a monumental building. |
+| 37 | Checking | [Torino Kingdom](http://localhost:4187/reference/#48) | Opened a village library with tiered shelves and a ladder under the great tree. Chapter 595 shows the interior. The roof and placement are inferred. |
 | 38 | Planned | [Shimotsuki Village](http://localhost:4187/reference/#53) | Add a quiet burial plot for Kuina away from the training yard. Confirm the sightline and period before choosing its exact position. |
 | 39 | Planned | [Tequila Wolf](http://localhost:4187/reference/#54) | Add a work camp and a visibly unfinished span. The current section reads as a complete bridge with equipment attached. |
 | 40 | Planned | [Kuraigana Island](http://localhost:4187/reference/#56) | Spread the ruined kingdom into a broken street or town footprint beyond the keep. The isolated arcade currently looks like part of the castle grounds. |
