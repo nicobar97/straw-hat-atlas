@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 15 needs correction · 450 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 16 needs correction · 449 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -200,7 +200,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 61 | Monkey D. Dragon | `person-monkeyddragon` | [study](https://one-piecewiki.com/wiki/monkey-d-dragon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 62 | Laboon | `animal-laboon` | [study](https://one-piecewiki.com/wiki/laboon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 62 | Laboon | `animal-laboon` | [study](https://one-piecewiki.com/wiki/laboon/) | needs correction | Eyes and tooth row lowered | Navy hide revised | Head and fins revised | Crest and scars added | Underwater pose unknown | Water hides body | [record](likeness-laboon.md) |
 | pending |  |  |  |  |  |  |  |
 | 63 | Crocus | `person-crocus` | [study](https://one-piecewiki.com/wiki/crocus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

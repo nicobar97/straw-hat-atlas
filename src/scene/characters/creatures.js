@@ -1,10 +1,12 @@
+import {laboon} from './laboon.js'
 import {equine,lassoo} from './wildlife.js'
 import {emit} from './effects.js'
 import {sweep,form} from './crew/sculpt.js'
 import {around,pi,sides,shade} from './shapes.js'
 
-export function creature(root,{parts,build:k,hair:c,has,name,basePose}){
+export function creature(root,{parts,build:k,hair:c,has,name,basePose,stop}){
   const p=parts(root)
+  if(basePose&&name==='Laboon'&&stop!==9&&stop!==20)return laboon(p,parts)
   if(basePose&&name==='Lassoo')return lassoo(p,parts)
   const {ball,box,rod,line,ring,drum,star}=p
   const is=(...kinds)=>kinds.includes(k)

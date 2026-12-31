@@ -17,7 +17,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 16 | [Buggy](base-character-likeness.html#16) | 1 | 1 | 5 | needs correction |
 | 143 | [Kaku](base-character-likeness.html#143) | 1 | 1 | 4 | needs correction |
 | 202 | [Borsalino](base-character-likeness.html#202) | 1 | 1 | 3 | needs correction |
-| 62 | [Laboon](base-character-likeness.html#62) | 2 | 0 | 2 | pending |
+| 62 | [Laboon](base-character-likeness.html#62) | 2 | 0 | 2 | needs correction |
 | 69 | [Igaram](base-character-likeness.html#69) | 2 | 0 | 2 | pending |
 | 357 | [Kaido](base-character-likeness.html#357) | 0 | 2 | 2 | pending |
 | 8 | [Lord of the Coast](base-character-likeness.html#8) | 1 | 1 | 1 | pending |
