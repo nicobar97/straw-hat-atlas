@@ -1,20 +1,40 @@
 <div align="center">
   <img src="public/icons/flag.svg" width="72" alt="">
   <h1>Straw Hat Atlas</h1>
-  <p>An interactive fan atlas of the <em>One Piece</em> world, from Foosha Village to Elbaf.</p>
+  <p>Sail from Foosha Village to Elbaf and see how the Straw Hats change along the way.</p>
   <p><strong><a href="https://straw-hat-atlas.vercel.app/">Explore the atlas</a></strong> · <a href="https://straw-hat-atlas.vercel.app/models/">3D models</a> · <a href="https://straw-hat-atlas.vercel.app/reference/">References</a> · <a href="https://straw-hat-atlas.vercel.app/guide/">Reading guide</a></p>
 </div>
 
 > [!NOTE]
 > The atlas contains manga spoilers through Elbaf. Geography, sailing routes and scale are fan interpretations.
 
+[![Water 7’s canals and sea train tracks in the 3D atlas](docs/images/water-7.jpg)](https://straw-hat-atlas.vercel.app/?place=17)
+
+## One city, two visits
+
+[Arrive at Water 7](https://straw-hat-atlas.vercel.app/reference/#17) with the Going Merry, then [return after Enies Lobby](https://straw-hat-atlas.vercel.app/reference/#19). Check the crew list and Luffy’s bounty. What changed while you were away?
+
+| Stop | Luffy’s bounty | Look for |
+| --- | ---: | --- |
+| [Water 7](https://straw-hat-atlas.vercel.app/?place=17) | 100,000,000 | The sea train tracks |
+| [Back to Water 7](https://straw-hat-atlas.vercel.app/?place=19) | 300,000,000 | The Thousand Sunny |
+| [Dressrosa](https://straw-hat-atlas.vercel.app/?place=29) | 500,000,000 | Gear 4 |
+| [Wano Country](https://straw-hat-atlas.vercel.app/?place=32) | 3,000,000,000 | Gear 5 |
+
 ## Follow the voyage
 
 Trace the crew’s 35 stops on a 3D globe or switch to a flat nautical chart. Each of the 64 locations has a handmade, procedural miniature. The atlas remembers your last stop, projection and map layers in your browser.
 
-- **Revisit Water 7.** Compare the [first arrival](https://straw-hat-atlas.vercel.app/reference/#17) with the [return from Enies Lobby](https://straw-hat-atlas.vercel.app/reference/#19). The city stays the same, but the story and cast change.
 - **Explore a character’s journey.** Follow [Luffy’s appearances](https://straw-hat-atlas.vercel.app/guide/characters/monkey-d-luffy/) or open [Gear 5 in the model viewer](https://straw-hat-atlas.vercel.app/models/#person-monkeydluffy-g5).
 - **Look below the surface.** Choose **Map layers → Find sea life** to locate Sea Kings, Island Whales and other encounters.
+
+## How I built the atlas
+
+I coordinated specialist agents in chat to research the story, model islands and characters, and build the Three.js viewer. I set the direction and reviewed the results at checkpoints.
+
+For one [island review](docs/island-landmark-tracker.md), the first checkpoint covered 27 models. The tracker links each island to its changes and verification results. By the end of the pass, all 44 flagged models had been checked.
+
+[Browse the agent instructions](.agents/skills/) · [See the landmark audit](docs/island-landmark-audit.md)
 
 ## Help improve the atlas
 
@@ -31,7 +51,7 @@ Read [Contributing](CONTRIBUTING.md) for examples, source guidelines and pull re
 
 ## Run locally
 
-Use Node.js 24 and npm. The app uses Three.js, Canvas and plain JavaScript modules served by Vite.
+Use Node.js 24 and npm. The app uses Three.js, Canvas, TypeScript and JavaScript served by Vite.
 
 ```sh
 git clone https://github.com/nicobar97/straw-hat-atlas.git
