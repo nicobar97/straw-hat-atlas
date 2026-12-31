@@ -28,7 +28,7 @@
   .phone-tools #compass,.phone-tools .locale {grid-column:auto;background:var(--soft);border:1px solid var(--hairline);border-radius:12px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cream)}
   .phone-tools #compass img {width:32px}
   .phone-tools #compass::after {content:attr(aria-label);font-size:13px}
-  .phone-tools .locale {position:relative}
+  .phone-tools .locale {position:relative;width:100%;min-width:0}
   .phone-tools .locale svg {display:block}
   .phone-tools .locale span {font-size:14px}
   .phone-tools .locale span::before {display:none}
