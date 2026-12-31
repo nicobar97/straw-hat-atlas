@@ -7,7 +7,7 @@ import {characterIdle} from './characters/idle.js'
 
 // First billing for the local encounter. Fill spare positions from the actual
 // visit roster. The two visits to Water 7 and Sabaody share only the terrain.
-const leads={
+export const islandLeads={
   0:['Shanks','Monkey D. Luffy','Makino'],1:['Roronoa Zoro','Koby'],2:['Buggy'],3:['Gaimon'],
   4:['Usopp','Kuro','Kaya'],5:['Sanji','Don Krieg','Zeff'],6:['Arlong','Nami'],
   7:['Smoker','Monkey D. Luffy','Monkey D. Dragon'],8:['Laboon'],9:['Crocus','Laboon'],
@@ -143,7 +143,7 @@ export function addIslandActors(model,place){
   group.name='Island cast'
   group.userData.life='cast'
   model.add(group)
-  const order=[...new Set([...(leads[place.id]??[]),...cast.map(c=>c.name)])]
+  const order=[...new Set([...(islandLeads[place.id]??[]),...cast.map(c=>c.name)])]
   const featured=order.map(name=>cast.find(c=>c.name===name)).filter(Boolean)
   const motions=[]
   function select(name,appearance){

@@ -39,53 +39,53 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 258 | [Caesar Clown](base-character-likeness.html#258) | 0 | 1 | 4 | needs correction |
 | 262 | [Kozuki Momonosuke](base-character-likeness.html#262) | 1 | 0 | 4 | needs correction |
 | 42 | [Dracule Mihawk](base-character-likeness.html#42) | 0 | 1 | 3 | needs correction |
-| 95 | [Crocodile](base-character-likeness.html#95) | 0 | 1 | 3 | pending |
+| 95 | [Crocodile](base-character-likeness.html#95) | 0 | 1 | 3 | needs correction |
 | 168 | [Gecko Moria](base-character-likeness.html#168) | 0 | 1 | 3 | pending |
-| 230 | [Sakazuki](base-character-likeness.html#230) | 1 | 0 | 3 | pending |
+| 230 | [Sakazuki](base-character-likeness.html#230) | 1 | 0 | 3 | needs correction |
 | 273 | [Pica](base-character-likeness.html#273) | 0 | 1 | 3 | pending |
 | 303 | [Inuarashi](base-character-likeness.html#303) | 1 | 0 | 3 | pending |
 | 304 | [Nekomamushi](base-character-likeness.html#304) | 1 | 0 | 3 | pending |
 | 319 | [Charlotte Pudding](base-character-likeness.html#319) | 1 | 0 | 3 | pending |
-| 380 | [Jaygarcia Saturn](base-character-likeness.html#380) | 1 | 0 | 3 | pending |
-| 46 | [Arlong](base-character-likeness.html#46) | 0 | 1 | 2 | pending |
+| 380 | [Jaygarcia Saturn](base-character-likeness.html#380) | 1 | 0 | 3 | needs correction |
+| 46 | [Arlong](base-character-likeness.html#46) | 0 | 1 | 2 | needs correction |
 | 65 | [Mr. 9](base-character-likeness.html#65) | 1 | 0 | 2 | pending |
 | 81 | [Kureha](base-character-likeness.html#81) | 1 | 0 | 2 | pending |
 | 84 | [Wapol](base-character-likeness.html#84) | 0 | 1 | 2 | pending |
 | 96 | [Mr. 1](base-character-likeness.html#96) | 0 | 1 | 2 | pending |
 | 106 | [Bellamy](base-character-likeness.html#106) | 0 | 1 | 2 | pending |
-| 145 | [Blueno](base-character-likeness.html#145) | 0 | 1 | 2 | pending |
+| 145 | [Blueno](base-character-likeness.html#145) | 0 | 1 | 2 | needs correction |
 | 186 | [Charlos](base-character-likeness.html#186) | 0 | 1 | 2 | pending |
-| 238 | [Shirahoshi](base-character-likeness.html#238) | 1 | 0 | 2 | pending |
+| 238 | [Shirahoshi](base-character-likeness.html#238) | 1 | 0 | 2 | needs correction |
 | 294 | [Chinjao](base-character-likeness.html#294) | 1 | 0 | 2 | pending |
 | 302 | [Raizo](base-character-likeness.html#302) | 1 | 0 | 2 | pending |
 | 14 | [Morgan](base-character-likeness.html#14) | 0 | 1 | 1 | pending |
-| 18 | [Chouchou](base-character-likeness.html#18) | 1 | 0 | 1 | pending |
-| 22 | [Gaimon](base-character-likeness.html#22) | 1 | 0 | 1 | pending |
+| 18 | [Chouchou](base-character-likeness.html#18) | 1 | 0 | 1 | needs correction |
+| 22 | [Gaimon](base-character-likeness.html#22) | 1 | 0 | 1 | needs correction |
 | 25 | [Kaya](base-character-likeness.html#25) | 1 | 0 | 1 | pending |
 | 27 | [Kuro](base-character-likeness.html#27) | 0 | 1 | 1 | pending |
 | 36 | [Zeff](base-character-likeness.html#36) | 1 | 0 | 1 | pending |
 | 38 | [Don Krieg](base-character-likeness.html#38) | 0 | 1 | 1 | pending |
 | 52 | [Kuroobi](base-character-likeness.html#52) | 0 | 1 | 1 | pending |
 | 103 | [Mont Blanc Cricket](base-character-likeness.html#103) | 1 | 0 | 1 | pending |
-| 123 | [Enel](base-character-likeness.html#123) | 0 | 1 | 1 | pending |
+| 123 | [Enel](base-character-likeness.html#123) | 0 | 1 | 1 | needs correction |
 | 124 | [Satori](base-character-likeness.html#124) | 0 | 1 | 1 | pending |
-| 157 | [Jabra](base-character-likeness.html#157) | 0 | 1 | 1 | pending |
+| 157 | [Jabra](base-character-likeness.html#157) | 0 | 1 | 1 | needs correction |
 | 173 | [Ryuma](base-character-likeness.html#173) | 0 | 1 | 1 | pending |
 | 205 | [Boa Sandersonia](base-character-likeness.html#205) | 1 | 0 | 1 | pending |
 | 206 | [Boa Marigold](base-character-likeness.html#206) | 0 | 1 | 1 | pending |
-| 217 | [Hannyabal](base-character-likeness.html#217) | 0 | 1 | 1 | pending |
+| 217 | [Hannyabal](base-character-likeness.html#217) | 0 | 1 | 1 | needs correction |
 | 244 | [Hody Jones](base-character-likeness.html#244) | 0 | 1 | 1 | pending |
 | 250 | [Hyouzou](base-character-likeness.html#250) | 0 | 1 | 1 | pending |
 | 251 | [Wadatsumi](base-character-likeness.html#251) | 0 | 1 | 1 | pending |
 | 264 | [Mocha](base-character-likeness.html#264) | 1 | 0 | 1 | pending |
 | 321 | [Charlotte Brûlée](base-character-likeness.html#321) | 1 | 0 | 1 | pending |
-| 359 | [King](base-character-likeness.html#359) | 0 | 1 | 1 | pending |
-| 360 | [Queen](base-character-likeness.html#360) | 0 | 1 | 1 | pending |
+| 359 | [King](base-character-likeness.html#359) | 0 | 1 | 1 | needs correction |
+| 360 | [Queen](base-character-likeness.html#360) | 0 | 1 | 1 | needs correction |
 | 363 | [Black Maria](base-character-likeness.html#363) | 0 | 1 | 1 | pending |
-| 395 | [Loki](base-character-likeness.html#395) | 1 | 0 | 1 | pending |
-| 192 | [Trafalgar Law](base-character-likeness.html#192) | 0 | 0 | 12 | pending |
-| 56 | [Gol D. Roger](base-character-likeness.html#56) | 0 | 0 | 8 | pending |
-| 193 | [Bepo](base-character-likeness.html#193) | 0 | 0 | 7 | pending |
+| 395 | [Loki](base-character-likeness.html#395) | 1 | 0 | 1 | needs correction |
+| 192 | [Trafalgar Law](base-character-likeness.html#192) | 0 | 0 | 12 | needs correction |
+| 56 | [Gol D. Roger](base-character-likeness.html#56) | 0 | 0 | 8 | needs correction |
+| 193 | [Bepo](base-character-likeness.html#193) | 0 | 0 | 7 | needs correction |
 | 108 | [Marshall D. Teach](base-character-likeness.html#108) | 0 | 0 | 6 | pending |
 | 137 | [Kuzan](base-character-likeness.html#137) | 0 | 0 | 6 | pending |
 | 267 | [Baby 5](base-character-likeness.html#267) | 0 | 0 | 5 | pending |

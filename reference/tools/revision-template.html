@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character revision queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#152e38;font:16px/1.5 system-ui}main{max-width:1450px;margin:auto;padding:3vw}h1,h2{font:600 clamp(28px,3vw,46px) Georgia;margin:0 0 12px}h2{font-size:30px}a{color:#08665f}header,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}nav{margin:20px 0}input,select,button{padding:10px 12px;border-radius:6px;border:1px solid #b5c3c1;background:white;color:inherit;font:inherit;max-width:100%}input{flex:1;min-width:145px}button{cursor:pointer}button:disabled{opacity:.5}#layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px}#list{max-height:72vh;overflow:auto}#list a{display:block;text-decoration:none;padding:11px;border-bottom:1px solid #d5d9d4}#list a[aria-current=true]{background:#154950;color:white;border-radius:6px}small{display:block;font-size:13px}article{padding:22px;background:white;border-radius:10px;min-width:0}.photos{display:grid;grid-template-columns:1fr 2fr;gap:10px}img{background:#acc4d0;object-fit:contain;width:100%;height:clamp(240px,27vw,400px);display:block}figure{margin:0}figcaption{font-size:13px;padding:5px 0}p{margin:9px 0}.actions{margin-top:16px}#next{background:#164f51;color:white}#tag{color:#80501f;font-weight:600;margin-bottom:8px}#challenge{border-left:3px solid #c6934d;padding-left:12px;margin:17px 0}#list a:hover{outline:2px solid #b47d38;outline-offset:-2px}@media(max-width:780px){#layout{grid-template-columns:1fr}#list{max-height:155px}article{padding:14px}.photos{grid-template-columns:1fr}img{height:240px}nav{gap:6px}select{font-size:14px}}
+#variants{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}#variants a{flex:0 0 146px;font-size:13px}#variants span{display:block;width:146px;aspect-ratio:364/312;background-size:400% 400%;background-color:#edf2f2;border-radius:6px}#earlier{color:#506568}
+</style>
+<main><header><h1>Character revision queue</h1><a href="character-revision-queue.csv">Open spreadsheet data</a></header>
+<p>Compare the reference with the model. Check the face, proportions, pose and every outfit used in the story.</p>
+<nav><input id="query" type="search" placeholder="Search name, crew, island" aria-label="Search">
+<select id="scope" aria-label="Priority"><option value="">All open</option><option>Scene</option><option>Island lead</option><option>Crew</option><option>Other</option><option value="focus">Scenes, leads and crews</option></select>
+<select id="step" aria-label="Next step"><option value="">Any step</option><option value="Review">Pending review</option><option value="Correct">Needs correction</option></select>
+<select id="prior" aria-label="Earlier pass"><option value="">Any earlier decision</option><option value="Retained">Previously retained</option></select>
+<select id="wardrobe" aria-label="Wardrobe"><option value="">All wardrobe checks</option><option value="single">Multiple islands, standard outfit only</option><option value="looks">Has alternate outfits</option><option value="story">Has story variants</option></select>
+<select id="severity" aria-label="Front view priority"><option value="">All visual checks</option><option value="Major">Major differences</option><option value="Detail">Detail review</option><option value="Correction">Open corrections</option></select>
+<select id="crew" aria-label="Pirate group"><option value="">All crews</option></select><button id="reset">Reset</button></nav>
+<p id="count"></p>
+<div id="layout"><aside id="list"></aside><article id="detail">
+<small id="tag"></small><h2 id="name"></h2>
+<div class="photos"><figure><a id="ref"><img id="image" alt="Reference"></a><figcaption>Reference · <a id="source">Character page</a></figcaption></figure><figure><a id="model"><img id="render" alt="Four model views"></a><figcaption id="caption"></figcaption></figure></div>
+<p id="earlier"></p><p id="challenge"></p><p id="groups"></p><p id="scenes"></p><p id="leads"></p><p id="islands"></p><p id="looks"></p>
+<strong id="variantCount"></strong><div id="variants"></div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next</button><a id="compare">Compare in detail</a><a id="notes">Review notes</a><a id="gallery">Model gallery</a></div>
+</article></div></main>
+<script>
+const rows=/*DATA*/
+const gallery=/*GALLERY*/
+const el=id=>document.getElementById(id)
+const fields=['query','scope','step','prior','crew','wardrobe','severity']
+for(const c of [...new Set(rows.flatMap(r=>r[6].split(', ')))].filter(Boolean).sort())el('crew').add(new Option(c,c))
+let results=[],index=0
+function filter(){
+ const [q,scope,step,prior,crew,wardrobe,severity]=fields.map(f=>el(f).value)
+ results=rows.filter(r=>(!scope||(scope==='focus'?r[2]!=='Other':r[2]===scope))&&(!step||r[3]===step)&&(!prior||r[5]===prior)&&(!crew||r[6].split(', ').includes(crew))&&(!severity||r[24]===severity)&&(!wardrobe||(wardrobe==='single'?r[23]:wardrobe==='looks'?r[11]:r[12]))&&[r[1],r[6],r[8],r[10],r[11],r[12],r[14],r[21],r[22]].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+ el('count').textContent=results.length+' of '+rows.length+' open · '+results.filter(r=>r[3]==='Review').length+' pending review'
+ el('list').replaceChildren(...results.map(r=>{
+  const a=document.createElement('a'),s=document.createElement('small')
+  a.href='#'+r[0];a.textContent=r[1];s.textContent=r[2]+' · '+(r[24]==='Major'?'Major differences':r[4]);a.append(s);return a
+ }))
+ show()
+}
+function show(){
+ el('detail').hidden=!results.length
+ if(!results.length)return
+ index=Math.max(0,results.findIndex(r=>'#'+r[0]===location.hash))
+ const r=results[index],list=el('list')
+ list.querySelector('[aria-current]')?.removeAttribute('aria-current')
+ const a=list.children[index];a.setAttribute('aria-current','true')
+ list.scrollTop=a.offsetTop-list.firstChild.offsetTop-list.clientHeight/3
+ el('name').textContent=r[1]
+ el('tag').textContent=(index+1)+' / '+results.length+' · '+r[2]+' · '+r[4]+' · '+r[24]+' · Earlier pass '+r[5].toLowerCase()
+ el('source').href=r[15]
+ el('ref').href=el('image').src=r[16]
+ el('model').href=el('render').src=r[17]
+ el('caption').textContent=r[18]?'Revised model · Four views':'Earlier pass · Four views'
+ for(const [id,title,value] of [['earlier','Earlier review',r[21]],['groups','Crew',r[6]],['scenes','Scenes',r[8]],['leads','Featured on',r[20]],['islands','Island appearances',r[22]||r[10]],['looks','Outfits and story variants',[r[11],r[12]].filter(Boolean).join(' / ')],['challenge','Check next',r[14]]]){
+  el(id).textContent=value?title+' · '+value:''
+ }
+ el('compare').href='base-character-likeness.html#'+r[0]
+ el('notes').hidden=!r[18];el('notes').href=r[18]
+ el('gallery').href=(location.protocol==='file:'?'http://127.0.0.1:4187':'')+r[19]
+ const variants=el('variants'),entries=gallery[r[1]]
+ el('variantCount').textContent='Gallery · '+entries.length
+ variants.replaceChildren(...entries.map(([key,title,sheet,slot])=>{
+  const a=document.createElement('a'),thumb=document.createElement('span')
+  a.href=el('gallery').href.split('#')[0]+'#'+key
+  thumb.style.backgroundImage='url(../models/previews/'+sheet+'.webp)'
+  thumb.style.backgroundPosition=(slot%4*100/3)+'% '+(Math.floor(slot/4)*100/3)+'%'
+  a.append(thumb,title)
+  return a
+ }))
+ variants.scrollLeft=0
+ el('prev').disabled=!index;el('next').disabled=index===results.length-1
+}
+for(const f of fields)el(f).oninput=filter
+el('reset').onclick=()=>{for(const f of fields)el(f).value='';filter()}
+el('prev').onclick=()=>location.hash=results[index-1][0]
+el('next').onclick=()=>location.hash=results[index+1][0]
+onhashchange=show
+filter()
+</script></html>

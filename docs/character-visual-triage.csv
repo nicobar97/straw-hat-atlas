@@ -1,0 +1,413 @@
+ID,Character,Front view priority,Compare next
+3,Woop Slap,Detail,"Printed shirt, hat and spectacles"
+4,Higuma,Detail,"Hairline, scar and open shirt"
+5,Benn Beckman,Detail,"Dark sleeveless shirt, rifle and cloak"
+6,Lucky Roux,Major,"Body width, shirt stripes and meat"
+7,Yasopp,Detail,Long dreadlocks and printed shirt
+11,Rika,Detail,Hair tie and apron
+12,Ririka,Detail,Hair and layered apron dress
+13,Helmeppo,Detail,"Hair, glasses and Marine coat"
+14,Morgan,Detail,"Axe hand, jaw guard and Marine cape"
+17,Boodle,Detail,"Checked yellow coat, hair and bow"
+19,Mohji,Major,"Fur hood, belly and head shape"
+20,Richie,Major,"Fangs, mane and ruffled collar"
+21,Cabaji,Major,Scarf and missing unicycle
+23,Sarfunkel,Detail,Barrel markings and hair length
+25,Kaya,Detail,"White dress, hair length and illness scene"
+26,Merry,Detail,Ram horns and formal suit
+27,Kuro,Detail,Gold suit motifs and spectacle adjustment
+28,Jango,Detail,"Hat, heart glasses and striped suit"
+29,Sham,Detail,Green hair and clawed hands
+30,Buchi,Detail,"Black cat hood, waist stripes and cape"
+31,Ninjin,Detail,"Skull cap, bangs and clothing"
+32,Piiman,Detail,"Goggles, skull emblem and green shirt"
+33,Tamanegi,Detail,"Glasses, blue vest and grimace"
+34,Banchina,Detail,Headscarf and bangs
+36,Zeff,Detail,Moustache braids and crossed arm pose
+37,Gin,Detail,"Headband, coat markings and tonfa"
+38,Don Krieg,Detail,Fur mantle and spotted shirt
+39,Pearl,Major,"Circular armor, smaller discs and pearls"
+40,Patty,Detail,"Bandana, kitchen clothes and arms"
+41,Carne,Detail,"Sunglasses, suit and cigarette"
+43,Johnny,Detail,"Headband, shades and facial scars"
+44,Yosaku,Detail,Headwear and sword
+45,Fullbody,Detail,Muscular arms and tattoo
+47,Nojiko,Detail,Upper arm tattoo and denim shorts
+48,Genzo,Detail,"Pinwheel, cap and scars"
+49,Bell-mère,Detail,Printed shirt and hairstyle
+50,Nezumi,Detail,"Mouse ears, whiskers and hood"
+52,Kuroobi,Detail,"Sun tattoo, dark gi and belt"
+53,Chew,Detail,"Elongated lips, blue skin and vest"
+54,Nako,Detail,Dark hat and medical coat
+55,Momoo,Major,"Sea-cow body, fins and green patches"
+57,Alvida,Detail,"Hat, open cloak and trousers"
+60,Ipponmatsu,Detail,"Winged hairstyle, brows and robe"
+63,Crocus,Detail,"Flower headpiece, glasses and cape"
+65,Mr. 9,Major,"Crown, flared hair and royal coat"
+67,Yorki,Detail,Shoulder-length hair and collar
+68,Karoo,Detail,"Helmet, goggles and scarf"
+71,Mr. 5,Detail,Numbered jacket and sunglasses
+72,Miss Valentine,Detail,"Lemon print, hat and umbrella"
+77,Miss Goldenweek,Detail,"Wide hat, overalls and boots"
+78,Mr. 13,Major,"Otter muzzle, spotted suit and shell"
+79,Miss Friday,Major,"Vulture beak, neck ruff and wing spread"
+81,Kureha,Detail,"Black jacket, cropped shirt and sunglasses"
+82,Hiriluk,Detail,"Jagged coat hem, hair height and cravat"
+83,Dalton,Detail,Green shirt emblem and collar
+84,Wapol,Major,"Fur collar, iron jaw, crown and red cloak"
+85,Chess,Major,"Checkered lower body, hood and bow"
+86,Kuromarimo,Major,"Afro, moustache, coat and gloves"
+87,Chessmarimo,Major,"Combined silhouette, scarf and fur"
+88,Nefertari Cobra,Detail,"Layered robe, beard and sash"
+89,Koza,Detail,"Forehead scar, collar and glasses"
+90,Pell,Major,"Face paint, white cloak and headgear"
+91,Chaka,Detail,"Scarf, open robe and cape"
+92,Toto,Detail,Long scarf and beard
+93,Kappa,Detail,Cap and sailor collar
+96,Mr. 1,Detail,Kanji on sleeveless robe and wrist blades
+97,Miss Doublefinger,Detail,Curly hair and fitted dark attire
+99,Mr. 4,Major,"Large belly, green jacket and bat"
+100,Miss Merry Christmas,Detail,"Hair shape, round glasses and outfit"
+101,Lassoo,Major,"Gun muzzle, barrel body and hind legs"
+102,Hina,Detail,"Glasses, cape and tailoring"
+103,Mont Blanc Cricket,Major,"Chestnut crest, open waistcoat and captain’s cape"
+104,Masira,Major,"Monkey ears, salvage shirt and arm width"
+105,Shoujou,Major,"Face, green coat and round belly"
+106,Bellamy,Detail,Shoulder tattoo and sunglasses
+107,Sarquiss,Detail,White fur collar and striped trousers
+108,Marshall D. Teach,Major,"Open coat, exposed belly, layered jewelry and rings"
+109,Jesus Burgess,Major,"Metal jaw, beard and dark armor"
+110,Van Augur,Major,"Pale cape, tall hat and long rifle"
+111,Doc Q,Major,"Dark hat, long beard and coat"
+112,Stronger,Detail,"Wings, harness and sickly eyes"
+113,Mont Blanc Noland,Detail,"Chestnut hair, jacket and neck cloth"
+114,Kalgara,Detail,"Red hair, chest markings and waist cloth"
+115,Conis,Detail,"Long hair, wings and short dress"
+116,Pagaya,Detail,"Bald head, beard and wings"
+117,Gan Fall,Detail,"Knight helmet, cape and lance"
+118,Pierre,Major,Spotted pink wings and long tail
+119,Wyper,Detail,"Mohawk, facial tattoo and necklace"
+120,Aisa,Detail,"Cap, yellow dress and wings"
+121,Raki,Detail,"Hair tie, purple top and shorts"
+122,Kamakiri,Detail,"Hair, face paint and feathered outfit"
+124,Satori,Major,"Ball-shaped torso, wings, glasses and red hair"
+125,Shura,Detail,"Riding gear, goggles and polearm"
+126,Gedatsu,Detail,High hair and crossed arms
+127,Ohm,Detail,"Bandanna, sunglasses and robes"
+128,Nola,Major,"Snake length, fins and markings"
+129,Tonjit,Major,"Long pale beard, tunic and boots"
+130,Shelly,Detail,"Saddle, long neck and spots"
+132,Porche,Detail,"Red hat, headphones and skirt"
+133,Hamburg,Detail,"Fur collar, gloves and gorilla face"
+134,Pickles,Detail,Shoulder symbols and dark eye mask
+135,Big Pan,Major,"Spotted limbs, bare chest and loincloth"
+136,Itomimizu,Detail,"Tall legs, coat and microphone"
+137,Kuzan,Major,"Later unbuttoned shirt, glasses and fur-lined coat"
+139,Iceburg,Major,"Striped jacket, lapels and hairline"
+140,Paulie,Detail,"Goggles, jacket and rope"
+142,Hattori,Major,Long grey coat and pigeon anatomy
+144,Kalifa,Major,"Glasses, skirt and white blouse"
+146,Kokoro,Major,"Hair, hat, broad dress and face shape"
+147,Chimney,Detail,"Braids, hat and outfit"
+148,Gonbe,Detail,"Long blue ears, striped body and teeth"
+149,Yokozuna,Major,"Huge jaw, wide body and topknot"
+150,Zambai,Detail,"Check hair, face and chest markings in color"
+151,Mozu,Detail,Square hair and kimono print
+152,Kiwi,Detail,Square hair and kimono print
+153,Tilestone,Detail,Shoulder tattoos and tools
+154,Peepley Lulu,Detail,"Facial hair, chest marking and vest"
+155,Tom,Major,"Fish face, floral shirt and arms"
+156,Spandam,Major,"Metal face guard, gloves and coat"
+158,Kumadori,Major,"Long pale hair, face paint and robe"
+159,Fukurou,Major,"Round face, zipper mouth and jacket"
+160,Oimo,Detail,"Green trousers, headband and red beard"
+161,Kashii,Detail,"Helmet, strap and broad jaw"
+162,Baskerville,Detail,Three masks and shared robe
+163,Funkfreed,Detail,"Sword handle, harness and tusks"
+164,Very Good,Detail,Large hair and uniform
+165,Shu,Detail,Face veil and Marine hat
+167,Bogard,Detail,"Fedora, overcoat and sword"
+168,Gecko Moria,Major,"Neck length, coat spread and raised hands"
+169,Perona,Detail,"Tiered dress, headwear and parasol"
+170,Absalom,Major,"Lion jaw, dark coat and white cravat"
+171,Hogback,Detail,Round sewn body and patterned clothing
+172,Cindry,Detail,"Stitches, pale skin and plate"
+173,Ryuma,Detail,"White bandages, dark scarf and patterned robe"
+174,Oars,Major,"Horns, stitches, belly and waist cloth"
+175,Lola,Detail,"Mouth, braids and blades"
+176,Kumashi,Major,"Patchwork, bandages and round ears"
+177,Tararan,Detail,"Human face, limbs and head covering"
+178,Hildon,Detail,"Bat body, open wings and bow"
+179,Cerberus,Major,"Three canine heads, fur and teeth"
+182,Shakuyaku,Detail,"Cropped top, hair and jeans"
+183,Camie,Detail,"Short top, hair and tail pattern"
+184,Pappag,Major,"Striped cap, glasses and star proportions"
+185,Duval,Detail,"Helmet shape, chin and armor"
+186,Charlos,Major,Oversized round suit and collar
+187,Shalria,Detail,"Face bubble, hair and collar"
+188,Rosward,Major,"Round spacesuit, glasses and collar"
+189,Disco,Detail,"Hat, jacket and face shape"
+190,Byron,Detail,"Beard, torn shirt and instrument"
+191,Jean Bart,Detail,White boiler suit with pirate insignia
+194,Eustass Kid,Detail,"Prosthesis, scars and fur cape"
+195,Killer,Detail,"Blond hair, blue mask and paired weapons"
+197,Capone Bege,Major,"Vertical pinstripes, green scarf and cigar"
+198,X Drake,Detail,"X scar, mask and fur trim"
+199,Basil Hawkins,Detail,"Open neckline, cards and pale hair"
+200,Scratchmen Apoo,Detail,"Long arms, headphones and keyboard"
+201,Urouge,Major,"Prayer beads, bulk and wings"
+203,Sentomaru,Detail,Round apron and axe
+205,Boa Sandersonia,Major,Hair volume and spotted top
+206,Boa Marigold,Major,"Round torso, red hair and scaled shoulders"
+207,Marguerite,Major,"Spotted outfit, cropped hair and green cape"
+208,Sweet Pea,Detail,Body width and hair loops
+209,Aphelandra,Detail,Long hair and spotted clothing
+210,Gloriosa,Detail,"Curly white hair, flower and leopard print"
+211,Salome,Major,"Skull headdress, colored scales and coiled body"
+212,Bacura,Detail,"Feline proportions, teeth and tail"
+215,Inazuma,Major,"Split-color suit, hair and glasses"
+218,Domino,Detail,"Hair, cap and uniform"
+219,Sadi,Detail,"Long pink hair, horns and whip"
+220,Saldeath,Detail,Horned helmet and trident
+221,Shiryu,Detail,"Dark uniform, hat and cigar"
+222,Laffitte,Detail,"Extremely long legs, hat and cane"
+223,Edward Newgate,Detail,"Head scarf, wounds and crescent span"
+224,Marco,Detail,"Doctor glasses, shirt and wing state"
+225,Jozu,Major,Armor panels and diamond arm
+226,Vista,Detail,"Hat plume, moustache and dual blades"
+227,Squard,Detail,"Scars, hair and studded belt"
+228,Little Oars Jr.,Detail,"Skull motif, mane and horns"
+229,Sengoku,Detail,"Open shirt, curls and head ornament"
+232,Demalo Black,Detail,"Straw hat, oversized torso and red vest"
+233,Chocolat,Detail,"Large belly, short spotted shirt and hair"
+234,Caribou,Major,Spotted sleeves and large hands
+235,Coribou,Detail,"Hairline, stitched shirt and shovel"
+236,Heracles,Major,"Striped beetle suit, horns and cape"
+237,Haredas,Major,"Long moustache, hat and blue robe"
+239,Neptune,Major,"Large beard, rounded belly and curled tail"
+240,Otohime,Detail,Hair ornament and tiered dress
+241,Fukaboshi,Detail,Blue hair and tail markings
+242,Ryuboshi,Detail,"Helmet, long face and tail"
+243,Manboshi,Detail,Striped robe and tail proportions
+244,Hody Jones,Major,"Hat, open fur vest and chest markings"
+245,Vander Decken IX,Major,"Hat, yellow cloak and fish anatomy"
+246,Zeo,Major,"Striped wrap, markings and leg shape"
+247,Daruma,Detail,"Jaw width, teeth and stance"
+248,Ikaros Much,Detail,Extra arms and spear alignment
+249,Dosun,Detail,"Head shape, arm fins and hammer"
+250,Hyouzou,Major,"Face markings, cape and many sword arms"
+251,Wadatsumi,Major,"Spherical torso, teeth and chin stubble"
+252,Shyarly,Major,"Hood, neckline and spotted tail"
+253,Fisher Tiger,Major,"Red skin, open coat and sun tattoo"
+254,Mjosgard,Major,Round collar and striped white suit
+255,Pekoms,Detail,"Mane, rounded tunic and sunglasses"
+256,Tamago,Major,"Egg body, tea cup and thin legs"
+257,Megalo,Detail,"Shark mouth, teeth and belly"
+259,Monet,Detail,"Feathered wings, yellow talons and green hair"
+260,Vergo,Detail,"Long white coat, checked texture and shades"
+261,Kin’emon,Major,"Two-tone robe, hair and twin swords"
+263,Brownbeard,Detail,"Beard, coat and crocodile form"
+264,Mocha,Detail,Curly hair and candy prop
+265,Sind,Detail,"Hair length, shirt and shorts"
+266,Smiley,Detail,Slime texture and floor spread
+267,Baby 5,Detail,"Apron, cuffs and firearm"
+268,Buffalo,Detail,Rotor size and orange suit
+269,Kanjuro,Major,"Kabuki makeup, wide sleeves and hair"
+270,Sugar,Major,"Bear hood, eyepiece and grape basket"
+271,Trebol,Major,"Hanging cloak, staff and face visibility"
+272,Diamante,Detail,Ruffled red cape and trouser diamonds
+273,Pica,Major,"Spiked shoulder armor, bare chest and oversized legs"
+274,Senor Pink,Major,"Baby bonnet, bib and lettering"
+275,Gladius,Detail,"Spiked hair, coat trim and face covering"
+276,Lao G,Detail,"Bald head, goggles and white gloves"
+277,Dellinger,Detail,"Cap, horns and spotted shirt"
+278,Machvise,Detail,Round pink spiral suit and shield
+279,Giolla,Detail,"Dress pattern, glasses and hair"
+280,Kyros,Detail,"Missing leg, helmet and cape"
+281,Rebecca,Detail,Dress versus arena armor and shield
+282,Scarlett,Detail,Tiered golden skirt and hair
+283,Viola,Detail,Floral ruffled dress and earrings
+284,Riku Doldo III,Detail,"Cape pattern, crown and beard"
+285,Leo,Major,"Green floral helmet, goggles and pointed ears"
+286,Mansherry,Detail,Hair volume and flower dress
+288,Koala,Detail,"Goggles, hat and gloves"
+289,Hack,Detail,"Skin tone, gi and gills"
+290,Bartolomeo,Major,"Spiked hair, teeth, coat and checks"
+291,Cavendish,Detail,"Flowing hair, hat and ruffled shirt"
+292,Sai,Detail,Broad shoulders and green coat
+293,Boo,Detail,"Body taper, tattoo and chain"
+294,Chinjao,Major,"Broad body, white beard and green cloak"
+295,Hajrudin,Detail,"Helmet, belt and shield"
+296,Ideo,Detail,Long elbow joints and gloves
+297,Orlumbus,Detail,"Open jacket, chest and cape"
+298,Issho,Detail,"Blind scars, draped coat and sword cane"
+299,Tsuru,Detail,"Fitted shirt, tie and draped coat"
+300,Shachi,Detail,Green hat and raised collar
+301,Penguin,Detail,Cap lettering and high collar
+302,Raizo,Major,"Head width, face paint and giant bow"
+303,Inuarashi,Major,"Long muzzle, open shirt and fur collar"
+304,Nekomamushi,Major,"Round feline body, mane, striped robe and tail"
+305,Wanda,Detail,"Dog muzzle, hair, ears and cape"
+306,Carrot,Detail,"Short outfit, rabbit ears and leg length"
+307,Pedro,Detail,"Spots, eye scar and cape"
+308,Sicilian,Detail,"Feathered hat, mane and cape"
+309,Tristan,Detail,"Long blue hair, ears and nurse uniform"
+310,Miyagi,Detail,"Goat muzzle, horns and medical clothing"
+311,Bariete,Major,"Monkey muzzle, tail and striped hat"
+312,Zunesha,Major,"Leg length, trunk and island on back"
+313,Jack,Major,"Huge tusks, fur and jaw plate"
+314,Sheepshead,Major,"Striped bare torso, horns and fur"
+315,Vito,Detail,"Fur shoulders, open coat and firearm"
+316,Kingbaum,Major,"Tree face, beard and branches"
+317,Pound,Detail,"Topknot, belly and jaw"
+318,Charlotte Linlin,Major,"Round skirt, hat ornament and hair volume"
+319,Charlotte Pudding,Detail,"Split ponytail, third eye and low pink neckline"
+321,Charlotte Brûlée,Major,"Long pointed nose, scars and two-tone dress"
+322,Charlotte Cracker,Major,"Flaming hair, armor and waist ornaments"
+323,Charlotte Perospero,Detail,"Scalloped collar, hat and tongue"
+324,Charlotte Smoothie,Detail,"Scarf, thigh boots and long legs"
+325,Charlotte Chiffon,Major,"Hair bun, dress and face width"
+326,Charlotte Oven,Detail,Flame hair and bare shoulder
+327,Charlotte Daifuku,Major,Blue segmented armor and cape
+328,Charlotte Mont-d’Or,Detail,"Striped coat, hat and book"
+329,Zeus,Detail,Cap colors and expression
+330,Prometheus,Detail,Calm smile and flame edge
+331,Napoleon,Detail,"Skull crest, hat curve and blade"
+332,Gotti,Major,Cannon arm and jacket
+333,Capone Pez,Detail,Blue baby clothes versus miniature suit
+334,Du Feld,Detail,"Broad coat, hair and scars"
+335,Morgans,Detail,"Hat, coat, beak and wing shape"
+336,Stussy,Detail,"Hat, white cape and shoes"
+337,Vinsmoke Judge,Major,"Long golden hair, armor and numbered cloak"
+338,Vinsmoke Reiju,Detail,"Butterfly cloak, hair and boots"
+339,Vinsmoke Ichiji,Detail,"Headphones, scarf and numbered cape"
+340,Vinsmoke Niji,Detail,"Goggles, high boots and cape"
+341,Vinsmoke Yonji,Detail,"Headphones, hair and numbered suit"
+342,Kozuki Hiyori,Detail,Hair ornaments and layered kimono
+343,Kozuki Oden,Major,"Broad robe, flat hair and rope loops"
+344,Kozuki Toki,Detail,Short pink kimono and hairstyle
+345,Kozuki Sukiyaki,Detail,"Long hair, beard, vest and apron"
+346,Denjiro,Detail,"Hair, shades and robe pattern"
+347,Kiku,Detail,"Yellow kimono, hair ornaments and armor"
+348,Ashura Doji,Detail,"Waist, cape and topknot"
+349,Kawamatsu,Major,"Beak, straw hat, shell and robe"
+350,Shinobu,Detail,Scarf and different age states
+351,Yamato,Major,"Rope loop size, club and hair gradient"
+352,Tama,Detail,"Hair bow, sash and patterned robe"
+353,Toko,Detail,"Pink bob, smile and robe"
+354,Shimotsuki Yasuie,Detail,"Headwrap, spotted outfit and expression"
+355,Hyogoro,Detail,"Glasses, tattoos and exposed torso"
+356,Izo,Detail,"Hair, makeup and kimono pattern"
+358,Kurozumi Orochi,Major,"Body width, crown, cape and patterned robe"
+361,Ulti,Detail,"Mask, horns and dress length"
+362,Page One,Detail,"Green trousers, cape and mask"
+363,Black Maria,Detail,"Horns, floral ornaments and kimono sleeves"
+364,Sasaki,Detail,"Open chest, tusks and cloak"
+365,Who’s-Who,Detail,Horned helmet and chest tattoo
+366,Babanuki,Detail,"Body width, restraints and animal head"
+367,Aramaki,Detail,"Green hair, tattoo and trousers"
+368,Dr. Vegapunk,Major,"Apple, long tongue, coat and proportions"
+369,Shaka,Major,"Helmet markings, cable and coat length"
+370,Lilith,Detail,"Headset, jacket and boots"
+371,Edison,Detail,"Ear panels, helmet number and scarf"
+372,Pythagoras,Major,"Round mechanical shell, key and face"
+373,Atlas,Major,"Two-tone hair, antenna and boots"
+374,York,Detail,"Headphones, jacket and number"
+375,Emet,Detail,Segmented iron shell and horns
+376,S-Hawk,Detail,"Hair, eyes, wings and sword"
+377,S-Snake,Detail,"Black wings, boots and leg markings"
+378,S-Bear,Major,"Broad body, star shirt, gloves and wings"
+379,S-Shark,Detail,"Build, hair, wing size and cuffs"
+381,Marcus Mars,Detail,Beard length and document prop
+382,Topman Warcury,Detail,"Large moustache, forehead and mantle"
+383,Ethanbaron V. Nusjuro,Detail,"Open robe, spectacles and sword"
+384,Shepherd Ju Peter,Detail,Open black jacket and age
+385,Doll,Major,"Short black hair, choker and fitted top"
+386,Bluegrass,Detail,"Goggles, earrings and cape"
+387,Vice Admiral Tosa,Detail,"Chin, hat and uniform"
+388,Catarina Devon,Detail,"Long hair, plume and striped top"
+389,Gerd,Detail,"Striped headwear, hair and cape"
+390,Goldberg,Detail,Striped tunic and horned helmet
+391,Road,Detail,Helmet grille and furred cape
+392,Stansen,Detail,"Beard, green vest and belt"
+393,Jaguar D. Saul,Detail,"Beard, body mass and sleeveless shirt"
+394,Biblo,Detail,Round spectacles and feather markings
+396,Harald,Detail,"Beard, crown and chest emblem"
+397,Ida,Detail,Check curls and dress against color study
+398,Estrid,Detail,"Hair, cuffs and long dress"
+399,Scopper Gaban,Major,"Wide straw hat, seated pose and beard"
+400,Ripley,Major,"Torso markings, hair and layered green clothes"
+401,Colon,Detail,"Helmet, shorts and cape"
+402,Figarland Shamrock,Detail,"Shoulder braid, coat trim and sword"
+403,Gunko,Detail,"Blindfold, cloak and high boots"
+404,Sommers,Detail,"Decorated armor, cape and hair"
+405,Killingham,Detail,"Smoke, weapon and unusual silhouette"
+406,Rocks D. Xebec,Detail,Check reference color and hair split
+407,Mother Carmel,Detail,"Long robe, hood and hair"
+408,Nico Olvia,Major,"Overcoat, long white hair and trousers"
+409,Clover,Major,"Clover hair, beard and coat"
+410,Spandine,Detail,Tall collar and dark suit
+411,Roji,Detail,Curly hair and pink dress
+412,Oran,Detail,"Glasses, jacket and shoes"
+413,Vinsmoke Sora,Detail,"Long hair, pale gown and cape"
+414,Cosette,Detail,"Blouse, apron and collar"
+415,Lami,Detail,Pigtails and shirt collar
+416,Aruyutayan V,Detail,"Crown, beard and fur mantle"
+417,Donquixote Rosinante,Major,"Feathered black coat, hearts and hat"
+418,Diez Barrels,Detail,"Aged face, uniform and coat"
+419,Thalassa Lucas,Detail,Long pale beard and high collar
+420,Cezar,Detail,Crown silhouette and fur collar
+421,Ramen,Detail,"Facial markings, hood and hunched posture"
+422,Uholisia,Detail,"Hair, jewelry and floral dress"
+423,Ginny,Detail,"Goggles, tool belt and dark outfit"
+424,Figarland Garling,Detail,"Crescent hair, beard and glasses"
+425,Eris,Detail,"Mouth, curls and dress pattern"
+426,Shiki,Major,Long flowing golden hair and leg swords
+427,Portgas D. Rouge,Detail,"Freckles, flower and pale dress"
+428,Shanba,Major,"Triangular head, large torso and necklace"
+429,Clapp,Detail,"Vest, hair and arm tattoo"
+430,Bekori,Detail,"Facial hair, crown and cape"
+431,Bulldog,Detail,"Fur trim, hat and facial hair"
+432,Conney,Major,"Wide green hat, glasses and dress"
+433,Alpha,Detail,"Cap, veil and short white uniform"
+434,Gyogyo,Major,"Hat, printed shirt and suspenders"
+435,Terry Gilteo,Detail,"Cap, glasses and uniform color"
+436,Jerry,Detail,Long limbs and gloves
+437,Kuina,Detail,"Dojo shirt, short hair and sword"
+438,Koushirou,Detail,"Glasses, crossed collar and scabbards"
+439,Shimotsuki Kozaburo,Detail,"Ponytail, patterned robe and pipe"
+440,Bunny Joe,Detail,"Brim, feather and light cape"
+441,Curly Dadan,Detail,"Orange hair, open shirt and suspenders"
+442,Dogra,Detail,Head wrap and spotted shirt
+443,Magura,Detail,"Tall hair, beard and captain’s coat"
+444,Bluejam,Detail,Open white shirt and coat
+445,Porchemy,Detail,"Shoulder width, shirt and hair"
+446,Stelly,Detail,"White suit, sash and crown"
+447,Outlook III,Detail,"Top hat, cravat and jacket"
+448,Saint Jalmack,Detail,Eye guard and royal suit
+449,Abdullah,Major,"Tridents, scars and bald head"
+450,Jeet,Detail,Striped tunic and necklace
+451,Kitton,Detail,Fur-lined hood and backpack
+452,Taroimo,Detail,"Dog ears, metal jaw and studs"
+453,Dr. Tsukimi,Detail,"Head shape, spectacles and coat"
+454,Spacey,Major,"Checkered helmet, nose and mechanical face"
+455,Cosmo,Major,"Cat muzzle, ears and uniform"
+456,Galaxy,Detail,"Helmet horns, goggles and face"
+457,Macro,Major,"Fish features, spotted skin and open shirt"
+458,Belo Betty,Detail,"Goggles, cropped vest and flag"
+459,Karasu,Major,"Feathered cloak, beak mask and bald head"
+460,Morley,Major,"Round torso, belt and weapon"
+461,Lindbergh,Detail,"Goggles, tail and mechanical gear"
+462,Pekkori,Detail,"Head wrap, glasses and necklace"
+463,Sancrin,Detail,Double-breasted yellow suit and tie
+464,Imu,Detail,Check height of crown and train against throne
+465,Hibari,Detail,"Goggles, cargo pants and rifle"
+466,Kujaku,Detail,"Cap, printed outfit and whip"
+467,Prince Grus,Detail,"Fur collar, necklace and long visor"
+468,Avalo Pizarro,Major,"Blue hair, crown, patterned shirt and cloak"
+469,Vasco Shot,Detail,Diamond pattern and feather collar
+470,Sanjuan Wolf,Major,Wide grinning face and striped clothing
+471,Ochoku,Detail,"Check armor, coat and beard against monochrome image"
+472,Hakugan,Detail,White mask slits and red crest
+473,McKinley,Detail,"Beret, moustache and wings"
+474,Hototogisu,Detail,"Feathered hat, patterned dress and cape"

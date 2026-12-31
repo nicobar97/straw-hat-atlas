@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 36 needs correction · 429 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 53 needs correction · 412 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -112,7 +112,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 17 | Boodle | `person-boodle` | [study](https://one-piecewiki.com/wiki/boodle/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 18 | Chouchou | `animal-chouchou` | [study](https://one-piecewiki.com/wiki/chouchou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 18 | Chouchou | `animal-chouchou` | [study](https://one-piecewiki.com/wiki/chouchou/) | needs correction | Long muzzle, round nose and dot eyes | Ivory coat, collar removed for portrait | Head and tongue 308/400 | Tongue, ear flaps and toes | Seated portrait and standing guard | Check the rear legs and tail and reconcile the standing face and collar with the portrait | [record](likeness-chouchou.md) |
 | pending |  |  |  |  |  |  |  |
 | 19 | Mohji | `person-mohji` | [study](https://one-piecewiki.com/wiki/mohji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -120,7 +120,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 21 | Cabaji | `person-cabaji` | [study](https://one-piecewiki.com/wiki/cabaji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 22 | Gaimon | `person-gaimon` | [study](https://one-piecewiki.com/wiki/gaimon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 22 | Gaimon | `person-gaimon` | [study](https://one-piecewiki.com/wiki/gaimon/) | needs correction | Wider green afro, dark moustache, forehead dressing | Planked chest with dark iron edges | Hair wider than chest | Rivets and lock | Fingers over rim, bare toes | Check hand size, beard edge, missing tooth and back of hair against other angles | [record](likeness-gaimon.md) |
 | pending |  |  |  |  |  |  |  |
 | 23 | Sarfunkel | `person-sarfunkel` | [study](https://one-piecewiki.com/wiki/sarfunkel/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -168,7 +168,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 45 | Fullbody | `person-fullbody` | [study](https://one-piecewiki.com/wiki/fullbody/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 46 | Arlong | `person-arlong` | [study](https://one-piecewiki.com/wiki/arlong/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 46 | Arlong | `person-arlong` | [study](https://one-piecewiki.com/wiki/arlong/) | needs correction | Lavender skin, gills, retained saw nose | Short yellow sleeves, dark motifs, purple sash and green shorts | Head and fin 123/400 | Chest and arm markings, bracelet, finned cap | Open arms retained | Refine sun markings, black shirt pattern and hat hardware. Check footwear against a full-length view | [record](likeness-arlong.md) |
 | pending |  |  |  |  |  |  |  |
 | 47 | Nojiko | `person-nojiko` | [study](https://one-piecewiki.com/wiki/nojiko/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -188,7 +188,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 55 | Momoo | `animal-momoo` | [study](https://one-piecewiki.com/wiki/momoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 56 | Gol D. Roger | `person-goldroger` | [study](https://one-piecewiki.com/wiki/gol-d-roger/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 56 | Gol D. Roger | `person-goldroger` | [study](https://one-piecewiki.com/wiki/gol-d-roger/) | needs correction | Thicker moustache, younger unshaven silhouette checked | Pink shirt and cravat, younger captain and execution outfits | Wider hat and higher collar | Cuffed wrists, straw hat and curved guard | Standing with hand by sword | Check hand placement, hat proportions, execution clothing and the God Valley hairstyle | [record](likeness-gol-d-roger.md) |
 | pending |  |  |  |  |  |  |  |
 | 57 | Alvida | `person-alvida` | [study](https://one-piecewiki.com/wiki/alvida/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -266,7 +266,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 94 | Portgas D. Ace | `person-portgasdace` | [study](https://one-piecewiki.com/wiki/portgas-d-ace/) | needs correction | Bangs cleared | Boots and buckle rebuilt | Stance slightly wide | Watch and sheath added | Left fingers need opening | Feet cropped | [record](likeness-ace.md) |
 | pending |  |  |  |  |  |  |  |
-| 95 | Crocodile | `person-crocodile` | [study](https://one-piecewiki.com/wiki/crocodile/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 95 | Crocodile | `person-crocodile` | [study](https://one-piecewiki.com/wiki/crocodile/) | needs correction | Slick hair and stitched scar | Cream fur, green cravat and separate Alabasta and prison looks | Head 81/400 | Left hook, cigar and buckle | Raised right hand, soles at zero | Check grip, fur length, hook curve and lower body | [record](likeness-crocodile.md) |
 | pending |  |  |  |  |  |  |  |
 | 96 | Mr. 1 | `person-mr1` | [study](https://one-piecewiki.com/wiki/daz-bonez/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -322,7 +322,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 122 | Kamakiri | `person-kamakiri` | [study](https://one-piecewiki.com/wiki/kamakiri/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 123 | Enel | `person-enel` | [study](https://one-piecewiki.com/wiki/enel/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 123 | Enel | `person-enel` | [study](https://one-piecewiki.com/wiki/enel/) | needs correction | Earlobes extended to chest | Dark trousers with repeated orange panels | Wider drum ring | Curved drum symbols, stacked bracelets and anklets | Staff and standing stance retained | Check seated pose, drum spacing, staff grip and large radial trouser pattern | [record](likeness-enel.md) |
 | pending |  |  |  |  |  |  |  |
 | 124 | Satori | `person-satori` | [study](https://one-piecewiki.com/wiki/satori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -366,7 +366,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 144 | Kalifa | `person-kalifa` | [study](https://one-piecewiki.com/wiki/kalifa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 145 | Blueno | `person-blueno` | [study](https://one-piecewiki.com/wiki/blueno/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 145 | Blueno | `person-blueno` | [study](https://one-piecewiki.com/wiki/blueno/) | needs correction | Longer face, curved horns and segmented beard | CP9, white CP0, bartender and two masks | Head and horns 119/400 | Gloves, pocket square, cloak and beads | Standing with bent arms | Verify apron and mask colors, CP0 lapels, lip shape and hand position | [record](likeness-blueno.md) |
 | pending |  |  |  |  |  |  |  |
 | 146 | Kokoro | `person-kokoro` | [study](https://one-piecewiki.com/wiki/kokoro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -390,7 +390,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 156 | Spandam | `person-spandam` | [study](https://one-piecewiki.com/wiki/spandam/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 157 | Jabra | `person-jabra` | [study](https://one-piecewiki.com/wiki/jabra/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 157 | Jabra | `person-jabra` | [study](https://one-piecewiki.com/wiki/jabra/) | needs correction | Scar, hair points, glasses moved to later outfit | Black Enies Lobby and white CP0 looks | Same adult height across outfits | Braids, small glasses and coat | Folded arms, standing | Compare the seated posture, beard length, hair at the back and the wolf transformation | [record](likeness-jabra.md) |
 | pending |  |  |  |  |  |  |  |
 | 158 | Kumadori | `person-kumadori` | [study](https://one-piecewiki.com/wiki/kumadori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -460,9 +460,9 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 191 | Jean Bart | `person-jeanbart` | [study](https://one-piecewiki.com/wiki/jean-bart/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 192 | Trafalgar Law | `person-trafalgarlaw` | [study](https://one-piecewiki.com/wiki/trafalgar-d-water-law/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 192 | Trafalgar Law | `person-trafalgarlaw` | [study](https://one-piecewiki.com/wiki/trafalgar-d-water-law/) | needs correction | Visor, spotted crown, earrings and goatee | Blue sweater, early hoodie, two coats, Wano robe, basket, raid and childhood | Child has shorter legs and larger head | Kikoku sheath, emblems and spotted jeans | Left of frame holds sword | Verify tattoos, grip, childhood proportions, Winner Island look and flashback clothing separately | [record](likeness-trafalgar-law.md) |
 | pending |  |  |  |  |  |  |  |
-| 193 | Bepo | `person-bepo` | [study](https://one-piecewiki.com/wiki/bepo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 193 | Bepo | `person-bepo` | [study](https://one-piecewiki.com/wiki/bepo/) | needs correction | Round ears, small eyes and triangular teeth | Orange jumpsuit and Wano fish robe | Rounded head and torso | White paws and smaller emblem | Bent arms retained | Refine zipper, boots, fingers, emblem and topknot. Confirm childhood look | [record](likeness-bepo.md) |
 | pending |  |  |  |  |  |  |  |
 | 194 | Eustass Kid | `person-eustasskid` | [study](https://one-piecewiki.com/wiki/eustass-kid/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -510,7 +510,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 216 | Magellan | `person-magellan` | [study](https://one-piecewiki.com/wiki/magellan/) | needs correction | Scar, clenched teeth, hooked nose and jaw beard | Peaked cap, armbands and long dark coat | Ankles 48/325 vs 68/484, coat clearance 47/325 vs 78/484 | Banded horns and left wing brace | Crossed forearms, both soles at zero | Glove exposure, beard texture, wing joints and insignia differ | [record](likeness-magellan.md) |
 | pending |  |  |  |  |  |  |  |
-| 217 | Hannyabal | `person-hannyabal` | [study](https://one-piecewiki.com/wiki/hannyabal/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 217 | Hannyabal | `person-hannyabal` | [study](https://one-piecewiki.com/wiki/hannyabal/) | needs correction | Fangs and headdress, cap for later rank | Two ranks plus armed fight appearance | Rounder torso in the later uniform | White bands, peaked cap and bat wings | Arms folded after promotion | Check the jaw, stomach width, hat badge and seated pose. The later study is monochrome | [record](likeness-hannyabal.md) |
 | pending |  |  |  |  |  |  |  |
 | 218 | Domino | `person-domino` | [study](https://one-piecewiki.com/wiki/domino/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -536,7 +536,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 229 | Sengoku | `person-sengoku` | [study](https://one-piecewiki.com/wiki/sengoku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 230 | Sakazuki | `person-sakazuki` | [study](https://one-piecewiki.com/wiki/sakazuki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 230 | Sakazuki | `person-sakazuki` | [study](https://one-piecewiki.com/wiki/sakazuki/) | needs correction | Clenched teeth, burn and goatee | White suit and floral collar, red admiral and hooded vice admiral | Head and hat 77/400 | Rose, cigar and cap stripes | Raised hand without permanent flame | Check cigar contact, burn texture, shoulder tattoo, lower body and Ohara colors | [record](likeness-sakazuki.md) |
 | pending |  |  |  |  |  |  |  |
 | 231 | Donquixote Doflamingo | `person-donquixotedoflamingo` | [study](https://one-piecewiki.com/wiki/donquixote-doflamingo/) | needs correction | Angular frames, blond spikes, smirk and hoop earrings | Open white shirt, stitched belt, cropped patterned trousers | Coat 209/250 vs 176/199, cuffs 57/250 vs 47/199 | Layered pink feather coat and blue ties | Raised open right hand, bent knees, grounded shoes | Feather rhythm, shoes, supporting hand, creases and cuff motif differ | [record](likeness-donquixote-doflamingo.md) |
 | pending |  |  |  |  |  |  |  |
@@ -552,7 +552,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 237 | Haredas | `person-haredas` | [study](https://one-piecewiki.com/wiki/haredas/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 238 | Shirahoshi | `person-shirahoshi` | [study](https://one-piecewiki.com/wiki/shirahoshi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 238 | Shirahoshi | `person-shirahoshi` | [study](https://one-piecewiki.com/wiki/shirahoshi/) | needs correction | Blue eyes, loop ornament and longer pink locks | Yellow ruffles and a red striped tail | Head and ornaments 167/400 | White fins and pearls at the hips | Hands lowered toward the waist | Check the seated tail curve, scale continuity, fin taper, earrings and Mary Geoise outfit | [record](likeness-shirahoshi.md) |
 | pending |  |  |  |  |  |  |  |
 | 239 | Neptune | `person-neptune` | [study](https://one-piecewiki.com/wiki/neptune/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -794,9 +794,9 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 358 | Kurozumi Orochi | `person-kurozumiorochi` | [study](https://one-piecewiki.com/wiki/kurozumi-orochi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 359 | King | `person-king` | [study](https://one-piecewiki.com/wiki/king/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 359 | King | `person-king` | [study](https://one-piecewiki.com/wiki/king/) | needs correction | Full mask with narrow slits and spikes | Armored shoulders, lapel patches and wrist studs | Wider wings | Hip sword and upper back flame | Folded arms under the mask | Check mask side coverage, rear feathers, leg bands, boots and the unmasked tattoo | [record](likeness-king.md) |
 | pending |  |  |  |  |  |  |  |
-| 360 | Queen | `person-queen` | [study](https://one-piecewiki.com/wiki/queen/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 360 | Queen | `person-queen` | [study](https://one-piecewiki.com/wiki/queen/) | needs correction | Bald scalp, round lenses, long braid and moustache | Vertical overalls with gold buckles | Taller rounded torso | Left mechanical arm, red glove, scar and right arm emblem | Arms down, cigar retained | Check belt position, chest seam, braid length, lettering and prosthetic fingers | [record](likeness-queen.md) |
 | pending |  |  |  |  |  |  |  |
 | 361 | Ulti | `person-ulti` | [study](https://one-piecewiki.com/wiki/ulti/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -836,7 +836,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 379 | S-Shark | `person-sshark` | [study](https://one-piecewiki.com/wiki/s-shark/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 380 | Jaygarcia Saturn | `person-jaygarciasaturn` | [study](https://one-piecewiki.com/wiki/jaygarcia-saturn/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 380 | Jaygarcia Saturn | `person-jaygarciasaturn` | [study](https://one-piecewiki.com/wiki/jaygarcia-saturn/) | needs correction | Scar projected above and below left eye, curled hair | Council suit separated from traveling cloak | Head with hat 116/400 | Cane retained | Standing in both outfits | Compare chair, quill and papers in the seated pose, side curls and beard texture | [record](likeness-jaygarcia-saturn.md) |
 | pending |  |  |  |  |  |  |  |
 | 381 | Marcus Mars | `person-marcusmars` | [study](https://one-piecewiki.com/wiki/marcus-mars/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -866,7 +866,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 394 | Biblo | `animal-biblo` | [study](https://one-piecewiki.com/wiki/biblo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 395 | Loki | `person-loki` | [study](https://one-piecewiki.com/wiki/loki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 395 | Loki | `person-loki` | [study](https://one-piecewiki.com/wiki/loki/) | needs correction | Bandages, broad helmet, larger horns and two braids | Bare upper body, dark cape and gloves | Raised head above fur trim | Chest chains, nose plate and skull buckle | Standing, arms apart | Compare the seated chained pose, giant proportions, hair color and tattoo pattern | [record](likeness-loki.md) |
 | pending |  |  |  |  |  |  |  |
 | 396 | Harald | `person-harald` | [study](https://one-piecewiki.com/wiki/harald/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

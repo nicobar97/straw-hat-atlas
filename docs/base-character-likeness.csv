@@ -17,11 +17,11 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 15,Nami,person-nami,https://one-piecewiki.com/wiki/nami/,accepted by user,,,,,,,
 16,Buggy,person-buggy,https://one-piecewiki.com/wiki/buggy/,needs correction,Grin and nose rebuilt,Red robe and pink cravat,Brim to face ratio revised,Striped skull hat and curls,Arms spread,Lower body provisional,likeness-buggy.md
 17,Boodle,person-boodle,https://one-piecewiki.com/wiki/boodle/,pending,,,,,,,
-18,Chouchou,animal-chouchou,https://one-piecewiki.com/wiki/chouchou/,pending,,,,,,,
+18,Chouchou,animal-chouchou,https://one-piecewiki.com/wiki/chouchou/,needs correction,"Long muzzle, round nose and dot eyes","Ivory coat, collar removed for portrait",Head and tongue 308/400,"Tongue, ear flaps and toes",Seated portrait and standing guard,Check the rear legs and tail and reconcile the standing face and collar with the portrait,likeness-chouchou.md
 19,Mohji,person-mohji,https://one-piecewiki.com/wiki/mohji/,pending,,,,,,,
 20,Richie,animal-richie,https://one-piecewiki.com/wiki/richie/,pending,,,,,,,
 21,Cabaji,person-cabaji,https://one-piecewiki.com/wiki/cabaji/,pending,,,,,,,
-22,Gaimon,person-gaimon,https://one-piecewiki.com/wiki/gaimon/,pending,,,,,,,
+22,Gaimon,person-gaimon,https://one-piecewiki.com/wiki/gaimon/,needs correction,"Wider green afro, dark moustache, forehead dressing",Planked chest with dark iron edges,Hair wider than chest,Rivets and lock,"Fingers over rim, bare toes","Check hand size, beard edge, missing tooth and back of hair against other angles",likeness-gaimon.md
 23,Sarfunkel,person-sarfunkel,https://one-piecewiki.com/wiki/sarfunkel/,pending,,,,,,,
 24,Usopp,person-usopp,https://one-piecewiki.com/wiki/usopp/,accepted by user,,,,,,,
 25,Kaya,person-kaya,https://one-piecewiki.com/wiki/kaya/,pending,,,,,,,
@@ -45,7 +45,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 43,Johnny,person-johnny,https://one-piecewiki.com/wiki/johnny/,pending,,,,,,,
 44,Yosaku,person-yosaku,https://one-piecewiki.com/wiki/yosaku/,pending,,,,,,,
 45,Fullbody,person-fullbody,https://one-piecewiki.com/wiki/fullbody/,pending,,,,,,,
-46,Arlong,person-arlong,https://one-piecewiki.com/wiki/arlong/,pending,,,,,,,
+46,Arlong,person-arlong,https://one-piecewiki.com/wiki/arlong/,needs correction,"Lavender skin, gills, retained saw nose","Short yellow sleeves, dark motifs, purple sash and green shorts",Head and fin 123/400,"Chest and arm markings, bracelet, finned cap",Open arms retained,"Refine sun markings, black shirt pattern and hat hardware. Check footwear against a full-length view",likeness-arlong.md
 47,Nojiko,person-nojiko,https://one-piecewiki.com/wiki/nojiko/,pending,,,,,,,
 48,Genzo,person-genzo,https://one-piecewiki.com/wiki/genzo/,pending,,,,,,,
 49,Bell-mère,person-bellmere,https://one-piecewiki.com/wiki/bell-mere/,pending,,,,,,,
@@ -55,7 +55,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 53,Chew,person-chew,https://one-piecewiki.com/wiki/chew/,pending,,,,,,,
 54,Nako,person-nako,https://one-piecewiki.com/wiki/nako/,pending,,,,,,,
 55,Momoo,animal-momoo,https://one-piecewiki.com/wiki/momoo/,pending,,,,,,,
-56,Gol D. Roger,person-goldroger,https://one-piecewiki.com/wiki/gol-d-roger/,pending,,,,,,,
+56,Gol D. Roger,person-goldroger,https://one-piecewiki.com/wiki/gol-d-roger/,needs correction,"Thicker moustache, younger unshaven silhouette checked","Pink shirt and cravat, younger captain and execution outfits",Wider hat and higher collar,"Cuffed wrists, straw hat and curved guard",Standing with hand by sword,"Check hand placement, hat proportions, execution clothing and the God Valley hairstyle",likeness-gol-d-roger.md
 57,Alvida,person-alvida,https://one-piecewiki.com/wiki/alvida/,pending,,,,,,,
 58,Smoker,person-smoker,https://one-piecewiki.com/wiki/smoker/,needs correction,Dark glasses and forehead scar on later model,Open jacket and separate Marine coat,Head 68/400 including weapon in total height,"Back-mounted jitte, belt and fur collar",Standing with both soles at zero,"Glove, cigar grip, collar and hand pose",likeness-smoker.md
 59,Tashigi,person-tashigi,https://one-piecewiki.com/wiki/tashigi/,needs correction,"Red rectangular glasses, dark tied hair and side locks","Flowered blouse, pink coat, cropped jeans and boots",Head 62/400 including tie vs about 33/243,White patterned scabbard and green hilt,"Right hand at glasses, left at hip, crossed ankles","Hands, flowers, sword guard, collar and heel details differ",likeness-tashigi.md
@@ -94,7 +94,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 92,Toto,person-toto,https://one-piecewiki.com/wiki/toto/,pending,,,,,,,
 93,Kappa,person-kappa,https://one-piecewiki.com/wiki/kappa/,pending,,,,,,,
 94,Portgas D. Ace,person-portgasdace,https://one-piecewiki.com/wiki/portgas-d-ace/,needs correction,Bangs cleared,Boots and buckle rebuilt,Stance slightly wide,Watch and sheath added,Left fingers need opening,Feet cropped,likeness-ace.md
-95,Crocodile,person-crocodile,https://one-piecewiki.com/wiki/crocodile/,pending,,,,,,,
+95,Crocodile,person-crocodile,https://one-piecewiki.com/wiki/crocodile/,needs correction,Slick hair and stitched scar,"Cream fur, green cravat and separate Alabasta and prison looks",Head 81/400,"Left hook, cigar and buckle","Raised right hand, soles at zero","Check grip, fur length, hook curve and lower body",likeness-crocodile.md
 96,Mr. 1,person-mr1,https://one-piecewiki.com/wiki/daz-bonez/,pending,,,,,,,
 97,Miss Doublefinger,person-missdoublefinger,https://one-piecewiki.com/wiki/zala/,pending,,,,,,,
 98,Bon Clay,person-bonclay,https://one-piecewiki.com/wiki/bentham/,needs correction,Grin and makeup rebuilt,Striped shorts and coat added,Legs and stance revised,Swans and slippers rebuilt,Left hand needs work,Rear missing,likeness-bon-clay.md
@@ -122,7 +122,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 120,Aisa,person-aisa,https://one-piecewiki.com/wiki/aisa/,pending,,,,,,,
 121,Raki,person-raki,https://one-piecewiki.com/wiki/raki/,pending,,,,,,,
 122,Kamakiri,person-kamakiri,https://one-piecewiki.com/wiki/kamakiri/,pending,,,,,,,
-123,Enel,person-enel,https://one-piecewiki.com/wiki/enel/,pending,,,,,,,
+123,Enel,person-enel,https://one-piecewiki.com/wiki/enel/,needs correction,Earlobes extended to chest,Dark trousers with repeated orange panels,Wider drum ring,"Curved drum symbols, stacked bracelets and anklets",Staff and standing stance retained,"Check seated pose, drum spacing, staff grip and large radial trouser pattern",likeness-enel.md
 124,Satori,person-satori,https://one-piecewiki.com/wiki/satori/,pending,,,,,,,
 125,Shura,person-shura,https://one-piecewiki.com/wiki/shura/,pending,,,,,,,
 126,Gedatsu,person-gedatsu,https://one-piecewiki.com/wiki/gedatsu/,pending,,,,,,,
@@ -144,7 +144,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 142,Hattori,animal-hattori,https://one-piecewiki.com/wiki/hattori/,pending,,,,,,,
 143,Kaku,person-kaku,https://one-piecewiki.com/wiki/kaku/,needs correction,Round eyes and square nose,Long white coat and tie,Hem height revised,Bucket hat slightly wide,Crossed sleeves,Rear missing,likeness-kaku.md
 144,Kalifa,person-kalifa,https://one-piecewiki.com/wiki/kalifa/,pending,,,,,,,
-145,Blueno,person-blueno,https://one-piecewiki.com/wiki/blueno/,pending,,,,,,,
+145,Blueno,person-blueno,https://one-piecewiki.com/wiki/blueno/,needs correction,"Longer face, curved horns and segmented beard","CP9, white CP0, bartender and two masks",Head and horns 119/400,"Gloves, pocket square, cloak and beads",Standing with bent arms,"Verify apron and mask colors, CP0 lapels, lip shape and hand position",likeness-blueno.md
 146,Kokoro,person-kokoro,https://one-piecewiki.com/wiki/kokoro/,pending,,,,,,,
 147,Chimney,person-chimney,https://one-piecewiki.com/wiki/chimney/,pending,,,,,,,
 148,Gonbe,animal-gonbe,https://one-piecewiki.com/wiki/gonbe/,pending,,,,,,,
@@ -156,7 +156,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 154,Peepley Lulu,person-peepleylulu,https://one-piecewiki.com/wiki/peepley-lulu/,pending,,,,,,,
 155,Tom,person-tom,https://one-piecewiki.com/wiki/tom/,pending,,,,,,,
 156,Spandam,person-spandam,https://one-piecewiki.com/wiki/spandam/,pending,,,,,,,
-157,Jabra,person-jabra,https://one-piecewiki.com/wiki/jabra/,pending,,,,,,,
+157,Jabra,person-jabra,https://one-piecewiki.com/wiki/jabra/,needs correction,"Scar, hair points, glasses moved to later outfit",Black Enies Lobby and white CP0 looks,Same adult height across outfits,"Braids, small glasses and coat","Folded arms, standing","Compare the seated posture, beard length, hair at the back and the wolf transformation",likeness-jabra.md
 158,Kumadori,person-kumadori,https://one-piecewiki.com/wiki/kumadori/,pending,,,,,,,
 159,Fukurou,person-fukurou,https://one-piecewiki.com/wiki/fukurou/,pending,,,,,,,
 160,Oimo,person-oimo,https://one-piecewiki.com/wiki/oimo/,pending,,,,,,,
@@ -191,8 +191,8 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 189,Disco,person-disco,https://one-piecewiki.com/wiki/disco/,pending,,,,,,,
 190,Byron,person-byron,https://one-piecewiki.com/wiki/byron/,pending,,,,,,,
 191,Jean Bart,person-jeanbart,https://one-piecewiki.com/wiki/jean-bart/,pending,,,,,,,
-192,Trafalgar Law,person-trafalgarlaw,https://one-piecewiki.com/wiki/trafalgar-d-water-law/,pending,,,,,,,
-193,Bepo,person-bepo,https://one-piecewiki.com/wiki/bepo/,pending,,,,,,,
+192,Trafalgar Law,person-trafalgarlaw,https://one-piecewiki.com/wiki/trafalgar-d-water-law/,needs correction,"Visor, spotted crown, earrings and goatee","Blue sweater, early hoodie, two coats, Wano robe, basket, raid and childhood",Child has shorter legs and larger head,"Kikoku sheath, emblems and spotted jeans",Left of frame holds sword,"Verify tattoos, grip, childhood proportions, Winner Island look and flashback clothing separately",likeness-trafalgar-law.md
+193,Bepo,person-bepo,https://one-piecewiki.com/wiki/bepo/,needs correction,"Round ears, small eyes and triangular teeth",Orange jumpsuit and Wano fish robe,Rounded head and torso,White paws and smaller emblem,Bent arms retained,"Refine zipper, boots, fingers, emblem and topknot. Confirm childhood look",likeness-bepo.md
 194,Eustass Kid,person-eustasskid,https://one-piecewiki.com/wiki/eustass-kid/,pending,,,,,,,
 195,Killer,person-killer,https://one-piecewiki.com/wiki/killer/,pending,,,,,,,
 196,Jewelry Bonney,person-jewelrybonney,https://one-piecewiki.com/wiki/jewelry-bonney/,needs correction,"Angry brows, cheek stud, pink strands and green cap","Brown jacket, full trousers and high-neck white shirt",Seated cap to chin 79/258 vs 105/470,"Cap stripes, gold rosettes, ruffled boot tops","Seated with hand behind head, feet at zero","Adapted clothing, wide knees, head size, raised hand and fur differ",likeness-jewelry-bonney.md
@@ -216,7 +216,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 214,Emporio Ivankov,person-emporioivankov,https://one-piecewiki.com/wiki/emporio-ivankov/,needs correction,"Star lashes, open mouth, violet lips and curls","Pink stage costume, fishnet cape, stockings and boots",Crown to chin 138/272 vs 230/459. Ankles 71/272 vs 111/459,"Pearls, crown, skull tattoo and microphone","Leaning singer, extended left hand and bent knees","Leg lean, teeth, heels, cheek shading, curls and rear neckline differ",likeness-emporio-ivankov.md
 215,Inazuma,person-inazuma,https://one-piecewiki.com/wiki/inazuma/,pending,,,,,,,
 216,Magellan,person-magellan,https://one-piecewiki.com/wiki/magellan/,needs correction,"Scar, clenched teeth, hooked nose and jaw beard","Peaked cap, armbands and long dark coat","Ankles 48/325 vs 68/484, coat clearance 47/325 vs 78/484",Banded horns and left wing brace,"Crossed forearms, both soles at zero","Glove exposure, beard texture, wing joints and insignia differ",likeness-magellan.md
-217,Hannyabal,person-hannyabal,https://one-piecewiki.com/wiki/hannyabal/,pending,,,,,,,
+217,Hannyabal,person-hannyabal,https://one-piecewiki.com/wiki/hannyabal/,needs correction,"Fangs and headdress, cap for later rank",Two ranks plus armed fight appearance,Rounder torso in the later uniform,"White bands, peaked cap and bat wings",Arms folded after promotion,"Check the jaw, stomach width, hat badge and seated pose. The later study is monochrome",likeness-hannyabal.md
 218,Domino,person-domino,https://one-piecewiki.com/wiki/domino/,pending,,,,,,,
 219,Sadi,person-sadi,https://one-piecewiki.com/wiki/sadi/,pending,,,,,,,
 220,Saldeath,person-saldeath,https://one-piecewiki.com/wiki/saldeath/,pending,,,,,,,
@@ -229,7 +229,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 227,Squard,person-squard,https://one-piecewiki.com/wiki/squard/,pending,,,,,,,
 228,Little Oars Jr.,person-littleoarsjr,https://one-piecewiki.com/wiki/little-oars-jr/,pending,,,,,,,
 229,Sengoku,person-sengoku,https://one-piecewiki.com/wiki/sengoku/,pending,,,,,,,
-230,Sakazuki,person-sakazuki,https://one-piecewiki.com/wiki/sakazuki/,pending,,,,,,,
+230,Sakazuki,person-sakazuki,https://one-piecewiki.com/wiki/sakazuki/,needs correction,"Clenched teeth, burn and goatee","White suit and floral collar, red admiral and hooded vice admiral",Head and hat 77/400,"Rose, cigar and cap stripes",Raised hand without permanent flame,"Check cigar contact, burn texture, shoulder tattoo, lower body and Ohara colors",likeness-sakazuki.md
 231,Donquixote Doflamingo,person-donquixotedoflamingo,https://one-piecewiki.com/wiki/donquixote-doflamingo/,needs correction,"Angular frames, blond spikes, smirk and hoop earrings","Open white shirt, stitched belt, cropped patterned trousers","Coat 209/250 vs 176/199, cuffs 57/250 vs 47/199",Layered pink feather coat and blue ties,"Raised open right hand, bent knees, grounded shoes","Feather rhythm, shoes, supporting hand, creases and cuff motif differ",likeness-donquixote-doflamingo.md
 232,Demalo Black,person-demaloblack,https://one-piecewiki.com/wiki/demalo-black/,pending,,,,,,,
 233,Chocolat,person-chocolat,https://one-piecewiki.com/wiki/chocolat/,pending,,,,,,,
@@ -237,7 +237,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 235,Coribou,person-coribou,https://one-piecewiki.com/wiki/coribou/,pending,,,,,,,
 236,Heracles,person-heracles,https://one-piecewiki.com/wiki/heracles/,pending,,,,,,,
 237,Haredas,person-haredas,https://one-piecewiki.com/wiki/haredas/,pending,,,,,,,
-238,Shirahoshi,person-shirahoshi,https://one-piecewiki.com/wiki/shirahoshi/,pending,,,,,,,
+238,Shirahoshi,person-shirahoshi,https://one-piecewiki.com/wiki/shirahoshi/,needs correction,"Blue eyes, loop ornament and longer pink locks",Yellow ruffles and a red striped tail,Head and ornaments 167/400,White fins and pearls at the hips,Hands lowered toward the waist,"Check the seated tail curve, scale continuity, fin taper, earrings and Mary Geoise outfit",likeness-shirahoshi.md
 239,Neptune,person-neptune,https://one-piecewiki.com/wiki/neptune/,pending,,,,,,,
 240,Otohime,person-otohime,https://one-piecewiki.com/wiki/otohime/,pending,,,,,,,
 241,Fukaboshi,person-fukaboshi,https://one-piecewiki.com/wiki/fukaboshi/,pending,,,,,,,
@@ -358,8 +358,8 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 356,Izo,person-izo,https://one-piecewiki.com/wiki/izou/,pending,,,,,,,
 357,Kaido,person-kaido,https://one-piecewiki.com/wiki/kaidou/,needs correction,"Long moustache, visible beard and frown","Feather mantle, white rope, shide and chains","Horn span 62/207, ankles 72/207","Branching scar, scale and skull tattoo","Lowered club in right hand, soles at zero","Mane, brow, tattoo gaps, stance and cape hem still differ",likeness-kaido.md
 358,Kurozumi Orochi,person-kurozumiorochi,https://one-piecewiki.com/wiki/kurozumi-orochi/,pending,,,,,,,
-359,King,person-king,https://one-piecewiki.com/wiki/king/,pending,,,,,,,
-360,Queen,person-queen,https://one-piecewiki.com/wiki/queen/,pending,,,,,,,
+359,King,person-king,https://one-piecewiki.com/wiki/king/,needs correction,Full mask with narrow slits and spikes,"Armored shoulders, lapel patches and wrist studs",Wider wings,Hip sword and upper back flame,Folded arms under the mask,"Check mask side coverage, rear feathers, leg bands, boots and the unmasked tattoo",likeness-king.md
+360,Queen,person-queen,https://one-piecewiki.com/wiki/queen/,needs correction,"Bald scalp, round lenses, long braid and moustache",Vertical overalls with gold buckles,Taller rounded torso,"Left mechanical arm, red glove, scar and right arm emblem","Arms down, cigar retained","Check belt position, chest seam, braid length, lettering and prosthetic fingers",likeness-queen.md
 361,Ulti,person-ulti,https://one-piecewiki.com/wiki/ulti/,pending,,,,,,,
 362,Page One,person-pageone,https://one-piecewiki.com/wiki/page-one/,pending,,,,,,,
 363,Black Maria,person-blackmaria,https://one-piecewiki.com/wiki/black-maria/,pending,,,,,,,
@@ -379,7 +379,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 377,S-Snake,person-ssnake,https://one-piecewiki.com/wiki/s-snake/,pending,,,,,,,
 378,S-Bear,person-sbear,https://one-piecewiki.com/wiki/s-bear/,pending,,,,,,,
 379,S-Shark,person-sshark,https://one-piecewiki.com/wiki/s-shark/,pending,,,,,,,
-380,Jaygarcia Saturn,person-jaygarciasaturn,https://one-piecewiki.com/wiki/jaygarcia-saturn/,pending,,,,,,,
+380,Jaygarcia Saturn,person-jaygarciasaturn,https://one-piecewiki.com/wiki/jaygarcia-saturn/,needs correction,"Scar projected above and below left eye, curled hair",Council suit separated from traveling cloak,Head with hat 116/400,Cane retained,Standing in both outfits,"Compare chair, quill and papers in the seated pose, side curls and beard texture",likeness-jaygarcia-saturn.md
 381,Marcus Mars,person-marcusmars,https://one-piecewiki.com/wiki/marcus-mars/,pending,,,,,,,
 382,Topman Warcury,person-topmanwarcury,https://one-piecewiki.com/wiki/topman-warcury/,pending,,,,,,,
 383,Ethanbaron V. Nusjuro,person-ethanbaronvnusjuro,https://one-piecewiki.com/wiki/ethanbaron-v-nusjuro/,pending,,,,,,,
@@ -394,7 +394,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 392,Stansen,person-stansen,https://one-piecewiki.com/wiki/stansen/,pending,,,,,,,
 393,Jaguar D. Saul,person-jaguardsaul,https://one-piecewiki.com/wiki/jaguar-d-saul/,pending,,,,,,,
 394,Biblo,animal-biblo,https://one-piecewiki.com/wiki/biblo/,pending,,,,,,,
-395,Loki,person-loki,https://one-piecewiki.com/wiki/loki/,pending,,,,,,,
+395,Loki,person-loki,https://one-piecewiki.com/wiki/loki/,needs correction,"Bandages, broad helmet, larger horns and two braids","Bare upper body, dark cape and gloves",Raised head above fur trim,"Chest chains, nose plate and skull buckle","Standing, arms apart","Compare the seated chained pose, giant proportions, hair color and tattoo pattern",likeness-loki.md
 396,Harald,person-harald,https://one-piecewiki.com/wiki/harald/,pending,,,,,,,
 397,Ida,person-ida,https://one-piecewiki.com/wiki/ida/,pending,,,,,,,
 398,Estrid,person-estrid,https://one-piecewiki.com/wiki/estrid/,pending,,,,,,,
