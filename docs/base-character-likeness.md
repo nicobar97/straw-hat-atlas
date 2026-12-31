@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 13 needs correction · 452 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 14 needs correction · 451 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -362,7 +362,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 142 | Hattori | `animal-hattori` | [study](https://one-piecewiki.com/wiki/hattori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 143 | Kaku | `person-kaku` | [study](https://one-piecewiki.com/wiki/kaku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 143 | Kaku | `person-kaku` | [study](https://one-piecewiki.com/wiki/kaku/) | needs correction | Round eyes and square nose | Long white coat and tie | Hem height revised | Bucket hat slightly wide | Crossed sleeves | Rear missing | [record](likeness-kaku.md) |
 | pending |  |  |  |  |  |  |  |
 | 144 | Kalifa | `person-kalifa` | [study](https://one-piecewiki.com/wiki/kalifa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

@@ -193,7 +193,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
   if(form==='sulong')traits.delete('shades')
   const animalBase=animalBases.has(form)
   if(animalBase)traits.delete('spider')
-  model(root,{form,basePose,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  model(root,{form,basePose,stop,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

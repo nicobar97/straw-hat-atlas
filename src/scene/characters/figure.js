@@ -1,3 +1,4 @@
+import {kaku} from './crew/kaku.js'
 import {foxy} from './crew/foxy.js'
 import {brogy} from './crew/brogy.js'
 import {dorryHead,dorryClothes} from './crew/dorry.js'
@@ -54,6 +55,7 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  if(d.basePose&&d.name==='Kaku'&&d.stop!==17)return kaku(root,d)
   if(d.basePose&&d.name==='Foxy')return foxy(d.parts(root),d)
   if(d.basePose&&d.name==='Brogy')return brogy(root,d)
   const dorry=d.basePose&&d.name==='Dorry'
