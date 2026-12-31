@@ -61,8 +61,8 @@ export const outposts={
     if(detail)for(let j=0;j<4;j++)ball(.048+.019*j,.283+.014*(j%2),-.632,.016,.019,.016,j%2?pink:chalk)
   },
   // Tequila Wolf
-  54({detail,add,box,beam,arch}){
-    // Eight open stone vaults. Spring the arches from piers below the swell.
+  54({detail,add,box,beam,arch,gable}){
+    // Seven finished vaults and an open eighth bay. Spring the arches from piers below the swell.
     for(let j=-4;j<=4;j++){
       const x=j*.293
       box(x,.166,0,.082,.518,.346,0x898c95)
@@ -70,7 +70,7 @@ export const outposts={
       // Dark spring course and a projecting snow cap separate each pier.
       box(x,.199,0,.104,.026,.376,0x606a7c)
       box(x,.216,0,.113,.013,.387,snow)
-      if(j<4){
+      if(j<3){
         const vault=new T.Shape()
         vault.moveTo(-.119,.41);vault.lineTo(-.119,.22)
         vault.absarc(0,.22,.119,pi,0,true)
@@ -80,20 +80,20 @@ export const outposts={
       for(const i of [-1,1]){
         box(x,.473,i*.174,.079,.161,.064,0x8c949e)
         box(x,.562,i*.174,.088,.022,.071,snow)
-        if(detail&&j<4)for(let k=1;k<=5;k++){
+        if(detail&&j<3)for(let k=1;k<=5;k++){
           const a=k*pi/6
           box(x+.1465+.135*Math.cos(a),.246+.135*Math.sin(a),i*.181,.044,.023,.012,0xc8d1d9,0,a)
         }
-        if(j<4)arch(x+.1465,-.029,i*.158,.291,.42,.041,0xc0beb8)
+        if(j<3)arch(x+.1465,-.029,i*.158,.291,.42,.041,0xc0beb8)
         if(detail)for(let k=0;k<4;k++)box(x,.139+k*.085,i*.174,.089,.009,.023,0xb7bdc8)
       }
     }
-    box(0,.419,0,2.426,.096,.36,0x98989b)
-    box(0,.471,0,2.427,.024,.36,snow)
+    box(-.1465,.419,0,2.133,.096,.36,0x98989b)
+    box(-.1465,.471,0,2.134,.024,.36,snow)
     for(const i of [-1,1]){
-      box(0,.506,i*.164,2.418,.06,.048,0xabb3bc)
-      box(0,.537,i*.164,2.418,.015,.05,snow)
-      if(detail)box(0,.485,i*.061,2.41,.006,.029,0xb9c9da)
+      box(-.1465,.506,i*.164,2.125,.06,.048,0xabb3bc)
+      box(-.1465,.537,i*.164,2.125,.015,.05,snow)
+      if(detail)box(-.1465,.485,i*.061,2.117,.006,.029,0xb9c9da)
     }
     // Scaffolding along the unfinished span stops short of the water.
     for(const side of [-1,1]){
@@ -107,7 +107,7 @@ export const outposts={
           box(x+.071,.252,z,.149,.019,.058,wood)
         }
       }
-      for(let j=-3;j<=3;j++)box(.283*j,.556,z*.79,.191,.018+.022*Math.sin(j*3.76)**2,.056,snow)
+      for(let j=-3;j<=2;j++)box(.283*j,.556,z*.79,.191,.018+.022*Math.sin(j*3.76)**2,.056,snow)
     }
     box(-.887,.638,.047,.046,.319,.047,ink)
     box(-.78,.793,.047,.354,.032,.039,ink)
@@ -128,6 +128,21 @@ export const outposts={
       box(x,.423,.353,.098,.018,.109,snow)
     }
     beam([-.883,.789,.044],[-.918,.557,.397],.011,ink)
+    // Timber falsework carries only the first courses of the new vault.
+    for(const side of [-1,1]){
+      const z=side*.128
+      beam([.884,.147,z],[1.026,.344,z],.013,wood)
+      beam([1.026,.344,z],[1.172,.147,z],.013,wood)
+      box(1.026,.223,z,.287,.019,.031,wood)
+      box(.942,.327,z,.064,.052,.079,stone,0,.54)
+    }
+    for(let j=0;j<3;j++){
+      const x=-.46+j*.224
+      box(x,.545,-.039,.186,.126,.159,wood)
+      gable(x,.608,-.039,.207,.072,.191,0x846454,snow)
+      box(x,.535,.045,.047,.098,.012,ink)
+      if(detail)box(x+.056,.566,.045,.039,.037,.014,gold)
+    }
   },
   // Dawn Island
   55({detail,levels,add,isle,tree,house,castle,dock,mill,box,tower,arch,rim,drum}){
