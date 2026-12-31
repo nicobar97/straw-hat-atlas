@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 16 needs correction · 449 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 17 needs correction · 448 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -214,7 +214,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 68 | Karoo | `animal-karoo` | [study](https://one-piecewiki.com/wiki/karoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 69 | Igaram | `person-igaram` | [study](https://one-piecewiki.com/wiki/igaram/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 69 | Igaram | `person-igaram` | [study](https://one-piecewiki.com/wiki/igaram/) | needs correction | Narrow face and lips revised | Dark robe added | Hair span revised | Six spiral rolls | Arms lowered | Lower outfit provisional | [record](likeness-igaram.md) |
 | pending |  |  |  |  |  |  |  |
 | 70 | Miss Monday | `person-missmonday` | [study](https://one-piecewiki.com/wiki/miss-monday/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
