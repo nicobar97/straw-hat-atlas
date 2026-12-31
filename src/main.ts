@@ -28,7 +28,7 @@ import {time} from './scene/tide.js'
 type Place = typeof places[number]
 type Ship = { name: string; crewStop?: number }
 type Point = Pick<MouseEvent, 'clientX' | 'clientY'>
-type Hit = { x:number; y:number; w:number; h:number; id:number }
+type Hit = { x:number; y:number; w:number; h:number; id:number; pinY?:number }
 
 await loadContent()
 export function mount(initialLoad=false){
@@ -251,7 +251,8 @@ export function mount(initialLoad=false){
   }
   function idealZoom(id:number){
     const extent=Math.min(w,h)/baseRadius
-    return Math.min(24,Math.max(4.85,extent*(id===8?.326:.26)/world!.radius(id)))
+    const fill=id===8?.326:id===34?.218:.26
+    return Math.min(24,Math.max(4.85,extent*fill/world!.radius(id)))
   }
   function leave(){
     hide();pause()
@@ -614,8 +615,27 @@ export function mount(initialLoad=false){
     x=wrap(x-(.978*dx+.208*dy)/scaleX)
     y=Math.min(H/2-5,Math.max(5-H/2,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
   }
+  // The deck button has a minimum touch size even when the ship is only
+  // a few pixels wide. Split any overlap with the numbered pin by proximity.
+  function tapPin(e:Point){
+    if(world?.inHarbor||landmark)return false
+    const pin=hits.find(hit=>hit.pinY!==undefined)
+    if(pin?.pinY===undefined)return false
+    const distance=Math.hypot(e.clientX-pin.x,e.clientY-pin.pinY)
+    if(distance>11)return false
+    if(!mapShip.hidden){
+      const box=mapShip.getBoundingClientRect()
+      if(Math.hypot(e.clientX-box.x-box.width/2,e.clientY-box.y-box.height/2)<=distance)return false
+    }
+    if(globe)enter(pin.id)
+    else choose(pin.id)
+    return true
+  }
   const bindShip=bindGestures(map,mapShip,{
-    selectShip:()=>selectShip(world?.inHarbor),
+    selectShip:(e:MouseEvent)=>{
+      if(e.detail&&tapPin(e))return
+      selectShip(world?.inHarbor)
+    },
     zoomBy(factor:number,id:number){zoomButtons.cancel();zoomBy(factor,id,scheduleInput)},
     target:(e:Point)=>globe&&lock<0?pick(e):-1,
     onStart(){rotation.reset();zoomButtons.cancel();cancelAnimationFrame(frame);frame=0;pause()},
@@ -665,6 +685,7 @@ export function mount(initialLoad=false){
       frame=requestAnimationFrame(tick)
     },
     onTap(e:PointerEvent){
+      if(tapPin(e))return
       const hit=world?.onShip(e.clientX,e.clientY)
       if(hit)return hit===true?selectShip():selectLocal(hit,places[nav.target])
       if(globe&&z>3.1)return hide()
