@@ -231,6 +231,8 @@ export const outposts={
         drum(x,.169,z,.057,.091+.067*(j%3),0x6a6273,.049,7)
       }
     }
+    // A continuous bed supports the narrow joints between paving stones.
+    box(0,.177,.592,.215,.021,.411,0x63586b)
     for(let j=0;j<6;j++)box(.026*Math.sin(j*3),.181,.419+j*.069,.208,.021,.063,0x827785)
     // Fallen houses flank a street beyond the surviving arcade.
     for(const side of [-1,1]){
