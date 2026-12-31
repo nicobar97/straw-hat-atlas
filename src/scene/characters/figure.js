@@ -1,3 +1,4 @@
+import {brogy} from './crew/brogy.js'
 import {dorryHead,dorryClothes} from './crew/dorry.js'
 import {blouse,cradle} from './crew/makino.js'
 import {baseFits,armPose} from './base-fits.js'
@@ -52,6 +53,7 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  if(d.basePose&&d.name==='Brogy')return brogy(root,d)
   const dorry=d.basePose&&d.name==='Dorry'
   if(dorry)d={...d,top:'skin'}
   const galdino=d.basePose&&d.name==='Mr. 3'

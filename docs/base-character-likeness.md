@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 8 needs correction · 457 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 9 needs correction · 456 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -226,7 +226,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 74 | Dorry | `person-dorry` | [study](https://one-piecewiki.com/wiki/dorry/) | needs correction | Teeth and long beard added | Cowl and boots need work | Head narrowed | Helmet and belt plates added | Blade clears ground. Shield rim open | Cropped legs | [record](likeness-dorry.md) |
 | pending |  |  |  |  |  |  |  |
-| 75 | Brogy | `person-brogy` | [study](https://one-piecewiki.com/wiki/brogy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 75 | Brogy | `person-brogy` | [study](https://one-piecewiki.com/wiki/brogy/) | needs correction | Grin and fan beard rebuilt | Tunic and cape revised | Broader body | Horned helmet and medals | Still standing | Crouching reference | [record](likeness-brogy.md) |
 | pending |  |  |  |  |  |  |  |
 | 76 | Mr. 3 | `person-mr3` | [study](https://one-piecewiki.com/wiki/galdino/) | needs correction | Forehead raised and frown added | Vest closed and bow revised | Head narrowed | Single frame and numeral | Teacup added. Still standing | Seated crop | [record](likeness-mr3.md) |
 | pending |  |  |  |  |  |  |  |
