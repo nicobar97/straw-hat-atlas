@@ -56,6 +56,15 @@ export function redLineGrid(side){
   return grids[side]={xs,ys,step,shore}
 }
 
+// Signed distance in chart pixels at the closest sample of the traced bank.
+export function redLineShore(u,v){
+  const side=u<1024||u>3072?1:0
+  const {xs,ys,step,shore}=redLineGrid(side)
+  const x=Math.round(((u>3072?u-4096:u)-xs[0])/step)
+  const y=Math.min(ys.length-1,Math.max(0,1+Math.round((v-ys[1])/step)))
+  return x<0||x>=xs.length?-reach:shore[y*xs.length+x]
+}
+
 // The chart ends at a point on the sphere. In the last few degrees
 // measure across the Red Line in the pole's tangent plane instead.
 // The two banks undulate independently, with room for the nearby islands.
