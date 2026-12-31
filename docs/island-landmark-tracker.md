@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**41 of 44 models edited · 3 remaining · 0 fully verified**
+**42 of 44 models edited · 2 remaining · 0 fully verified**
 
-Next model is row 42, Momoiro Island (ID 59). Run `npm run catalog -- show 59` to resume.
+Next model is row 43, Mary Geoise (ID 62). Run `npm run catalog -- show 62` to resume.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -65,6 +65,6 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 39 | Checking | [Tequila Wolf](http://localhost:4187/reference/#54) | Stopped the deck and vaults one bay short of the end pier. Exposed timber centering and added snow-covered crew huts beside the crane. |
 | 40 | Checking | [Kuraigana Island](http://localhost:4187/reference/#56) | Extended the abbey ruins into a broken cross street with partial house walls, empty windows and paving outside the castle. |
 | 41 | Checking | [Karakuri Island](http://localhost:4187/reference/#58) | Cut a corridor between the factories to a separate armored laboratory portal with a snow hood and approach stairs. Preserved the pre-explosion summit. |
-| 42 | Planned | [Momoiro Island](http://localhost:4187/reference/#59) | The turrets have no central destination. Give them a recognizable Kamabakka palace and courtyard if using the anime visit. Verify its form before modeling. |
+| 42 | Checking | [Momoiro Island](http://localhost:4187/reference/#59) | Opened the front grove for the anime palace, with heart-shaped tower crowns, red roofs and a circular forecourt under the canopy. |
 | 43 | Planned | [Mary Geoise](http://localhost:4187/reference/#62) | Keep the new town. Add the upper Bondola landing and cable descent toward Red Port. Strengthen the Celestial Dragon Gate’s pointed stone facade. The regional port is already mapped. |
 | 44 | Planned | [Hachinosu](http://localhost:4187/reference/#63) | Distinguish the tied bandana on the skull from a plain ochre cap. Break up the circular housing rows into climbing streets and a denser harbor. |

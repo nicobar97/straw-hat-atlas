@@ -363,7 +363,7 @@ export const outposts={
     for(let j=0;j<5;j++)box(0,.224-j*.016,.651+j*.043,.23,.033,.048,stone)
   },
   // Momoiro Island
-  59({detail,ball,drum,circle,isle,bend}){
+  59({detail,ball,drum,circle,isle,bend,box,gable,arch}){
     isle(0,0,1,.149,0xf5a4c3,0xe385a2,0xffd7df)
     for(const i of [-1,1]){
       drum(.179*i,.138,0,.145,.617,0xf3bdad,.221,9)
@@ -383,6 +383,7 @@ export const outposts={
       }
     }
     circle(9,.632,(x,z,a,k)=>{
+      if(!k)return
       const h=.113+.069*(k%3)
       drum(x,.146,z,.073,h,0xffd1ba,.161,8)
       ball(x,h+.173,z,.21,.128,.196,k%2?0xe34a74:0xfa7593)
@@ -390,14 +391,27 @@ export const outposts={
     })
     // The path winds between pink-roofed turrets at the foot of the trees.
     for(const side of [-1,1]){
-      for(let j=0;j<5;j++){
+      for(let j=1;j<5;j++){
         const x=side*(.168+.098*j),z=.336-.044*j
         drum(x,.147,z,.051,.159,0xffddd8,.066,8)
         drum(x,.298,z,.087,.119,j%2?0xb94172:0xea5d91,.007,8)
         if(detail)ball(x,.423,z,.017,.024,.017,gold)
       }
     }
-    bend([[0,.155,.826],[-.047,.159,.581],[.058,.16,.431],[0,.164,.271]],.039,0xffd0b1)
+    bend([[0,.155,.826],[-.018,.16,.73],[0,.16,.618]],.039,0xffd0b1)
+    // Heart-shaped crowns over the palace entrance, beneath the great trees.
+    drum(0,.15,.633,.211,.024,0xffdbbd,.211,20)
+    box(0,.274,.449,.324,.236,.172,0xffe6dc)
+    gable(0,.392,.449,.354,.081,.204,pink,0xbd315d)
+    arch(0,.169,.54,.127,.177,.024,gold)
+    box(0,.232,.536,.091,.131,.014,0x983256)
+    for(const side of [-1,1]){
+      const x=side*.164
+      drum(x,.151,.512,.061,.296,0xffe7c6,.048,10)
+      drum(x,.436,.512,.073,.028,gold)
+      for(const d of [-1,1])ball(x+d*.031,.501,.512,.047,.079,.062,0xc83571,-d*.52)
+      if(detail)for(let k=0;k<3;k++)box(x,.232+.074*k,.57,.023,.042,.012,0x93396c)
+    }
   },
   // Namakura Island
   60({detail,levels,add,box,drum,bend,isle,tree,house}){
