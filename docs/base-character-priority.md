@@ -31,7 +31,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 59 | [Tashigi](base-character-likeness.html#59) | 1 | 0 | 5 | needs correction |
 | 196 | [Jewelry Bonney](base-character-likeness.html#196) | 1 | 0 | 5 | needs correction |
 | 204 | [Boa Hancock](base-character-likeness.html#204) | 1 | 0 | 5 | needs correction |
-| 231 | [Donquixote Doflamingo](base-character-likeness.html#231) | 0 | 1 | 5 | pending |
+| 231 | [Donquixote Doflamingo](base-character-likeness.html#231) | 0 | 1 | 5 | needs correction |
 | 287 | [Sabo](base-character-likeness.html#287) | 1 | 0 | 5 | pending |
 | 10 | [Koby](base-character-likeness.html#10) | 1 | 0 | 4 | pending |
 | 51 | [Hatchan](base-character-likeness.html#51) | 0 | 1 | 4 | pending |

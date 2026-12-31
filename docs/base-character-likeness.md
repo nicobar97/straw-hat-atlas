@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 28 needs correction · 437 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 29 needs correction · 436 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -538,7 +538,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 230 | Sakazuki | `person-sakazuki` | [study](https://one-piecewiki.com/wiki/sakazuki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 231 | Donquixote Doflamingo | `person-donquixotedoflamingo` | [study](https://one-piecewiki.com/wiki/donquixote-doflamingo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 231 | Donquixote Doflamingo | `person-donquixotedoflamingo` | [study](https://one-piecewiki.com/wiki/donquixote-doflamingo/) | needs correction | Angular frames, blond spikes, smirk and hoop earrings | Open white shirt, stitched belt, cropped patterned trousers | Coat 209/250 vs 176/199, cuffs 57/250 vs 47/199 | Layered pink feather coat and blue ties | Raised open right hand, bent knees, grounded shoes | Feather rhythm, shoes, supporting hand, creases and cuff motif differ | [record](likeness-donquixote-doflamingo.md) |
 | pending |  |  |  |  |  |  |  |
 | 232 | Demalo Black | `person-demaloblack` | [study](https://one-piecewiki.com/wiki/demalo-black/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

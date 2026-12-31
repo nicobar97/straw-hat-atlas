@@ -1,3 +1,4 @@
+import {doflamingo} from './doflamingo.js'
 import {hancock} from './hancock.js'
 import {dragon} from './dragon.js'
 import {garp} from './garp.js'
@@ -525,6 +526,7 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Donquixote Doflamingo')return doflamingo(parent,d)
   if(d.basePose&&d.name==='Boa Hancock')return hancock(parent,d)
   if(d.basePose&&d.name==='Monkey D. Dragon')return dragon(parent,d)
   if(d.basePose&&d.name==='Monkey D. Garp')return garp(parent,d)
