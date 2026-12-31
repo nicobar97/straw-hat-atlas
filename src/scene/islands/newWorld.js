@@ -185,7 +185,7 @@ export const newWorld={
       ball(x,h-.012,z*.92,.075,.026,.072,j%2?0xa9a055:grass)
     })
     circle(23,.69,(x,z,a,j)=>{
-      if(j===0||j===22)return
+      if(j<=1||j===22)return
       house(x,z,.736+.139*Math.sin(j*2.72),.172,j%4?tile:blue,chalk,a)
     })
     drum(.168,.17,-.166,.218,.863,stone,.284,12);drum(.168,1.033,-.166,.321,.046,grass)
@@ -252,6 +252,21 @@ export const newWorld={
       if(detail)box(x+.054*Math.sin(a),.253,z+.054*Math.cos(a),.063,.041,.009,blue,a)
     })
     for(const i of [-1,1])dock(i*.134,.834,.149,.561)
+    // Cut through the quay below Acacia. The arcade supports the street above.
+    box(0,.255,.68,.424,.18,.042,0x49383e)
+    box(0,.346,.772,.47,.036,.223,stone)
+    for(const side of [-1,1]){
+      box(side*.207,.253,.783,.052,.171,.179,0x94684e)
+      house(side*.117,.759,.647,.364,side>0?tile:blue)
+      if(detail)box(side*.205,.313,.865,.068,.035,.058,chalk)
+    }
+    drum(.054,.17,.785,.089,.078,ink)
+    ball(.054,.246,.785,.089,.073,.089,0x59c4dc)
+    rim(.054,.248,.785,.088,.007,gold)
+    if(detail){
+      for(let j=0;j<3;j++)box(-.144+j*.041,.199,.814,.037,.058,.081,j===1?wood:tile)
+      circle(12,.088,(x,z)=>drum(.054+x,.214,.785+z,.005,.041,chalk))
+    }
   },
   // Zou
   30({parts,detail,pivot,ball,drum,rim,bend,circle,tree,house,tower,windows,box,arch}){
