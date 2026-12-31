@@ -280,6 +280,14 @@ Sasaki|ササキ
 Who’s-Who|フーズ・フー
 Loki|ロキ
 Killingham|キリンガム
+Kuro|クロ
+Kuroobi|クロオビ
+Miss Monday|ミス・マンデー
+Satori|サトリ
+Ryuma|リューマ
+Charlos|チャルロス聖
+Hannyabal|ハンニャバル
+PX-5|PX-5
 `.trim().split('\n').map(row=>row.split('|'))
 
 export const japaneseNames = new Map(japanese)

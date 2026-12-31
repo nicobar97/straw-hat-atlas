@@ -3,6 +3,25 @@ import {chromium,webkit} from 'playwright'
 import {transformationNames,formsFor} from '../src/data/transformations.js'
 import {messages} from '../src/i18n/messages.js'
 import {japaneseNames} from '../src/i18n/names.js'
+import {journey} from '../src/data/places.js'
+import {playbackAt} from '../src/data/playback.js'
+import {landmarks} from '../src/data/sea-chart.js'
+import {journeyNames} from '../src/i18n/journey.js'
+import {landmarkNames} from '../src/i18n/landmarks.js'
+
+const beats=journey.flatMap(p=>playbackAt(p.id))
+const atlasRows=[...journeyNames,...landmarkNames]
+assert.equal(new Set(atlasRows.map(([name])=>name)).size,atlasRows.length,'Unique atlas translation keys')
+const atlasLabels=new Set(['Unconfirmed location',...beats.map(b=>b.label).filter(Boolean),
+  ...landmarks.flatMap(p=>[p.name,p.region])])
+for(const name of atlasLabels){
+  const row=messages.get(name)
+  assert.equal(row?.length,5,name)
+  assert(row.every(value=>value.trim()&&value===value.trim()),name)
+}
+for(const beat of beats.filter(b=>b.kind==='fight')){
+  for(const name of [beat.hero,beat.opponent])assert(japaneseNames.has(name),name)
+}
 
 const labels=new Set(transformationNames.flatMap(name=>Object.values(formsFor(name))))
 for(const label of labels){
@@ -68,6 +87,16 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
     }
     await card.click()
     assert((await $('#name').innerText()).includes(tankman.it))
+    await page.goto(new URL('/?lang=it&place=24&scene=ace',base).href)
+    const cue=$('.route-cue[data-event=ace]')
+    await cue.waitFor()
+    assert.equal(await cue.textContent(),'Ace fa da scudo a Luffy contro Sakazuki')
+    assert((await $('.scene-picker option[value="ace"]').innerText()).includes(await cue.textContent()))
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.goto(new URL('/?lang=ja&place=32&scene=redroc',base).href)
+    await $('.route-cue[data-event=fight]').waitFor()
+    assert.match(await $('.route-cue').textContent(),/カイドウ.*業火拳銃・流桜/)
+    assert.equal(new URL(page.url()).searchParams.get('scene'),'redroc')
     assert.deepEqual(errors,[])
     console.log(engine.name(),labels.size,'distinct form names, language switching and search OK')
   }finally{await browser.close()}

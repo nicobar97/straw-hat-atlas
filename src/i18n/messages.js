@@ -1,5 +1,7 @@
 import {gearShapes,shapeTitle} from '../data/gear-shapes.js'
 import {formNames} from './form-names.js'
+import {journeyNames} from './journey.js'
+import {landmarkNames} from './landmarks.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
@@ -347,7 +349,8 @@ All Blue|All Blue|All Blue|All Blue|All Blue|オールブルー
 Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|Laugh Tale|ラフテル
 `.trim().split('\n').map(row=>row.split('|'))
 
-export const messages = new Map([...rows,...formNames].map(([english,...localized])=>[english,localized]))
+export const messages = new Map([...rows,...formNames,...journeyNames,...landmarkNames]
+  .map(([english,...localized])=>[english,localized]))
 
 for(const row of gearShapes)if(row.variant){
   const gear=messages.get('Gear '+row.parent[1])

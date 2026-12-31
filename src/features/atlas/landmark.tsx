@@ -24,6 +24,7 @@ const scenes: Record<string, string> = {
   'giant-shadows': 'shadows',
   'knock-up-stream': 'sky',
   'upper-yard': 'bell',
+  'blue-station': 'sail',
   'shift-station': 'sail',
   'sea-train': 'sail',
   'florian-triangle': 'florian',
