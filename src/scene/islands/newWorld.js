@@ -98,7 +98,7 @@ export const newWorld={
     }
   },
   // Punk Hazard
-  28({detail,box,ball,drum,rim,isle,beam}){
+  28({detail,box,ball,drum,rim,isle,beam,bend}){
     // In the aerial study the ice lies southwest of a diagonal fault.
     // Extend the two shores around the lake without covering its center.
     for(const i of [-1,1]){
@@ -153,12 +153,26 @@ export const newWorld={
       if(detail)rim(x,.243,z,.106,.017,ink)
     }
     box(-.251,.191,.674,.344,.164,.101,0x8fa9c6)
-    box(-.251,.193,.728,.12,.143,.014,ink)
     for(const side of [-1,1]){
       const x=-.249+.124*side
       drum(x,.312,.557,.036,.191,0x607382)
       drum(x,.475,.557,.043,.033,snow)
     }
+    // Sealed entry below the frozen laboratory, with a service road to the lake.
+    box(-.251,.218,.731,.259,.217,.048,0x354968)
+    for(const d of [-1,1]){
+      const x=-.251+d*.052
+      box(x,.211,.761,.096,.176,.022,0x8eabc5)
+      box(x,.206,.775,.096,.024,.009,ink)
+      if(detail)for(let k=-1;k<=1;k++)box(x+k*.031,.206,.781,.013,.024,.006,gold,0,-.43)
+      drum(-.251+d*.119,.116,.732,.028,.228,ink)
+      ball(-.251+d*.119,.35,.732,.024,.022,.023,tile)
+    }
+    box(-.251,.332,.736,.307,.041,.086,snow)
+    box(-.25,.182,.479,.341,.139,.109,0x5c7696)
+    box(-.25,.253,.479,.354,.015,.122,snow)
+    box(-.133,.182,.412,.101,.136,.146,0x788eab)
+    bend([[-.132,.126,.42],[-.086,.146,.345],[0,.14,.278]],.034,0x899aa4)
   },
   // Dressrosa
   29({detail,add,box,ball,drum,rim,circle,isle,house,castle,tree,dock}){
