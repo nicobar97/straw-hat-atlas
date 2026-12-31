@@ -1,3 +1,4 @@
+import {emperorBuggy} from './buggy.js'
 import {emit} from '../effects.js'
 import {head} from '../head.js'
 import {chest} from './east-blue.js'
@@ -35,6 +36,7 @@ function bisento(p,at){
 }
 
 export function captain(parent,d){
+  if(d.name==='Buggy'&&d.basePose&&d.stop!==7)return emperorBuggy(parent,d)
   const {name,parts,bottom}=d
   const {width,leg,scale,coat,belt,spread}=captains[name]
   const [legs,p]=stance(parent,parts,3.81,leg,width)

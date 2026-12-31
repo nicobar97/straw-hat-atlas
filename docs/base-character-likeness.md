@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 12 needs correction · 453 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 13 needs correction · 452 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -108,7 +108,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 15 | Nami | `person-nami` | [study](https://one-piecewiki.com/wiki/nami/) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 16 | Buggy | `person-buggy` | [study](https://one-piecewiki.com/wiki/buggy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 16 | Buggy | `person-buggy` | [study](https://one-piecewiki.com/wiki/buggy/) | needs correction | Grin and nose rebuilt | Red robe and pink cravat | Brim to face ratio revised | Striped skull hat and curls | Arms spread | Lower body provisional | [record](likeness-buggy.md) |
 | pending |  |  |  |  |  |  |  |
 | 17 | Boodle | `person-boodle` | [study](https://one-piecewiki.com/wiki/boodle/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

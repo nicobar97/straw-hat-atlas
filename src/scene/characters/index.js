@@ -180,7 +180,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
   }
   if(captains[name]||featured[name]){
     const sculpt=captains[name]?captain:buildLead
-    sculpt(parts(root),{name,form,basePose,parts,hair,style,top,bottom,accent,has,build,kick,costume})
+    sculpt(parts(root),{name,form,basePose,stop,parts,hair,style,top,bottom,accent,has,build,kick,costume})
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
