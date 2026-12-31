@@ -232,6 +232,19 @@ export const outposts={
       }
     }
     for(let j=0;j<6;j++)box(.026*Math.sin(j*3),.181,.419+j*.069,.208,.021,.063,0x827785)
+    // Fallen houses flank a street beyond the surviving arcade.
+    for(const side of [-1,1]){
+      for(let j=0;j<3;j++){
+        const x=side*(.205+.161*j),z=.771-.069*j
+        box(x,.181,z-.067,.159,.024,.094,0x746e80)
+        box(x,.199,z,.143,.062,.105,0x4d4658)
+        const h=.114+.058*((j+side+1)%3)
+        box(x-.053,.219+h/2,z,.031,h,.043,stone)
+        box(x+.053,.219+h*.37,z,.031,h*.74,.043,stone)
+        if(j!==1)box(x,.214+h*.74,z,.121,.023,.039,0x706778)
+        if(detail)box(x,.239,z+.044,.089,.023,.034,stone,.452,.21)
+      }
+    }
   },
   // Boin Archipelago
   57({detail,add,ball,drum,bend,circle,tree}){
