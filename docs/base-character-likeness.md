@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 22 needs correction · 443 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 23 needs correction · 442 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -408,7 +408,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 165 | Shu | `person-shu` | [study](https://one-piecewiki.com/wiki/shu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 166 | Monkey D. Garp | `person-monkeydgarp` | [study](https://one-piecewiki.com/wiki/monkey-d-garp/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 166 | Monkey D. Garp | `person-monkeydgarp` | [study](https://one-piecewiki.com/wiki/monkey-d-garp/) | needs correction | Clenched teeth, silver beard, crow’s feet and eye scar | Closed pale suit, navy shirt, turquoise tie and lined cape | Ankles 91/297 versus about 60/206 in secondary illustration | Gold fringes and striped coat cuffs | Crossed arms, both soles at zero | Hair, hands, creases, seams and rear coat still differ | [record](likeness-monkey-d-garp.md) |
 | pending |  |  |  |  |  |  |  |
 | 167 | Bogard | `person-bogard` | [study](https://one-piecewiki.com/wiki/bogard/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

@@ -25,7 +25,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 216 | [Magellan](base-character-likeness.html#216) | 2 | 0 | 1 | needs correction |
 | 320 | [Charlotte Katakuri](base-character-likeness.html#320) | 1 | 1 | 1 | needs correction |
 | 1 | [Shanks](base-character-likeness.html#1) | 1 | 0 | 7 | needs correction |
-| 166 | [Monkey D. Garp](base-character-likeness.html#166) | 0 | 1 | 7 | pending |
+| 166 | [Monkey D. Garp](base-character-likeness.html#166) | 0 | 1 | 7 | needs correction |
 | 214 | [Emporio Ivankov](base-character-likeness.html#214) | 1 | 0 | 7 | pending |
 | 61 | [Monkey D. Dragon](base-character-likeness.html#61) | 1 | 0 | 6 | pending |
 | 59 | [Tashigi](base-character-likeness.html#59) | 1 | 0 | 5 | pending |
