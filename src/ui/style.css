@@ -117,7 +117,9 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
 #compass, #zoom, #dock { bottom: var(--bottom) }
 #compass { background: none; filter: drop-shadow(0 2px 3px #0009) }
 #compass img { width: 94px; transition: transform .35s }
-#compass:hover img { transform: rotate(12deg) }
+@media (hover: hover) and (pointer: fine) {
+  #compass:hover img { transform: rotate(12deg) }
+}
 #zoom { display: grid; gap: 10px }
 #zoom button { width: 44px; height: 44px; border-radius: 10px }
 #zoom div { overflow: hidden }
