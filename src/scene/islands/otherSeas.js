@@ -506,6 +506,17 @@ export const otherSeas={
       dock(side*.219,.823,.151,.519)
       ball(side*.441,.187,-.343,.259,.162,.287,0xa05d39)
     }
+    // Flank the valley road with tapering spurs, leaving the central cleft open.
+    for(const side of [-1,1]){
+      for(let j=0;j<6;j++){
+        const x=side*(.248+.091*j),z=.031+.058*Math.sin(j*1.65+side)
+        const h=.433-.054*j+.063*Math.cos(j*2.7+side)
+        drum(x,.164,z,.154,h,side>0?0x995137:0xc2723c,.046,7)
+        if(detail)ball(x,.172,z-.403,.172,.137+.068*Math.sin(j),.25,0xad623d)
+      }
+      for(let j=0;j<2;j++)house(side*(.091+.104*j),.176+.076*j,.498,.172,j?ink:tile)
+    }
+    box(0,.176,.349,.067,.013,.591,0xddb875)
   },
   // Baterilla
   47({ball,drum,isle,tree,house,dock,ship,windows,gallery,detail,box,bend}){
