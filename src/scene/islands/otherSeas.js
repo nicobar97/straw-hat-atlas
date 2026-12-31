@@ -2,7 +2,7 @@ import {pi,chalk,tile,ink,sea,gold,wood,leaf,stone,blue,pink,snow} from './palet
 
 export const otherSeas={
   // Ohara
-  35({detail,box,ball,drum,circle,isle,tree,house,town,canopy,gallery,arch}){
+  35({detail,box,ball,drum,circle,isle,tree,house,town,canopy,gallery,arch,dock}){
     isle(0,0,1,.17,0x75ad42,0xba936a)
     canopy(.17,.883,0x70ae36)
     circle(13,.661,(x,z,a,j)=>{
@@ -11,6 +11,10 @@ export const otherSeas={
       ball(x*1.35,.168,z*1.25,.105,.032,.098,0x6da43d)
     })
     drum(0,.17,0,.28,.59,wood,.215)
+    circle(9,.265,(x,z,a)=>{
+      box(x,.291,z,.065,.247,.131,wood,a)
+      if(detail)box(x*1.28,.222,z*1.28,.061,.099,.156,0x714832,a)
+    })
     circle(12,.25,(x,z,a)=>{
       box(x,.492,z,.093,.149,.037,ink,a)
       box(x*1.045,.492,z*1.045,.068,.123,.039,gold,a)
@@ -26,11 +30,23 @@ export const otherSeas={
     gallery(0,.353,0,.313,.068,0x684831)
     arch(0,.17,.277,.135,.18,.019,chalk)
     if(detail)for(let j=0;j<7;j++)box(0,.176,.354+j*.068,.089,.009,.071,0xecc78d)
+    // Ohara's library overlooks a low, curving street and a waterfront.
+    for(let j=-4;j<=4;j++){
+      const x=j*.124,z=.656-.009*j*j
+      if(j)house(x,z,.582,.17,j%3?tile:0xb69256)
+      box(x,.176,z-.075,.136,.013,.047,0xecc78d)
+    }
+    dock(.018,.888,.14,.739)
+    for(const side of [-1,1])tree(side*.546,.302,.741,.177,leaf)
   },
   // Germa Kingdom
   36({detail,box,ball,drum,rim,tower,castle,flag,arch}){
     for(const i of [-1,1]){
       ball(i*.507,.149,0,.382,.39,.39,0xd0985d)
+      for(const side of [-1,1]){
+        rim(i*.507,.151,.323*side,.181,.028,0x874631,true)
+        if(detail)rim(i*.507,.151,.374*side,.087,.021,0xf5c679,true)
+      }
       ball(i*.507,.146,.551,.185,.199,.239,0x91ac77)
       for(const j of [-1,1]){
         drum(i*.507+j*.067,.242,.674,.017,.209,leaf);ball(i*.507+j*.067,.456,.674,.039,.037,.036,ink)
@@ -58,9 +74,22 @@ export const otherSeas={
     }
     arch(0,.531,.368,.168,.218,.033,stone)
     flag(0,1.874,0,.341,ink)
+    // Smaller castle ships lock into the rear of the floating kingdom.
+    for(const side of [-1,1]){
+      const x=side*.382
+      ball(x,.155,-.713,.302,.287,.292,0xb5804c)
+      ball(x,.146,-1.052,.133,.137,.161,0x94a972)
+      for(const d of [-1,1]){
+        drum(x+d*.054,.201,-1.135,.013,.157,leaf)
+        ball(x+d*.054,.361,-1.135,.033,.026,.031,ink)
+      }
+      box(x,.424,-.704,.54,.093,.554,ink)
+      box(x,.481,-.704,.534,.029,.546,chalk)
+      castle(x,-.711,.491,.492,side<0?0x365648:0x743838,snow)
+    }
   },
   // Flevance
-  37({detail,box,ball,drum,isle,tree,tower,gable}){
+  37({detail,box,ball,drum,isle,tree,tower,gable,house}){
     isle(0,0,1,.17,snow,0xd9e4f0)
     for(const i of [-1,1])for(let j=0;j<4;j++){
       const x=i*(.33+.068*j),z=-.38+j*.232,y=.391+.034*(j%3)
@@ -87,13 +116,32 @@ export const otherSeas={
     drum(0,.176,.24,.167,.038,0xb8c5ed)
     drum(0,.212,.24,.145,.013,sea)
     drum(0,.221,.24,.029,.161,snow)
+    for(let i=0;i<8;i++){
+      const a=i*pi/4
+      ball(.089*Math.cos(a),.377,.24+.089*Math.sin(a),.027,.023,.027,snow)
+    }
     ball(0,.382,.24,.097,.023,.091,blue)
     tree(.298,.546,.746);tree(-.278,.577,.669)
+    // The white city continues behind the spires and around the fountain.
+    for(let j=-3;j<=3;j++){
+      const x=j*.141,z=-.694+.015*j*j
+      house(x,z,.804,.168,0xa3acd2,snow)
+    }
+    for(const side of [-1,1]){
+      box(side*.242,.18,.087,.08,.019,.673,0xc0cce1)
+      for(let j=0;j<3;j++){
+        const z=-.182+j*.141
+        tower(side*.331,z,.174,.198+.064*(j%2),.052,0x96a8c9,snow)
+      }
+    }
   },
   // Lvneel
-  38({ball,isle,tree,house,castle,dock,ship,flag}){
+  38({box,ball,isle,tree,house,castle,dock,ship,flag,tower,arch}){
     isle()
     ball(-.167,.151,-.212,.571,.27,.546,0x9aca61)
+    for(let j=0;j<7;j++){
+      box(-.16,.183+j*.029,.331-j*.061,.122,.033,.074,0xffddb4)
+    }
     castle(-.16,-.219,.367,.947,0xcd3873,0xffb3bc)
     flag(-.161,1.331,-.219,.272,tile)
     for(let j=-4;j<=4;j++)house(j*.129,.387+.082*(j%2),.591,.172,j%2?pink:tile)
@@ -103,11 +151,21 @@ export const otherSeas={
       for(let j=0;j<4;j++)house(i*(.267+j*.089),.584-j*.034,.481,.173,j%2?0xbb7451:pink)
     }
     dock(.166,.864);ship(-.541,.816,.64)
+    // The port sits under a line of pink-roofed walls.
+    for(const side of [-1,1]){
+      const x=side*.35-.109
+      tower(x,.12,.171,.306,.064,0xbc4167,0xf5caaa)
+      box(x-side*.081,.269,.12,.174,.196,.059,0xe8be8b)
+      for(let j=0;j<4;j++)box(x-side*(.03+j*.04),.389,.12,.028,.051,.063,chalk)
+    }
+    arch(-.108,.17,.121,.386,.267,.048,chalk)
+    box(.15,.16,.734,.519,.071,.113,wood)
   },
   // Spider Miles
-  39({detail,rand,box,drum,rim,circle,isle,house,dock,arch}){
+  39({detail,rand,box,drum,rim,circle,isle,house,dock,arch,beam,gable}){
     isle(0,0,1,.17,0x8c785a);circle(9,.492,(x,z,a,i)=>{
       box(x,.363,z,.24,.371,.244,i%2?wood:0x797979,a)
+      for(const y of [.629,.731])rim(x,y,z,.056,.011,0xb85b37)
       drum(x,.541,z,.055,.239+rand()*.566,ink)
     });rim(0,.341,0,.321,.054,0x873822,true);dock(0,.841);
     for(const i of [-1,1]){
@@ -116,7 +174,7 @@ export const otherSeas={
       for(const k of [-1,1])box(x+k*.116,.764,-.186,.026,1.171,.028,0x784138)
       box(x,1.343,-.193,.333,.123,.16,0x888684)
       if(detail)for(let k=0;k<4;k++){
-        box(x,1.163-k*.147,-.157,.247,.016,.018,wood,0,k%2?.547:-.547)
+        box(x,1.163-k*.147,-.171,.278,.016,.018,wood,0,k%2?.547:-.547)
         house(x+.114*(k-2),.601,.471,.173,0x7d6464,0xb3a99a)
       }
     }
@@ -130,6 +188,18 @@ export const otherSeas={
       }
       if(detail)rim(x,.213+layers*.056,z,.052,.014,ink,true)
     })
+    // Gantries, rail tracks and a loading crane connect the scrap heaps.
+    for(const side of [-1,1]){
+      const x=side*.566
+      box(x,.348,.528,.09,.364,.099,0x774632)
+      beam([x,.516,.526],[x+side*.196,.816,.924],.026,0xcc8742)
+      beam([x,.36,.526],[x+side*.152,.748,.841],.019,ink)
+      beam([x+side*.196,.816,.924],[x+side*.196,.392,.924],.007,ink)
+      box(x+side*.196,.364,.924,.126,.069,.086,0x9b5631)
+      box(side*.071,.366,.741,.017,.024,.319,ink)
+    }
+    box(0,.356,-.061,.269,.499,.311,0x60534d)
+    gable(0,.603,-.061,.3,.144,.335,0xb9806d,ink)
   },
   // Minion Island
   40({detail,box,ball,drum,circle,isle,tree,house,gable}){
@@ -146,6 +216,11 @@ export const otherSeas={
       })
     }
     box(-.115,.683,-.129,.364,.194,.217,0x8e665c)
+    for(const side of [-1,1]){
+      const x=-.115+.122*side
+      drum(x,.798,-.129,.052,.186,tile,.002,6)
+      if(detail)drum(x,.797,-.09,.033,.126,gold,.002,6)
+    }
     gable(-.115,.779,-.129,.376,.115,.226,wood,snow)
     for(let i=-1;i<=1;i++)box(-.116+i*.102,.699,-.016,.053,.092,.014,0xff9832)
     for(const i of [-1,1]){
@@ -153,6 +228,18 @@ export const otherSeas={
       house(i*.287,.496,.756,.172,snow,stone)
     }
     if(detail)for(let j=-2;j<=2;j++)drum(-.121+j*.041,.838,-.147,.048,.168+.073*Math.cos(j*2.7),j%2?gold:tile,0,6)
+    // A broken trail climbs the snow banks toward the hideout.
+    for(let j=0;j<11;j++){
+      const x=.112+.131*Math.sin(j*.47),z=.626-j*.052,y=.186+.042*j
+      box(x,(y+.157)/2,z,.131,y-.144,.079,0xcfdfef)
+      box(x,y+.008,z,.138,.016,.083,snow)
+    }
+    for(const side of [-1,1])for(let j=0;j<3;j++){
+      const x=side*(.42+.117*j),z=.422-.133*j
+      drum(x,.152,z,.111,.166,0x8cabc3,.083,6)
+      ball(x,.326,z,.127,.067,.135,snow)
+      tree(x,z,.547,.36,0x255156,true)
+    }
   },
   // Swallow Island
   41({detail,ball,drum,isle,tree,house,beam}){
@@ -161,15 +248,25 @@ export const otherSeas={
     for(let j=-5;j<=5;j++){
       const y=.677+.017*j*j+.018*j
       beam([j*.064,.259,0],[j*.181,y,0],.139,0x655f60)
+      if(j%2)beam([j*.078,.322,.053],[j*.181,y-.018,.091],.074,0x817779)
       const depth=.372-.041*Math.abs(j)
       ball(j*.181,y,0,.184,.097+.031*Math.sin(j*2.31),depth,0x367450)
       for(const side of [-1,1])ball(j*.173,y-.02,side*depth*.7,.127,.097,.118,j%2?0x1e533f:0x2a623f)
       if(detail)for(let k=-1;k<=1;k++)tree(j*.181,y*.024+k*.146,.417,y+.072,0x235943)
     }
     house(-.308,.415,.68);house(.215,.47,.621)
+    // Forked tail headlands extend the swallow silhouette behind the wings.
+    for(const side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const x=side*(.099+.083*j),z=-.391-.164*j
+        drum(x,.006,z,.216,.456-j*.056,0x535f64,.162,7)
+        ball(x,.466-.056*j,z,.184,.073,.181,0x295940)
+        tree(x,z,.532,.51-.056*j,0x25513d)
+      }
+    }
   },
   // Rubeck Island
-  42({detail,box,isle,woods,dock,beam}){
+  42({detail,box,isle,woods,dock,beam,ball}){
     // A vignette of the missed rendezvous, without implying a hospital
     // or placing the fruit itself on the island.
     isle();woods(10,.681,.17,leaf,false,pi/10)
@@ -187,9 +284,18 @@ export const otherSeas={
       beam([-.224,.243,-.115],[.224,.571,-.115],.017,ink)
       for(let j=0;j<6;j++)box(0,.181,.329+.059*j,.156,.019,.053,stone)
     }
+    // The regional chart is the scenery for the missed exchange.
+    box(0,.441,-.17,.54,.269,.026,0xf1d291)
+    for(const [x,z,r] of [[-.194,.039,.037],[.012,-.041,.051],[.168,.049,.043]]){
+      ball(x,.44+z,-.149,r,r*.767,.013,0x72965c)
+    }
+    for(const side of [-1,1]){
+      box(side*.283,.243,0,.088,.101,.509,wood)
+      box(side*.283,.313,0,.094,.047,.514,0xc69959)
+    }
   },
   // Ilusia Kingdom
-  43({detail,box,ball,drum,rim,isle,town,castle,dock,ship,beam}){
+  43({detail,box,ball,drum,rim,isle,town,castle,dock,ship,beam,flag}){
     isle();town(15,.66,.17,0x5872af);castle(0,-.107,.17,1.093,0x4863a2);dock(0,.816);
     // The delegation ship supplies the colors. The capital is illustrative.
     ball(.427,.076,.843,.205,.168,.381,wood)
@@ -203,6 +309,10 @@ export const otherSeas={
     // Only the delegation ship is depicted. The shore remains symbolic.
     rim(.427,.496,.837,.078,.013,gold,true)
     drum(.427,.414,.849,.013,.162,0x375a96)
+    for(const side of [-1,1]){
+      beam([.427+side*.151,.263,1.032],[.427,.369,1.178],.014,gold)
+      if(detail)box(.427+side*.166,.241,.797,.017,.024,.53,gold)
+    }
     ball(.427,.273,1.152,.073,.118,.073,gold)
     for(const side of [-1,1])for(let j=0;j<4;j++){
       box(.427+side*(.099+j*.025),.487,.834,.004,.244,.004,0x516684)
@@ -211,9 +321,17 @@ export const otherSeas={
       beam([.427,.957,.801],[.427+i*.163,.243,.97],.005,ink)
       for(let j=0;j<4;j++)ball(.427+i*.168,.163,.631+.089*j,.014,.014,.014,gold)
     }
+    // Tiered blue sterncastle, rigging and a stern flag on the delegation ship.
+    box(.427,.297,.573,.308,.112,.166,0x204575)
+    box(.427,.361,.573,.331,.023,.184,gold)
+    flag(.427,.367,.536,.214,blue)
+    for(const side of [-1,1]){
+      beam([.427,1.008,.801],[.427+side*.157,.359,.52],.007,wood)
+      box(.427+side*.151,.419,.578,.021,.106,.167,snow)
+    }
   },
   // Kano Country
-  44({detail,box,drum,isle,tree,pagoda}){
+  44({detail,box,drum,isle,tree,pagoda,house,dock}){
     isle()
     pagoda(.186,-.177,.172,1.08,7,tile,0x243b59)
     for(const i of [-1,1]){
@@ -226,6 +344,8 @@ export const otherSeas={
       tree(x,z,.567,.134+h,leaf)
       if(detail)drum(x-.071,.153,z+.051,.076,h*.71,0xb9ae9d,.041,6)
     }
+    drum(.186,1.519,-.177,.031,.265,gold,.003,8)
+    for(let j=0;j<4;j++)drum(.186,1.619+j*.036,-.177,.046-j*.007,.017,gold)
     pagoda(.454,.442,.17,.465,2)
     for(let j=0;j<13;j++){
       const t=j/12,x=-.611+t*.795,y=.82-.208*t-.132*Math.sin(pi*t),z=.296-.279*t
@@ -236,9 +356,16 @@ export const otherSeas={
         if(detail||j%3===0)box(x,y+.042,z+i*.056,.011,.094,.011,tile)
       }
     }
+    // The lower town follows the rock spires beneath the suspended bridge.
+    for(let j=0;j<5;j++){
+      const x=-.412+j*.158,z=.236+.126*Math.sin(j*.756)
+      pagoda(x,z,.17,.231+.042*(j%2),j%2?3:2,0xffcb8b,0x394765)
+    }
+    for(let j=0;j<4;j++)house(-.209+.133*j,.617,.683,.172,0x36435a,0xe7a567)
+    dock(.025,.82,.133,.543)
   },
   // Toroa
-  45({detail,box,drum,bend,isle,town}){
+  45({detail,box,drum,bend,isle,town,ball}){
     // Toroa is known through its musicians. Treat the organ as an emblem.
     isle(0,0,1,.17,0xbad077);town(11,.668,.17,0x683e76)
     drum(0,.163,0,.477,.079,wood)
@@ -249,6 +376,11 @@ export const otherSeas={
       drum(x,.247+h,-.083,.038,.004,wood)
       if(detail)box(x,.331,-.034,.044,.032,.011,ink)
     }
+    // Embellish the musical emblem only.
+    for(const side of [-1,1]){
+      drum(side*.354,.235,.172,.037,.204,0x713a46)
+      drum(side*.354,.427,.172,.046,.071,gold,.004)
+    }
     box(0,.297,.167,.682,.122,.167,0x562b40)
     for(let j=0;j<15;j++){
       const x=(j-7)*.043
@@ -256,9 +388,21 @@ export const otherSeas={
       if(detail&&![2,6].includes(j%7))box(x+.021,.379,.144,.016,.017,.089,ink)
     }
     for(const i of [-1,1])bend([[i*.317,.305,.134],[i*.424,.674,.097],[i*.155,.833,.052],[0,1.132,.012]],.025,0x6a3444)
+    // A semicircle of concert seating around the organ is an illustrative motif.
+    for(let j=0;j<3;j++){
+      const r=.289+.071*j
+      for(let k=-4;k<=4;k++){
+        const a=k*.234
+        box(r*Math.sin(a),.253+.034*j,r*Math.cos(a)+.082,.071+j*.018,.053+.068*j,.064,j%2?0xa46250:0x823954,a)
+      }
+    }
+    for(const side of [-1,1]){
+      drum(side*.422,.171,-.079,.077,.508,0x773348,.064,9)
+      ball(side*.422,.698,-.079,.079,.084,.079,gold)
+    }
   },
   // God Valley
-  46({detail,drum,isle,tree,house}){
+  46({detail,drum,isle,tree,house,box,ball,dock,gable}){
     isle(0,0,1,.17,0xb5a076,0xa25932)
     for(const i of [-1,1]){
       // Inward faces stay nearly vertical while the outer slopes fall away.
@@ -266,6 +410,7 @@ export const otherSeas={
       for(let j=0;j<5;j++){
         const x=i*(.186+.107*j),h=1.521/(1+.31*j*j)
         drum(x,.17,-.109,.144,h,color,j===0?.108:.036,7)
+        for(const side of [-1,1])drum(x,.166,-.109+.104*side,.047,h*.91,side>0?0xcd7a40:0x9c5030,.023,6)
         if(!j)drum(i*.119,.17,-.108,.066,1.49,color,.052,6)
         if(detail)for(const k of [-1,1])
           drum(x,.17,-.101+k*.118,.084,h*(.546+.059*j),k<0?stone:0xc46c31,.018,6)
@@ -273,9 +418,20 @@ export const otherSeas={
       for(let j=0;j<5;j++)house(i*(.091+.121*j),.371+.087*Math.sin(j),.613,.172,j%2?ink:tile)
       tree(i*.547,.154,.71)
     }
+    // A denser port descends toward the seaward end of the cleft.
+    for(const side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const x=side*(.101+j*.127),z=.617-j*.017
+        box(x,.247,z,.108,.156,.121,0xd99054)
+        gable(x,.325,z,.122,.103,.124,chalk,j%2?ink:tile)
+        if(detail)box(x,.228,z+.064,.056,.091,.012,wood)
+      }
+      dock(side*.219,.823,.151,.519)
+      ball(side*.441,.187,-.343,.259,.162,.287,0xa05d39)
+    }
   },
   // Baterilla
-  47({ball,drum,isle,tree,house,dock,ship,windows,gallery}){
+  47({ball,drum,isle,tree,house,dock,ship,windows,gallery,detail,box,bend}){
     isle()
     ball(.06,.172,-.314,.619,.292,.372,0x91b85d)
     for(let i=-3;i<=3;i++)house(i*.151,.156+.069*Math.sin(i),.671,.17,i%2?0xd88837:tile,snow)
@@ -287,10 +443,26 @@ export const otherSeas={
     drum(-.361,.17,.468,.108,.547,snow,.069)
     gallery(-.361,.704,.468,.095,.051,ink)
     drum(-.361,.718,.468,.053,.092,gold)
+    for(let j=0;j<6;j++)drum(-.361+.054*Math.sin(j*pi/3),.712,.468+.054*Math.cos(j*pi/3),.006,.102,ink,.006,5)
     drum(-.361,.809,.468,.085,.081,tile,.009)
     windows(-.361,.53,.468,.081,5,.021,.043)
     for(const i of [-1,1])tree(i*.592,-.09,.886,.17)
     dock(.086,.851);ship(.564,.786,.699,true)
+    // Beach cabanas and palms line the low side of the bay.
+    for(let j=0;j<4;j++){
+      const x=.037+j*.144,z=.517-.038*j
+      drum(x,.17,z,.067,.111,chalk,.067,8)
+      drum(x,.278,z,.096,.086,0xd9a551,.007,8)
+      if(detail)box(x,.217,z+.068,.048,.083,.01,wood)
+    }
+    for(const side of [-1,1]){
+      const x=side*.578,z=.311
+      bend([[x,.164,z],[x+.033*side,.311,z],[x+.091*side,.481,z]],.023,wood)
+      for(let j=0;j<6;j++){
+        const a=j*pi/3
+        ball(x+.091*side+.071*Math.sin(a),.473,z+.071*Math.cos(a),.038,.023,.113,leaf,0,a)
+      }
+    }
   },
   // Torino Kingdom
   48({detail,ball,drum,rim,bend,circle,isle,town,beam}){
@@ -313,8 +485,23 @@ export const otherSeas={
       ball(x,y+.049,0,r,.029,r*.889,0x8a9b5b)
       if(detail)circle(18,r*.88,(u,v,a,k)=>ball(x+u,y+.067,v,.043,k%2?.026:.014,.04,0xb2b773))
     }
+    circle(detail?16:8,.202,(x,z,a,j)=>{
+      beam([.051+x*.76,1.834,z*.76],[.051+x+.048*Math.cos(a),1.925+.021*(j%3),z-.048*Math.sin(a)],.014,0x835837)
+    })
     for(let i=0;i<3;i++)rim(.051,1.85+i*.023,0,.194+.018*i,.021,wood)
     for(const i of [-1,1])ball(.051+i*.071,1.925,0,.067,.109,.066,chalk)
+    // Woven nests hang off the lateral branches, clear of the trunk.
+    for(const side of [-1,1]){
+      const y=side>0?1.137:.583,x=.514*side
+      beam([0,y-.103,0],[x,y,.073],.031,wood)
+      for(let j=0;j<3;j++)rim(x,y+.017*j,.073,.094+j*.018,.021,wood)
+      ball(x,y+.071,.073,.051,.072,.054,chalk)
+    }
+    for(let j=-2;j<=2;j++){
+      const x=.141*j,z=.525-.017*j*j
+      drum(x,.163,z,.062,.1,0xc68a54)
+      drum(x,.263,z,.081,.099,wood,.009,7)
+    }
   },
   // Sorbet Kingdom
   49({detail,box,isle,tree,house,tower,castle}){
@@ -331,13 +518,25 @@ export const otherSeas={
     house(-.137,.428,.692,.17,tile)
     house(.329,.316,1.417,.17,blue,snow)
     tower(.207,.413,.17,.396,.063,blue)
+    for(const side of [-1,1]){
+      box(.207+side*.081,.264,.413,.058,.191,.117,chalk)
+      box(.207+side*.081,.368,.413,.079,.026,.139,blue)
+      if(detail)box(.207+side*.081,.276,.476,.021,.063,.01,ink)
+    }
     box(.207,.72,.413,.017,.156,.016,wood)
     box(.207,.749,.413,.079,.014,.017,wood)
     for(let i=-4;i<=4;i++)tree(i*.102,.613-.031*Math.abs(i),.632,.17,0x316643,true)
     if(detail)for(let j=0;j<11;j++)box(.19+j*.008,.176,.02+j*.023,.081,.014,.03,0xc0ad85)
+    // Rows of cottages distinguish the southern settlement from Castle Town.
+    for(let j=0;j<5;j++){
+      const x=-.416+j*.154,z=.117+.043*Math.sin(2*j)
+      house(x,z,.637,.17,j%2?0xae6543:0x795b42,0xf1c899)
+    }
+    box(.021,.178,.068,.071,.012,.937,0xb98958)
+    for(const side of [-1,1])tower(side*.083,.018,.17,.165,.041,0x865330,chalk)
   },
   // Centaurea
-  50({detail,rand,box,drum,circle,isle,town,tower,flag}){
+  50({detail,rand,box,drum,circle,isle,town,tower,flag,beam}){
     isle(0,0,1,.17,0x9b903c);town(9,.492,.17,wood,stone,.83)
     tower(0,0,.17,.65,.14,ink,stone)
     // The report concerns a victory. This breached enclosure is illustrative.
@@ -349,10 +548,19 @@ export const otherSeas={
     })
     for(const i of [-1,1]){
       drum(.274*i,.169,.644,.081,.412,0x92745f)
+      for(const y of [.228,.505,.571])drum(.274*i,y,.644,.089,.023,ink,.089,8)
       flag(.274*i,.576,.644,.318,0xb32339)
       if(detail)for(let j=0;j<5;j++)box(i*(.117+.083*Math.sin(j)),.191,.517+j*.053,.065,.037,.06,stone,j)
     }
     flag(0,1.049,0,.371,0xb32339)
+    // Show the break in the victory vignette with collapsed rampart sections.
+    for(const side of [-1,1]){
+      for(let j=0;j<3;j++){
+        box(side*(.197-j*.039),.218,.732+j*.021,.111,.096,.124,stone,side*.4,j*.35)
+      }
+      beam([side*.432,.167,.395],[side*.319,.782,.429],.012,wood)
+      for(const d of [-1,1])box(side*.382,.732+.046*d,.428,.14,.024,.014,0xa71c32,0,-d*side*.349)
+    }
   },
   // Karate Island
   51({detail,box,ball,drum,isle,woods,pagoda}){
@@ -362,6 +570,7 @@ export const otherSeas={
     box(0,.289,.312,.589,.025,.469,chalk)
     for(const i of [-1,1]){
       for(const j of [-1,1])drum(i*.281,.275,.312+j*.219,.018,.219,i<0?tile:blue)
+      for(const j of [-1,1])box(i*.268,.411,.312+j*.206,.049,.156,.051,i<0?tile:blue)
       for(const h of [.349,.408,.466]){
         box(0,h,.312+i*.219,.569,.011,.011,h===.408?snow:tile)
         box(i*.281,h,.312,.011,.011,.441,h===.408?snow:tile)
@@ -371,6 +580,15 @@ export const otherSeas={
         ball(.042*i,.363,.338,.039,.037,.046,0x8a1b39)
         box(.093*i,.338,.211,.098,.064,.045,chalk)
       }
+    }
+    // Two heavy bags on timber racks complete the training yard motif.
+    for(const side of [-1,1]){
+      const x=.454*side
+      for(const z of [.029,.418])box(x,.385,z,.035,.444,.034,wood)
+      box(x,.606,.219,.048,.049,.476,wood)
+      drum(x,.496,.219,.009,.114,ink)
+      drum(x,.251,.219,.062,.265,side<0?0xa72832:blue)
+      for(const y of [.264,.482])drum(x,y,.219,.065,.023,ink)
     }
   },
   // Briss Kingdom
@@ -396,6 +614,7 @@ export const otherSeas={
       }
     }
     bend([[.336,.106,1.023],[.336,.284,1.125],[.336,.414,1.228]],.066,0x8d6743)
+    for(let j=0;j<5;j++)drum(.336,.229+j*.039,1.034+j*.035,.039,.127-j*.012,gold,.002,6)
     ball(.336,.419,1.238,.091,.086,.092,0xbd8848)
     ball(.336,.411,1.301,.081,.055,.046,ink)
     for(const i of [-1,1]){
@@ -406,6 +625,13 @@ export const otherSeas={
     if(detail)for(let j=0;j<6;j++)for(let k=-2;k<=2;k++){
       ball(.336+k*.023,.187+j*.034,1.121+j*.027-.005*k*k,.017,.024,.012,j%2?0xe2b878:0xbe8f57)
     }
+    // Raised stern and a third bank of sails on the explorer's aft mast.
+    box(.336,.301,.364,.348,.177,.202,0x834932)
+    box(.336,.397,.364,.376,.029,.228,0xe4b978)
+    for(let j=-2;j<=2;j++)box(.336+j*.062,.317,.259,.041,.067,.012,gold)
+    drum(.336,.961,.479,.009,.218,wood)
+    box(.336,1.154,.479,.324,.012,.017,wood)
+    ball(.336,1.071,.479,.154,.083,.031,chalk)
     for(const part of parts.slice(vesselStart))part.translate(.231,0,.088)
   },
 }

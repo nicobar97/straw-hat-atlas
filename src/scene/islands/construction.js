@@ -191,6 +191,12 @@ export function construction(id,detail,group,parts){
     drum(x,y,z,.125*s,.43*s,chalk,.079*s)
     drum(x,y+.43*s,z,.139*s,.154*s,id===0?0x518372:tile,.002)
     if(id===0){
+      // Green eaves and braced balconies on the pasture mills.
+      drum(x,y+.416*s,z,.142*s,.018*s,0x325d51)
+      if(detail)circle(8,1,(u,v)=>{
+        beam([x+.11*s*u,y+.067*s,z+.11*s*v],[x+.154*s*u,y+.14*s,z+.154*s*v],.006*s,wood)
+        box(x+.094*s*u,y+.297*s,z+.094*s*v,.027*s,.052*s,.009*s,ink,Math.atan2(u,v))
+      })
       gallery(x,y+.138*s,z,.159*s,.056*s,ink)
       beam([x,y+.37*s,z],[x,y+.37*s,z+.194*s],.021*s,wood)
     }

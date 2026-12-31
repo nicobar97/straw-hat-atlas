@@ -98,11 +98,17 @@ function cliff(u,v,riverV,bank,beyond){
   const raised=.019*smooth(clamp((weather-.42)/.24))*smooth(clamp((.74-d)/.32))
   const peaks=.067*mountain**.86*(.38+teeth)*smooth(clamp((river-.043)/.36))
   const lip=.019*smooth(clamp((river-.075)/.11))*(1-smooth(clamp((river-.185)/.15)))
-  const plateau=relief+raised+peaks+.127*mountain**1.8+lip*smooth(clamp(mountain*3))
+  // Four high rock shoulders frame the X. Fade to the old grade at
+  // each watercourse to keep the current and ship on the same surface.
+  const shoulders=.079*mountain**1.4*smooth(clamp((river-.155)/.174))*(.96+.32*teeth)
+  const plateau=shoulders+relief+raised+peaks+.127*mountain**1.8+lip*smooth(clamp(mountain*3))
   const channel=.049+.145*mountain**1.55
   const height=bank*lerp(plateau,channel,pass)
   const c=base.clone().lerp(clay,.16+.79*bank)
   c.lerp(ochre,clamp((weather-.32)*.76+mountain*.11)*bank)
+  // Exposed strata along the shoulders of the mountain pass.
+  const strata=Math.sin(height*231+weather*6)
+  c.lerp(base,.28*mountain*bank*(1-pass)*Math.max(0,strata))
   return [height,c]
 }
 const seam=id=>(places[id].x-Math.sign(places[id].x)*1800)*pi/1800

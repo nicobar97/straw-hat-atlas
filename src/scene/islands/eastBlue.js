@@ -80,18 +80,32 @@ export const eastBlue={
       }
       ship(-.36,1.002,.357)
     }
+    // The waterfront bends around the bar, with a second lane behind it.
+    for(const side of [-1,1]){
+      const x=side*.593
+      house(x,.509,.69,.171,side<0?tile:0x56898e)
+      house(side*.423,.16,.68,.177,side<0?0xaa6843:tile)
+      box(side*.383,.178,.465,.454,.012,.062,0xe9bb72)
+      for(let j=0;j<3;j++)box(side*(.21+j*.136),.208,.721-j*.038,.122,.073,.055,wood)
+    }
+    dock(.334,.79,.142,.54)
   },
   // Shells Town
-  1({detail,box,drum,bend,circle,isle,tree,house,windows,flag,gallery}){
+  1({detail,box,drum,bend,circle,isle,tree,house,windows,flag,gallery,dock,gable,beam}){
     isle(0,0,1,.17,0x88af69)
     for(let j=0;j<3;j++){
       const r=.8-j*.15,y=.17+j*.15
       drum(0,y,-.04,r,.15,0xc6c7a2,r-.034,18)
       drum(0,y+.142,-.04,r-.027,.014,0x97b675)
       circle(26-j*6,r-.089,(x,z,a,i)=>{
-        if(i%9!==0)house(x,z-.04,.56+.114*Math.cos(i*4),y+.152,i%3?0x799498:tile,chalk,a)
+        if(i%9!==0&&!(j===2&&x<.02&&z>.212))house(x,z-.04,.56+.114*Math.cos(i*4),y+.152,i%3?0x799498:tile,chalk,a)
         if(detail&&i%3===0)box(x*1.1,y+.072,z*1.1-.04,.087,.148,.056,0x879889,a)
       },j*.18)
+    }
+    // Marine parapet and the battery facing out over the town.
+    for(const side of [-1,1]){
+      box(side*.222,.77,.25,.084,.085,.081,blue)
+      box(side*.222,.798,.319,.041,.039,.159,ink,side*.18)
     }
     drum(0,.61,-.04,.343,.142,0xc0cfcb,.328,16)
     circle(16,.32,(x,z,a,j)=>{
@@ -112,19 +126,45 @@ export const eastBlue={
     }
     flag(-.13,1.135,-.14,.197,snow)
     circle(17,.794,(x,z,a,i)=>{if(i%4)tree(x,z,.51,.168,0x47825e)})
+    // The stepped approach cuts through the terraces to the base.
+    for(let j=0;j<14;j++){
+      const z=.848-j*.036,y=.18+.033*j
+      box(0,y-.029,z,.119,.067,.053,0xe6d7ac)
+      for(const side of [-1,1])box(side*.069,y,z,.022,.071,.047,stone)
+    }
+    dock(0,.962,.154,.53)
+    for(const side of [-1,1]){
+      const x=side*.184
+      box(x,.204,.784,.18,.088,.116,0x939892)
+      gable(x,.248,.784,.193,.069,.132,chalk,blue)
+    }
+    box(-.161,.633,.292,.315,.019,.169,0xe8c993)
+    for(const x of [-.241,-.158,-.075]){
+      box(x,.706,.297,.017,.135,.021,wood)
+      box(x,.741,.297,.075,.014,.021,wood)
+      if(detail)box(x,.708,.309,.024,.021,.009,chalk)
+    }
+    for(let i=-2;i<=2;i++)box(.184+i*.034,.235,.852,.031,.053,.011,tile)
+    drum(.184,.299,.833,.024,.037,chalk,.052)
+    if(detail)for(const d of [-1,1])beam([.184,.331,.833],[.211+d*.011,.389,.833],.004,wood)
   },
   // Orange Town
-  2({detail,box,ball,isle,tree,tower,gable}){
+  2({detail,box,ball,isle,tree,tower,gable,house,dock,drum,flag,beam}){
     isle(0,0,1,.17,0xb6bb9f)
     box(0,.177,0,1.49,.018,.176,0xd1c4ad)
     box(.045,.176,0,.148,.016,1.45,0xd1c4ad)
     for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++){
-      if(!i||!j||i*i+j*j>10||(j===-1&&i===-1))continue
+      if((j===2&&i===1)||(j===-2&&i<=-1)||!i||!j||i*i+j*j>10||(j===-1&&i===-1))continue
       const x=i*.194+(j===2?.042:j===-2?-.032:0)
       const z=j*.247+.022*Math.sin(i*2.15+j),h=.118+.034*((i+2*j+12)%3)
       const depth=.162+.026*Math.cos(i+j*3)
       const roof=[0xb77783,0x648676,0xb94929,0x825c8a,0xd28a4f][(i+j*3+10)%5]
       box(x,.18+h/2,z,.165,h,depth,chalk)
+      if(Math.abs(j)===1){
+        const face=z-Math.sign(j)*depth/2
+        box(x,.253,face,.143,.016,.079,roof)
+        if(detail)for(const side of [-1,1])box(x+side*.059,.217,face-Math.sign(j)*.032,.009,.076,.009,wood)
+      }
       gable(x,.18+h,z,.169,.062,depth+.011,wood,roof)
       if(detail)for(const k of [-1,1]){
         box(x+k*.045,.18+h+.039,z,.03,.046,.039,chalk)
@@ -142,6 +182,31 @@ export const eastBlue={
     box(-.203,.617,-.128,.008,.038,.009,ink)
     box(-.186,.602,-.128,.036,.009,.009,ink)
     tree(.041,.122,.74);tree(-.071,-.492,.57)
+    // Continue the shop blocks around the cross street toward the quay.
+    for(const side of [-1,1]){
+      for(let j=-1;j<=1;j++){
+        const z=j*.22,x=side*.734
+        box(x,.253,z,.116,.169,.151,0xe6cab2)
+        gable(x,.337,z,.129,.067,.168,chalk,j?tile:blue)
+        if(detail)box(x-side*.061,.267,z,.016,.075,.09,ink)
+      }
+      house(.031+side*.13,.68,.73,.174,side>0?tile:blue)
+    }
+    dock(.043,.843,.158,.61)
+    // Pet shop faces the quay from the eastern block.
+    box(.231,.293,.502,.185,.224,.165,chalk)
+    gable(.231,.405,.502,.201,.105,.177,wood,0x679ea4)
+    for(let k=-2;k<=2;k++)box(.231+k*.038,.343,.605,.038,.021,.074,k%2?snow:tile,0,0,.24)
+    box(.231,.261,.589,.124,.119,.012,0x41607a)
+    ball(.231,.416,.598,.031,.022,.009,ink)
+    for(let i=-1;i<=1;i++)ball(.231+.028*i,.451-.009*i*i,.598,.01,.012,.008,ink)
+    box(-.449,.311,-.458,.365,.282,.294,stone)
+    box(-.449,.462,-.458,.393,.024,.311,wood)
+    drum(-.518,.472,-.485,.106,.112,snow,.106,10)
+    drum(-.518,.583,-.485,.129,.114,tile,.014,10)
+    for(let i=-1;i<=1;i++)box(-.518+.05*i,.529,-.389,.021,.109,.024,tile)
+    flag(-.518,.652,-.485,.197,ink)
+    beam([-.345,.507,-.401],[-.273,.562,-.249],.032,ink)
   },
   // Island of Rare Animals
   3({detail,box,ball,drum,circle,isle,tree}){
@@ -169,9 +234,22 @@ export const eastBlue={
         drum(x*1.166,.17,z*1.166,.04,h*.84,0x9c6c56,.017,5,a)
       }
     })
+    for(let i=-1;i<=1;i++){
+      drum(i*.176,.804,0,.075,.034,wood,.054,8)
+      box(i*.176,.753,.06,.03,.041,.012,gold)
+      if(detail)box(i*.176,.754,.067,.009,.02,.004,ink)
+    }
     drum(0,.65,0,.34,.024,grass)
     for(let i=-3;i<=3;i++)tree(i*.104,-.209+.01*i,.73+.22*Math.cos(i),.653,i%2?leaf:0x568f39)
     if(detail)for(let i=-1;i<=1;i++)for(const j of [-1,1])box(i*.176+j*.048,.745,.001,.012,.141,.116,ink)
+    // A broken rim of pink limestone beneath the forest canopy.
+    for(let j=0;j<11;j++){
+      const a=1+j*.42,x=.733*Math.sin(a),z=.719*Math.cos(a)
+      const h=.126+.095*Math.sin(2*a)**2
+      drum(x,.037,z,.169,h,0xd69271,.106,6,a)
+      ball(x,.037+h,z,.114,.044,.112,0x54913d)
+      if(j%2)tree(x,z,.85,.047+h,0x32773a)
+    }
   },
   // Syrup Village
   4({detail,box,ball,drum,isle,tree,house,dock,gable,arch}){
@@ -187,7 +265,7 @@ export const eastBlue={
       house(i*.46,.368,.87,.17,0xb0834d)
       tree(i*.659,.145,.97);tree(i*.564,-.465,1.23)
     }
-    for(const [x,z,a] of [[-.295,.547,.28],[.249,.577,-.34],[.525,.134,-.5],[-.52,.092,.44]]){
+    for(const [x,z,a] of [[-.295,.464,.28],[.249,.456,-.34],[.525,.134,-.5],[-.52,.092,.44]]){
       const y=Math.max(.17,.166+.318*Math.sqrt(Math.max(0,1-((x+.06)/.681)**2-((z+.246)/.556)**2)))
       drum(x,y-.026,z,.069,.119,0xf7dcab,.063,10)
       drum(x,y+.089,z,.093,.092,0xb28949,.021,10)
@@ -195,6 +273,12 @@ export const eastBlue={
         drum(x,y+.125,z,.069,.022,0xd8af6a,.053,10)
         box(x+.062*Math.sin(a),y+.031,z+.062*Math.cos(a),.029,.064,.009,wood,a)
       }
+    }
+    for(const side of [-1,1]){
+      const x=-.064+side*.19
+      box(x,.727,-.317,.049,.169,.054,stone)
+      box(x,.814,-.317,.063,.022,.068,chalk)
+      if(detail)box(x,.826,-.317,.038,.004,.043,ink)
     }
     arch(-.062,.45,-.099,.146,.168,.026,stone)
     box(-.062,.516,-.116,.104,.143,.025,ink)
@@ -207,6 +291,33 @@ export const eastBlue={
     arch(.04,.18,.351,.157,.16,.022,chalk)
     if(detail)for(let j=-3;j<=3;j++)box(.04+j*.018,.233,.35,.006,.104,.01,ink)
     dock(0,.898,.16,.82)
+    // The village sits below the manor on the two sloping approaches.
+    for(const side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const x=side*(.139+j*.147),z=.421-.132*Math.sin(j*1.6)
+        const y=.17+.318*Math.sqrt(Math.max(0,1-((x+.06)/.681)**2-((z+.246)/.556)**2))
+        drum(x,y-.025,z,.065,.114,0xf5d7a1,.059,8)
+        drum(x,y+.089,z,.081,.099,0xb96e3e,.009,8)
+        if(detail)box(x,y+.019,z+.059,.026,.072,.013,wood)
+      }
+      for(let j=0;j<5;j++)box(side*(.112+j*.106),.215,.338,.112,.085,.033,chalk)
+    }
+    // North and south beaches narrow between pairs of steep grassy bluffs.
+    for(const end of [-1,1]){
+      const x=end>0?0:.301
+      for(const side of [-1,1]){
+        for(let j=0;j<3;j++){
+          const u=x+side*(.21+.068*j),z=end*(.689-.029*j),h=.296+.039*j
+          drum(u,.038,z,.127,h,0xc79967,.098,7)
+          drum(u,h+.035,z,.103,.038,grass,.093,7)
+        }
+      }
+      box(x,.176,end*.853,.176,.041,.396,0xf4c885,0,0,end*.264)
+      if(end<0){
+        dock(x,-.984,.105,.55)
+        box(x,.257,-.605,.143,.044,.379,0xe7be82,0,0,-.496)
+      }
+    }
   },
   // Baratie
   5({detail,box,ball,drum,beam,gable,circle,flag,gallery,arch}){
@@ -232,6 +343,8 @@ export const eastBlue={
         for(const h of [.02,.071])beam([x,y+h,z],[u,y+.091-h,v],.005,wood)
       })
     }
+    // Golden cornice between restaurant decks.
+    drum(0,.489,0,.566,.023,gold)
     gallery(0,.698,0,.531,.063,wood)
     box(0,.77,0,.77,.144,.66,0x85c9b0)
     gable(0,.84,0,.805,.292,.706,0x85c9b0,0xcd4b2d)
@@ -266,9 +379,18 @@ export const eastBlue={
     ball(-1.039,.213,0,.065,.132,.247,gold)
     ball(-1.081,.213,0,.035,.086,.211,ink)
     arch(0,.286,.56,.14,.164,.024,gold)
+    // Fold-out fighting platforms along both flanks of the original hull.
+    for(const side of [-1,1]){
+      box(0,.121,side*.632,1.31,.063,.366,wood)
+      for(const end of [-1,1]){
+        drum(end*.636,.09,side*.632,.183,.062,wood,.183,12)
+        beam([end*.544,.259,side*.41],[end*.544,.153,side*.636],.036,0x71412c)
+      }
+      if(detail)for(let k=-8;k<=8;k++)box(k*.078,.154,side*.638,.072,.009,.343,k%2?0xc3864e:0xd19a61)
+    }
   },
   // Arlong Park
-  6({detail,box,drum,bend,isle,tree,flag,arch}){
+  6({detail,box,drum,bend,isle,tree,flag,arch,ball,house,dock}){
     isle(0,0,1,.17,0xb5a481)
     // Short, shallow eaves leave a band of yellow wall on each floor.
     for(let j=0;j<5;j++){
@@ -284,6 +406,8 @@ export const eastBlue={
     box(0,.298,-.202,.968,.244,.849,0xc0d6df)
     box(0,.181,.513,.393,.028,.822,sea)
     for(const i of [-1,1]){
+      box(i*.494,.442,.487,.484,.033,.131,0x793737)
+      if(detail)for(let k=0;k<8;k++)box(i*(.29+k*.059),.451,.487,.018,.032,.144,tile)
       box(i*.494,.298,.487,.46,.263,.093,0x9a4935)
       drum(i*.318,.175,.479,.073,.329,0xa95834,.063,8)
       tree(i*.67,-.143,1.443)
@@ -300,17 +424,41 @@ export const eastBlue={
     flag(0,1.355,-.207,.183,ink)
     for(const i of [-1,1])box(i*.202,.161,.638,.028,.084,.626,stone)
     bend([[0,.18,.879],[0,.144,.976],[0,-.021,1.035]],.065,sea)
+    // Cocoyasi occupies the low green point beyond the compound.
+    isle(-.925,-.144,.426,.148,0x8dbd4a)
+    for(let j=0;j<5;j++){
+      const a=j*.69,x=-.994+.207*Math.sin(a),z=-.143+.234*Math.cos(a)
+      house(x,z,.712,.15,j%2?0xcb703f:0x517b8c,chalk,a)
+    }
+    for(let j=0;j<4;j++){
+      const z=-.34+j*.125
+      tree(-1.134,z,.602,.149,leaf)
+      if(detail)for(const side of [-1,1])ball(-1.134+side*.05,.291,z+.042,.023,.023,.023,0xff9023)
+    }
+    dock(-.963,.278,.119,.542)
+    isle(-1.088,-.494,.234,.197,grass)
+    house(-1.088,-.505,1.04,.201,0xb8573a)
+    for(const i of [-1,1])tree(-1.088+i*.139,-.461,.524,.179,leaf)
+    box(0,1.222,-.051,.235,.104,.051,wood)
+    box(0,1.223,-.022,.194,.079,.011,0xffdb80)
+    for(const i of [-1,0,1])box(i*.066,1.227,-.012,.011,.087,.009,ink)
+    box(0,1.164,-.022,.263,.017,.089,tile)
   },
   // Loguetown
-  7({detail,box,isle,circle,house,tower,beam,gable}){
+  7({detail,box,isle,circle,house,tower,beam,gable,dock,flag,arch}){
     isle(0,0,1,.17,0xbab39a)
     // Keep an open approach from the harbor to the scaffold.
     for(const [count,r] of [[25,.702],[17,.481]])circle(count,r,(x,z,a,j)=>{
+      if(x>.216&&x<.62&&z<-.226&&z>-.574)return
       if(z>.05&&Math.abs(x)<.343||Math.abs(x)<.46&&Math.abs(z-.078)<.195)return
       house(x,z,.72+.154*Math.cos(j*2.11),.17,j%3?tile:0xb56737,j%2?chalk:0xd9c7aa,a)
     })
     tower(0,-.205,.17,.467,.105,0x409586)
     for(const i of [-1,1])box(i*.13,.43,.324,.033,.54,.049,wood)
+    for(const side of [-1,1]){
+      beam([side*.13,.303,.324],[side*.039,.496,.324],.014,wood)
+      if(detail)for(const y of [.468,.665])box(side*.13,y,.324,.044,.027,.059,ink)
+    }
     box(0,.51,.324,.39,.045,.24,wood);box(0,.691,.324,.39,.056,.055,wood);
     box(0,.177,.308,.59,.018,.617,0xcebfac)
     if(detail)for(let k=-4;k<=4;k++){
@@ -325,6 +473,32 @@ export const eastBlue={
       beam([i*.137,.186,.33],[-i*.137,.501,.33],.016,wood)
       box(i*.131,.625,.323,.012,.155,.013,ink)
     }
+    // Stringers connect every tread to the raised scaffold.
+    for(const x of [-.244,-.171])beam([x,.179,.519],[x,.503,.327],.013,wood)
+    box(-.213,.51,.324,.117,.045,.089,wood)
     if(detail)for(let j=0;j<8;j++)box(-.209,.208+j*.04,.513-j*.023,.113,.021,.04,wood)
+    // Shopping avenue between the harbor and execution square.
+    for(const side of [-1,1]){
+      for(let j=0;j<3;j++){
+        const x=side*.249,z=.437+j*.123,h=.118+.069*(j%2)
+        box(x,.171+h/2,z,.113,h,.115,j%2?chalk:0xdeb390)
+        gable(x,.171+h,z,.123,.062,.123,wood,j%2?blue:tile)
+        box(x-side*.057,.246,z,.062,.016,.105,j%2?tile:0x329278)
+      }
+      box(side*.136,.279,.724,.028,.216,.031,wood)
+    }
+    box(0,.397,.724,.326,.059,.044,0x73432a)
+    if(detail)for(let j=-4;j<=4;j++)box(j*.029,.398,.748,.016,.028,.006,chalk)
+    dock(0,.886,.149,.727)
+    box(.413,.339,-.388,.305,.341,.249,snow)
+    box(.413,.523,-.388,.352,.037,.284,blue)
+    flag(.413,.541,-.388,.188,blue)
+    for(let i=-2;i<=2;i++)box(.413+i*.056,.423,-.258,.033,.074,.014,ink)
+    arch(.413,.171,-.241,.122,.174,.022,blue)
+    for(const i of [-1,1]){
+      beam([.164,.286,.56-i*.046],[.164,.409,.56+i*.046],.009,snow)
+      beam([.164,.298,.56-i*.006],[.164,.333,.56-i*.046],.007,gold)
+    }
+    box(.176,.353,.56,.018,.137,.121,ink)
   },
 }

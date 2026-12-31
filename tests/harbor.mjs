@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {Raycaster,Vector3} from 'three'
+import {Box3,Raycaster,Vector3} from 'three'
 import {places} from '../src/data/places.js'
 import {shipsAt} from '../src/catalog/island-ships.js'
 import {buildModel} from '../src/scene/models.js'
@@ -15,9 +15,17 @@ assert.deepEqual(namesAt(26,'marine-battleship'),['Sentomaru'])
 assert.deepEqual(namesAt(27,'noah'),[])
 assert.deepEqual(namesAt(28,'mini-merry-ii'),['Monkey D. Luffy','Roronoa Zoro','Usopp','Nico Robin'])
 
+// Even the bottom of Weatheria’s balloon must clear the sea at both zoom levels.
+for(const id of [15,61])for(const detail of [false,true]){
+  const model=buildModel(places[id],detail)
+  animateModel(model)
+  assert(new Box3().setFromObject(model).min.y>.3,places[id].name+' clears the ocean')
+  disposeModel(model)
+}
+
 const expected={
   0:[],5:['Going Merry'],
-  8:['Going Merry'],17:['Going Merry'],18:[],19:[],
+  8:['Going Merry'],15:['Going Merry','Maxim'],17:['Going Merry'],18:[],19:[],
   20:['Thousand Sunny','Mini-Merry II'],21:['Thousand Sunny','Polar Tang','Victoria Punk','Jewelry Margherita',
     'Nostra Castello','Liberal Hind','Grudge Dolph','Stay Tune','Hanjomaru','Marine Battleship'],23:['Marine Battleship'],
   24:['Moby Dick','Marine Battleship'],
@@ -40,6 +48,15 @@ for(const place of places){
     assert.ok(roster.includes(mount.name))
     const [ship]=mount.children
     const record=mount.userData.ship
+    if(id===15){
+      const {x,y,z}=mount.position
+      assert(y>.9,'Sky ships are above the Blue Sea')
+      if(record.key==='going-merry'){
+        const ray=new Raycaster(new Vector3(x,2,z),new Vector3(0,-1,0))
+        const cloud=ray.intersectObjects(scene.children.filter(node=>node!==harbor),true)[0]
+        assert(cloud&&Math.abs(cloud.point.y-y)<.09,'Merry rests on the White Sea')
+      }
+    }
     if(record.crewStop!=null){
       const names=ship.children[1].children.map(actor=>actor.name)
       if(id===5)assert.deepEqual(names,['Monkey D. Luffy','Roronoa Zoro','Nami','Usopp'])

@@ -25,6 +25,10 @@ export const outposts={
       tree(.447*i,-.544,.754,.17,leaf)
       for(let j=0;j<3;j++)box(i*.284,.178,.463+.061*j,.239,.014,.052,j%2?0xa47649:0x769842)
     }
+    for(const side of [-1,1]){
+      box(-.061+side*.126,.341,.399,.058,.043,.151,wood)
+      if(detail)box(-.061+side*.126,.364,.399,.022,.021,.161,chalk)
+    }
     box(-.061,.355,.399,.309,.039,.127,ink)
     for(const side of [-1,1]){
       const x=-.048+side*.562
@@ -35,6 +39,16 @@ export const outposts={
       }
     }
     box(.019,.181,-.471,.997,.012,.06,0xd1bb93)
+    // Smaller farmsteads face the lanes outside the dojo wall.
+    for(const side of [-1,1]){
+      for(let j=0;j<4;j++){
+        const x=side*(.686-.052*j),z=.031+j*.158
+        box(x,.227,z,.111,.117,.123,0xe8c69a)
+        gable(x,.284,z,.126,.069,.145,chalk,j%2?ink:0x465968)
+        if(detail)box(x,.226,z+.063,.047,.09,.013,wood)
+      }
+    }
+    box(-.061,.178,.594,.09,.012,.379,0xc3ac87)
   },
   // Tequila Wolf
   54({detail,add,box,beam,arch}){
@@ -56,6 +70,10 @@ export const outposts={
       for(const i of [-1,1]){
         box(x,.473,i*.174,.079,.161,.064,0x8c949e)
         box(x,.562,i*.174,.088,.022,.071,snow)
+        if(detail&&j<4)for(let k=1;k<=5;k++){
+          const a=k*pi/6
+          box(x+.1465+.135*Math.cos(a),.246+.135*Math.sin(a),i*.181,.044,.023,.012,0xc8d1d9,0,a)
+        }
         if(j<4)arch(x+.1465,-.029,i*.158,.291,.42,.041,0xc0beb8)
         if(detail)for(let k=0;k<4;k++)box(x,.139+k*.085,i*.174,.089,.009,.023,0xb7bdc8)
       }
@@ -85,9 +103,24 @@ export const outposts={
     box(-.78,.793,.047,.354,.032,.039,ink)
     beam([-.887,.61,.047],[-.703,.791,.047],.012,wood)
     if(detail)beam([-.623,.781,.047],[-.623,.601,.047],.005,ink)
+    // A work platform suspended from the last two piers. Keep the
+    // carriageway and the open water between vaults unobstructed.
+    box(-.921,.293,.337,.633,.043,.272,wood)
+    for(let j=0;j<3;j++){
+      const x=-1.173+j*.244
+      beam([x,.129,.19],[x,.283,.456],.017,wood)
+      box(x,.359,.466,.016,.149,.019,wood)
+    }
+    box(-.916,.427,.466,.592,.018,.018,wood)
+    for(let j=0;j<4;j++){
+      const x=-1.128+.104*j
+      box(x,.369,.353,.095,.102,.107,stone)
+      box(x,.423,.353,.098,.018,.109,snow)
+    }
+    beam([-.883,.789,.044],[-.918,.557,.397],.011,ink)
   },
   // Dawn Island
-  55({detail,levels,add,isle,tree,house,castle,dock,mill}){
+  55({detail,levels,add,isle,tree,house,castle,dock,mill,box,tower,arch,rim,drum}){
     isle(0,0,1,.192,0x55884c,0x74746b,0xb4ac88)
     for(const [x,z,r,h] of [[.027,-.326,.473,.676],[.386,-.187,.372,.482],[-.337,-.267,.343,.412],[.062,.035,.444,.417]]){
       add(new T.SphereGeometry(1,levels,detail?14:7,0,tau,0,pi*.506).scale(r,h,r*.816),0x307e50,x,.191,z)
@@ -96,6 +129,10 @@ export const outposts={
       const a=j*tau/19,x=.59*Math.sin(a),z=-.161+.367*Math.cos(a)
       const h=.29+.104*Math.cos(3*a)
       add(new T.SphereGeometry(1,levels,detail?12:6).scale(.149,h,.141),j%3?0x277544:0x468435,x,.181,z)
+    }
+    for(let j=0;j<8;j++){
+      const a=j*pi/7
+      tree(.524*Math.cos(a),-.265-.488*Math.sin(a),.732,.191,j%2?0x2d683a:leaf)
     }
     castle(-.511,.114,.19,.456,0x506178,0xc1b399)
     mill(.465,.32,.19,.616)
@@ -106,9 +143,37 @@ export const outposts={
       if(detail)tree(x,.337,.52,.196,j%2?0x317347:leaf)
     }
     dock(-.069,.807,.168,.653)
+    // Separate the walled Goa quarter from the windmill village.
+    isle(-.659,.176,.349,.193,0xbda577)
+    for(let j=0;j<9;j++){
+      const a=.016+j*.397,x=-.641+.264*Math.cos(a),z=.122+.264*Math.sin(a)
+      if(j===4)continue
+      box(x,.283,z,.066,.184,.113,0xb99f79,-a)
+      if(j%3===0)tower(x,z,.364,.099,.057,0x596f81,chalk)
+      house(-.641+.174*Math.cos(a),.122+.174*Math.sin(a),.447,.194,j%2?tile:ink)
+    }
+    for(let j=0;j<9;j++){
+      const x=-.719+j*.042,z=.436+.051*Math.sin(j*2.7)
+      box(x,.222,z,.093,.076+(j%3)*.033,.067,j%2?0x796451:0x786f65,j,.21*j)
+    }
+    // Gray Terminal spills down from the great gate toward the coast.
+    isle(-.523,.53,.288,.188,0x8c7661,0x61534a)
+    arch(-.632,.191,.421,.164,.243,.038,0xc0a480)
+    for(let k=0;k<16;k++){
+      const x=-.707+.101*(k%4),z=.493+.065*Math.floor(k/4)
+      box(x,.227,z,.094,.129-.019*(k%3),.084,k%2?stone:0x68594d,k,.28)
+      if(detail&&k%3===0)rim(x,.291,z,.043,.012,ink,true)
+    }
+    for(let i=0;i<4;i++){
+      house(-.812+.092*i,.249,.46,.197,wood,0xcfb189)
+      box(-.787+i*.083,.272,.191,.088,.164,.035,chalk)
+    }
+    drum(.275,.434,-.045,.139,.174,0x386838,.124,9)
+    house(.275,-.045,1.02,.608,0x683e2e,0xbb8254)
+    if(detail)box(.336,.783,.009,.034,.15,.039,stone)
   },
   // Kuraigana Island
-  56({detail,box,drum,bend,isle,tree,tower,castle,beam,gable}){
+  56({detail,box,drum,bend,isle,tree,tower,castle,beam,gable,arch}){
     isle(0,0,1,.17,0x526555,0x50495e)
     castle(0,-.153,.17,.989,0x33244e,0x75667d)
     box(0,.457,.191,.443,.57,.327,0x63536a)
@@ -126,12 +191,25 @@ export const outposts={
       bend([[i*.593,.171,-.101],[i*.733,.479,-.17],[i*.757,.911,-.263],[i*.53,.997,-.289],[i*.583,.884,-.291]],.047,0x29233e)
       if(detail)for(let k=0;k<6;k++)box(i*(.217+.054*k),.192,.498+.037*Math.sin(k),.082,.047,.119,0x736b78,k)
     }
+    for(const side of [-1,1]){
+      box(side*.189,.434,.371,.039,.514,.074,stone)
+      drum(side*.189,.683,.371,.049,.167,ink,.002,5)
+    }
     box(0,.356,.361,.289,.368,.019,0x332442)
     gable(0,.539,.364,.268,.185,.021,0x382844,stone)
     if(detail)for(let j=-2;j<=2;j++)box(j*.047,.391,.377,.018,.438-.045*Math.abs(j),.014,gold)
+    // A broken abbey arcade leads through the ruins to the intact keep.
+    for(const side of [-1,1]){
+      arch(side*.302,.164,.556,.217,.279,.042,0x756c79)
+      for(let j=0;j<4;j++){
+        const x=side*(.418+j*.073),z=.521-.082*j
+        drum(x,.169,z,.057,.091+.067*(j%3),0x6a6273,.049,7)
+      }
+    }
+    for(let j=0;j<6;j++)box(.026*Math.sin(j*3),.181,.419+j*.069,.208,.021,.063,0x827785)
   },
   // Boin Archipelago
-  57({detail,add,ball,drum,bend,circle}){
+  57({detail,add,ball,drum,bend,circle,tree}){
     // Broad, ribbed leaves curl up from beneath the water to pointed tips.
     circle(8,1,(u,v,a,j)=>{
       const lift=.64+.13*Math.sin(j*2.7),n=detail?16:8
@@ -159,7 +237,32 @@ export const outposts={
       ball(u*.615,.209+h,v*.615,.083,.061,.083,j%3?0x8dc94e:0xf9af4c)
     })
     ball(0,.162,0,.339,.099,.339,0x622932)
+    circle(8,.158,(x,z,a)=>{
+      bend([[x,.23,z],[x*.74,.289,z*.74],[x*.48,.334,z*.48]],.017,0xde6477)
+    })
     circle(14,.259,(x,z)=>drum(x,.225,z,.039,.127,chalk,0))
+    // Forest of Gluttony sprouts on the thick inner folds of each leaf.
+    circle(8,.544,(x,z,a,j)=>{
+      const h=.19+.056*(j%3)
+      bend([[x,.219,z],[x*.944,.284,z*.944],[x*1.042,.206+h,z*1.042]],.018,wood)
+      const u=x*1.042,v=z*1.042
+      ball(u,h+.214,v,.106,.113,.11,j%2?0x51a447:0xa0bc46)
+      for(const side of [-1,1])ball(u+side*.073,h+.186,v+.067,.043,.059,.046,j%2?0xf88132:0xf9cf4c)
+    })
+    // Dense fruit clusters stay clear of Greenstone's central mouth.
+    circle(8,.731,(x,z,a,j)=>{
+      tree(x,z,.842,.248,j%2?0x71a734:0x358345)
+      for(const side of [-1,1])ball(x+side*.067,.413,z+.071,.047,.064,.043,j%2?0xfe9854:gold)
+    })
+    for(const [x,z,r] of [[-1.024,-.887,.279],[1.113,-.713,.214]]){
+      drum(x,-.064,z,r*.51,.142,0x397d44,r*.72,9)
+      drum(x,.072,z,r*.39,.034,0x842f45)
+      circle(8,r,(u,v,a)=>{
+        bend([[x+u*.36,.068,z+v*.36],[x+u*.79,.106,z+v*.79],[x+u,.225,z+v]],r*.19,leaf)
+        drum(x+u,.205,z+v,r*.19,.095,0xe99242,.003,6)
+        if(detail)drum(x+u*.44,.093,z+v*.44,.021,.051,chalk,.002,6)
+      })
+    }
   },
   // Karakuri Island
   58({detail,box,ball,drum,circle,isle,beam}){
@@ -188,16 +291,37 @@ export const outposts={
       beam([-.418,.887-i*.211,-.113],[.418,.887+i*.211,-.113],.035,0x7091af)
       for(const j of [-1,1])ball(.416*i,1.097+.031*j,-.115,.046,.048,.045,snow)
     }
+    for(const side of [-1,1]){
+      const x=side*.418
+      beam([x,1.098,-.167],[x,1.098,-.043],.067,0x546c89)
+      if(detail)box(x,1.098,-.039,.089,.016,.013,snow,0,.49)
+    }
     ball(0,1.263,-.092,.153,.177,.153,0xccedff)
     if(detail)for(const i of [-1,1])ball(i*.057,1.274,.042,.032,.039,.019,0x6994b6)
+    // Baldimore's lower works sit on the ice between the furnaces.
+    circle(11,.703,(x,z,a,j)=>{
+      const h=.108+.039*(j%3)
+      box(x,.151+h/2,z,.138,h,.114,0x819db7,a)
+      box(x,.159+h,z,.158,.039,.127,snow,a)
+      box(x+.062*Math.sin(a),.213,z+.062*Math.cos(a),.076,.069,.013,0xffcf78,a)
+    },pi/11)
+    for(const side of [-1,1]){
+      const x=side*.257
+      beam([x,.284,.606],[side*.151,.491,.174],.034,0x587696)
+      drum(x,.185,.606,.051,.23,0x63849b)
+      drum(x,.407,.606,.064,.041,snow)
+    }
   },
   // Momoiro Island
-  59({detail,ball,drum,circle,isle}){
+  59({detail,ball,drum,circle,isle,bend}){
     isle(0,0,1,.149,0xf5a4c3,0xe385a2,0xffd7df)
     for(const i of [-1,1]){
       drum(.179*i,.138,0,.145,.617,0xf3bdad,.221,9)
       circle(9,.139,(x,z,a,j)=>{
         drum(.179*i+x,.144,z,.028,.494,j%2?0xf9c9b0:0xe9a495,.061,6)
+      })
+      circle(7,.181,(x,z,a,j)=>{
+        ball(.179*i+x,.663,z,.091,.137,.089,j%2?0xff94af:0xffbfd0)
       })
       ball(.286*i,.937,0,.454,.497,.534,0xcd396b,-i*.411)
       ball(.286*i,1.365,0,.147,.089,.147,0xffacb7)
@@ -214,6 +338,16 @@ export const outposts={
       ball(x,h+.173,z,.21,.128,.196,k%2?0xe34a74:0xfa7593)
       if(detail)circle(5,.128,(u,v)=>ball(x+u,h+.226,z+v,.082,.068,.084,pink))
     })
+    // The path winds between pink-roofed turrets at the foot of the trees.
+    for(const side of [-1,1]){
+      for(let j=0;j<5;j++){
+        const x=side*(.168+.098*j),z=.336-.044*j
+        drum(x,.147,z,.051,.159,0xffddd8,.066,8)
+        drum(x,.298,z,.087,.119,j%2?0xb94172:0xea5d91,.007,8)
+        if(detail)ball(x,.423,z,.017,.024,.017,gold)
+      }
+    }
+    bend([[0,.155,.826],[-.047,.159,.581],[.058,.16,.431],[0,.164,.271]],.039,0xffd0b1)
   },
   // Namakura Island
   60({detail,levels,add,box,drum,bend,isle,tree,house}){
@@ -244,15 +378,27 @@ export const outposts={
     box(0,.419,.277,.448,.191,.326,0x9e5537)
     box(0,.312,.277,.501,.034,.369,wood)
     drum(0,.513,.277,.438,.116,0x443146,.11,4,pi/4)
+    for(const side of [-1,1]){
+      box(side*.139,.409,.445,.087,.081,.013,0xffb33e)
+      if(detail)for(let j=-1;j<=1;j++)box(side*.139+j*.028,.409,.455,.008,.087,.009,ink)
+    }
     box(0,.401,.443,.085,.149,.023,ink)
     if(detail)for(let k=-2;k<=2;k++)if(k)box(k*.082,.436,.445,.051,.056,.014,0xffb05b)
+    // Leaning roofs on the far edge and a stair up to the stilt shrine.
+    for(const side of [-1,1])for(let j=0;j<3;j++){
+      const x=side*(.281+j*.104),z=.069+.126*j,h=.152+.052*(j%2)
+      box(x,.168+h/2,z,.108,h,.11,0x794634,0,side*.124)
+      drum(x,.16+h,z,.116,.087,ink,.021,4,pi/4)
+      box(x,.247,z+.059,.042,.062,.009,0xffbb4e)
+    }
+    for(let j=0;j<6;j++)box(0,.307-j*.022,.487+j*.04,.151,.023,.052,wood)
   },
   // Mary Geoise
-  62({detail,box,ball,circle,drum,rim,isle,house,tower,arch}){
+  62({detail,box,ball,circle,drum,rim,isle,tower,arch}){
     isle(0,0,1,.379,grass,cliff)
     // Pangaea Castle: stepped wings, deep window bays and a tall central spire.
     for(let j=-2;j<=2;j++){
-      const x=j*.233,z=-.127+.068*Math.abs(j),h=[.919,.621,.751][Math.abs(j)]
+      const x=j*.233,z=-.386+.068*Math.abs(j),h=[.919,.621,.751][Math.abs(j)]
       box(x,.377+h/2,z,.254,h,.423,snow)
       drum(x,.377+h,z,.271,.176,0x428da1,.038,4,pi/4)
       for(const i of [-1,1]){
@@ -267,25 +413,55 @@ export const outposts={
         }
       }
     }
-    tower(0,-.127,1.301,.467,.063,0x387585,chalk)
+    tower(0,-.386,1.301,.467,.063,0x387585,chalk)
     for(const side of [-1,1]){
-      tower(side*.656,.009,.379,.593,.093,0x428da1,snow)
-      box(side*.615,.581,.009,.179,.409,.294,chalk)
+      tower(side*.656,-.25,.379,.593,.093,0x428da1,snow)
+      box(side*.615,.581,-.25,.179,.409,.294,chalk)
     }
     circle(23,.91,(x,z,a,j)=>{
       if(z>.81)return
       ball(x,.226+.052*Math.sin(5*a),z*.918,.21,.091,.177,j%2?snow:0xd9eeff)
     })
-    box(0,.391,.465,.26,.022,.733,0xf6e6db)
-    arch(0,.394,.508,.323,.334,.061,0xc9a972)
-    for(const i of [-1,1]){
-      tower(i*.174,.511,.379,.297,.047,0x428da1,chalk)
-      for(let j=0;j<3;j++)house(i*(.283+.126*j),.427,.588,.381,0x73a5bd,snow)
-      if(detail)for(let k=1;k<5;k++)box(i*.029*k,.476,.509,.009,.166,.012,ink)
+    // Domain of the Gods. Keep the wide processional axis clear through
+    // three blocks of white villas and two paved fountain squares.
+    const paving=0xe3e1d7
+    box(0,.388,.312,.237,.018,.994,paving)
+    for(const [z,w] of [[.017,1.52],[.284,1.386],[.522,1.05]]){
+      box(0,.386,z,w,.016,.076,paving)
     }
+    for(const side of [-1,1]){
+      const plaza=side*.398
+      box(plaza,.388,.281,.227,.018,.185,paving)
+      drum(plaza,.397,.281,.078,.024,chalk)
+      drum(plaza,.421,.281,.068,.007,0x6bbdcd)
+      drum(plaza,.428,.281,.013,.055,stone)
+      ball(plaza,.487,.281,.042,.012,.042,chalk)
+      for(const [row,z] of [.122,.414,.633].entries()){
+        for(let j=0;j<4-row;j++){
+          const x=side*(.248+.152*j),h=.107+.031*((row+2*j)%3)
+          box(x,.38+h/2,z,.135,h,.128,snow)
+          box(x,.38+h,z,.145,.017,.14,chalk)
+          drum(x,.388+h,z,.112,.082,j%2?0x80b6c3:0x538da2,.026,4,pi/4)
+          if(j===0||row===0&&j===3)tower(x+side*.048,z+.035,.383,h+.066,.034,0x41778e,snow)
+          if(detail)for(const k of [-1,0,1]){
+            box(x+k*.039,.381+h*.51,z+.065,.018,k?.056:.092,.008,0x527481)
+            box(x+k*.039,.381+h*.55,z-.065,.017,.048,.008,0x527481)
+          }
+        }
+      }
+      for(let j=0;j<6;j++){
+        const z=.089+j*.116,x=side*.145
+        drum(x,.38,z,.009,.058,wood)
+        ball(x,.466,z,.027,.056,.028,leaf)
+      }
+      tower(side*.135,.72,.379,.224,.042,0x58889a,chalk)
+      if(detail)for(let k=1;k<=4;k++)box(side*.023*k,.48,.721,.008,.164,.012,ink)
+    }
+    arch(0,.394,.72,.271,.267,.043,0xc9a972)
+    ball(0,.635,.743,.034,.034,.011,gold)
   },
   // Hachinosu
-  63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship}){
+  63({parts,detail,add,box,ball,beam,drum,circle,isle,tree,house,dock,ship,gable}){
     isle(0,0,1,.177,0x89724a,0x675a4b)
     // Carve the sockets directly into the rock and shade their inner walls.
     {
@@ -308,6 +484,9 @@ export const outposts={
         color.setXYZ(i,tone.r,tone.g,tone.b)
       }
     }
+    // Fracture running down the brow above the left socket.
+    const crack=[[-.112,1.312,.085],[-.086,1.217,.249],[-.151,1.182,.264],[-.181,1.063,.337]]
+    for(let j=1;j<crack.length;j++)beam(crack[j-1],crack[j],.014,0x96673b)
     drum(0,.177,-.117,.414,.498,0xe5bd73,.396,10)
     for(let j=-3;j<=3;j++)box(.083*j,.481,.232-.009*j*j,.076,.279,.119,0xf7cd7a)
     for(const i of [-1,1]){
@@ -328,13 +507,28 @@ export const outposts={
       house(x,z,.617+.139*Math.sin(k*2),h,k%3===0?tile:ink,k%2?stone:chalk,a)
     },j*.185)
     dock(-.033,.823,.146,.688);ship(.654,.692,.511,true)
+    // Vertical pirate shanties spill down the rear slope into a second quay.
+    for(let j=-4;j<=4;j++){
+      const x=.119*j,z=-.717+.683*x*x,h=.241+.093*((j+5)%3)
+      box(x,.167+h/2,z,.109,h,.133,j%2?0x9c5e37:0xaf8758)
+      drum(x,.166+h,z,.104,.091,j%2?tile:ink,.013,4,pi/4)
+      if(detail)for(let k=0;k<3;k++)box(x,.218+.074*k,z-.069,.067,.039,.011,ink)
+    }
+    for(const side of [-1,1]){
+      dock(side*.259,.807,.132,.512)
+      box(side*.242,.24,.723,.184,.168,.127,0x835338)
+      gable(side*.242,.324,.723,.211,.087,.148,wood,ink)
+    }
   },
   // Lodestar Island
-  64({add,ball,drum,rim,bubble,circle,isle,woods,town}){
+  64({detail,box,add,ball,drum,rim,bubble,circle,isle,woods,town,beam}){
     // The route chart establishes a destination only. Use a Log Pose emblem.
     isle();woods(12,.741)
     drum(0,.169,0,.341,.273,stone,.236)
     drum(0,.439,0,.448,.081,wood,.469)
+    circle(detail?36:12,.426,(x,z,a,j)=>{
+      box(x,.524,z,.013,.012,j%3?.031:.057,gold,a)
+    })
     rim(0,.518,0,.459,.018,gold)
     circle(3,.236,(x,z,a,j)=>{
       const y=.689,dir=[.448,1.124,2.844][j]
@@ -350,6 +544,14 @@ export const outposts={
       bubble(x,y,z,.189)
     },pi)
     town(6,.526,.17,0xa87041)
+    // Three brass arms follow the three bearings on the Log Pose emblem.
+    for(const a of [.448,1.124,2.844]){
+      const x=Math.sin(a),z=Math.cos(a)
+      beam([.287*x,.366,.287*z],[.548*x,.231,.548*z],.034,gold)
+      for(const side of [-1,1]){
+        beam([.548*x,.231,.548*z],[.453*x+side*.079*z,.231,.453*z-side*.079*x],.019,0xa12e35)
+      }
+    }
   },
   // Winner Island
   65({detail,add,ball,drum,circle,isle,tree,ship}){
@@ -366,6 +568,10 @@ export const outposts={
         pos.setXYZ(i,u*w+.067*t*Math.sin(13*z),pos.getY(i)+.126*u+.021*t*Math.cos(a*4),v*w)
       }
       rock.computeVertexNormals()
+      circle(6,r*.81,(u,v,a,j)=>{
+        const rise=h*(.23+.05*(j%3))
+        drum(x+u,.132,z+v,r*.34,rise,shade,r*.117,6)
+      })
       add(rock,shade,x,.129+h/2,z)
       ball(x+.067*Math.sin(13*z),.139+h,z,r*.728,.064,r*.711,0x858853)
       for(let j=0;j<3;j++){
@@ -388,5 +594,13 @@ export const outposts={
       tree(x,z,.41,.275,0x426644)
     }
     ship(.627,.691,.637,true)
+    // Broken offshore stacks step down to the sea on the western side.
+    for(let j=0;j<6;j++){
+      const a=-1.023-.351*j,x=.797*Math.sin(a),z=.757*Math.cos(a)
+      const h=.211+.322*Math.sin(2*a)**2
+      drum(x,-.068,z,.137,h,0x716956,.091,7)
+      ball(x,h-.069,z,.107,.041,.103,0x81834f)
+      if(j%2)tree(x,z,.468,h-.047,0x405e39)
+    }
   },
 }

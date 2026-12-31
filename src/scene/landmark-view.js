@@ -2,7 +2,7 @@ import {H,W} from '../data/chart.js'
 import {places} from '../data/places.js'
 import {landmarkPoint,landmarks} from '../data/sea-chart.js'
 import {blueLanding} from './blue-seas.js'
-import {chartTilt,siteWidth} from './tide.js'
+import {chartTilt,siteWidth,skyLift} from './tide.js'
 import {provinces} from './islands/wano.js'
 
 function province(name,yaw,tilt){
@@ -30,8 +30,8 @@ const districts={
   'Nanohana':[.201,.237,.648,-.29,.976],
   'Tamarisk':[.725,.258,.224,-1.11,.96],
   'Mock Town':[-.481,.22,.311,-.381,.694],
-  'Upper Yard':[-.22,.55,-.482,2.53,.77],
-  'Angel Island':[.463,.594,.021,-1.43,.68],
+  'Upper Yard':[-.22,skyLift+.55,-.482,2.53,.77],
+  'Angel Island':[.463,skyLift+.594,.021,-1.43,.68],
   'Harahettania':[0,.383,0,.374,.694],
   'Blue Station':[.848,.27,.604,-1.56,1.02],
   'Scrap Island':[-.194,.245,-.969,2.859,.868],

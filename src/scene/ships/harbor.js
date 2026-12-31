@@ -1,3 +1,4 @@
+import {skyLift} from '../tide.js'
 import {BufferAttribute,BufferGeometry,Group} from 'three'
 import {shipsAt} from '../../catalog/island-ships.js'
 import {crewAt} from '../../data/crew.js'
@@ -165,7 +166,7 @@ export function addHarbor(model,visit,globeScale=0){
     const draft=ship.crewStop!=null?0:ship.key==='polar-tang'?.39:ship.key==='coffin-boat'?.18:.31
     // Keep the Sunny on the same waterline as the incoming route. Noah
     // floats higher outside the dome.
-    const altitude=ship.key==='maxim'?.72:visit===27&&ship.key==='noah'?.38:0
+    const altitude=visit===15?skyLift+(ship.key==='maxim'?.72:.33):visit===27&&ship.key==='noah'?.38:0
     mount.position.set(x,draft*scale+altitude,z)
     if(note==='Wreck'){
       mount.rotation.z=-.49
