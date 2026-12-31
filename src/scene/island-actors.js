@@ -31,7 +31,7 @@ const leads={
 // foliage or rooftops can otherwise beat the ground in the sight-line test.
 const floors={
   6:.17,9:.17,11:.17,17:.17,19:.17,22:.17,25:.17,27:.11,28:.115,29:.17,
-  32:.616,36:.546,59:.149
+  32:.616,34:.17,36:.546,59:.149
 }
 // Tight spaces on the ridge, Wano's inner island and Zou's lookout.
 const units={8:.115,30:.036,32:.105}
