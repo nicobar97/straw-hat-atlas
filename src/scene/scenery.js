@@ -19,6 +19,16 @@ export function scenery(seed){
     return positions.length/3-1
   }
   const face=(a,b,c)=>indices.push(a,b,c)
+  // Apply a local footprint correction to just the newly added structure.
+  // Its anchor, height and the rest of the batch are unchanged.
+  function footprint(x,z,width,depth,build){
+    const first=positions.length
+    build()
+    for(let i=first;i<positions.length;i+=3){
+      positions[i]=x+(positions[i]-x)*width
+      positions[i+2]=z+(positions[i+2]-z)*depth
+    }
+  }
   function join(a,b){
     for(let i=0;i<a.length;i++){
       const j=(i+1)%a.length
@@ -67,7 +77,7 @@ export function scenery(seed){
     geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
     return geo
   }
-  return {vertex,face,loft,drum,box,random,pick,geometry}
+  return {vertex,face,loft,drum,box,random,pick,geometry,footprint}
 }
 
 export function projectTerrain(geometry,flat,tilt=.67){
@@ -85,8 +95,8 @@ export function projectTerrain(geometry,flat,tilt=.67){
   return geometry
 }
 
-export function district(world,flat,geo,name,material=paint){
-  const globe=new T.Mesh(projectTerrain(geo.clone(),false),material)
+export function district(world,flat,geo,name,material=paint,globeGeo=geo.clone()){
+  const globe=new T.Mesh(projectTerrain(globeGeo,false),material)
   globe.name=name
   globe.receiveShadow=true
   world.add(globe)

@@ -81,7 +81,8 @@ export function shelf(flat,models,surf=[]){
   }
   // Shallow banks outside the physical shore. Only water depth enters
   // this texture. Every beach and headland is raised geometry.
-  for(const {x,y,r,extra} of surf){
+  for(const {x,y,r,extra,chartOnly} of surf){
+    if(chartOnly!=null&&chartOnly!==flat)continue
     const cx=w*(.5+x/3600),cy=h*(.5-y/H),n=Math.ceil(2*r*w/3600)
     for(let j=Math.max(0,Math.floor(cy-n));j<Math.min(h,cy+n);j++)for(let i=Math.floor(cx-n);i<cx+n;i++){
       const d=Math.sqrt((i+.5-cx)**2+(j+.5-cy)**2)*3600/w

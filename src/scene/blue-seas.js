@@ -10,6 +10,33 @@ import {district,scenery} from './scenery.js'
 const {sin,cos,min,max,sqrt,PI}=Math
 const units=W/4096
 const sand=0xf5c580,limestone=0xb79471,snow=0xf4f8fc
+
+// A chart pixel spans less ground east–west as the meridians converge.
+// In northern East Blue that reduced widths to about a third of their
+// drawn size. Share the correction between both axes to preserve area.
+export function eastBlueScale(y){
+  const ratio=min(1,2*H/W*cos(y*PI/H))
+  const depth=sqrt(ratio)
+  return {width:1/depth,depth}
+}
+
+// Lay out the island in its own east/south tangent plane. Convert the
+// corrected points back to chart coordinates BEFORE cutting out ports,
+// sailing lanes and the surf. The overhead map keeps the original outline.
+export function eastBlueOutline(poly){
+  const xs=poly.filter((_,i)=>!(i%2)),ys=poly.filter((_,i)=>i%2)
+  const cx=(min(...xs)+max(...xs))/2,cy=(min(...ys)+max(...ys))/2
+  const lat=chartPoint(cx,cy).y*PI/H,cl=cos(lat),sl=sin(lat)
+  const step=eastBlueScale(chartPoint(cx,cy).y).depth*PI*units/H
+  const outline=[]
+  for(let i=0;i<poly.length;i+=2){
+    const east=(poly[i]-cx)*step,south=(poly[i+1]-cy)*step
+    const along=cl-south*sl
+    outline.push(cx+Math.atan2(east,along)*4096/(2*PI),
+      cy+(Math.atan2(sl+south*cl,Math.hypot(along,east))-lat)*H/(PI*units))
+  }
+  return outline
+}
 // Heights are driven by distance to the measured shore. A ring may have
 // concave bays and narrow channels, so a scaled copy won't do as a contour.
 function distance(poly,x,z){
@@ -87,7 +114,7 @@ function peak(s,x,z,y,r,cold){
     [y+h*.68,r*.34,0xb09e85,lean*.66],[y+h*.73,r*.31,top,lean*.73],
     [y+h,0,top,lean]],8,s.random()*PI,.93,.6)
 }
-function landscape(poly,id,s,cuts,surf,villages){
+function landscape(poly,id,s,cuts,surf,villages,correct=false){
   const xs=poly.filter((_,i)=>!(i%2)),ys=poly.filter((_,i)=>i%2)
   const left=min(...xs),right=max(...xs),top=min(...ys),bottom=max(...ys)
   const box=chartPoint(left,top),end=chartPoint(right,bottom)
@@ -155,12 +182,19 @@ function landscape(poly,id,s,cuts,surf,villages){
       }
       const {x,z,d,h}=p
       if(d<coast+1||p.room<17)continue
-      if(d>11&&h>10&&s.random()<.23){
-        peak(s,x,z,h,min(d*.68,9+s.random()*9),cold)
-      }else if(h<12&&s.random()<(step>6?.31:.18)){
-        tree(s,x,z,h,step*(.29+s.random()*.28),pine)
-      }else if(d<8&&s.random()<.22){
-        s.loft(x,z,[[h-3,step*.53,crag],[h+1.4,step*.36,limestone],[h+3,0,limestone]],5,id,.7,.42)
+      const detail=()=>{
+        if(d>11&&h>10&&s.random()<.23){
+          peak(s,x,z,h,min(d*.68,9+s.random()*9),cold)
+        }else if(h<12&&s.random()<(step>6?.31:.18)){
+          tree(s,x,z,h,step*(.29+s.random()*.28),pine)
+        }else if(d<8&&s.random()<.22){
+          s.loft(x,z,[[h-3,step*.53,crag],[h+1.4,step*.36,limestone],[h+3,0,limestone]],5,id,.7,.42)
+        }
+      }
+      if(!correct)detail()
+      else{
+        const {width,depth}=eastBlueScale(z)
+        s.footprint(x,z,width,depth,detail)
       }
     }
     previous=next
@@ -170,6 +204,7 @@ function landscape(poly,id,s,cuts,surf,villages){
 // Partition by sea for frustum culling and independent chart wrapping.
 export function blueSeas(world,flat){
   const batches=new Map(),surf=[]
+  const east=scenery(1862),chartShore=[],globeShore=[]
   const batch=(x,y)=>{
     const sea=(x<0?'W':'E')+(y<0?'N':'S')
     if(!batches.has(sea))batches.set(sea,scenery(1861+batches.size))
@@ -177,16 +212,31 @@ export function blueSeas(world,flat){
   }
   coastlines.forEach((poly,id)=>{
     const {x,y}=chartPoint(poly[0],poly[1])
-    landscape(poly,id,batch(x,y),lanes,surf,villages)
+    const local=x>0&&y<0
+    landscape(poly,id,batch(x,y),lanes,local?chartShore:surf,villages)
+    if(local)landscape(eastBlueOutline(poly),id,east,lanes,globeShore,villages,true)
   })
-  const towns=scenery(871)
+  const towns=scenery(871),globeTowns=scenery(871)
   for(const p of villages){
-    hamlet(batch(p.x,p.y),p,surf)
+    const local=p.region==='East Blue'
+    hamlet(batch(p.x,p.y),p,local?chartShore:surf)
     settlement(towns,p,5)
+    if(local){
+      const {x,y}=p,{width,depth}=eastBlueScale(y)
+      const shore=[]
+      east.footprint(x,y,width,depth,()=>hamlet(east,p,shore))
+      globeTowns.footprint(x,y,width,depth,()=>settlement(globeTowns,p,5))
+      for(const q of shore)globeShore.push({x:x+(q.x-x)*width,y:y+(q.y-y)*depth,r:q.r})
+    }else settlement(globeTowns,p,5)
   }
-  for(const p of blueLands)if(p.kind==='wall')spans(towns,p.x,p.y,p.y<0?129:p.x<0?170:114)
-  const structures=district(world,flat,towns.geometry(),'Kingdoms, outposts and bridges')
-  const layers=Array.from(batches,([name,batch])=>district(world,flat,batch.geometry(),'Four Blues · '+name))
+  for(const p of blueLands)if(p.kind==='wall'){
+    for(const s of [towns,globeTowns])spans(s,p.x,p.y,p.y<0?129:p.x<0?170:114)
+  }
+  for(const p of chartShore)surf.push({...p,chartOnly:true})
+  for(const p of globeShore)surf.push({...p,chartOnly:false})
+  const structures=district(world,flat,towns.geometry(),'Kingdoms, outposts and bridges',undefined,globeTowns.geometry())
+  const layers=Array.from(batches,([name,batch])=>district(world,flat,batch.geometry(),'Four Blues · '+name,
+    undefined,name==='EN'?east.geometry():undefined))
   return {surf,draw(view){
     for(const update of layers)update(view)
     structures(view,view.extra)
