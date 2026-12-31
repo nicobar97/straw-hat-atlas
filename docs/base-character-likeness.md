@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 53 needs correction · 412 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 57 needs correction · 408 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -76,743 +76,743 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 
 | ID | Character | Base key | Reference | Status | Face and hair | Colors and outfit | Body proportions | Special characteristics | Pose and props | Reference limits | Render evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | Monkey D. Luffy | `person-monkeydluffy` | [study](https://one-piecewiki.com/wiki/monkey-d-luffy/) | accepted by user |  |  |  |  |  |  |  |
+| 0 | Monkey D. Luffy | `person-monkeydluffy` | [study](https://onepiece.fandom.com/wiki/Monkey_D._Luffy) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 1 | Shanks | `person-shanks` | [study](https://one-piecewiki.com/wiki/shanks/) | needs correction | Eyes, hair part and stubble revised | Shirt hem and flowers need refinement | Stance widened | Scars redirected and chain removed | Right hilt and relaxed hand | Rear missing | [record](likeness-shanks.md) |
+| 1 | Shanks | `person-shanks` | [study](https://onepiece.fandom.com/wiki/Shanks) | needs correction | Eyes, hair part and stubble revised | Shirt hem and flowers need refinement | Stance widened | Scars redirected and chain removed | Right hilt and relaxed hand | Rear missing | [record](likeness-shanks.md) |
 | pending |  |  |  |  |  |  |  |
-| 2 | Makino | `person-makino` | [study](https://one-piecewiki.com/wiki/makino/) | needs correction | Eyes and hair revised | Cuffs unfinished | Head narrowed | Scarf and baby added | Check fingers | Lower body cropped | [record](likeness-makino.md) |
+| 2 | Makino | `person-makino` | [study](https://onepiece.fandom.com/wiki/Makino) | needs correction | Eyes and hair revised | Cuffs unfinished | Head narrowed | Scarf and baby added | Check fingers | Lower body cropped | [record](likeness-makino.md) |
 | pending |  |  |  |  |  |  |  |
-| 3 | Woop Slap | `person-woopslap` | [study](https://one-piecewiki.com/wiki/woop-slap/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 3 | Woop Slap | `person-woopslap` | [study](https://onepiece.fandom.com/wiki/Woop_Slap) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 4 | Higuma | `person-higuma` | [study](https://one-piecewiki.com/wiki/higuma/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 4 | Higuma | `person-higuma` | [study](https://onepiece.fandom.com/wiki/Higuma) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 5 | Benn Beckman | `person-bennbeckman` | [study](https://one-piecewiki.com/wiki/benn-beckman/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 5 | Benn Beckman | `person-bennbeckman` | [study](https://onepiece.fandom.com/wiki/Benn_Beckman) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 6 | Lucky Roux | `person-luckyroux` | [study](https://one-piecewiki.com/wiki/lucky-roux/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 6 | Lucky Roux | `person-luckyroux` | [study](https://onepiece.fandom.com/wiki/Lucky_Roux) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 7 | Yasopp | `person-yasopp` | [study](https://one-piecewiki.com/wiki/yasopp/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 7 | Yasopp | `person-yasopp` | [study](https://onepiece.fandom.com/wiki/Yasopp) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 8 | Lord of the Coast | `animal-lordofthecoast` | [study](https://one-piecewiki.com/wiki/lord-of-the-coast/) | needs correction | Slanted red eyes, dark brow and projecting muzzle | Brown hide, blue and ivory stripe | Head width 85/222 of render height | Paired lateral fangs and striped fan | Arched neck, raised tail, grounded coil | Grin, creases, water streaks and tip differ. Lower coil unseen | [record](likeness-lord-of-the-coast.md) |
+| 8 | Lord of the Coast | `animal-lordofthecoast` | [study](https://onepiece.fandom.com/wiki/Lord_of_the_Coast) | needs correction | Slanted red eyes, dark brow and projecting muzzle | Brown hide, blue and ivory stripe | Head width 85/222 of render height | Paired lateral fangs and striped fan | Arched neck, raised tail, grounded coil | Grin, creases, water streaks and tip differ. Lower coil unseen | [record](likeness-lord-of-the-coast.md) |
 | pending |  |  |  |  |  |  |  |
-| 9 | Roronoa Zoro | `person-roronoazoro` | [study](https://one-piecewiki.com/wiki/roronoa-zoro/) | accepted by user |  |  |  |  |  |  |  |
+| 9 | Roronoa Zoro | `person-roronoazoro` | [study](https://onepiece.fandom.com/wiki/Roronoa_Zoro) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 10 | Koby | `person-koby` | [study](https://one-piecewiki.com/wiki/koby/) | needs correction | Rounder eyes, level brows and short pink hair | Captain coat, cadet uniform and Shells Town clothes | Head 59/400 as captain and 119/400 at Shells Town | Glasses, goggles, scarf and medal | Lowered hands, both feet at zero | Hair fringe, scar, civilian shirt and prisoner appearance | [record](likeness-koby.md) |
+| 10 | Koby | `person-koby` | [study](https://onepiece.fandom.com/wiki/Koby) | needs correction | Rounder eyes, level brows and short pink hair | Captain coat, cadet uniform and Shells Town clothes | Head 59/400 as captain and 119/400 at Shells Town | Glasses, goggles, scarf and medal | Lowered hands, both feet at zero | Hair fringe, scar, civilian shirt and prisoner appearance | [record](likeness-koby.md) |
 | pending |  |  |  |  |  |  |  |
-| 11 | Rika | `person-rika` | [study](https://one-piecewiki.com/wiki/rika/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 11 | Rika | `person-rika` | [study](https://onepiece.fandom.com/wiki/Rika) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 12 | Ririka | `person-ririka` | [study](https://one-piecewiki.com/wiki/ririka/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 12 | Ririka | `person-ririka` | [study](https://onepiece.fandom.com/wiki/Ririka) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 13 | Helmeppo | `person-helmeppo` | [study](https://one-piecewiki.com/wiki/helmeppo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 13 | Helmeppo | `person-helmeppo` | [study](https://onepiece.fandom.com/wiki/Helmeppo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 14 | Morgan | `person-morgan` | [study](https://one-piecewiki.com/wiki/morgan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 14 | Morgan | `person-morgan` | [study](https://onepiece.fandom.com/wiki/Morgan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 15 | Nami | `person-nami` | [study](https://one-piecewiki.com/wiki/nami/) | accepted by user |  |  |  |  |  |  |  |
+| 15 | Nami | `person-nami` | [study](https://onepiece.fandom.com/wiki/Nami) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 16 | Buggy | `person-buggy` | [study](https://one-piecewiki.com/wiki/buggy/) | needs correction | Grin and nose rebuilt | Red robe and pink cravat | Brim to face ratio revised | Striped skull hat and curls | Arms spread | Lower body provisional | [record](likeness-buggy.md) |
+| 16 | Buggy | `person-buggy` | [study](https://onepiece.fandom.com/wiki/Buggy) | needs correction | Grin and nose rebuilt | Red robe and pink cravat | Brim to face ratio revised | Striped skull hat and curls | Arms spread | Lower body provisional | [record](likeness-buggy.md) |
 | pending |  |  |  |  |  |  |  |
-| 17 | Boodle | `person-boodle` | [study](https://one-piecewiki.com/wiki/boodle/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 17 | Boodle | `person-boodle` | [study](https://onepiece.fandom.com/wiki/Boodle) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 18 | Chouchou | `animal-chouchou` | [study](https://one-piecewiki.com/wiki/chouchou/) | needs correction | Long muzzle, round nose and dot eyes | Ivory coat, collar removed for portrait | Head and tongue 308/400 | Tongue, ear flaps and toes | Seated portrait and standing guard | Check the rear legs and tail and reconcile the standing face and collar with the portrait | [record](likeness-chouchou.md) |
+| 18 | Chouchou | `animal-chouchou` | [study](https://onepiece.fandom.com/wiki/Chouchou) | needs correction | Long muzzle, round nose and dot eyes | Ivory coat, collar removed for portrait | Head and tongue 308/400 | Tongue, ear flaps and toes | Seated portrait and standing guard | Check the rear legs and tail and reconcile the standing face and collar with the portrait | [record](likeness-chouchou.md) |
 | pending |  |  |  |  |  |  |  |
-| 19 | Mohji | `person-mohji` | [study](https://one-piecewiki.com/wiki/mohji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 19 | Mohji | `person-mohji` | [study](https://onepiece.fandom.com/wiki/Mohji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 20 | Richie | `animal-richie` | [study](https://one-piecewiki.com/wiki/richie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 20 | Richie | `animal-richie` | [study](https://onepiece.fandom.com/wiki/Richie) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 21 | Cabaji | `person-cabaji` | [study](https://one-piecewiki.com/wiki/cabaji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 21 | Cabaji | `person-cabaji` | [study](https://onepiece.fandom.com/wiki/Cabaji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 22 | Gaimon | `person-gaimon` | [study](https://one-piecewiki.com/wiki/gaimon/) | needs correction | Wider green afro, dark moustache, forehead dressing | Planked chest with dark iron edges | Hair wider than chest | Rivets and lock | Fingers over rim, bare toes | Check hand size, beard edge, missing tooth and back of hair against other angles | [record](likeness-gaimon.md) |
+| 22 | Gaimon | `person-gaimon` | [study](https://onepiece.fandom.com/wiki/Gaimon) | needs correction | Wider green afro, dark moustache, forehead dressing | Planked chest with dark iron edges | Hair wider than chest | Rivets and lock | Fingers over rim, bare toes | Check hand size, beard edge, missing tooth and back of hair against other angles | [record](likeness-gaimon.md) |
 | pending |  |  |  |  |  |  |  |
-| 23 | Sarfunkel | `person-sarfunkel` | [study](https://one-piecewiki.com/wiki/sarfunkel/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 23 | Sarfunkel | `person-sarfunkel` | [study](https://onepiece.fandom.com/wiki/Sarfunkel) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 24 | Usopp | `person-usopp` | [study](https://one-piecewiki.com/wiki/usopp/) | accepted by user |  |  |  |  |  |  |  |
+| 24 | Usopp | `person-usopp` | [study](https://onepiece.fandom.com/wiki/Usopp) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 25 | Kaya | `person-kaya` | [study](https://one-piecewiki.com/wiki/kaya/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 25 | Kaya | `person-kaya` | [study](https://onepiece.fandom.com/wiki/Kaya) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 26 | Merry | `person-merry` | [study](https://one-piecewiki.com/wiki/merry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 26 | Merry | `person-merry` | [study](https://onepiece.fandom.com/wiki/Merry) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 27 | Kuro | `person-kuro` | [study](https://one-piecewiki.com/wiki/kuro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 27 | Kuro | `person-kuro` | [study](https://onepiece.fandom.com/wiki/Kuro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 28 | Jango | `person-jango` | [study](https://one-piecewiki.com/wiki/jango/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 28 | Jango | `person-jango` | [study](https://onepiece.fandom.com/wiki/Jango) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 29 | Sham | `person-sham` | [study](https://one-piecewiki.com/wiki/sham/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 29 | Sham | `person-sham` | [study](https://onepiece.fandom.com/wiki/Sham) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 30 | Buchi | `person-buchi` | [study](https://one-piecewiki.com/wiki/buchi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 30 | Buchi | `person-buchi` | [study](https://onepiece.fandom.com/wiki/Buchi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 31 | Ninjin | `person-ninjin` | [study](https://one-piecewiki.com/wiki/ninjin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 31 | Ninjin | `person-ninjin` | [study](https://onepiece.fandom.com/wiki/Ninjin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 32 | Piiman | `person-piiman` | [study](https://one-piecewiki.com/wiki/piiman/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 32 | Piiman | `person-piiman` | [study](https://onepiece.fandom.com/wiki/Piiman) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 33 | Tamanegi | `person-tamanegi` | [study](https://one-piecewiki.com/wiki/tamanegi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 33 | Tamanegi | `person-tamanegi` | [study](https://onepiece.fandom.com/wiki/Tamanegi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 34 | Banchina | `person-banchina` | [study](https://one-piecewiki.com/wiki/banchina/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 34 | Banchina | `person-banchina` | [study](https://onepiece.fandom.com/wiki/Banchina) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 35 | Sanji | `person-sanji` | [study](https://one-piecewiki.com/wiki/sanji/) | accepted by user |  |  |  |  |  |  |  |
+| 35 | Sanji | `person-sanji` | [study](https://onepiece.fandom.com/wiki/Sanji) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 36 | Zeff | `person-zeff` | [study](https://one-piecewiki.com/wiki/zeff/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 36 | Zeff | `person-zeff` | [study](https://onepiece.fandom.com/wiki/Zeff) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 37 | Gin | `person-gin` | [study](https://one-piecewiki.com/wiki/gin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 37 | Gin | `person-gin` | [study](https://onepiece.fandom.com/wiki/Gin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 38 | Don Krieg | `person-donkrieg` | [study](https://one-piecewiki.com/wiki/krieg/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 38 | Don Krieg | `person-donkrieg` | [study](https://onepiece.fandom.com/wiki/Krieg) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 39 | Pearl | `person-pearl` | [study](https://one-piecewiki.com/wiki/pearl/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 39 | Pearl | `person-pearl` | [study](https://onepiece.fandom.com/wiki/Pearl) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 40 | Patty | `person-patty` | [study](https://one-piecewiki.com/wiki/patty/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 40 | Patty | `person-patty` | [study](https://onepiece.fandom.com/wiki/Patty) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 41 | Carne | `person-carne` | [study](https://one-piecewiki.com/wiki/carne/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 41 | Carne | `person-carne` | [study](https://onepiece.fandom.com/wiki/Carne) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 42 | Dracule Mihawk | `person-draculemihawk` | [study](https://one-piecewiki.com/wiki/dracule-mihawk/) | needs correction | Ringed eyes, pointed beard and plumed hat | Patterned sleeves, long black coat and boots | Head with plume 106/400 | Back-mounted Yoru and cross pendant | Relaxed fists, soles at zero | Refine plume, sleeve embroidery and guard | [record](likeness-mihawk.md) |
+| 42 | Dracule Mihawk | `person-draculemihawk` | [study](https://onepiece.fandom.com/wiki/Dracule_Mihawk) | needs correction | Ringed eyes, pointed beard and plumed hat | Patterned sleeves, long black coat and boots | Head with plume 106/400 | Back-mounted Yoru and cross pendant | Relaxed fists, soles at zero | Refine plume, sleeve embroidery and guard | [record](likeness-mihawk.md) |
 | pending |  |  |  |  |  |  |  |
-| 43 | Johnny | `person-johnny` | [study](https://one-piecewiki.com/wiki/johnny/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 43 | Johnny | `person-johnny` | [study](https://onepiece.fandom.com/wiki/Johnny) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 44 | Yosaku | `person-yosaku` | [study](https://one-piecewiki.com/wiki/yosaku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 44 | Yosaku | `person-yosaku` | [study](https://onepiece.fandom.com/wiki/Yosaku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 45 | Fullbody | `person-fullbody` | [study](https://one-piecewiki.com/wiki/fullbody/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 45 | Fullbody | `person-fullbody` | [study](https://onepiece.fandom.com/wiki/Fullbody) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 46 | Arlong | `person-arlong` | [study](https://one-piecewiki.com/wiki/arlong/) | needs correction | Lavender skin, gills, retained saw nose | Short yellow sleeves, dark motifs, purple sash and green shorts | Head and fin 123/400 | Chest and arm markings, bracelet, finned cap | Open arms retained | Refine sun markings, black shirt pattern and hat hardware. Check footwear against a full-length view | [record](likeness-arlong.md) |
+| 46 | Arlong | `person-arlong` | [study](https://onepiece.fandom.com/wiki/Arlong) | needs correction | Lavender skin, gills, retained saw nose | Short yellow sleeves, dark motifs, purple sash and green shorts | Head and fin 123/400 | Chest and arm markings, bracelet, finned cap | Open arms retained | Refine sun markings, black shirt pattern and hat hardware. Check footwear against a full-length view | [record](likeness-arlong.md) |
 | pending |  |  |  |  |  |  |  |
-| 47 | Nojiko | `person-nojiko` | [study](https://one-piecewiki.com/wiki/nojiko/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 47 | Nojiko | `person-nojiko` | [study](https://onepiece.fandom.com/wiki/Nojiko) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 48 | Genzo | `person-genzo` | [study](https://one-piecewiki.com/wiki/genzo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 48 | Genzo | `person-genzo` | [study](https://onepiece.fandom.com/wiki/Genzo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 49 | Bell-mère | `person-bellmere` | [study](https://one-piecewiki.com/wiki/bell-mere/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 49 | Bell-mère | `person-bellmere` | [study](https://onepiece.fandom.com/wiki/Bell-m%C3%A8re) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 50 | Nezumi | `person-nezumi` | [study](https://one-piecewiki.com/wiki/nezumi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 50 | Nezumi | `person-nezumi` | [study](https://onepiece.fandom.com/wiki/Nezumi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 51 | Hatchan | `person-hatchan` | [study](https://one-piecewiki.com/wiki/hatchan/) | needs correction | Spiked hair, forehead mark and tubular mouth | Striped suit and separate Arlong Park swordsman | Head with spikes 116/400 in striped suit | Six arms with suckers, sandals and ankle rings | Raised right hand and five bent arms | Finger poses, suckers, vendor outfit and disguise | [record](likeness-hatchan.md) |
+| 51 | Hatchan | `person-hatchan` | [study](https://onepiece.fandom.com/wiki/Hatchan) | needs correction | Spiked hair, forehead mark and tubular mouth | Striped suit and separate Arlong Park swordsman | Head with spikes 116/400 in striped suit | Six arms with suckers, sandals and ankle rings | Raised right hand and five bent arms | Finger poses, suckers, vendor outfit and disguise | [record](likeness-hatchan.md) |
 | pending |  |  |  |  |  |  |  |
-| 52 | Kuroobi | `person-kuroobi` | [study](https://one-piecewiki.com/wiki/kuroobi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 52 | Kuroobi | `person-kuroobi` | [study](https://onepiece.fandom.com/wiki/Kuroobi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 53 | Chew | `person-chew` | [study](https://one-piecewiki.com/wiki/chew/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 53 | Chew | `person-chew` | [study](https://onepiece.fandom.com/wiki/Chew) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 54 | Nako | `person-nako` | [study](https://one-piecewiki.com/wiki/nako/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 54 | Nako | `person-nako` | [study](https://onepiece.fandom.com/wiki/Nako) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 55 | Momoo | `animal-momoo` | [study](https://one-piecewiki.com/wiki/momoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 55 | Momoo | `animal-momoo` | [study](https://onepiece.fandom.com/wiki/Momoo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 56 | Gol D. Roger | `person-goldroger` | [study](https://one-piecewiki.com/wiki/gol-d-roger/) | needs correction | Thicker moustache, younger unshaven silhouette checked | Pink shirt and cravat, younger captain and execution outfits | Wider hat and higher collar | Cuffed wrists, straw hat and curved guard | Standing with hand by sword | Check hand placement, hat proportions, execution clothing and the God Valley hairstyle | [record](likeness-gol-d-roger.md) |
+| 56 | Gol D. Roger | `person-goldroger` | [study](https://onepiece.fandom.com/wiki/Gol_D._Roger) | needs correction | Thicker moustache, younger unshaven silhouette checked | Pink shirt and cravat, younger captain and execution outfits | Wider hat and higher collar | Cuffed wrists, straw hat and curved guard | Standing with hand by sword | Check hand placement, hat proportions, execution clothing and the God Valley hairstyle | [record](likeness-gol-d-roger.md) |
 | pending |  |  |  |  |  |  |  |
-| 57 | Alvida | `person-alvida` | [study](https://one-piecewiki.com/wiki/alvida/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 57 | Alvida | `person-alvida` | [study](https://onepiece.fandom.com/wiki/Alvida) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 58 | Smoker | `person-smoker` | [study](https://one-piecewiki.com/wiki/smoker/) | needs correction | Dark glasses and forehead scar on later model | Open jacket and separate Marine coat | Head 68/400 including weapon in total height | Back-mounted jitte, belt and fur collar | Standing with both soles at zero | Glove, cigar grip, collar and hand pose | [record](likeness-smoker.md) |
+| 58 | Smoker | `person-smoker` | [study](https://onepiece.fandom.com/wiki/Smoker) | needs correction | Dark glasses and forehead scar on later model | Open jacket and separate Marine coat | Head 68/400 including weapon in total height | Back-mounted jitte, belt and fur collar | Standing with both soles at zero | Glove, cigar grip, collar and hand pose | [record](likeness-smoker.md) |
 | pending |  |  |  |  |  |  |  |
-| 59 | Tashigi | `person-tashigi` | [study](https://one-piecewiki.com/wiki/tashigi/) | needs correction | Red rectangular glasses, dark tied hair and side locks | Flowered blouse, pink coat, cropped jeans and boots | Head 62/400 including tie vs about 33/243 | White patterned scabbard and green hilt | Right hand at glasses, left at hip, crossed ankles | Hands, flowers, sword guard, collar and heel details differ | [record](likeness-tashigi.md) |
+| 59 | Tashigi | `person-tashigi` | [study](https://onepiece.fandom.com/wiki/Tashigi) | needs correction | Red rectangular glasses, dark tied hair and side locks | Flowered blouse, pink coat, cropped jeans and boots | Head 62/400 including tie vs about 33/243 | White patterned scabbard and green hilt | Right hand at glasses, left at hip, crossed ankles | Hands, flowers, sword guard, collar and heel details differ | [record](likeness-tashigi.md) |
 | pending |  |  |  |  |  |  |  |
-| 60 | Ipponmatsu | `person-ipponmatsu` | [study](https://one-piecewiki.com/wiki/ipponmatsu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 60 | Ipponmatsu | `person-ipponmatsu` | [study](https://onepiece.fandom.com/wiki/Ipponmatsu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 61 | Monkey D. Dragon | `person-monkeyddragon` | [study](https://one-piecewiki.com/wiki/monkey-d-dragon/) | needs correction | Stern eyes, stubble and pointed hairline | Closed green cloak with rust lining | Ankles 106/335 vs 94/277 | Linked red diamonds over left eye | Hands concealed, both shoes grounded | Tattoo depth, head turn, repeating hair and drapery remain open | [record](likeness-monkey-d-dragon.md) |
+| 61 | Monkey D. Dragon | `person-monkeyddragon` | [study](https://onepiece.fandom.com/wiki/Monkey_D._Dragon) | needs correction | Stern eyes, stubble and pointed hairline | Closed green cloak with rust lining | Ankles 106/335 vs 94/277 | Linked red diamonds over left eye | Hands concealed, both shoes grounded | Tattoo depth, head turn, repeating hair and drapery remain open | [record](likeness-monkey-d-dragon.md) |
 | pending |  |  |  |  |  |  |  |
-| 62 | Laboon | `animal-laboon` | [study](https://one-piecewiki.com/wiki/laboon/) | needs correction | Eyes and tooth row lowered | Navy hide revised | Head and fins revised | Crest and scars added | Underwater pose unknown | Water hides body | [record](likeness-laboon.md) |
+| 62 | Laboon | `animal-laboon` | [study](https://onepiece.fandom.com/wiki/Laboon) | needs correction | Eyes and tooth row lowered | Navy hide revised | Head and fins revised | Crest and scars added | Underwater pose unknown | Water hides body | [record](likeness-laboon.md) |
 | pending |  |  |  |  |  |  |  |
-| 63 | Crocus | `person-crocus` | [study](https://one-piecewiki.com/wiki/crocus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 63 | Crocus | `person-crocus` | [study](https://onepiece.fandom.com/wiki/Crocus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 64 | Nefertari Vivi | `person-nefertarivivi` | [study](https://one-piecewiki.com/wiki/nefertari-vivi/) | needs correction | Eyes and waves revised | Gown and V belt rebuilt | Head and hem reduced | Flowers and earrings | Check cupped fingers | Rear missing | [record](likeness-vivi.md) |
+| 64 | Nefertari Vivi | `person-nefertarivivi` | [study](https://onepiece.fandom.com/wiki/Nefertari_Vivi) | needs correction | Eyes and waves revised | Gown and V belt rebuilt | Head and hem reduced | Flowers and earrings | Check cupped fingers | Rear missing | [record](likeness-vivi.md) |
 | pending |  |  |  |  |  |  |  |
-| 65 | Mr. 9 | `person-mr9` | [study](https://one-piecewiki.com/wiki/mr-9/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 65 | Mr. 9 | `person-mr9` | [study](https://onepiece.fandom.com/wiki/Mr._9) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 66 | Brook | `person-brook` | [study](https://one-piecewiki.com/wiki/brook/) | accepted by user |  |  |  |  |  |  |  |
+| 66 | Brook | `person-brook` | [study](https://onepiece.fandom.com/wiki/Brook) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 67 | Yorki | `person-yorki` | [study](https://one-piecewiki.com/wiki/yorki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 67 | Yorki | `person-yorki` | [study](https://onepiece.fandom.com/wiki/Yorki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 68 | Karoo | `animal-karoo` | [study](https://one-piecewiki.com/wiki/karoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 68 | Karoo | `animal-karoo` | [study](https://onepiece.fandom.com/wiki/Karoo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 69 | Igaram | `person-igaram` | [study](https://one-piecewiki.com/wiki/igaram/) | needs correction | Narrow face and lips revised | Dark robe added | Hair span revised | Six spiral rolls | Arms lowered | Lower outfit provisional | [record](likeness-igaram.md) |
+| 69 | Igaram | `person-igaram` | [study](https://onepiece.fandom.com/wiki/Igaram) | needs correction | Narrow face and lips revised | Dark robe added | Hair span revised | Six spiral rolls | Arms lowered | Lower outfit provisional | [record](likeness-igaram.md) |
 | pending |  |  |  |  |  |  |  |
-| 70 | Miss Monday | `person-missmonday` | [study](https://one-piecewiki.com/wiki/miss-monday/) | needs correction | Angled lashes, pink lips, forehead bandage and parted curls | Yellow ribbing, bare arms, provisional olive skirt | Ankles 80/400 versus 62/308 in older drawing | Muscular arms and white boots | Separated feet, fists lowered, both soles at zero | Head size, neckline and curls differ. Lower costume unconfirmed | [record](likeness-miss-monday.md) |
+| 70 | Miss Monday | `person-missmonday` | [study](https://onepiece.fandom.com/wiki/Miss_Monday) | needs correction | Angled lashes, pink lips, forehead bandage and parted curls | Yellow ribbing, bare arms, provisional olive skirt | Ankles 80/400 versus 62/308 in older drawing | Muscular arms and white boots | Separated feet, fists lowered, both soles at zero | Head size, neckline and curls differ. Lower costume unconfirmed | [record](likeness-miss-monday.md) |
 | pending |  |  |  |  |  |  |  |
-| 71 | Mr. 5 | `person-mr5` | [study](https://one-piecewiki.com/wiki/gem/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 71 | Mr. 5 | `person-mr5` | [study](https://onepiece.fandom.com/wiki/Gem) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 72 | Miss Valentine | `person-missvalentine` | [study](https://one-piecewiki.com/wiki/mikita/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 72 | Miss Valentine | `person-missvalentine` | [study](https://onepiece.fandom.com/wiki/Mikita) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 73 | Nico Robin | `person-nicorobin` | [study](https://one-piecewiki.com/wiki/nico-robin/) | accepted by user |  |  |  |  |  |  |  |
+| 73 | Nico Robin | `person-nicorobin` | [study](https://onepiece.fandom.com/wiki/Nico_Robin) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 74 | Dorry | `person-dorry` | [study](https://one-piecewiki.com/wiki/dorry/) | needs correction | Teeth and long beard added | Cowl and boots need work | Head narrowed | Helmet and belt plates added | Blade clears ground. Shield rim open | Cropped legs | [record](likeness-dorry.md) |
+| 74 | Dorry | `person-dorry` | [study](https://onepiece.fandom.com/wiki/Dorry) | needs correction | Teeth and long beard added | Cowl and boots need work | Head narrowed | Helmet and belt plates added | Blade clears ground. Shield rim open | Cropped legs | [record](likeness-dorry.md) |
 | pending |  |  |  |  |  |  |  |
-| 75 | Brogy | `person-brogy` | [study](https://one-piecewiki.com/wiki/brogy/) | needs correction | Grin and fan beard rebuilt | Tunic and cape revised | Broader body | Horned helmet and medals | Still standing | Crouching reference | [record](likeness-brogy.md) |
+| 75 | Brogy | `person-brogy` | [study](https://onepiece.fandom.com/wiki/Brogy) | needs correction | Grin and fan beard rebuilt | Tunic and cape revised | Broader body | Horned helmet and medals | Still standing | Crouching reference | [record](likeness-brogy.md) |
 | pending |  |  |  |  |  |  |  |
-| 76 | Mr. 3 | `person-mr3` | [study](https://one-piecewiki.com/wiki/galdino/) | needs correction | Forehead raised and frown added | Vest closed and bow revised | Head narrowed | Single frame and numeral | Teacup added. Still standing | Seated crop | [record](likeness-mr3.md) |
+| 76 | Mr. 3 | `person-mr3` | [study](https://onepiece.fandom.com/wiki/Galdino) | needs correction | Forehead raised and frown added | Vest closed and bow revised | Head narrowed | Single frame and numeral | Teacup added. Still standing | Seated crop | [record](likeness-mr3.md) |
 | pending |  |  |  |  |  |  |  |
-| 77 | Miss Goldenweek | `person-missgoldenweek` | [study](https://one-piecewiki.com/wiki/marianne/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 77 | Miss Goldenweek | `person-missgoldenweek` | [study](https://onepiece.fandom.com/wiki/Marianne) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 78 | Mr. 13 | `animal-mr13` | [study](https://one-piecewiki.com/wiki/mr-13/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 78 | Mr. 13 | `animal-mr13` | [study](https://onepiece.fandom.com/wiki/Mr._13) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 79 | Miss Friday | `animal-missfriday` | [study](https://one-piecewiki.com/wiki/miss-friday/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 79 | Miss Friday | `animal-missfriday` | [study](https://onepiece.fandom.com/wiki/Miss_Friday) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 80 | Tony Tony Chopper | `person-tonytonychopper` | [study](https://one-piecewiki.com/wiki/tony-tony-chopper/) | accepted by user |  |  |  |  |  |  |  |
+| 80 | Tony Tony Chopper | `person-tonytonychopper` | [study](https://onepiece.fandom.com/wiki/Tony_Tony_Chopper) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 81 | Kureha | `person-kureha` | [study](https://one-piecewiki.com/wiki/kureha/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 81 | Kureha | `person-kureha` | [study](https://onepiece.fandom.com/wiki/Kureha) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 82 | Hiriluk | `person-hiriluk` | [study](https://one-piecewiki.com/wiki/hiriluk/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 82 | Hiriluk | `person-hiriluk` | [study](https://onepiece.fandom.com/wiki/Hiriluk) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 83 | Dalton | `person-dalton` | [study](https://one-piecewiki.com/wiki/dalton/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 83 | Dalton | `person-dalton` | [study](https://onepiece.fandom.com/wiki/Dalton) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 84 | Wapol | `person-wapol` | [study](https://one-piecewiki.com/wiki/wapol/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 84 | Wapol | `person-wapol` | [study](https://onepiece.fandom.com/wiki/Wapol) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 85 | Chess | `person-chess` | [study](https://one-piecewiki.com/wiki/chess/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 85 | Chess | `person-chess` | [study](https://onepiece.fandom.com/wiki/Chess) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 86 | Kuromarimo | `person-kuromarimo` | [study](https://one-piecewiki.com/wiki/kuromarimo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 86 | Kuromarimo | `person-kuromarimo` | [study](https://onepiece.fandom.com/wiki/Kuromarimo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 87 | Chessmarimo | `person-chessmarimo` | [study](https://one-piecewiki.com/wiki/chessmarimo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 87 | Chessmarimo | `person-chessmarimo` | [study](https://onepiece.fandom.com/wiki/Chessmarimo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 88 | Nefertari Cobra | `person-nefertaricobra` | [study](https://one-piecewiki.com/wiki/nefertari-cobra/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 88 | Nefertari Cobra | `person-nefertaricobra` | [study](https://onepiece.fandom.com/wiki/Nefertari_Cobra) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 89 | Koza | `person-koza` | [study](https://one-piecewiki.com/wiki/koza/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 89 | Koza | `person-koza` | [study](https://onepiece.fandom.com/wiki/Koza) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 90 | Pell | `person-pell` | [study](https://one-piecewiki.com/wiki/pell/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 90 | Pell | `person-pell` | [study](https://onepiece.fandom.com/wiki/Pell) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 91 | Chaka | `person-chaka` | [study](https://one-piecewiki.com/wiki/chaka/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 91 | Chaka | `person-chaka` | [study](https://onepiece.fandom.com/wiki/Chaka) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 92 | Toto | `person-toto` | [study](https://one-piecewiki.com/wiki/toto/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 92 | Toto | `person-toto` | [study](https://onepiece.fandom.com/wiki/Toto) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 93 | Kappa | `person-kappa` | [study](https://one-piecewiki.com/wiki/kappa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 93 | Kappa | `person-kappa` | [study](https://onepiece.fandom.com/wiki/Kappa) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 94 | Portgas D. Ace | `person-portgasdace` | [study](https://one-piecewiki.com/wiki/portgas-d-ace/) | needs correction | Bangs cleared | Boots and buckle rebuilt | Stance slightly wide | Watch and sheath added | Left fingers need opening | Feet cropped | [record](likeness-ace.md) |
+| 94 | Portgas D. Ace | `person-portgasdace` | [study](https://onepiece.fandom.com/wiki/Portgas_D._Ace) | needs correction | Bangs cleared | Boots and buckle rebuilt | Stance slightly wide | Watch and sheath added | Left fingers need opening | Feet cropped | [record](likeness-ace.md) |
 | pending |  |  |  |  |  |  |  |
-| 95 | Crocodile | `person-crocodile` | [study](https://one-piecewiki.com/wiki/crocodile/) | needs correction | Slick hair and stitched scar | Cream fur, green cravat and separate Alabasta and prison looks | Head 81/400 | Left hook, cigar and buckle | Raised right hand, soles at zero | Check grip, fur length, hook curve and lower body | [record](likeness-crocodile.md) |
+| 95 | Crocodile | `person-crocodile` | [study](https://onepiece.fandom.com/wiki/Crocodile) | needs correction | Slick hair and stitched scar | Cream fur, green cravat and separate Alabasta and prison looks | Head 81/400 | Left hook, cigar and buckle | Raised right hand, soles at zero | Check grip, fur length, hook curve and lower body | [record](likeness-crocodile.md) |
 | pending |  |  |  |  |  |  |  |
-| 96 | Mr. 1 | `person-mr1` | [study](https://one-piecewiki.com/wiki/daz-bonez/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 96 | Mr. 1 | `person-mr1` | [study](https://onepiece.fandom.com/wiki/Daz_Bonez) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 97 | Miss Doublefinger | `person-missdoublefinger` | [study](https://one-piecewiki.com/wiki/zala/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 97 | Miss Doublefinger | `person-missdoublefinger` | [study](https://onepiece.fandom.com/wiki/Zala) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 98 | Bon Clay | `person-bonclay` | [study](https://one-piecewiki.com/wiki/bentham/) | needs correction | Grin and makeup rebuilt | Striped shorts and coat added | Legs and stance revised | Swans and slippers rebuilt | Left hand needs work | Rear missing | [record](likeness-bon-clay.md) |
+| 98 | Bon Clay | `person-bonclay` | [study](https://onepiece.fandom.com/wiki/Bentham) | needs correction | Grin and makeup rebuilt | Striped shorts and coat added | Legs and stance revised | Swans and slippers rebuilt | Left hand needs work | Rear missing | [record](likeness-bon-clay.md) |
 | pending |  |  |  |  |  |  |  |
-| 99 | Mr. 4 | `person-mr4` | [study](https://one-piecewiki.com/wiki/babe/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 99 | Mr. 4 | `person-mr4` | [study](https://onepiece.fandom.com/wiki/Babe) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 100 | Miss Merry Christmas | `person-missmerrychristmas` | [study](https://one-piecewiki.com/wiki/drophy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 100 | Miss Merry Christmas | `person-missmerrychristmas` | [study](https://onepiece.fandom.com/wiki/Drophy) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 101 | Lassoo | `animal-lassoo` | [study](https://one-piecewiki.com/wiki/lassoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 101 | Lassoo | `animal-lassoo` | [study](https://onepiece.fandom.com/wiki/Lassoo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 102 | Hina | `person-hina` | [study](https://one-piecewiki.com/wiki/hina/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 102 | Hina | `person-hina` | [study](https://onepiece.fandom.com/wiki/Hina) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 103 | Mont Blanc Cricket | `person-montblanccricket` | [study](https://one-piecewiki.com/wiki/mont-blanc-cricket/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 103 | Mont Blanc Cricket | `person-montblanccricket` | [study](https://onepiece.fandom.com/wiki/Mont_Blanc_Cricket) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 104 | Masira | `person-masira` | [study](https://one-piecewiki.com/wiki/masira/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 104 | Masira | `person-masira` | [study](https://onepiece.fandom.com/wiki/Masira) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 105 | Shoujou | `person-shoujou` | [study](https://one-piecewiki.com/wiki/shoujou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 105 | Shoujou | `person-shoujou` | [study](https://onepiece.fandom.com/wiki/Shoujou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 106 | Bellamy | `person-bellamy` | [study](https://one-piecewiki.com/wiki/bellamy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 106 | Bellamy | `person-bellamy` | [study](https://onepiece.fandom.com/wiki/Bellamy) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 107 | Sarquiss | `person-sarquiss` | [study](https://one-piecewiki.com/wiki/sarquiss/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 107 | Sarquiss | `person-sarquiss` | [study](https://onepiece.fandom.com/wiki/Sarquiss) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 108 | Marshall D. Teach | `person-marshalldteach` | [study](https://one-piecewiki.com/wiki/marshall-d-teach/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 108 | Marshall D. Teach | `person-marshalldteach` | [study](https://onepiece.fandom.com/wiki/Marshall_D._Teach) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 109 | Jesus Burgess | `person-jesusburgess` | [study](https://one-piecewiki.com/wiki/jesus-burgess/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 109 | Jesus Burgess | `person-jesusburgess` | [study](https://onepiece.fandom.com/wiki/Jesus_Burgess) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 110 | Van Augur | `person-vanaugur` | [study](https://one-piecewiki.com/wiki/van-augur/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 110 | Van Augur | `person-vanaugur` | [study](https://onepiece.fandom.com/wiki/Van_Augur) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 111 | Doc Q | `person-docq` | [study](https://one-piecewiki.com/wiki/doc-q/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 111 | Doc Q | `person-docq` | [study](https://onepiece.fandom.com/wiki/Doc_Q) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 112 | Stronger | `animal-stronger` | [study](https://one-piecewiki.com/wiki/stronger/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 112 | Stronger | `animal-stronger` | [study](https://onepiece.fandom.com/wiki/Stronger) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 113 | Mont Blanc Noland | `person-montblancnoland` | [study](https://one-piecewiki.com/wiki/mont-blanc-noland/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 113 | Mont Blanc Noland | `person-montblancnoland` | [study](https://onepiece.fandom.com/wiki/Mont_Blanc_Noland) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 114 | Kalgara | `person-kalgara` | [study](https://one-piecewiki.com/wiki/kalgara/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 114 | Kalgara | `person-kalgara` | [study](https://onepiece.fandom.com/wiki/Kalgara) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 115 | Conis | `person-conis` | [study](https://one-piecewiki.com/wiki/conis/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 115 | Conis | `person-conis` | [study](https://onepiece.fandom.com/wiki/Conis) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 116 | Pagaya | `person-pagaya` | [study](https://one-piecewiki.com/wiki/pagaya/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 116 | Pagaya | `person-pagaya` | [study](https://onepiece.fandom.com/wiki/Pagaya) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 117 | Gan Fall | `person-ganfall` | [study](https://one-piecewiki.com/wiki/gan-fall/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 117 | Gan Fall | `person-ganfall` | [study](https://onepiece.fandom.com/wiki/Gan_Fall) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 118 | Pierre | `animal-pierre` | [study](https://one-piecewiki.com/wiki/pierre/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 118 | Pierre | `animal-pierre` | [study](https://onepiece.fandom.com/wiki/Pierre) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 119 | Wyper | `person-wyper` | [study](https://one-piecewiki.com/wiki/wyper/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 119 | Wyper | `person-wyper` | [study](https://onepiece.fandom.com/wiki/Wyper) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 120 | Aisa | `person-aisa` | [study](https://one-piecewiki.com/wiki/aisa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 120 | Aisa | `person-aisa` | [study](https://onepiece.fandom.com/wiki/Aisa) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 121 | Raki | `person-raki` | [study](https://one-piecewiki.com/wiki/raki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 121 | Raki | `person-raki` | [study](https://onepiece.fandom.com/wiki/Raki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 122 | Kamakiri | `person-kamakiri` | [study](https://one-piecewiki.com/wiki/kamakiri/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 122 | Kamakiri | `person-kamakiri` | [study](https://onepiece.fandom.com/wiki/Kamakiri) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 123 | Enel | `person-enel` | [study](https://one-piecewiki.com/wiki/enel/) | needs correction | Earlobes extended to chest | Dark trousers with repeated orange panels | Wider drum ring | Curved drum symbols, stacked bracelets and anklets | Staff and standing stance retained | Check seated pose, drum spacing, staff grip and large radial trouser pattern | [record](likeness-enel.md) |
+| 123 | Enel | `person-enel` | [study](https://onepiece.fandom.com/wiki/Enel) | needs correction | Earlobes extended to chest | Dark trousers with repeated orange panels | Wider drum ring | Curved drum symbols, stacked bracelets and anklets | Staff and standing stance retained | Check seated pose, drum spacing, staff grip and large radial trouser pattern | [record](likeness-enel.md) |
 | pending |  |  |  |  |  |  |  |
-| 124 | Satori | `person-satori` | [study](https://one-piecewiki.com/wiki/satori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 124 | Satori | `person-satori` | [study](https://onepiece.fandom.com/wiki/Satori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 125 | Shura | `person-shura` | [study](https://one-piecewiki.com/wiki/shura/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 125 | Shura | `person-shura` | [study](https://onepiece.fandom.com/wiki/Shura) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 126 | Gedatsu | `person-gedatsu` | [study](https://one-piecewiki.com/wiki/gedatsu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 126 | Gedatsu | `person-gedatsu` | [study](https://onepiece.fandom.com/wiki/Gedatsu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 127 | Ohm | `person-ohm` | [study](https://one-piecewiki.com/wiki/ohm/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 127 | Ohm | `person-ohm` | [study](https://onepiece.fandom.com/wiki/Ohm) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 128 | Nola | `animal-nola` | [study](https://one-piecewiki.com/wiki/nola/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 128 | Nola | `animal-nola` | [study](https://onepiece.fandom.com/wiki/Nola) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 129 | Tonjit | `person-tonjit` | [study](https://one-piecewiki.com/wiki/tonjit/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 129 | Tonjit | `person-tonjit` | [study](https://onepiece.fandom.com/wiki/Tonjit) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 130 | Shelly | `animal-shelly` | [study](https://one-piecewiki.com/wiki/shelly/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 130 | Shelly | `animal-shelly` | [study](https://onepiece.fandom.com/wiki/Shelly) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 131 | Foxy | `person-foxy` | [study](https://one-piecewiki.com/wiki/foxy/) | needs correction | Nose and grimace rebuilt | Lower fastenings need work | Trousers widened | Necklace and curled shoes | Hands raised | Rear missing | [record](likeness-foxy.md) |
+| 131 | Foxy | `person-foxy` | [study](https://onepiece.fandom.com/wiki/Foxy) | needs correction | Nose and grimace rebuilt | Lower fastenings need work | Trousers widened | Necklace and curled shoes | Hands raised | Rear missing | [record](likeness-foxy.md) |
 | pending |  |  |  |  |  |  |  |
-| 132 | Porche | `person-porche` | [study](https://one-piecewiki.com/wiki/porche/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 132 | Porche | `person-porche` | [study](https://onepiece.fandom.com/wiki/Porche) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 133 | Hamburg | `person-hamburg` | [study](https://one-piecewiki.com/wiki/hamburg/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 133 | Hamburg | `person-hamburg` | [study](https://onepiece.fandom.com/wiki/Hamburg) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 134 | Pickles | `person-pickles` | [study](https://one-piecewiki.com/wiki/pickles/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 134 | Pickles | `person-pickles` | [study](https://onepiece.fandom.com/wiki/Pickles) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 135 | Big Pan | `person-bigpan` | [study](https://one-piecewiki.com/wiki/big-pan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 135 | Big Pan | `person-bigpan` | [study](https://onepiece.fandom.com/wiki/Big_Pan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 136 | Itomimizu | `person-itomimizu` | [study](https://one-piecewiki.com/wiki/itomimizu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 136 | Itomimizu | `person-itomimizu` | [study](https://onepiece.fandom.com/wiki/Itomimizu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 137 | Kuzan | `person-kuzan` | [study](https://one-piecewiki.com/wiki/kuzan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 137 | Kuzan | `person-kuzan` | [study](https://onepiece.fandom.com/wiki/Kuzan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 138 | Franky | `person-franky` | [study](https://one-piecewiki.com/wiki/franky/) | accepted by user |  |  |  |  |  |  |  |
+| 138 | Franky | `person-franky` | [study](https://onepiece.fandom.com/wiki/Franky) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 139 | Iceburg | `person-iceburg` | [study](https://one-piecewiki.com/wiki/iceburg/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 139 | Iceburg | `person-iceburg` | [study](https://onepiece.fandom.com/wiki/Iceburg) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 140 | Paulie | `person-paulie` | [study](https://one-piecewiki.com/wiki/paulie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 140 | Paulie | `person-paulie` | [study](https://onepiece.fandom.com/wiki/Paulie) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 141 | Rob Lucci | `person-roblucci` | [study](https://one-piecewiki.com/wiki/rob-lucci/) | needs correction | Goatee added. Curls need work | White CP0 suit and cape | Reduced hat and head | Hattori and flower revised | Right sleeve visible | Feet cropped | [record](likeness-lucci.md) |
+| 141 | Rob Lucci | `person-roblucci` | [study](https://onepiece.fandom.com/wiki/Rob_Lucci) | needs correction | Goatee added. Curls need work | White CP0 suit and cape | Reduced hat and head | Hattori and flower revised | Right sleeve visible | Feet cropped | [record](likeness-lucci.md) |
 | pending |  |  |  |  |  |  |  |
-| 142 | Hattori | `animal-hattori` | [study](https://one-piecewiki.com/wiki/hattori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 142 | Hattori | `animal-hattori` | [study](https://onepiece.fandom.com/wiki/Hattori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 143 | Kaku | `person-kaku` | [study](https://one-piecewiki.com/wiki/kaku/) | needs correction | Round eyes and square nose | Long white coat and tie | Hem height revised | Bucket hat slightly wide | Crossed sleeves | Rear missing | [record](likeness-kaku.md) |
+| 143 | Kaku | `person-kaku` | [study](https://onepiece.fandom.com/wiki/Kaku) | needs correction | Round eyes and square nose | Long white coat and tie | Hem height revised | Bucket hat slightly wide | Crossed sleeves | Rear missing | [record](likeness-kaku.md) |
 | pending |  |  |  |  |  |  |  |
-| 144 | Kalifa | `person-kalifa` | [study](https://one-piecewiki.com/wiki/kalifa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 144 | Kalifa | `person-kalifa` | [study](https://onepiece.fandom.com/wiki/Kalifa) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 145 | Blueno | `person-blueno` | [study](https://one-piecewiki.com/wiki/blueno/) | needs correction | Longer face, curved horns and segmented beard | CP9, white CP0, bartender and two masks | Head and horns 119/400 | Gloves, pocket square, cloak and beads | Standing with bent arms | Verify apron and mask colors, CP0 lapels, lip shape and hand position | [record](likeness-blueno.md) |
+| 145 | Blueno | `person-blueno` | [study](https://onepiece.fandom.com/wiki/Blueno) | needs correction | Longer face, curved horns and segmented beard | CP9, white CP0, bartender and two masks | Head and horns 119/400 | Gloves, pocket square, cloak and beads | Standing with bent arms | Verify apron and mask colors, CP0 lapels, lip shape and hand position | [record](likeness-blueno.md) |
 | pending |  |  |  |  |  |  |  |
-| 146 | Kokoro | `person-kokoro` | [study](https://one-piecewiki.com/wiki/kokoro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 146 | Kokoro | `person-kokoro` | [study](https://onepiece.fandom.com/wiki/Kokoro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 147 | Chimney | `person-chimney` | [study](https://one-piecewiki.com/wiki/chimney/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 147 | Chimney | `person-chimney` | [study](https://onepiece.fandom.com/wiki/Chimney) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 148 | Gonbe | `animal-gonbe` | [study](https://one-piecewiki.com/wiki/gonbe/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 148 | Gonbe | `animal-gonbe` | [study](https://onepiece.fandom.com/wiki/Gonbe) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 149 | Yokozuna | `animal-yokozuna` | [study](https://one-piecewiki.com/wiki/yokozuna/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 149 | Yokozuna | `animal-yokozuna` | [study](https://onepiece.fandom.com/wiki/Yokozuna) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 150 | Zambai | `person-zambai` | [study](https://one-piecewiki.com/wiki/zambai/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 150 | Zambai | `person-zambai` | [study](https://onepiece.fandom.com/wiki/Zambai) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 151 | Mozu | `person-mozu` | [study](https://one-piecewiki.com/wiki/mozu-and-kiwi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 151 | Mozu | `person-mozu` | [study](https://onepiece.fandom.com/wiki/Mozu_and_Kiwi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 152 | Kiwi | `person-kiwi` | [study](https://one-piecewiki.com/wiki/mozu-and-kiwi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 152 | Kiwi | `person-kiwi` | [study](https://onepiece.fandom.com/wiki/Mozu_and_Kiwi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 153 | Tilestone | `person-tilestone` | [study](https://one-piecewiki.com/wiki/tilestone/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 153 | Tilestone | `person-tilestone` | [study](https://onepiece.fandom.com/wiki/Tilestone) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 154 | Peepley Lulu | `person-peepleylulu` | [study](https://one-piecewiki.com/wiki/peepley-lulu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 154 | Peepley Lulu | `person-peepleylulu` | [study](https://onepiece.fandom.com/wiki/Peepley_Lulu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 155 | Tom | `person-tom` | [study](https://one-piecewiki.com/wiki/tom/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 155 | Tom | `person-tom` | [study](https://onepiece.fandom.com/wiki/Tom) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 156 | Spandam | `person-spandam` | [study](https://one-piecewiki.com/wiki/spandam/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 156 | Spandam | `person-spandam` | [study](https://onepiece.fandom.com/wiki/Spandam) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 157 | Jabra | `person-jabra` | [study](https://one-piecewiki.com/wiki/jabra/) | needs correction | Scar, hair points, glasses moved to later outfit | Black Enies Lobby and white CP0 looks | Same adult height across outfits | Braids, small glasses and coat | Folded arms, standing | Compare the seated posture, beard length, hair at the back and the wolf transformation | [record](likeness-jabra.md) |
+| 157 | Jabra | `person-jabra` | [study](https://onepiece.fandom.com/wiki/Jabra) | needs correction | Scar, hair points, glasses moved to later outfit | Black Enies Lobby and white CP0 looks | Same adult height across outfits | Braids, small glasses and coat | Folded arms, standing | Compare the seated posture, beard length, hair at the back and the wolf transformation | [record](likeness-jabra.md) |
 | pending |  |  |  |  |  |  |  |
-| 158 | Kumadori | `person-kumadori` | [study](https://one-piecewiki.com/wiki/kumadori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 158 | Kumadori | `person-kumadori` | [study](https://onepiece.fandom.com/wiki/Kumadori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 159 | Fukurou | `person-fukurou` | [study](https://one-piecewiki.com/wiki/fukurou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 159 | Fukurou | `person-fukurou` | [study](https://onepiece.fandom.com/wiki/Fukurou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 160 | Oimo | `person-oimo` | [study](https://one-piecewiki.com/wiki/oimo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 160 | Oimo | `person-oimo` | [study](https://onepiece.fandom.com/wiki/Oimo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 161 | Kashii | `person-kashii` | [study](https://one-piecewiki.com/wiki/kashii/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 161 | Kashii | `person-kashii` | [study](https://onepiece.fandom.com/wiki/Kashii) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 162 | Baskerville | `person-baskerville` | [study](https://one-piecewiki.com/wiki/baskerville/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 162 | Baskerville | `person-baskerville` | [study](https://onepiece.fandom.com/wiki/Baskerville) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 163 | Funkfreed | `animal-funkfreed` | [study](https://one-piecewiki.com/wiki/funkfreed/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 163 | Funkfreed | `animal-funkfreed` | [study](https://onepiece.fandom.com/wiki/Funkfreed) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 164 | Very Good | `person-verygood` | [study](https://one-piecewiki.com/wiki/very-good/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 164 | Very Good | `person-verygood` | [study](https://onepiece.fandom.com/wiki/Very_Good) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 165 | Shu | `person-shu` | [study](https://one-piecewiki.com/wiki/shu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 165 | Shu | `person-shu` | [study](https://onepiece.fandom.com/wiki/Shu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 166 | Monkey D. Garp | `person-monkeydgarp` | [study](https://one-piecewiki.com/wiki/monkey-d-garp/) | needs correction | Clenched teeth, silver beard, crow’s feet and eye scar | Closed pale suit, navy shirt, turquoise tie and lined cape | Ankles 91/297 versus about 60/206 in secondary illustration | Gold fringes and striped coat cuffs | Crossed arms, both soles at zero | Hair, hands, creases, seams and rear coat still differ | [record](likeness-monkey-d-garp.md) |
+| 166 | Monkey D. Garp | `person-monkeydgarp` | [study](https://onepiece.fandom.com/wiki/Monkey_D._Garp) | needs correction | Clenched teeth, silver beard, crow’s feet and eye scar | Closed pale suit, navy shirt, turquoise tie and lined cape | Ankles 91/297 versus about 60/206 in secondary illustration | Gold fringes and striped coat cuffs | Crossed arms, both soles at zero | Hair, hands, creases, seams and rear coat still differ | [record](likeness-monkey-d-garp.md) |
 | pending |  |  |  |  |  |  |  |
-| 167 | Bogard | `person-bogard` | [study](https://one-piecewiki.com/wiki/bogard/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 167 | Bogard | `person-bogard` | [study](https://onepiece.fandom.com/wiki/Bogard) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 168 | Gecko Moria | `person-geckomoria` | [study](https://one-piecewiki.com/wiki/gecko-moria/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 168 | Gecko Moria | `person-geckomoria` | [study](https://onepiece.fandom.com/wiki/Gecko_Moria) | needs correction | Horned head and stitched neck | Checked trousers and cravat | Extended neck | Marineford fur mantle | Raised gloves | Compare mantle and shadow silhouette | [record](likeness-gecko-moria.md) |
 | pending |  |  |  |  |  |  |  |
-| 169 | Perona | `person-perona` | [study](https://one-piecewiki.com/wiki/perona/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 169 | Perona | `person-perona` | [study](https://onepiece.fandom.com/wiki/Perona) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 170 | Absalom | `person-absalom` | [study](https://one-piecewiki.com/wiki/absalom/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 170 | Absalom | `person-absalom` | [study](https://onepiece.fandom.com/wiki/Absalom) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 171 | Hogback | `person-hogback` | [study](https://one-piecewiki.com/wiki/hogback/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 171 | Hogback | `person-hogback` | [study](https://onepiece.fandom.com/wiki/Hogback) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 172 | Cindry | `person-cindry` | [study](https://one-piecewiki.com/wiki/victoria-cindry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 172 | Cindry | `person-cindry` | [study](https://onepiece.fandom.com/wiki/Victoria_Cindry) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 173 | Ryuma | `person-ryuma` | [study](https://one-piecewiki.com/wiki/ryuma-zombie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 173 | Ryuma | `person-ryuma` | [study](https://onepiece.fandom.com/wiki/Ryuma_%28Zombie%29) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 174 | Oars | `person-oars` | [study](https://one-piecewiki.com/wiki/oars/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 174 | Oars | `person-oars` | [study](https://onepiece.fandom.com/wiki/Oars) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 175 | Lola | `person-lola` | [study](https://one-piecewiki.com/wiki/charlotte-lola/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 175 | Lola | `person-lola` | [study](https://onepiece.fandom.com/wiki/Charlotte_Lola) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 176 | Kumashi | `person-kumashi` | [study](https://one-piecewiki.com/wiki/kumashi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 176 | Kumashi | `person-kumashi` | [study](https://onepiece.fandom.com/wiki/Kumashi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 177 | Tararan | `animal-tararan` | [study](https://one-piecewiki.com/wiki/tararan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 177 | Tararan | `animal-tararan` | [study](https://onepiece.fandom.com/wiki/Tararan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 178 | Hildon | `person-hildon` | [study](https://one-piecewiki.com/wiki/hildon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 178 | Hildon | `person-hildon` | [study](https://onepiece.fandom.com/wiki/Hildon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 179 | Cerberus | `animal-cerberus` | [study](https://one-piecewiki.com/wiki/cerberus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 179 | Cerberus | `animal-cerberus` | [study](https://onepiece.fandom.com/wiki/Cerberus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 180 | Bartholomew Kuma | `person-bartholomewkuma` | [study](https://one-piecewiki.com/wiki/bartholomew-kuma/) | needs correction | Curls and lenses need refinement | Spotted trousers and zip coat | Reduced head and stance | Cap and emblem rebuilt | Lowered hands | Rear missing | [record](likeness-kuma.md) |
+| 180 | Bartholomew Kuma | `person-bartholomewkuma` | [study](https://onepiece.fandom.com/wiki/Bartholomew_Kuma) | needs correction | Curls and lenses need refinement | Spotted trousers and zip coat | Reduced head and stance | Cap and emblem rebuilt | Lowered hands | Rear missing | [record](likeness-kuma.md) |
 | pending |  |  |  |  |  |  |  |
-| 181 | Silvers Rayleigh | `person-silversrayleigh` | [study](https://one-piecewiki.com/wiki/silvers-rayleigh/) | needs correction | White beard and scar revised | Hooded cloak rebuilt | Head reduced | Rims need refinement | Crossed forearms | Feet cropped | [record](likeness-rayleigh.md) |
+| 181 | Silvers Rayleigh | `person-silversrayleigh` | [study](https://onepiece.fandom.com/wiki/Silvers_Rayleigh) | needs correction | White beard and scar revised | Hooded cloak rebuilt | Head reduced | Rims need refinement | Crossed forearms | Feet cropped | [record](likeness-rayleigh.md) |
 | pending |  |  |  |  |  |  |  |
-| 182 | Shakuyaku | `person-shakuyaku` | [study](https://one-piecewiki.com/wiki/shakuyaku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 182 | Shakuyaku | `person-shakuyaku` | [study](https://onepiece.fandom.com/wiki/Shakuyaku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 183 | Camie | `person-camie` | [study](https://one-piecewiki.com/wiki/camie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 183 | Camie | `person-camie` | [study](https://onepiece.fandom.com/wiki/Camie) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 184 | Pappag | `animal-pappag` | [study](https://one-piecewiki.com/wiki/pappag/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 184 | Pappag | `animal-pappag` | [study](https://onepiece.fandom.com/wiki/Pappag) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 185 | Duval | `person-duval` | [study](https://one-piecewiki.com/wiki/duval/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 185 | Duval | `person-duval` | [study](https://onepiece.fandom.com/wiki/Duval) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 186 | Charlos | `person-charlos` | [study](https://one-piecewiki.com/wiki/rosward-charlos/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 186 | Charlos | `person-charlos` | [study](https://onepiece.fandom.com/wiki/Rosward_Charlos) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 187 | Shalria | `person-shalria` | [study](https://one-piecewiki.com/wiki/rosward-shalria/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 187 | Shalria | `person-shalria` | [study](https://onepiece.fandom.com/wiki/Rosward_Shalria) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 188 | Rosward | `person-rosward` | [study](https://one-piecewiki.com/wiki/rosward-rosward/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 188 | Rosward | `person-rosward` | [study](https://onepiece.fandom.com/wiki/Rosward_Rosward) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 189 | Disco | `person-disco` | [study](https://one-piecewiki.com/wiki/disco/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 189 | Disco | `person-disco` | [study](https://onepiece.fandom.com/wiki/Disco) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 190 | Byron | `person-byron` | [study](https://one-piecewiki.com/wiki/byron/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 190 | Byron | `person-byron` | [study](https://onepiece.fandom.com/wiki/Byron) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 191 | Jean Bart | `person-jeanbart` | [study](https://one-piecewiki.com/wiki/jean-bart/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 191 | Jean Bart | `person-jeanbart` | [study](https://onepiece.fandom.com/wiki/Jean_Bart) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 192 | Trafalgar Law | `person-trafalgarlaw` | [study](https://one-piecewiki.com/wiki/trafalgar-d-water-law/) | needs correction | Visor, spotted crown, earrings and goatee | Blue sweater, early hoodie, two coats, Wano robe, basket, raid and childhood | Child has shorter legs and larger head | Kikoku sheath, emblems and spotted jeans | Left of frame holds sword | Verify tattoos, grip, childhood proportions, Winner Island look and flashback clothing separately | [record](likeness-trafalgar-law.md) |
+| 192 | Trafalgar Law | `person-trafalgarlaw` | [study](https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law) | needs correction | Visor, spotted crown, earrings and goatee | Blue sweater, early hoodie, two coats, Wano robe, basket, raid and childhood | Child has shorter legs and larger head | Kikoku sheath, emblems and spotted jeans | Left of frame holds sword | Verify tattoos, grip, childhood proportions, Winner Island look and flashback clothing separately | [record](likeness-trafalgar-law.md) |
 | pending |  |  |  |  |  |  |  |
-| 193 | Bepo | `person-bepo` | [study](https://one-piecewiki.com/wiki/bepo/) | needs correction | Round ears, small eyes and triangular teeth | Orange jumpsuit and Wano fish robe | Rounded head and torso | White paws and smaller emblem | Bent arms retained | Refine zipper, boots, fingers, emblem and topknot. Confirm childhood look | [record](likeness-bepo.md) |
+| 193 | Bepo | `person-bepo` | [study](https://onepiece.fandom.com/wiki/Bepo) | needs correction | Round ears, small eyes and triangular teeth | Orange jumpsuit and Wano fish robe | Rounded head and torso | White paws and smaller emblem | Bent arms retained | Refine zipper, boots, fingers, emblem and topknot. Confirm childhood look | [record](likeness-bepo.md) |
 | pending |  |  |  |  |  |  |  |
-| 194 | Eustass Kid | `person-eustasskid` | [study](https://one-piecewiki.com/wiki/eustass-kid/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 194 | Eustass Kid | `person-eustasskid` | [study](https://onepiece.fandom.com/wiki/Eustass_Kid) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 195 | Killer | `person-killer` | [study](https://one-piecewiki.com/wiki/killer/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 195 | Killer | `person-killer` | [study](https://onepiece.fandom.com/wiki/Killer) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 196 | Jewelry Bonney | `person-jewelrybonney` | [study](https://one-piecewiki.com/wiki/jewelry-bonney/) | needs correction | Angry brows, cheek stud, pink strands and green cap | Brown jacket, full trousers and high-neck white shirt | Seated cap to chin 79/258 vs 105/470 | Cap stripes, gold rosettes, ruffled boot tops | Seated with hand behind head, feet at zero | Adapted clothing, wide knees, head size, raised hand and fur differ | [record](likeness-jewelry-bonney.md) |
+| 196 | Jewelry Bonney | `person-jewelrybonney` | [study](https://onepiece.fandom.com/wiki/Jewelry_Bonney) | needs correction | Angry brows, cheek stud, pink strands and green cap | Brown jacket, full trousers and high-neck white shirt | Seated cap to chin 79/258 vs 105/470 | Cap stripes, gold rosettes, ruffled boot tops | Seated with hand behind head, feet at zero | Adapted clothing, wide knees, head size, raised hand and fur differ | [record](likeness-jewelry-bonney.md) |
 | pending |  |  |  |  |  |  |  |
-| 197 | Capone Bege | `person-caponebege` | [study](https://one-piecewiki.com/wiki/capone-bege/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 197 | Capone Bege | `person-caponebege` | [study](https://onepiece.fandom.com/wiki/Capone_Bege) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 198 | X Drake | `person-xdrake` | [study](https://one-piecewiki.com/wiki/x-drake/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 198 | X Drake | `person-xdrake` | [study](https://onepiece.fandom.com/wiki/X_Drake) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 199 | Basil Hawkins | `person-basilhawkins` | [study](https://one-piecewiki.com/wiki/basil-hawkins/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 199 | Basil Hawkins | `person-basilhawkins` | [study](https://onepiece.fandom.com/wiki/Basil_Hawkins) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 200 | Scratchmen Apoo | `person-scratchmenapoo` | [study](https://one-piecewiki.com/wiki/scratchmen-apoo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 200 | Scratchmen Apoo | `person-scratchmenapoo` | [study](https://onepiece.fandom.com/wiki/Scratchmen_Apoo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 201 | Urouge | `person-urouge` | [study](https://one-piecewiki.com/wiki/urouge/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 201 | Urouge | `person-urouge` | [study](https://onepiece.fandom.com/wiki/Urouge) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 202 | Borsalino | `person-borsalino` | [study](https://one-piecewiki.com/wiki/borsalino/) | needs correction | Stubble and curls revised | Suit front needs overlap | Legs and hem revised | Glasses and epaulettes | Hands at pockets | Rear missing | [record](likeness-borsalino.md) |
+| 202 | Borsalino | `person-borsalino` | [study](https://onepiece.fandom.com/wiki/Borsalino) | needs correction | Stubble and curls revised | Suit front needs overlap | Legs and hem revised | Glasses and epaulettes | Hands at pockets | Rear missing | [record](likeness-borsalino.md) |
 | pending |  |  |  |  |  |  |  |
-| 203 | Sentomaru | `person-sentomaru` | [study](https://one-piecewiki.com/wiki/sentomaru/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 203 | Sentomaru | `person-sentomaru` | [study](https://onepiece.fandom.com/wiki/Sentomaru) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 204 | Boa Hancock | `person-boahancock` | [study](https://one-piecewiki.com/wiki/boa-hancock/) | needs correction | Stern gaze, dark irises and center part | White cape, gold fringe, pink sash and patterned skirt | Ankles 83/400 vs 62/315, head 52/400 vs 33/315 | Snake earrings, gold clasp and scale cuffs | Right hand on hip, both soles at zero | Head size, cuff scales, shading, hair coverage and skirt design differ | [record](likeness-boa-hancock.md) |
+| 204 | Boa Hancock | `person-boahancock` | [study](https://onepiece.fandom.com/wiki/Boa_Hancock) | needs correction | Stern gaze, dark irises and center part | White cape, gold fringe, pink sash and patterned skirt | Ankles 83/400 vs 62/315, head 52/400 vs 33/315 | Snake earrings, gold clasp and scale cuffs | Right hand on hip, both soles at zero | Head size, cuff scales, shading, hair coverage and skirt design differ | [record](likeness-boa-hancock.md) |
 | pending |  |  |  |  |  |  |  |
-| 205 | Boa Sandersonia | `person-boasandersonia` | [study](https://one-piecewiki.com/wiki/boa-sandersonia/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 205 | Boa Sandersonia | `person-boasandersonia` | [study](https://onepiece.fandom.com/wiki/Boa_Sandersonia) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 206 | Boa Marigold | `person-boamarigold` | [study](https://one-piecewiki.com/wiki/boa-marigold/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 206 | Boa Marigold | `person-boamarigold` | [study](https://onepiece.fandom.com/wiki/Boa_Marigold) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 207 | Marguerite | `person-marguerite` | [study](https://one-piecewiki.com/wiki/marguerite/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 207 | Marguerite | `person-marguerite` | [study](https://onepiece.fandom.com/wiki/Marguerite) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 208 | Sweet Pea | `person-sweetpea` | [study](https://one-piecewiki.com/wiki/sweet-pea/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 208 | Sweet Pea | `person-sweetpea` | [study](https://onepiece.fandom.com/wiki/Sweet_Pea) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 209 | Aphelandra | `person-aphelandra` | [study](https://one-piecewiki.com/wiki/aphelandra/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 209 | Aphelandra | `person-aphelandra` | [study](https://onepiece.fandom.com/wiki/Aphelandra) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 210 | Gloriosa | `person-gloriosa` | [study](https://one-piecewiki.com/wiki/gloriosa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 210 | Gloriosa | `person-gloriosa` | [study](https://onepiece.fandom.com/wiki/Gloriosa) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 211 | Salome | `animal-salome` | [study](https://one-piecewiki.com/wiki/salome/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 211 | Salome | `animal-salome` | [study](https://onepiece.fandom.com/wiki/Salome) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 212 | Bacura | `animal-bacura` | [study](https://one-piecewiki.com/wiki/bacura/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 212 | Bacura | `animal-bacura` | [study](https://onepiece.fandom.com/wiki/Bacura) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 213 | Jinbe | `person-jinbe` | [study](https://one-piecewiki.com/wiki/jinbe/) | accepted by user |  |  |  |  |  |  |  |
+| 213 | Jinbe | `person-jinbe` | [study](https://onepiece.fandom.com/wiki/Jinbe) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 214 | Emporio Ivankov | `person-emporioivankov` | [study](https://one-piecewiki.com/wiki/emporio-ivankov/) | needs correction | Star lashes, open mouth, violet lips and curls | Pink stage costume, fishnet cape, stockings and boots | Crown to chin 138/272 vs 230/459. Ankles 71/272 vs 111/459 | Pearls, crown, skull tattoo and microphone | Leaning singer, extended left hand and bent knees | Leg lean, teeth, heels, cheek shading, curls and rear neckline differ | [record](likeness-emporio-ivankov.md) |
+| 214 | Emporio Ivankov | `person-emporioivankov` | [study](https://onepiece.fandom.com/wiki/Emporio_Ivankov) | needs correction | Star lashes, open mouth, violet lips and curls | Pink stage costume, fishnet cape, stockings and boots | Crown to chin 138/272 vs 230/459. Ankles 71/272 vs 111/459 | Pearls, crown, skull tattoo and microphone | Leaning singer, extended left hand and bent knees | Leg lean, teeth, heels, cheek shading, curls and rear neckline differ | [record](likeness-emporio-ivankov.md) |
 | pending |  |  |  |  |  |  |  |
-| 215 | Inazuma | `person-inazuma` | [study](https://one-piecewiki.com/wiki/inazuma/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 215 | Inazuma | `person-inazuma` | [study](https://onepiece.fandom.com/wiki/Inazuma) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 216 | Magellan | `person-magellan` | [study](https://one-piecewiki.com/wiki/magellan/) | needs correction | Scar, clenched teeth, hooked nose and jaw beard | Peaked cap, armbands and long dark coat | Ankles 48/325 vs 68/484, coat clearance 47/325 vs 78/484 | Banded horns and left wing brace | Crossed forearms, both soles at zero | Glove exposure, beard texture, wing joints and insignia differ | [record](likeness-magellan.md) |
+| 216 | Magellan | `person-magellan` | [study](https://onepiece.fandom.com/wiki/Magellan) | needs correction | Scar, clenched teeth, hooked nose and jaw beard | Peaked cap, armbands and long dark coat | Ankles 48/325 vs 68/484, coat clearance 47/325 vs 78/484 | Banded horns and left wing brace | Crossed forearms, both soles at zero | Glove exposure, beard texture, wing joints and insignia differ | [record](likeness-magellan.md) |
 | pending |  |  |  |  |  |  |  |
-| 217 | Hannyabal | `person-hannyabal` | [study](https://one-piecewiki.com/wiki/hannyabal/) | needs correction | Fangs and headdress, cap for later rank | Two ranks plus armed fight appearance | Rounder torso in the later uniform | White bands, peaked cap and bat wings | Arms folded after promotion | Check the jaw, stomach width, hat badge and seated pose. The later study is monochrome | [record](likeness-hannyabal.md) |
+| 217 | Hannyabal | `person-hannyabal` | [study](https://onepiece.fandom.com/wiki/Hannyabal) | needs correction | Fangs and headdress, cap for later rank | Two ranks plus armed fight appearance | Rounder torso in the later uniform | White bands, peaked cap and bat wings | Arms folded after promotion | Check the jaw, stomach width, hat badge and seated pose. The later study is monochrome | [record](likeness-hannyabal.md) |
 | pending |  |  |  |  |  |  |  |
-| 218 | Domino | `person-domino` | [study](https://one-piecewiki.com/wiki/domino/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 218 | Domino | `person-domino` | [study](https://onepiece.fandom.com/wiki/Domino) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 219 | Sadi | `person-sadi` | [study](https://one-piecewiki.com/wiki/sadi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 219 | Sadi | `person-sadi` | [study](https://onepiece.fandom.com/wiki/Sadi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 220 | Saldeath | `person-saldeath` | [study](https://one-piecewiki.com/wiki/saldeath/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 220 | Saldeath | `person-saldeath` | [study](https://onepiece.fandom.com/wiki/Saldeath) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 221 | Shiryu | `person-shiryu` | [study](https://one-piecewiki.com/wiki/shiryu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 221 | Shiryu | `person-shiryu` | [study](https://onepiece.fandom.com/wiki/Shiryu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 222 | Laffitte | `person-laffitte` | [study](https://one-piecewiki.com/wiki/laffitte/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 222 | Laffitte | `person-laffitte` | [study](https://onepiece.fandom.com/wiki/Laffitte) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 223 | Edward Newgate | `person-edwardnewgate` | [study](https://one-piecewiki.com/wiki/edward-newgate/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 223 | Edward Newgate | `person-edwardnewgate` | [study](https://onepiece.fandom.com/wiki/Edward_Newgate) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 224 | Marco | `person-marco` | [study](https://one-piecewiki.com/wiki/polo-marco/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 224 | Marco | `person-marco` | [study](https://onepiece.fandom.com/wiki/Polo_Marco) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 225 | Jozu | `person-jozu` | [study](https://one-piecewiki.com/wiki/jozu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 225 | Jozu | `person-jozu` | [study](https://onepiece.fandom.com/wiki/Jozu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 226 | Vista | `person-vista` | [study](https://one-piecewiki.com/wiki/vista/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 226 | Vista | `person-vista` | [study](https://onepiece.fandom.com/wiki/Vista) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 227 | Squard | `person-squard` | [study](https://one-piecewiki.com/wiki/squard/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 227 | Squard | `person-squard` | [study](https://onepiece.fandom.com/wiki/Squard) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 228 | Little Oars Jr. | `person-littleoarsjr` | [study](https://one-piecewiki.com/wiki/little-oars-jr/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 228 | Little Oars Jr. | `person-littleoarsjr` | [study](https://onepiece.fandom.com/wiki/Little_Oars_Jr.) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 229 | Sengoku | `person-sengoku` | [study](https://one-piecewiki.com/wiki/sengoku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 229 | Sengoku | `person-sengoku` | [study](https://onepiece.fandom.com/wiki/Sengoku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 230 | Sakazuki | `person-sakazuki` | [study](https://one-piecewiki.com/wiki/sakazuki/) | needs correction | Clenched teeth, burn and goatee | White suit and floral collar, red admiral and hooded vice admiral | Head and hat 77/400 | Rose, cigar and cap stripes | Raised hand without permanent flame | Check cigar contact, burn texture, shoulder tattoo, lower body and Ohara colors | [record](likeness-sakazuki.md) |
+| 230 | Sakazuki | `person-sakazuki` | [study](https://onepiece.fandom.com/wiki/Sakazuki) | needs correction | Clenched teeth, burn and goatee | White suit and floral collar, red admiral and hooded vice admiral | Head and hat 77/400 | Rose, cigar and cap stripes | Raised hand without permanent flame | Check cigar contact, burn texture, shoulder tattoo, lower body and Ohara colors | [record](likeness-sakazuki.md) |
 | pending |  |  |  |  |  |  |  |
-| 231 | Donquixote Doflamingo | `person-donquixotedoflamingo` | [study](https://one-piecewiki.com/wiki/donquixote-doflamingo/) | needs correction | Angular frames, blond spikes, smirk and hoop earrings | Open white shirt, stitched belt, cropped patterned trousers | Coat 209/250 vs 176/199, cuffs 57/250 vs 47/199 | Layered pink feather coat and blue ties | Raised open right hand, bent knees, grounded shoes | Feather rhythm, shoes, supporting hand, creases and cuff motif differ | [record](likeness-donquixote-doflamingo.md) |
+| 231 | Donquixote Doflamingo | `person-donquixotedoflamingo` | [study](https://onepiece.fandom.com/wiki/Donquixote_Doflamingo) | needs correction | Angular frames, blond spikes, smirk and hoop earrings | Open white shirt, stitched belt, cropped patterned trousers | Coat 209/250 vs 176/199, cuffs 57/250 vs 47/199 | Layered pink feather coat and blue ties | Raised open right hand, bent knees, grounded shoes | Feather rhythm, shoes, supporting hand, creases and cuff motif differ | [record](likeness-donquixote-doflamingo.md) |
 | pending |  |  |  |  |  |  |  |
-| 232 | Demalo Black | `person-demaloblack` | [study](https://one-piecewiki.com/wiki/demalo-black/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 232 | Demalo Black | `person-demaloblack` | [study](https://onepiece.fandom.com/wiki/Demalo_Black) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 233 | Chocolat | `person-chocolat` | [study](https://one-piecewiki.com/wiki/chocolat/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 233 | Chocolat | `person-chocolat` | [study](https://onepiece.fandom.com/wiki/Chocolat) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 234 | Caribou | `person-caribou` | [study](https://one-piecewiki.com/wiki/caribou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 234 | Caribou | `person-caribou` | [study](https://onepiece.fandom.com/wiki/Caribou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 235 | Coribou | `person-coribou` | [study](https://one-piecewiki.com/wiki/coribou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 235 | Coribou | `person-coribou` | [study](https://onepiece.fandom.com/wiki/Coribou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 236 | Heracles | `person-heracles` | [study](https://one-piecewiki.com/wiki/heracles/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 236 | Heracles | `person-heracles` | [study](https://onepiece.fandom.com/wiki/Heracles) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 237 | Haredas | `person-haredas` | [study](https://one-piecewiki.com/wiki/haredas/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 237 | Haredas | `person-haredas` | [study](https://onepiece.fandom.com/wiki/Haredas) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 238 | Shirahoshi | `person-shirahoshi` | [study](https://one-piecewiki.com/wiki/shirahoshi/) | needs correction | Blue eyes, loop ornament and longer pink locks | Yellow ruffles and a red striped tail | Head and ornaments 167/400 | White fins and pearls at the hips | Hands lowered toward the waist | Check the seated tail curve, scale continuity, fin taper, earrings and Mary Geoise outfit | [record](likeness-shirahoshi.md) |
+| 238 | Shirahoshi | `person-shirahoshi` | [study](https://onepiece.fandom.com/wiki/Shirahoshi) | needs correction | Blue eyes, loop ornament and longer pink locks | Yellow ruffles and a red striped tail | Head and ornaments 167/400 | White fins and pearls at the hips | Hands lowered toward the waist | Check the seated tail curve, scale continuity, fin taper, earrings and Mary Geoise outfit | [record](likeness-shirahoshi.md) |
 | pending |  |  |  |  |  |  |  |
-| 239 | Neptune | `person-neptune` | [study](https://one-piecewiki.com/wiki/neptune/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 239 | Neptune | `person-neptune` | [study](https://onepiece.fandom.com/wiki/Neptune) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 240 | Otohime | `person-otohime` | [study](https://one-piecewiki.com/wiki/otohime/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 240 | Otohime | `person-otohime` | [study](https://onepiece.fandom.com/wiki/Otohime) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 241 | Fukaboshi | `person-fukaboshi` | [study](https://one-piecewiki.com/wiki/fukaboshi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 241 | Fukaboshi | `person-fukaboshi` | [study](https://onepiece.fandom.com/wiki/Fukaboshi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 242 | Ryuboshi | `person-ryuboshi` | [study](https://one-piecewiki.com/wiki/ryuboshi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 242 | Ryuboshi | `person-ryuboshi` | [study](https://onepiece.fandom.com/wiki/Ryuboshi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 243 | Manboshi | `person-manboshi` | [study](https://one-piecewiki.com/wiki/manboshi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 243 | Manboshi | `person-manboshi` | [study](https://onepiece.fandom.com/wiki/Manboshi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 244 | Hody Jones | `person-hodyjones` | [study](https://one-piecewiki.com/wiki/hody-jones/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 244 | Hody Jones | `person-hodyjones` | [study](https://onepiece.fandom.com/wiki/Hody_Jones) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 245 | Vander Decken IX | `person-vanderdeckenix` | [study](https://one-piecewiki.com/wiki/vander-decken-ix/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 245 | Vander Decken IX | `person-vanderdeckenix` | [study](https://onepiece.fandom.com/wiki/Vander_Decken_IX) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 246 | Zeo | `person-zeo` | [study](https://one-piecewiki.com/wiki/zeo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 246 | Zeo | `person-zeo` | [study](https://onepiece.fandom.com/wiki/Zeo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 247 | Daruma | `person-daruma` | [study](https://one-piecewiki.com/wiki/daruma/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 247 | Daruma | `person-daruma` | [study](https://onepiece.fandom.com/wiki/Daruma) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 248 | Ikaros Much | `person-ikarosmuch` | [study](https://one-piecewiki.com/wiki/ikaros-much/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 248 | Ikaros Much | `person-ikarosmuch` | [study](https://onepiece.fandom.com/wiki/Ikaros_Much) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 249 | Dosun | `person-dosun` | [study](https://one-piecewiki.com/wiki/dosun/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 249 | Dosun | `person-dosun` | [study](https://onepiece.fandom.com/wiki/Dosun) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 250 | Hyouzou | `person-hyouzou` | [study](https://one-piecewiki.com/wiki/hyouzou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 250 | Hyouzou | `person-hyouzou` | [study](https://onepiece.fandom.com/wiki/Hyouzou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 251 | Wadatsumi | `person-wadatsumi` | [study](https://one-piecewiki.com/wiki/wadatsumi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 251 | Wadatsumi | `person-wadatsumi` | [study](https://onepiece.fandom.com/wiki/Wadatsumi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 252 | Shyarly | `person-shyarly` | [study](https://one-piecewiki.com/wiki/shyarly/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 252 | Shyarly | `person-shyarly` | [study](https://onepiece.fandom.com/wiki/Shyarly) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 253 | Fisher Tiger | `person-fishertiger` | [study](https://one-piecewiki.com/wiki/fisher-tiger/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 253 | Fisher Tiger | `person-fishertiger` | [study](https://onepiece.fandom.com/wiki/Fisher_Tiger) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 254 | Mjosgard | `person-mjosgard` | [study](https://one-piecewiki.com/wiki/donquixote-mjosgard/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 254 | Mjosgard | `person-mjosgard` | [study](https://onepiece.fandom.com/wiki/Donquixote_Mjosgard) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 255 | Pekoms | `person-pekoms` | [study](https://one-piecewiki.com/wiki/pekoms/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 255 | Pekoms | `person-pekoms` | [study](https://onepiece.fandom.com/wiki/Pekoms) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 256 | Tamago | `person-tamago` | [study](https://one-piecewiki.com/wiki/tamago/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 256 | Tamago | `person-tamago` | [study](https://onepiece.fandom.com/wiki/Tamago) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 257 | Megalo | `animal-megalo` | [study](https://one-piecewiki.com/wiki/megalo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 257 | Megalo | `animal-megalo` | [study](https://onepiece.fandom.com/wiki/Megalo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 258 | Caesar Clown | `person-caesarclown` | [study](https://one-piecewiki.com/wiki/caesar-clown/) | needs correction | Pointed fringe, curled horns and yellow eyes | Open white coat, GAS lettering and striped shirt | Head including mane 162/400 | Gloves, grinning teeth and separate Gastino hair | Arms spread, feet grounded | Check smoke silhouette, lettering and suspenders | [record](likeness-caesar.md) |
+| 258 | Caesar Clown | `person-caesarclown` | [study](https://onepiece.fandom.com/wiki/Caesar_Clown) | needs correction | Pointed fringe, curled horns and yellow eyes | Open white coat, GAS lettering and striped shirt | Head including mane 162/400 | Gloves, grinning teeth and separate Gastino hair | Arms spread, feet grounded | Check smoke silhouette, lettering and suspenders | [record](likeness-caesar.md) |
 | pending |  |  |  |  |  |  |  |
-| 259 | Monet | `person-monet` | [study](https://one-piecewiki.com/wiki/monet/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 259 | Monet | `person-monet` | [study](https://onepiece.fandom.com/wiki/Monet) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 260 | Vergo | `person-vergo` | [study](https://one-piecewiki.com/wiki/vergo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 260 | Vergo | `person-vergo` | [study](https://onepiece.fandom.com/wiki/Vergo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 261 | Kin’emon | `person-kinemon` | [study](https://one-piecewiki.com/wiki/kinemon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 261 | Kin’emon | `person-kinemon` | [study](https://onepiece.fandom.com/wiki/Kin%27emon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 262 | Kozuki Momonosuke | `person-kozukimomonosuke` | [study](https://one-piecewiki.com/wiki/kouzuki-momonosuke/) | needs correction | Shaved forehead and high knot, adult loose hair | Peach robe, purple obi, adult mantle and flame hem | Head 146/400 as child and 101/400 as adult | Red scarf and sandals | Lowered fists and separated feet | Adult crest and folds need matching | [record](likeness-momonosuke.md) |
+| 262 | Kozuki Momonosuke | `person-kozukimomonosuke` | [study](https://onepiece.fandom.com/wiki/Kouzuki_Momonosuke) | needs correction | Shaved forehead and high knot, adult loose hair | Peach robe, purple obi, adult mantle and flame hem | Head 146/400 as child and 101/400 as adult | Red scarf and sandals | Lowered fists and separated feet | Adult crest and folds need matching | [record](likeness-momonosuke.md) |
 | pending |  |  |  |  |  |  |  |
-| 263 | Brownbeard | `person-brownbeard` | [study](https://one-piecewiki.com/wiki/chadros-higelyges/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 263 | Brownbeard | `person-brownbeard` | [study](https://onepiece.fandom.com/wiki/Chadros_Higelyges) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 264 | Mocha | `person-mocha` | [study](https://one-piecewiki.com/wiki/mocha/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 264 | Mocha | `person-mocha` | [study](https://onepiece.fandom.com/wiki/Mocha) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 265 | Sind | `person-sind` | [study](https://one-piecewiki.com/wiki/sind/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 265 | Sind | `person-sind` | [study](https://onepiece.fandom.com/wiki/Sind) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 266 | Smiley | `person-smiley` | [study](https://one-piecewiki.com/wiki/smiley/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 266 | Smiley | `person-smiley` | [study](https://onepiece.fandom.com/wiki/Smiley) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 267 | Baby 5 | `person-baby5` | [study](https://one-piecewiki.com/wiki/baby-5/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 267 | Baby 5 | `person-baby5` | [study](https://onepiece.fandom.com/wiki/Baby_5) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 268 | Buffalo | `person-buffalo` | [study](https://one-piecewiki.com/wiki/buffalo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 268 | Buffalo | `person-buffalo` | [study](https://onepiece.fandom.com/wiki/Buffalo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 269 | Kanjuro | `person-kanjuro` | [study](https://one-piecewiki.com/wiki/kurozumi-kanjuro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 269 | Kanjuro | `person-kanjuro` | [study](https://onepiece.fandom.com/wiki/Kurozumi_Kanjuro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 270 | Sugar | `person-sugar` | [study](https://one-piecewiki.com/wiki/sugar/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 270 | Sugar | `person-sugar` | [study](https://onepiece.fandom.com/wiki/Sugar) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 271 | Trebol | `person-trebol` | [study](https://one-piecewiki.com/wiki/trebol/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 271 | Trebol | `person-trebol` | [study](https://onepiece.fandom.com/wiki/Trebol) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 272 | Diamante | `person-diamante` | [study](https://one-piecewiki.com/wiki/diamante/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 272 | Diamante | `person-diamante` | [study](https://onepiece.fandom.com/wiki/Diamante) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 273 | Pica | `person-pica` | [study](https://one-piecewiki.com/wiki/pica/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 273 | Pica | `person-pica` | [study](https://onepiece.fandom.com/wiki/Pica) | needs correction | Exposed face under helmet | Gold ribs and flashback vest | Lowered chest | Spiked shoulders and spades | Gauntlets and greaves | Confirm the flashback vest and helmet fit | [record](likeness-pica.md) |
 | pending |  |  |  |  |  |  |  |
-| 274 | Senor Pink | `person-senorpink` | [study](https://one-piecewiki.com/wiki/senor-pink/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 274 | Senor Pink | `person-senorpink` | [study](https://onepiece.fandom.com/wiki/Senor_Pink) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 275 | Gladius | `person-gladius` | [study](https://one-piecewiki.com/wiki/gladius/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 275 | Gladius | `person-gladius` | [study](https://onepiece.fandom.com/wiki/Gladius) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 276 | Lao G | `person-laog` | [study](https://one-piecewiki.com/wiki/lao-g/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 276 | Lao G | `person-laog` | [study](https://onepiece.fandom.com/wiki/Lao_G) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 277 | Dellinger | `person-dellinger` | [study](https://one-piecewiki.com/wiki/dellinger/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 277 | Dellinger | `person-dellinger` | [study](https://onepiece.fandom.com/wiki/Dellinger) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 278 | Machvise | `person-machvise` | [study](https://one-piecewiki.com/wiki/machvise/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 278 | Machvise | `person-machvise` | [study](https://onepiece.fandom.com/wiki/Machvise) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 279 | Giolla | `person-giolla` | [study](https://one-piecewiki.com/wiki/giolla/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 279 | Giolla | `person-giolla` | [study](https://onepiece.fandom.com/wiki/Giolla) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 280 | Kyros | `person-kyros` | [study](https://one-piecewiki.com/wiki/kyros/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 280 | Kyros | `person-kyros` | [study](https://onepiece.fandom.com/wiki/Kyros) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 281 | Rebecca | `person-rebecca` | [study](https://one-piecewiki.com/wiki/rebecca/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 281 | Rebecca | `person-rebecca` | [study](https://onepiece.fandom.com/wiki/Rebecca) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 282 | Scarlett | `person-scarlett` | [study](https://one-piecewiki.com/wiki/scarlett/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 282 | Scarlett | `person-scarlett` | [study](https://onepiece.fandom.com/wiki/Scarlett) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 283 | Viola | `person-viola` | [study](https://one-piecewiki.com/wiki/viola/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 283 | Viola | `person-viola` | [study](https://onepiece.fandom.com/wiki/Viola) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 284 | Riku Doldo III | `person-rikudoldoiii` | [study](https://one-piecewiki.com/wiki/riku-doldo-iii/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 284 | Riku Doldo III | `person-rikudoldoiii` | [study](https://onepiece.fandom.com/wiki/Riku_Doldo_III) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 285 | Leo | `person-leo` | [study](https://one-piecewiki.com/wiki/leo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 285 | Leo | `person-leo` | [study](https://onepiece.fandom.com/wiki/Leo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 286 | Mansherry | `person-mansherry` | [study](https://one-piecewiki.com/wiki/mansherry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 286 | Mansherry | `person-mansherry` | [study](https://onepiece.fandom.com/wiki/Mansherry) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 287 | Sabo | `person-sabo` | [study](https://one-piecewiki.com/wiki/sabo/) | needs correction | Wide eyes, left burn and blond side curls | Blue waistcoat, cravat, brown gloves and black coat | Boot height 75/400 vs 55/310. Ankles 100/400 vs 76/310 | Angular blue goggles, top hat and bent pipe | Low fists and bent knees, grounded boots | Repeated curls, stiff ruffles, high hem and inferred pipe angle | [record](likeness-sabo.md) |
+| 287 | Sabo | `person-sabo` | [study](https://onepiece.fandom.com/wiki/Sabo) | needs correction | Wide eyes, left burn and blond side curls | Blue waistcoat, cravat, brown gloves and black coat | Boot height 75/400 vs 55/310. Ankles 100/400 vs 76/310 | Angular blue goggles, top hat and bent pipe | Low fists and bent knees, grounded boots | Repeated curls, stiff ruffles, high hem and inferred pipe angle | [record](likeness-sabo.md) |
 | pending |  |  |  |  |  |  |  |
-| 288 | Koala | `person-koala` | [study](https://one-piecewiki.com/wiki/koala/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 288 | Koala | `person-koala` | [study](https://onepiece.fandom.com/wiki/Koala) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 289 | Hack | `person-hack` | [study](https://one-piecewiki.com/wiki/hack/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 289 | Hack | `person-hack` | [study](https://onepiece.fandom.com/wiki/Hack) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 290 | Bartolomeo | `person-bartolomeo` | [study](https://one-piecewiki.com/wiki/bartolomeo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 290 | Bartolomeo | `person-bartolomeo` | [study](https://onepiece.fandom.com/wiki/Bartolomeo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 291 | Cavendish | `person-cavendish` | [study](https://one-piecewiki.com/wiki/cavendish/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 291 | Cavendish | `person-cavendish` | [study](https://onepiece.fandom.com/wiki/Cavendish) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 292 | Sai | `person-sai` | [study](https://one-piecewiki.com/wiki/sai/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 292 | Sai | `person-sai` | [study](https://onepiece.fandom.com/wiki/Sai) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 293 | Boo | `person-boo` | [study](https://one-piecewiki.com/wiki/boo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 293 | Boo | `person-boo` | [study](https://onepiece.fandom.com/wiki/Boo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 294 | Chinjao | `person-chinjao` | [study](https://one-piecewiki.com/wiki/chinjao/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 294 | Chinjao | `person-chinjao` | [study](https://onepiece.fandom.com/wiki/Chinjao) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 295 | Hajrudin | `person-hajrudin` | [study](https://one-piecewiki.com/wiki/hajrudin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 295 | Hajrudin | `person-hajrudin` | [study](https://onepiece.fandom.com/wiki/Hajrudin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 296 | Ideo | `person-ideo` | [study](https://one-piecewiki.com/wiki/ideo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 296 | Ideo | `person-ideo` | [study](https://onepiece.fandom.com/wiki/Ideo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 297 | Orlumbus | `person-orlumbus` | [study](https://one-piecewiki.com/wiki/orlumbus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 297 | Orlumbus | `person-orlumbus` | [study](https://onepiece.fandom.com/wiki/Orlumbus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 298 | Issho | `person-issho` | [study](https://one-piecewiki.com/wiki/issho/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 298 | Issho | `person-issho` | [study](https://onepiece.fandom.com/wiki/Issho) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 299 | Tsuru | `person-tsuru` | [study](https://one-piecewiki.com/wiki/tsuru/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 299 | Tsuru | `person-tsuru` | [study](https://onepiece.fandom.com/wiki/Tsuru) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 300 | Shachi | `person-shachi` | [study](https://one-piecewiki.com/wiki/shachi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 300 | Shachi | `person-shachi` | [study](https://onepiece.fandom.com/wiki/Shachi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 301 | Penguin | `person-penguin` | [study](https://one-piecewiki.com/wiki/penguin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 301 | Penguin | `person-penguin` | [study](https://onepiece.fandom.com/wiki/Penguin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 302 | Raizo | `person-raizo` | [study](https://one-piecewiki.com/wiki/raizo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 302 | Raizo | `person-raizo` | [study](https://onepiece.fandom.com/wiki/Raizo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 303 | Inuarashi | `person-inuarashi` | [study](https://one-piecewiki.com/wiki/inuarashi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 303 | Inuarashi | `person-inuarashi` | [study](https://onepiece.fandom.com/wiki/Inuarashi) | needs correction | Long ears and glasses | Voyage, Zou and raid | Separate injured silhouette | Bandaged left leg | Raid sword | Check limb placement and Sulong proportions | [record](likeness-inuarashi.md) |
 | pending |  |  |  |  |  |  |  |
-| 304 | Nekomamushi | `person-nekomamushi` | [study](https://one-piecewiki.com/wiki/nekomamushi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 304 | Nekomamushi | `person-nekomamushi` | [study](https://onepiece.fandom.com/wiki/Nekomamushi) | needs correction | Full mane and striped tail | Voyage, Zou and raid | Separate injured silhouette | Bandaged left forearm | Raid gun | Check limb placement and Sulong proportions | [record](likeness-nekomamushi.md) |
 | pending |  |  |  |  |  |  |  |
-| 305 | Wanda | `person-wanda` | [study](https://one-piecewiki.com/wiki/wanda/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 305 | Wanda | `person-wanda` | [study](https://onepiece.fandom.com/wiki/Wanda) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 306 | Carrot | `person-carrot` | [study](https://one-piecewiki.com/wiki/carrot/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 306 | Carrot | `person-carrot` | [study](https://onepiece.fandom.com/wiki/Carrot) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 307 | Pedro | `person-pedro` | [study](https://one-piecewiki.com/wiki/pedro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 307 | Pedro | `person-pedro` | [study](https://onepiece.fandom.com/wiki/Pedro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 308 | Sicilian | `person-sicilian` | [study](https://one-piecewiki.com/wiki/shishilian/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 308 | Sicilian | `person-sicilian` | [study](https://onepiece.fandom.com/wiki/Shishilian) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 309 | Tristan | `person-tristan` | [study](https://one-piecewiki.com/wiki/tristan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 309 | Tristan | `person-tristan` | [study](https://onepiece.fandom.com/wiki/Tristan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 310 | Miyagi | `person-miyagi` | [study](https://one-piecewiki.com/wiki/miyagi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 310 | Miyagi | `person-miyagi` | [study](https://onepiece.fandom.com/wiki/Miyagi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 311 | Bariete | `person-bariete` | [study](https://one-piecewiki.com/wiki/bariete/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 311 | Bariete | `person-bariete` | [study](https://onepiece.fandom.com/wiki/Bariete) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 312 | Zunesha | `animal-zunesha` | [study](https://one-piecewiki.com/wiki/zunesha/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 312 | Zunesha | `animal-zunesha` | [study](https://onepiece.fandom.com/wiki/Zunesha) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 313 | Jack | `person-jack` | [study](https://one-piecewiki.com/wiki/jack/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 313 | Jack | `person-jack` | [study](https://onepiece.fandom.com/wiki/Jack) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 314 | Sheepshead | `person-sheepshead` | [study](https://one-piecewiki.com/wiki/sheepshead/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 314 | Sheepshead | `person-sheepshead` | [study](https://onepiece.fandom.com/wiki/Sheepshead) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 315 | Vito | `person-vito` | [study](https://one-piecewiki.com/wiki/vito/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 315 | Vito | `person-vito` | [study](https://onepiece.fandom.com/wiki/Vito) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 316 | Kingbaum | `person-kingbaum` | [study](https://one-piecewiki.com/wiki/kingbaum/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 316 | Kingbaum | `person-kingbaum` | [study](https://onepiece.fandom.com/wiki/Kingbaum) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 317 | Pound | `person-pound` | [study](https://one-piecewiki.com/wiki/pound/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 317 | Pound | `person-pound` | [study](https://onepiece.fandom.com/wiki/Pound) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 318 | Charlotte Linlin | `person-charlottelinlin` | [study](https://one-piecewiki.com/wiki/charlotte-linlin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 318 | Charlotte Linlin | `person-charlottelinlin` | [study](https://onepiece.fandom.com/wiki/Charlotte_Linlin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 319 | Charlotte Pudding | `person-charlottepudding` | [study](https://one-piecewiki.com/wiki/charlotte-pudding/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 319 | Charlotte Pudding | `person-charlottepudding` | [study](https://onepiece.fandom.com/wiki/Charlotte_Pudding) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 320 | Charlotte Katakuri | `person-charlottekatakuri` | [study](https://one-piecewiki.com/wiki/charlotte-katakuri/) | needs correction | Dark sockets, red eyes, short wine spikes | Striped scarf, open vest, black gloves and studded boots | Belt 237/378 vs 172/272 of visible height | Vertical tattoo, skull buckle, asymmetric guards and thigh straps | Lowered trident in right fist, both soles at zero | Cuff overlap, tip height, skull motifs, hair and fur still differ | [record](likeness-charlotte-katakuri.md) |
+| 320 | Charlotte Katakuri | `person-charlottekatakuri` | [study](https://onepiece.fandom.com/wiki/Charlotte_Katakuri) | needs correction | Dark sockets, red eyes, short wine spikes | Striped scarf, open vest, black gloves and studded boots | Belt 237/378 vs 172/272 of visible height | Vertical tattoo, skull buckle, asymmetric guards and thigh straps | Lowered trident in right fist, both soles at zero | Cuff overlap, tip height, skull motifs, hair and fur still differ | [record](likeness-charlotte-katakuri.md) |
 | pending |  |  |  |  |  |  |  |
-| 321 | Charlotte Brûlée | `person-charlottebrulee` | [study](https://one-piecewiki.com/wiki/charlotte-brulee/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 321 | Charlotte Brûlée | `person-charlottebrulee` | [study](https://onepiece.fandom.com/wiki/Charlotte_Br%C3%BBl%C3%A9e) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 322 | Charlotte Cracker | `person-charlottecracker` | [study](https://one-piecewiki.com/wiki/charlotte-cracker/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 322 | Charlotte Cracker | `person-charlottecracker` | [study](https://onepiece.fandom.com/wiki/Charlotte_Cracker) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 323 | Charlotte Perospero | `person-charlotteperospero` | [study](https://one-piecewiki.com/wiki/charlotte-perospero/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 323 | Charlotte Perospero | `person-charlotteperospero` | [study](https://onepiece.fandom.com/wiki/Charlotte_Perospero) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 324 | Charlotte Smoothie | `person-charlottesmoothie` | [study](https://one-piecewiki.com/wiki/charlotte-smoothie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 324 | Charlotte Smoothie | `person-charlottesmoothie` | [study](https://onepiece.fandom.com/wiki/Charlotte_Smoothie) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 325 | Charlotte Chiffon | `person-charlottechiffon` | [study](https://one-piecewiki.com/wiki/charlotte-chiffon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 325 | Charlotte Chiffon | `person-charlottechiffon` | [study](https://onepiece.fandom.com/wiki/Charlotte_Chiffon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 326 | Charlotte Oven | `person-charlotteoven` | [study](https://one-piecewiki.com/wiki/charlotte-oven/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 326 | Charlotte Oven | `person-charlotteoven` | [study](https://onepiece.fandom.com/wiki/Charlotte_Oven) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 327 | Charlotte Daifuku | `person-charlottedaifuku` | [study](https://one-piecewiki.com/wiki/charlotte-daifuku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 327 | Charlotte Daifuku | `person-charlottedaifuku` | [study](https://onepiece.fandom.com/wiki/Charlotte_Daifuku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 328 | Charlotte Mont-d’Or | `person-charlottemontdor` | [study](https://one-piecewiki.com/wiki/charlotte-mont-dor/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 328 | Charlotte Mont-d’Or | `person-charlottemontdor` | [study](https://onepiece.fandom.com/wiki/Charlotte_Mont-d%27Or) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 329 | Zeus | `person-zeus` | [study](https://one-piecewiki.com/wiki/zeus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 329 | Zeus | `person-zeus` | [study](https://onepiece.fandom.com/wiki/Zeus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 330 | Prometheus | `person-prometheus` | [study](https://one-piecewiki.com/wiki/prometheus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 330 | Prometheus | `person-prometheus` | [study](https://onepiece.fandom.com/wiki/Prometheus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 331 | Napoleon | `person-napoleon` | [study](https://one-piecewiki.com/wiki/napoleon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 331 | Napoleon | `person-napoleon` | [study](https://onepiece.fandom.com/wiki/Napoleon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 332 | Gotti | `person-gotti` | [study](https://one-piecewiki.com/wiki/gotti/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 332 | Gotti | `person-gotti` | [study](https://onepiece.fandom.com/wiki/Gotti) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 333 | Capone Pez | `person-caponepez` | [study](https://one-piecewiki.com/wiki/capone-pez/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 333 | Capone Pez | `person-caponepez` | [study](https://onepiece.fandom.com/wiki/Capone_Pez) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 334 | Du Feld | `person-dufeld` | [study](https://one-piecewiki.com/wiki/lu-feld/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 334 | Du Feld | `person-dufeld` | [study](https://onepiece.fandom.com/wiki/Lu_Feld) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 335 | Morgans | `person-morgans` | [study](https://one-piecewiki.com/wiki/morgans/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 335 | Morgans | `person-morgans` | [study](https://onepiece.fandom.com/wiki/Morgans) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 336 | Stussy | `person-stussy` | [study](https://one-piecewiki.com/wiki/stussy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 336 | Stussy | `person-stussy` | [study](https://onepiece.fandom.com/wiki/Stussy) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 337 | Vinsmoke Judge | `person-vinsmokejudge` | [study](https://one-piecewiki.com/wiki/vinsmoke-judge/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 337 | Vinsmoke Judge | `person-vinsmokejudge` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Judge) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 338 | Vinsmoke Reiju | `person-vinsmokereiju` | [study](https://one-piecewiki.com/wiki/vinsmoke-reiju/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 338 | Vinsmoke Reiju | `person-vinsmokereiju` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Reiju) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 339 | Vinsmoke Ichiji | `person-vinsmokeichiji` | [study](https://one-piecewiki.com/wiki/vinsmoke-ichiji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 339 | Vinsmoke Ichiji | `person-vinsmokeichiji` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Ichiji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 340 | Vinsmoke Niji | `person-vinsmokeniji` | [study](https://one-piecewiki.com/wiki/vinsmoke-niji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 340 | Vinsmoke Niji | `person-vinsmokeniji` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Niji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 341 | Vinsmoke Yonji | `person-vinsmokeyonji` | [study](https://one-piecewiki.com/wiki/vinsmoke-yonji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 341 | Vinsmoke Yonji | `person-vinsmokeyonji` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Yonji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 342 | Kozuki Hiyori | `person-kozukihiyori` | [study](https://one-piecewiki.com/wiki/kouzuki-hiyori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 342 | Kozuki Hiyori | `person-kozukihiyori` | [study](https://onepiece.fandom.com/wiki/Kouzuki_Hiyori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 343 | Kozuki Oden | `person-kozukioden` | [study](https://one-piecewiki.com/wiki/kouzuki-oden/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 343 | Kozuki Oden | `person-kozukioden` | [study](https://onepiece.fandom.com/wiki/Kouzuki_Oden) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 344 | Kozuki Toki | `person-kozukitoki` | [study](https://one-piecewiki.com/wiki/kouzuki-toki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 344 | Kozuki Toki | `person-kozukitoki` | [study](https://onepiece.fandom.com/wiki/Kouzuki_Toki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 345 | Kozuki Sukiyaki | `person-kozukisukiyaki` | [study](https://one-piecewiki.com/wiki/kouzuki-sukiyaki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 345 | Kozuki Sukiyaki | `person-kozukisukiyaki` | [study](https://onepiece.fandom.com/wiki/Kouzuki_Sukiyaki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 346 | Denjiro | `person-denjiro` | [study](https://one-piecewiki.com/wiki/denjiro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 346 | Denjiro | `person-denjiro` | [study](https://onepiece.fandom.com/wiki/Denjiro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 347 | Kiku | `person-kiku` | [study](https://one-piecewiki.com/wiki/kikunojo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 347 | Kiku | `person-kiku` | [study](https://onepiece.fandom.com/wiki/Kikunojo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 348 | Ashura Doji | `person-ashuradoji` | [study](https://one-piecewiki.com/wiki/ashura-doji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 348 | Ashura Doji | `person-ashuradoji` | [study](https://onepiece.fandom.com/wiki/Ashura_Doji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 349 | Kawamatsu | `person-kawamatsu` | [study](https://one-piecewiki.com/wiki/kawamatsu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 349 | Kawamatsu | `person-kawamatsu` | [study](https://onepiece.fandom.com/wiki/Kawamatsu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 350 | Shinobu | `person-shinobu` | [study](https://one-piecewiki.com/wiki/shinobu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 350 | Shinobu | `person-shinobu` | [study](https://onepiece.fandom.com/wiki/Shinobu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 351 | Yamato | `person-yamato` | [study](https://one-piecewiki.com/wiki/yamato/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 351 | Yamato | `person-yamato` | [study](https://onepiece.fandom.com/wiki/Yamato) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 352 | Tama | `person-tama` | [study](https://one-piecewiki.com/wiki/kurozumi-tama/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 352 | Tama | `person-tama` | [study](https://onepiece.fandom.com/wiki/Kurozumi_Tama) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 353 | Toko | `person-toko` | [study](https://one-piecewiki.com/wiki/toko/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 353 | Toko | `person-toko` | [study](https://onepiece.fandom.com/wiki/Toko) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 354 | Shimotsuki Yasuie | `person-shimotsukiyasuie` | [study](https://one-piecewiki.com/wiki/shimotsuki-yasuie/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 354 | Shimotsuki Yasuie | `person-shimotsukiyasuie` | [study](https://onepiece.fandom.com/wiki/Shimotsuki_Yasuie) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 355 | Hyogoro | `person-hyogoro` | [study](https://one-piecewiki.com/wiki/hyougoro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 355 | Hyogoro | `person-hyogoro` | [study](https://onepiece.fandom.com/wiki/Hyougoro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 356 | Izo | `person-izo` | [study](https://one-piecewiki.com/wiki/izou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 356 | Izo | `person-izo` | [study](https://onepiece.fandom.com/wiki/Izou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 357 | Kaido | `person-kaido` | [study](https://one-piecewiki.com/wiki/kaidou/) | needs correction | Long moustache, visible beard and frown | Feather mantle, white rope, shide and chains | Horn span 62/207, ankles 72/207 | Branching scar, scale and skull tattoo | Lowered club in right hand, soles at zero | Mane, brow, tattoo gaps, stance and cape hem still differ | [record](likeness-kaido.md) |
+| 357 | Kaido | `person-kaido` | [study](https://onepiece.fandom.com/wiki/Kaidou) | needs correction | Long moustache, visible beard and frown | Feather mantle, white rope, shide and chains | Horn span 62/207, ankles 72/207 | Branching scar, scale and skull tattoo | Lowered club in right hand, soles at zero | Mane, brow, tattoo gaps, stance and cape hem still differ | [record](likeness-kaido.md) |
 | pending |  |  |  |  |  |  |  |
-| 358 | Kurozumi Orochi | `person-kurozumiorochi` | [study](https://one-piecewiki.com/wiki/kurozumi-orochi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 358 | Kurozumi Orochi | `person-kurozumiorochi` | [study](https://onepiece.fandom.com/wiki/Kurozumi_Orochi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 359 | King | `person-king` | [study](https://one-piecewiki.com/wiki/king/) | needs correction | Full mask with narrow slits and spikes | Armored shoulders, lapel patches and wrist studs | Wider wings | Hip sword and upper back flame | Folded arms under the mask | Check mask side coverage, rear feathers, leg bands, boots and the unmasked tattoo | [record](likeness-king.md) |
+| 359 | King | `person-king` | [study](https://onepiece.fandom.com/wiki/King) | needs correction | Full mask with narrow slits and spikes | Armored shoulders, lapel patches and wrist studs | Wider wings | Hip sword and upper back flame | Folded arms under the mask | Check mask side coverage, rear feathers, leg bands, boots and the unmasked tattoo | [record](likeness-king.md) |
 | pending |  |  |  |  |  |  |  |
-| 360 | Queen | `person-queen` | [study](https://one-piecewiki.com/wiki/queen/) | needs correction | Bald scalp, round lenses, long braid and moustache | Vertical overalls with gold buckles | Taller rounded torso | Left mechanical arm, red glove, scar and right arm emblem | Arms down, cigar retained | Check belt position, chest seam, braid length, lettering and prosthetic fingers | [record](likeness-queen.md) |
+| 360 | Queen | `person-queen` | [study](https://onepiece.fandom.com/wiki/Queen) | needs correction | Bald scalp, round lenses, long braid and moustache | Vertical overalls with gold buckles | Taller rounded torso | Left mechanical arm, red glove, scar and right arm emblem | Arms down, cigar retained | Check belt position, chest seam, braid length, lettering and prosthetic fingers | [record](likeness-queen.md) |
 | pending |  |  |  |  |  |  |  |
-| 361 | Ulti | `person-ulti` | [study](https://one-piecewiki.com/wiki/ulti/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 361 | Ulti | `person-ulti` | [study](https://onepiece.fandom.com/wiki/Ulti) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 362 | Page One | `person-pageone` | [study](https://one-piecewiki.com/wiki/page-one/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 362 | Page One | `person-pageone` | [study](https://onepiece.fandom.com/wiki/Page_One) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 363 | Black Maria | `person-blackmaria` | [study](https://one-piecewiki.com/wiki/black-maria/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 363 | Black Maria | `person-blackmaria` | [study](https://onepiece.fandom.com/wiki/Black_Maria) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 364 | Sasaki | `person-sasaki` | [study](https://one-piecewiki.com/wiki/sasaki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 364 | Sasaki | `person-sasaki` | [study](https://onepiece.fandom.com/wiki/Sasaki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 365 | Who’s-Who | `person-whoswho` | [study](https://one-piecewiki.com/wiki/whos-who/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 365 | Who’s-Who | `person-whoswho` | [study](https://onepiece.fandom.com/wiki/Who%27s-Who) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 366 | Babanuki | `person-babanuki` | [study](https://one-piecewiki.com/wiki/babanuki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 366 | Babanuki | `person-babanuki` | [study](https://onepiece.fandom.com/wiki/Babanuki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 367 | Aramaki | `person-aramaki` | [study](https://one-piecewiki.com/wiki/aramaki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 367 | Aramaki | `person-aramaki` | [study](https://onepiece.fandom.com/wiki/Aramaki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 368 | Dr. Vegapunk | `person-drvegapunk` | [study](https://one-piecewiki.com/wiki/vegapunk/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 368 | Dr. Vegapunk | `person-drvegapunk` | [study](https://onepiece.fandom.com/wiki/Vegapunk) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
 | 369 | Shaka | `person-shaka` | [study](https://one-piece.com/character/Shaka/index.html) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -826,203 +826,203 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 374 | York | `person-york` | [study](https://one-piece.com/character/York/index.html) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 375 | Emet | `person-emet` | [study](https://one-piecewiki.com/wiki/emet/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 375 | Emet | `person-emet` | [study](https://onepiece.fandom.com/wiki/Emet) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 376 | S-Hawk | `person-shawk` | [study](https://one-piecewiki.com/wiki/s-hawk/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 376 | S-Hawk | `person-shawk` | [study](https://onepiece.fandom.com/wiki/S-Hawk) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 377 | S-Snake | `person-ssnake` | [study](https://one-piecewiki.com/wiki/s-snake/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 377 | S-Snake | `person-ssnake` | [study](https://onepiece.fandom.com/wiki/S-Snake) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 378 | S-Bear | `person-sbear` | [study](https://one-piecewiki.com/wiki/s-bear/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 378 | S-Bear | `person-sbear` | [study](https://onepiece.fandom.com/wiki/S-Bear) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 379 | S-Shark | `person-sshark` | [study](https://one-piecewiki.com/wiki/s-shark/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 379 | S-Shark | `person-sshark` | [study](https://onepiece.fandom.com/wiki/S-Shark) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 380 | Jaygarcia Saturn | `person-jaygarciasaturn` | [study](https://one-piecewiki.com/wiki/jaygarcia-saturn/) | needs correction | Scar projected above and below left eye, curled hair | Council suit separated from traveling cloak | Head with hat 116/400 | Cane retained | Standing in both outfits | Compare chair, quill and papers in the seated pose, side curls and beard texture | [record](likeness-jaygarcia-saturn.md) |
+| 380 | Jaygarcia Saturn | `person-jaygarciasaturn` | [study](https://onepiece.fandom.com/wiki/Jaygarcia_Saturn) | needs correction | Scar projected above and below left eye, curled hair | Council suit separated from traveling cloak | Head with hat 116/400 | Cane retained | Standing in both outfits | Compare chair, quill and papers in the seated pose, side curls and beard texture | [record](likeness-jaygarcia-saturn.md) |
 | pending |  |  |  |  |  |  |  |
-| 381 | Marcus Mars | `person-marcusmars` | [study](https://one-piecewiki.com/wiki/marcus-mars/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 381 | Marcus Mars | `person-marcusmars` | [study](https://onepiece.fandom.com/wiki/Marcus_Mars) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 382 | Topman Warcury | `person-topmanwarcury` | [study](https://one-piecewiki.com/wiki/topman-warcury/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 382 | Topman Warcury | `person-topmanwarcury` | [study](https://onepiece.fandom.com/wiki/Topman_Warcury) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 383 | Ethanbaron V. Nusjuro | `person-ethanbaronvnusjuro` | [study](https://one-piecewiki.com/wiki/ethanbaron-v-nusjuro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 383 | Ethanbaron V. Nusjuro | `person-ethanbaronvnusjuro` | [study](https://onepiece.fandom.com/wiki/Ethanbaron_V._Nusjuro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 384 | Shepherd Ju Peter | `person-shepherdjupeter` | [study](https://one-piecewiki.com/wiki/shepherd-ju-peter/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 384 | Shepherd Ju Peter | `person-shepherdjupeter` | [study](https://onepiece.fandom.com/wiki/Shepherd_Ju_Peter) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 385 | Doll | `person-doll` | [study](https://one-piecewiki.com/wiki/doll/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 385 | Doll | `person-doll` | [study](https://onepiece.fandom.com/wiki/Doll) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 386 | Bluegrass | `person-bluegrass` | [study](https://one-piecewiki.com/wiki/bluegrass/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 386 | Bluegrass | `person-bluegrass` | [study](https://onepiece.fandom.com/wiki/Bluegrass) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 387 | Vice Admiral Tosa | `person-viceadmiraltosa` | [study](https://one-piecewiki.com/wiki/tosa/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 387 | Vice Admiral Tosa | `person-viceadmiraltosa` | [study](https://onepiece.fandom.com/wiki/Tosa) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 388 | Catarina Devon | `person-catarinadevon` | [study](https://one-piecewiki.com/wiki/catarina-devon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 388 | Catarina Devon | `person-catarinadevon` | [study](https://onepiece.fandom.com/wiki/Catarina_Devon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 389 | Gerd | `person-gerd` | [study](https://one-piecewiki.com/wiki/gerd/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 389 | Gerd | `person-gerd` | [study](https://onepiece.fandom.com/wiki/Gerd) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 390 | Goldberg | `person-goldberg` | [study](https://one-piecewiki.com/wiki/goldberg/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 390 | Goldberg | `person-goldberg` | [study](https://onepiece.fandom.com/wiki/Goldberg) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 391 | Road | `person-road` | [study](https://one-piecewiki.com/wiki/road/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 391 | Road | `person-road` | [study](https://onepiece.fandom.com/wiki/Road) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 392 | Stansen | `person-stansen` | [study](https://one-piecewiki.com/wiki/stansen/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 392 | Stansen | `person-stansen` | [study](https://onepiece.fandom.com/wiki/Stansen) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 393 | Jaguar D. Saul | `person-jaguardsaul` | [study](https://one-piecewiki.com/wiki/jaguar-d-saul/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 393 | Jaguar D. Saul | `person-jaguardsaul` | [study](https://onepiece.fandom.com/wiki/Jaguar_D._Saul) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 394 | Biblo | `animal-biblo` | [study](https://one-piecewiki.com/wiki/biblo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 394 | Biblo | `animal-biblo` | [study](https://onepiece.fandom.com/wiki/Biblo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 395 | Loki | `person-loki` | [study](https://one-piecewiki.com/wiki/loki/) | needs correction | Bandages, broad helmet, larger horns and two braids | Bare upper body, dark cape and gloves | Raised head above fur trim | Chest chains, nose plate and skull buckle | Standing, arms apart | Compare the seated chained pose, giant proportions, hair color and tattoo pattern | [record](likeness-loki.md) |
+| 395 | Loki | `person-loki` | [study](https://onepiece.fandom.com/wiki/Loki) | needs correction | Bandages, broad helmet, larger horns and two braids | Bare upper body, dark cape and gloves | Raised head above fur trim | Chest chains, nose plate and skull buckle | Standing, arms apart | Compare the seated chained pose, giant proportions, hair color and tattoo pattern | [record](likeness-loki.md) |
 | pending |  |  |  |  |  |  |  |
-| 396 | Harald | `person-harald` | [study](https://one-piecewiki.com/wiki/harald/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 396 | Harald | `person-harald` | [study](https://onepiece.fandom.com/wiki/Harald) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 397 | Ida | `person-ida` | [study](https://one-piecewiki.com/wiki/ida/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 397 | Ida | `person-ida` | [study](https://onepiece.fandom.com/wiki/Ida) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 398 | Estrid | `person-estrid` | [study](https://one-piecewiki.com/wiki/estrid/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 398 | Estrid | `person-estrid` | [study](https://onepiece.fandom.com/wiki/Estrid) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 399 | Scopper Gaban | `person-scoppergaban` | [study](https://one-piecewiki.com/wiki/scopper-gaban/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 399 | Scopper Gaban | `person-scoppergaban` | [study](https://onepiece.fandom.com/wiki/Scopper_Gaban) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 400 | Ripley | `person-ripley` | [study](https://one-piecewiki.com/wiki/ripley/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 400 | Ripley | `person-ripley` | [study](https://onepiece.fandom.com/wiki/Ripley) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 401 | Colon | `person-colon` | [study](https://one-piecewiki.com/wiki/colon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 401 | Colon | `person-colon` | [study](https://onepiece.fandom.com/wiki/Colon) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 402 | Figarland Shamrock | `person-figarlandshamrock` | [study](https://one-piecewiki.com/wiki/figarland-shamrock/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 402 | Figarland Shamrock | `person-figarlandshamrock` | [study](https://onepiece.fandom.com/wiki/Figarland_Shamrock) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 403 | Gunko | `person-gunko` | [study](https://one-piecewiki.com/wiki/manmayer-gunko/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 403 | Gunko | `person-gunko` | [study](https://onepiece.fandom.com/wiki/Manmayer_Gunko) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 404 | Sommers | `person-sommers` | [study](https://one-piecewiki.com/wiki/shepherd-sommers/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 404 | Sommers | `person-sommers` | [study](https://onepiece.fandom.com/wiki/Shepherd_Sommers) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 405 | Killingham | `person-killingham` | [study](https://one-piecewiki.com/wiki/rimoshifu-killingham/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 405 | Killingham | `person-killingham` | [study](https://onepiece.fandom.com/wiki/Rimoshifu_Killingham) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 406 | Rocks D. Xebec | `person-rocksdxebec` | [study](https://one-piecewiki.com/wiki/rocks-d-xebec/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 406 | Rocks D. Xebec | `person-rocksdxebec` | [study](https://onepiece.fandom.com/wiki/Rocks_D._Xebec) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 407 | Mother Carmel | `person-mothercarmel` | [study](https://one-piecewiki.com/wiki/carmel/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 407 | Mother Carmel | `person-mothercarmel` | [study](https://onepiece.fandom.com/wiki/Carmel) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 408 | Nico Olvia | `person-nicoolvia` | [study](https://one-piecewiki.com/wiki/nico-olvia/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 408 | Nico Olvia | `person-nicoolvia` | [study](https://onepiece.fandom.com/wiki/Nico_Olvia) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 409 | Clover | `person-clover` | [study](https://one-piecewiki.com/wiki/clou-d-clover/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 409 | Clover | `person-clover` | [study](https://onepiece.fandom.com/wiki/Clou_D._Clover) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 410 | Spandine | `person-spandine` | [study](https://one-piecewiki.com/wiki/spandine/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 410 | Spandine | `person-spandine` | [study](https://onepiece.fandom.com/wiki/Spandine) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 411 | Roji | `person-roji` | [study](https://one-piecewiki.com/wiki/roji/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 411 | Roji | `person-roji` | [study](https://onepiece.fandom.com/wiki/Roji) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 412 | Oran | `person-oran` | [study](https://one-piecewiki.com/wiki/oran/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 412 | Oran | `person-oran` | [study](https://onepiece.fandom.com/wiki/Oran) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 413 | Vinsmoke Sora | `person-vinsmokesora` | [study](https://one-piecewiki.com/wiki/vinsmoke-sora/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 413 | Vinsmoke Sora | `person-vinsmokesora` | [study](https://onepiece.fandom.com/wiki/Vinsmoke_Sora) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 414 | Cosette | `person-cosette` | [study](https://one-piecewiki.com/wiki/cosette/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 414 | Cosette | `person-cosette` | [study](https://onepiece.fandom.com/wiki/Cosette) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 415 | Lami | `person-lami` | [study](https://one-piecewiki.com/wiki/trafalgar-lami/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 415 | Lami | `person-lami` | [study](https://onepiece.fandom.com/wiki/Trafalgar_Lami) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 416 | Aruyutayan V | `person-aruyutayanv` | [study](https://one-piecewiki.com/wiki/aruyutayan-v/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 416 | Aruyutayan V | `person-aruyutayanv` | [study](https://onepiece.fandom.com/wiki/Aruyutayan_V) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 417 | Donquixote Rosinante | `person-donquixoterosinante` | [study](https://one-piecewiki.com/wiki/donquixote-rosinante/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 417 | Donquixote Rosinante | `person-donquixoterosinante` | [study](https://onepiece.fandom.com/wiki/Donquixote_Rosinante) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 418 | Diez Barrels | `person-diezbarrels` | [study](https://one-piecewiki.com/wiki/diez-barrels/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 418 | Diez Barrels | `person-diezbarrels` | [study](https://onepiece.fandom.com/wiki/Diez_Barrels) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 419 | Thalassa Lucas | `person-thalassalucas` | [study](https://one-piecewiki.com/wiki/thalassa-lucas/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 419 | Thalassa Lucas | `person-thalassalucas` | [study](https://onepiece.fandom.com/wiki/Thalassa_Lucas) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 420 | Cezar | `person-cezar` | [study](https://one-piecewiki.com/wiki/cezar/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 420 | Cezar | `person-cezar` | [study](https://onepiece.fandom.com/wiki/Cezar) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 421 | Ramen | `person-ramen` | [study](https://one-piecewiki.com/wiki/ramen/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 421 | Ramen | `person-ramen` | [study](https://onepiece.fandom.com/wiki/Ramen) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 422 | Uholisia | `person-uholisia` | [study](https://one-piecewiki.com/wiki/uholisia/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 422 | Uholisia | `person-uholisia` | [study](https://onepiece.fandom.com/wiki/Uholisia) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 423 | Ginny | `person-ginny` | [study](https://one-piecewiki.com/wiki/ginny/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 423 | Ginny | `person-ginny` | [study](https://onepiece.fandom.com/wiki/Ginny) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 424 | Figarland Garling | `person-figarlandgarling` | [study](https://one-piecewiki.com/wiki/figarland-garling/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 424 | Figarland Garling | `person-figarlandgarling` | [study](https://onepiece.fandom.com/wiki/Figarland_Garling) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 425 | Eris | `person-eris` | [study](https://one-piecewiki.com/wiki/davy-d-eris/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 425 | Eris | `person-eris` | [study](https://onepiece.fandom.com/wiki/Davy_D._Eris) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 426 | Shiki | `person-shiki` | [study](https://one-piecewiki.com/wiki/shiki/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 426 | Shiki | `person-shiki` | [study](https://onepiece.fandom.com/wiki/Shiki) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 427 | Portgas D. Rouge | `person-portgasdrouge` | [study](https://one-piecewiki.com/wiki/portgas-d-rouge/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 427 | Portgas D. Rouge | `person-portgasdrouge` | [study](https://onepiece.fandom.com/wiki/Portgas_D._Rouge) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 428 | Shanba | `person-shanba` | [study](https://one-piecewiki.com/wiki/shanba/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 428 | Shanba | `person-shanba` | [study](https://onepiece.fandom.com/wiki/Shanba) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 429 | Clapp | `person-clapp` | [study](https://one-piecewiki.com/wiki/clapp/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 429 | Clapp | `person-clapp` | [study](https://onepiece.fandom.com/wiki/Clapp) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 430 | Bekori | `person-bekori` | [study](https://one-piecewiki.com/wiki/bekori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 430 | Bekori | `person-bekori` | [study](https://onepiece.fandom.com/wiki/Bekori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 431 | Bulldog | `person-bulldog` | [study](https://one-piecewiki.com/wiki/bulldog/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 431 | Bulldog | `person-bulldog` | [study](https://onepiece.fandom.com/wiki/Bulldog) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 432 | Conney | `person-conney` | [study](https://one-piecewiki.com/wiki/conney/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 432 | Conney | `person-conney` | [study](https://onepiece.fandom.com/wiki/Conney) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 433 | Alpha | `person-alpha` | [study](https://one-piecewiki.com/wiki/alpha/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 433 | Alpha | `person-alpha` | [study](https://onepiece.fandom.com/wiki/Alpha) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 434 | Gyogyo | `person-gyogyo` | [study](https://one-piecewiki.com/wiki/gyogyo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 434 | Gyogyo | `person-gyogyo` | [study](https://onepiece.fandom.com/wiki/Gyogyo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 435 | Terry Gilteo | `person-terrygilteo` | [study](https://one-piecewiki.com/wiki/terry-gilteo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 435 | Terry Gilteo | `person-terrygilteo` | [study](https://onepiece.fandom.com/wiki/Terry_Gilteo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 436 | Jerry | `person-jerry` | [study](https://one-piecewiki.com/wiki/jerry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 436 | Jerry | `person-jerry` | [study](https://onepiece.fandom.com/wiki/Jerry) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 437 | Kuina | `person-kuina` | [study](https://one-piecewiki.com/wiki/shimotsuki-kuina/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 437 | Kuina | `person-kuina` | [study](https://onepiece.fandom.com/wiki/Shimotsuki_Kuina) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 438 | Koushirou | `person-koushirou` | [study](https://one-piecewiki.com/wiki/shimotsuki-koushirou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 438 | Koushirou | `person-koushirou` | [study](https://onepiece.fandom.com/wiki/Shimotsuki_Koushirou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 439 | Shimotsuki Kozaburo | `person-shimotsukikozaburo` | [study](https://one-piecewiki.com/wiki/shimotsuki-kouzaburou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 439 | Shimotsuki Kozaburo | `person-shimotsukikozaburo` | [study](https://onepiece.fandom.com/wiki/Shimotsuki_Kouzaburou) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 440 | Bunny Joe | `person-bunnyjoe` | [study](https://one-piecewiki.com/wiki/bunny-joe/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 440 | Bunny Joe | `person-bunnyjoe` | [study](https://onepiece.fandom.com/wiki/Bunny_Joe) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 441 | Curly Dadan | `person-curlydadan` | [study](https://one-piecewiki.com/wiki/curly-dadan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 441 | Curly Dadan | `person-curlydadan` | [study](https://onepiece.fandom.com/wiki/Curly_Dadan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 442 | Dogra | `person-dogra` | [study](https://one-piecewiki.com/wiki/dogra/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 442 | Dogra | `person-dogra` | [study](https://onepiece.fandom.com/wiki/Dogra) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 443 | Magura | `person-magura` | [study](https://one-piecewiki.com/wiki/magra/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 443 | Magura | `person-magura` | [study](https://onepiece.fandom.com/wiki/Magra) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 444 | Bluejam | `person-bluejam` | [study](https://one-piecewiki.com/wiki/bluejam/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 444 | Bluejam | `person-bluejam` | [study](https://onepiece.fandom.com/wiki/Bluejam) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 445 | Porchemy | `person-porchemy` | [study](https://one-piecewiki.com/wiki/porchemy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 445 | Porchemy | `person-porchemy` | [study](https://onepiece.fandom.com/wiki/Porchemy) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 446 | Stelly | `person-stelly` | [study](https://one-piecewiki.com/wiki/sterry/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 446 | Stelly | `person-stelly` | [study](https://onepiece.fandom.com/wiki/Sterry) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 447 | Outlook III | `person-outlookiii` | [study](https://one-piecewiki.com/wiki/outlook-iii/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 447 | Outlook III | `person-outlookiii` | [study](https://onepiece.fandom.com/wiki/Outlook_III) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 448 | Saint Jalmack | `person-saintjalmack` | [study](https://one-piecewiki.com/wiki/jalmack/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 448 | Saint Jalmack | `person-saintjalmack` | [study](https://onepiece.fandom.com/wiki/Jalmack) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 449 | Abdullah | `person-abdullah` | [study](https://one-piecewiki.com/wiki/abdullah/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 449 | Abdullah | `person-abdullah` | [study](https://onepiece.fandom.com/wiki/Abdullah) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 450 | Jeet | `person-jeet` | [study](https://one-piecewiki.com/wiki/jeet/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 450 | Jeet | `person-jeet` | [study](https://onepiece.fandom.com/wiki/Jeet) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 451 | Kitton | `person-kitton` | [study](https://one-piecewiki.com/wiki/kitton/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 451 | Kitton | `person-kitton` | [study](https://onepiece.fandom.com/wiki/Kitton) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 452 | Taroimo | `animal-taroimo` | [study](https://one-piecewiki.com/wiki/taroimo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 452 | Taroimo | `animal-taroimo` | [study](https://onepiece.fandom.com/wiki/Taroimo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 453 | Dr. Tsukimi | `person-drtsukimi` | [study](https://one-piecewiki.com/wiki/tsukimi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 453 | Dr. Tsukimi | `person-drtsukimi` | [study](https://onepiece.fandom.com/wiki/Tsukimi) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 454 | Spacey | `person-spacey` | [study](https://one-piecewiki.com/wiki/spacey/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 454 | Spacey | `person-spacey` | [study](https://onepiece.fandom.com/wiki/Spacey) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 455 | Cosmo | `person-cosmo` | [study](https://one-piecewiki.com/wiki/cosmo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 455 | Cosmo | `person-cosmo` | [study](https://onepiece.fandom.com/wiki/Cosmo) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 456 | Galaxy | `person-galaxy` | [study](https://one-piecewiki.com/wiki/galaxy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 456 | Galaxy | `person-galaxy` | [study](https://onepiece.fandom.com/wiki/Galaxy) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 457 | Macro | `person-macro` | [study](https://one-piecewiki.com/wiki/macro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 457 | Macro | `person-macro` | [study](https://onepiece.fandom.com/wiki/Macro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 458 | Belo Betty | `person-belobetty` | [study](https://one-piecewiki.com/wiki/belo-betty/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 458 | Belo Betty | `person-belobetty` | [study](https://onepiece.fandom.com/wiki/Belo_Betty) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 459 | Karasu | `person-karasu` | [study](https://one-piecewiki.com/wiki/karasu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 459 | Karasu | `person-karasu` | [study](https://onepiece.fandom.com/wiki/Karasu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 460 | Morley | `person-morley` | [study](https://one-piecewiki.com/wiki/morley/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 460 | Morley | `person-morley` | [study](https://onepiece.fandom.com/wiki/Morley) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 461 | Lindbergh | `person-lindbergh` | [study](https://one-piecewiki.com/wiki/lindbergh/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 461 | Lindbergh | `person-lindbergh` | [study](https://onepiece.fandom.com/wiki/Lindbergh) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 462 | Pekkori | `person-pekkori` | [study](https://one-piecewiki.com/wiki/pekkori/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 462 | Pekkori | `person-pekkori` | [study](https://onepiece.fandom.com/wiki/Pekkori) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 463 | Sancrin | `person-sancrin` | [study](https://one-piecewiki.com/wiki/sancrin/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 463 | Sancrin | `person-sancrin` | [study](https://onepiece.fandom.com/wiki/Sancrin) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 464 | Imu | `person-imu` | [study](https://one-piecewiki.com/wiki/nerona-imu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 464 | Imu | `person-imu` | [study](https://onepiece.fandom.com/wiki/Nerona_Imu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 465 | Hibari | `person-hibari` | [study](https://one-piecewiki.com/wiki/hibari/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 465 | Hibari | `person-hibari` | [study](https://onepiece.fandom.com/wiki/Hibari) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 466 | Kujaku | `person-kujaku` | [study](https://one-piecewiki.com/wiki/kujaku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 466 | Kujaku | `person-kujaku` | [study](https://onepiece.fandom.com/wiki/Kujaku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 467 | Prince Grus | `person-princegrus` | [study](https://one-piecewiki.com/wiki/prince-grus/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 467 | Prince Grus | `person-princegrus` | [study](https://onepiece.fandom.com/wiki/Prince_Grus) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 468 | Avalo Pizarro | `person-avalopizarro` | [study](https://one-piecewiki.com/wiki/avalo-pizarro/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 468 | Avalo Pizarro | `person-avalopizarro` | [study](https://onepiece.fandom.com/wiki/Avalo_Pizarro) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 469 | Vasco Shot | `person-vascoshot` | [study](https://one-piecewiki.com/wiki/vasco-shot/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 469 | Vasco Shot | `person-vascoshot` | [study](https://onepiece.fandom.com/wiki/Vasco_Shot) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 470 | Sanjuan Wolf | `person-sanjuanwolf` | [study](https://one-piecewiki.com/wiki/sanjuan-wolf/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 470 | Sanjuan Wolf | `person-sanjuanwolf` | [study](https://onepiece.fandom.com/wiki/Sanjuan_Wolf) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 471 | Ochoku | `person-ochoku` | [study](https://one-piecewiki.com/wiki/ochoku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 471 | Ochoku | `person-ochoku` | [study](https://onepiece.fandom.com/wiki/Ochoku) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 472 | Hakugan | `person-hakugan` | [study](https://one-piecewiki.com/wiki/hakugan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 472 | Hakugan | `person-hakugan` | [study](https://onepiece.fandom.com/wiki/Hakugan) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 473 | McKinley | `person-mckinley` | [study](https://one-piecewiki.com/wiki/mckinley/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 473 | McKinley | `person-mckinley` | [study](https://onepiece.fandom.com/wiki/McKinley) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 474 | Hototogisu | `person-hototogisu` | [study](https://one-piecewiki.com/wiki/hototogisu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 474 | Hototogisu | `person-hototogisu` | [study](https://onepiece.fandom.com/wiki/Hototogisu) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

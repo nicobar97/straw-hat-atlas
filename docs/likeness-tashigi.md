@@ -1,6 +1,6 @@
 # 59 · Tashigi · person-tashigi
 
-[Wiki](https://one-piecewiki.com/wiki/tashigi/) · [Standing drawing](https://neoapo.com/images/character/16713/571b40e7e554c9823be4ab1c01531a79.png) · [Before face](../reference/.work/cast/v2-before-face/Tashigi.jpg) · [Before body](../reference/.work/cast/v2-before/Tashigi.jpg)
+[Wiki](https://onepiece.fandom.com/wiki/Tashigi) · [Standing drawing](https://neoapo.com/images/character/16713/571b40e7e554c9823be4ab1c01531a79.png) · [Before face](../reference/.work/cast/v2-before-face/Tashigi.jpg) · [Before body](../reference/.work/cast/v2-before/Tashigi.jpg)
 
 Starting render shows round frames, a short bob, exposed blade and dark full-length trousers. The wiki has narrow red frames, a gloved right hand at the temple and left hand at the hip. The drawing shows a tied hairstyle, light cropped trousers, pink boots, crossed ankles and a white patterned sheath. Crown to chin about 33/243 compared with 84/396 in the initial render.
 

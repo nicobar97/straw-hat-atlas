@@ -1,6 +1,6 @@
 # 8 · Lord of the Coast · animal-lordofthecoast
 
-[Wiki image](https://one-piecewiki.com/wiki/lord-of-the-coast/) · [Before face](../reference/.work/cast/v2-before-face/Lord-of-the-Coast.jpg) · [Before body](../reference/.work/cast/v2-before/Lord-of-the-Coast.jpg)
+[Wiki image](https://onepiece.fandom.com/wiki/Lord_of_the_Coast) · [Before face](../reference/.work/cast/v2-before-face/Lord-of-the-Coast.jpg) · [Before body](../reference/.work/cast/v2-before/Lord-of-the-Coast.jpg)
 
 The round blue-gray head spans about half the visible body height. The reference shows a brown arching neck, a projecting muzzle with a squared chin, lateral rows of teeth and narrow red eyes under a dark forehead marking. The pale belly and navy spikes need replacing with alternating blue and ivory bands down the spine and a raised fan on the viewer’s left. The lower coil is outside the crop.
 

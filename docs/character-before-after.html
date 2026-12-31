@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character review · Straw Hat Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182927;background:#f7f5ef;font:15px/1.45 system-ui}main{max-width:1510px;margin:auto;padding:2vw}h1,h2{font:normal 32px Georgia;margin:8px 0}header,nav,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}a{color:#17665c}button,input,select{background:white;color:inherit;padding:9px 11px;font:inherit;border:1px solid #c1ccc8;border-radius:6px;max-width:100%}button{cursor:pointer}button.active,button:hover{background:#14574f;color:white}button:disabled{opacity:.5}#layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;margin-top:16px}#list{max-height:76vh;overflow:auto}#list a{display:block;text-decoration:none;padding:10px;border-bottom:1px solid #d5dad5}#list a.active{background:#124b47;color:white}article{min-width:0}figure{margin:0;min-width:0}figcaption{font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:7px 0}.photos{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:10px}.photos.all{grid-template-columns:1fr 2fr 2fr}.photos a{display:block;background:#adc5d1;overflow:hidden;border-radius:6px}img{display:block;width:100%;height:clamp(245px,35vw,550px);object-fit:contain}.crop{aspect-ratio:418/796}.crop img{width:400%;height:100%;object-fit:fill}.face .crop{aspect-ratio:1}.all img{height:clamp(180px,23vw,370px)}#looks{display:flex;gap:10px;overflow:auto}#looks img{width:280px;height:auto}#looks a{font-size:13px}#count{color:#146859}#note{max-width:90ch}nav{margin:14px 0}#memo{width:min(480px,95%)}@media(max-width:850px){#layout{display:block}#list{max-height:120px}.photos,.photos.all{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:span 2}.photos figure:first-child img{height:175px}.crop{max-height:none}.all figure:not(:first-child){grid-column:span 2}main{padding:14px}}
+</style>
+<main><header><h1>Character review</h1><span id="count">Loading local studies…</span><a href="character-revision-queue.html">Full queue</a></header>
+<nav><input id="query" type="search" placeholder="Find a character" aria-label="Find a character"><select id="filter" aria-label="Review status"><option value="">All entries</option><option>Unreviewed</option><option>Approved</option><option>Revise</option></select><button id="prev">Previous</button><button id="next">Next</button><button id="latest">Newest</button><button id="save">Export decisions</button></nav>
+<div id="layout"><aside id="list"></aside><article id="detail" hidden><header><h2 id="name"></h2><a id="gallery" target="_blank">Open model</a></header>
+<div class="controls"><button id="body">Body</button><button id="face">Face</button><select id="angle" aria-label="Viewing angle"><option>Front</option><option>Three-quarter</option><option>Profile</option><option>Back</option><option>All views</option></select><a id="source" target="_blank">Source</a><a id="record">Review notes</a></div>
+<div class="photos" id="photos"></div><p id="note"></p>
+<div class="controls"><select id="decision" aria-label="Decision"><option>Unreviewed</option><option>Approved</option><option>Revise</option></select><input id="memo" placeholder="Your notes" aria-label="Your notes"><small id="state">Saved in this browser</small></div>
+<h3 id="wardrobe">Outfits</h3><div id="looks"></div></article></div></main>
+<script>
+const el=id=>document.getElementById(id),storage='atlas-cast-review-v1'
+let data=[],rows=[],selected=location.hash.slice(1),face=false,decisions={},current
+try{decisions=JSON.parse(localStorage.getItem(storage)||'{}')}catch{}
+function status(r){return decisions[r.id]?.stamp===r.stamp?decisions[r.id].status:'Unreviewed'}
+function updateReview(items){
+ if(JSON.stringify(items)===JSON.stringify(data))return
+ data=items
+ render()
+}
+function choose(id){selected=id;location.hash=id;render();el('list').querySelector('.active')?.scrollIntoView({block:'nearest'})}
+function render(){
+ rows=data.filter(r=>r.name.toLowerCase().includes(el('query').value.toLowerCase())&&(!el('filter').value||el('filter').value===status(r)))
+ current=rows.find(r=>r.id===selected)||rows[0]
+ if(current)selected=current.id
+ el('count').textContent=data.length+' ready · '+data.filter(r=>status(r)==='Unreviewed').length+' unreviewed · Auto-refresh'
+ el('list').replaceChildren(...rows.map(r=>{const a=document.createElement('a');a.textContent=(status(r)==='Approved'?'✓ ':status(r)==='Revise'?'↻ ':'')+r.name;a.href='#'+r.id;a.classList.toggle('active',r===current);return a}))
+ const r=current,i=rows.indexOf(r)
+ el('prev').disabled=i<=0;el('next').disabled=i<0||i===rows.length-1
+ el('detail').hidden=!r
+ if(!r)return
+ el('name').textContent=r.name
+ el('gallery').href=(location.protocol==='file:'?'http://127.0.0.1:4187':'')+'/models/#'+r.key
+ el('source').href=r.source;el('record').hidden=!r.record;el('record').href=r.record
+ el('face').disabled=!r.images[2]||!r.images[3]
+ const close=face&&!el('face').disabled,angle=el('angle').selectedIndex
+ el('face').classList.toggle('active',close);el('body').classList.toggle('active',!close)
+ el('photos').className='photos'+(close?' face':'')+(angle===4?' all':'')
+ function photo(src,title,crop){
+  const a=document.createElement('a'),img=new Image()
+  a.href=img.src='../'+src+'?v='+r.stamp;a.target='_blank';img.alt=title
+  if(crop&&angle<4){a.className='crop';img.style.transform='translateX(-'+angle*25+'%)'}
+  a.append(img);return a
+ }
+ el('photos').replaceChildren(...['Reference','Before','After'].map((title,j)=>{
+  const f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=title
+  f.append(c,photo(j?r.images[(close?2:0)+j-1]:r.ref,title,j));return f
+ }))
+ el('note').textContent=r.note;el('decision').value=status(r);el('memo').value=decisions[r.id]?.notes||''
+ el('wardrobe').hidden=!r.outfits.length
+ el('looks').replaceChildren(...r.outfits.map(src=>{let label=src.split('-look-').pop().slice(0,-4).replaceAll('-',' ');const a=photo(src,label,false);a.append(label);return a}))
+}
+function remember(){
+ if(!current)return
+ decisions[current.id]={name:current.name,stamp:current.stamp,status:el('decision').value,notes:el('memo').value}
+ try{localStorage.setItem(storage,JSON.stringify(decisions))}catch{el('state').textContent='Storage unavailable. Export decisions before closing.'}
+}
+el('memo').oninput=remember;el('decision').onchange=()=>{remember();render()}
+el('body').onclick=()=>{face=false;render()};el('face').onclick=()=>{face=true;render()}
+for(const id of ['query','filter','angle'])el(id).oninput=render
+el('prev').onclick=()=>choose(rows[rows.indexOf(current)-1].id)
+el('next').onclick=()=>choose(rows[rows.indexOf(current)+1].id)
+el('latest').onclick=()=>{el('query').value=el('filter').value='';if(data.length)choose(data[0].id)}
+onhashchange=()=>{selected=location.hash.slice(1);render()}
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(decisions,null,2)],{type:'application/json'}));a.download='character-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function refresh(){const script=document.createElement('script');script.src='character-review-data.js?t='+Date.now();script.onload=script.onerror=()=>script.remove();document.head.append(script)}
+refresh();setInterval(refresh,10000)
+</script></html>

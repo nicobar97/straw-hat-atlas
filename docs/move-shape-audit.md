@@ -45,11 +45,11 @@ Reserve the Aftereffects picker for a change to the user that stays recognizable
 | Treatment | Cases | Modeling decision |
 |---|---|---|
 | Reuse | Luffy after Gear 3, 4 and 5 | Keep the existing small, spent and aged keys. Restrict shrinking to early Gear 3. |
-| Reuse | Chopper after extended Monster Point | Link baby to the Wano version. Earlier limp recovery can use the normal rig. See [chapter 1017](https://onepiecewiki.org/chapters/one-piece-1017). |
-| Add | Zoro’s first Enma test | Thin the sword arm while retaining the grip. Limit to the [Wano test cut](https://onepiecewiki.org/pt/chapters/one-piece-955). |
-| Add | Franky running out of cola | Lower the pompadour and shoulders on the early body. Trigger on [fuel depletion](https://onepiecewiki.org/chapters/one-piece-404), independently of any one attack. |
-| Add | Hody, Zeo, Daruma, Ikaros Much, Dosun and Hyouzou | Share an aging treatment across six rigs. Keep the hunched, frail [aftermath of steroid abuse](https://one-piecewiki.com/wiki/hody-jones/) separate from the muscular overdose forms. |
-| Pose | Carrot, Law, Kid, Robin, Sanji, Bonney, Wyper | Use drooping ears, a lowered weapon, a supported arm or a collapse where shown. Respect [Sulong overuse](https://one-piecewiki.com/wiki/carrot/) and [awakening costs](https://onepiecewiki.org/chapters/one-piece-1030). Avoid attaching a collapse to every use. |
+| Reuse | Chopper after extended Monster Point | Link baby to the Wano version. Earlier limp recovery can use the normal rig. See [chapter 1017](https://onepiece.fandom.com/wiki/Chapter_1017). |
+| Add | Zoro’s first Enma test | Thin the sword arm while retaining the grip. Limit to the [Wano test cut](https://onepiece.fandom.com/wiki/Chapter_955). |
+| Add | Franky running out of cola | Lower the pompadour and shoulders on the early body. Trigger on [fuel depletion](https://onepiece.fandom.com/wiki/Chapter_404), independently of any one attack. |
+| Add | Hody, Zeo, Daruma, Ikaros Much, Dosun and Hyouzou | Share an aging treatment across six rigs. Keep the hunched, frail [aftermath of steroid abuse](https://onepiece.fandom.com/wiki/Hody_Jones) separate from the muscular overdose forms. |
+| Pose | Carrot, Law, Kid, Robin, Sanji, Bonney, Wyper | Use drooping ears, a lowered weapon, a supported arm or a collapse where shown. Respect [Sulong overuse](https://onepiece.fandom.com/wiki/Carrot) and [awakening costs](https://onepiece.fandom.com/wiki/Chapter_1030). Avoid attaching a collapse to every use. |
 | Target | Hancock, Sugar, Perona, Doc Q, Aramaki | Stone, toy, despair, illness and desiccation belong on the affected figure. Reuse Kyros, Law, Shachi, Penguin and Shinobu where applicable. |
 | Scene or prop | Kuzan, Crocodile, Shu, Dorry and Brogy | Keep ice, cracked earth, rust and broken weapons removable so a later appearance can reuse the same character. |
 

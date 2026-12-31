@@ -1,8 +1,8 @@
 # 2 · Makino · person-makino
 
-[Wiki study](https://one-piecewiki.com/wiki/makino/) · [Before face](../reference/.work/cast/v2-before-face/Makino.jpg) · [Before body](../reference/.work/cast/v2-before/Makino.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Makino) · [Before face](../reference/.work/cast/v2-before-face/Makino.jpg) · [Before body](../reference/.work/cast/v2-before/Makino.jpg)
 
-The linked appearance shows a mother holding a sleeping baby, a rust blouse, cream tied scarf, smooth dark green hair with two tapered locks, large brown eyes and a concerned mouth. The [bar portrait](https://onepiecewiki.org/characters/makino) has another outfit. Use the linked image for the visible upper body. In the 500 px reference, hair and scarf span about 211 px across 212 px of head height. The starting render spans about 75/58. The flared bob, low cap, small eyes, cheek spots, apron and raised fists differ. The image crops the legs and hides the waist.
+The linked appearance shows a mother holding a sleeping baby, a rust blouse, cream tied scarf, smooth dark green hair with two tapered locks, large brown eyes and a concerned mouth. The [bar portrait](https://onepiece.fandom.com/wiki/Makino) has another outfit. Use the linked image for the visible upper body. In the 500 px reference, hair and scarf span about 211 px across 212 px of head height. The starting render spans about 75/58. The flared bob, low cap, small eyes, cheek spots, apron and raised fists differ. The image crops the legs and hides the waist.
 
 ## Needs correction
 

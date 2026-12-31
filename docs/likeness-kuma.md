@@ -1,6 +1,6 @@
 # 180 · Bartholomew Kuma · person-bartholomewkuma
 
-[Wiki study](https://one-piecewiki.com/wiki/bartholomew-kuma/) · [Before body](../reference/.work/cast/v2-before/Bartholomew-Kuma.jpg) · [Before face](../reference/.work/cast/v2-before-face/Bartholomew-Kuma.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Bartholomew_Kuma) · [Before body](../reference/.work/cast/v2-before/Bartholomew-Kuma.jpg) · [Before face](../reference/.work/cast/v2-before-face/Bartholomew-Kuma.jpg)
 
 The standing study shows a spotted white cap with dark ears, tight curls, pale lenses, a short goatee and a high zip collar. Its white circular motif has three projections, with two paw prints near the hem. Both fists hang below the jacket. The starting model smiles under a dark hat, raises a paw and carries a book. Its grey trousers lack spots. Cap to chin occupies about 58/235 of the front render versus 52/675 of the cropped study. Ankle spacing is 63/235 versus 97/675. The soles and rear are outside the study.
 

@@ -101,7 +101,7 @@ The [timeline](../src/data/playback.js) covers 35 visits and 34 crossings. A ful
 | --- | --- |
 | Syrup Village through Skypiea | Merry launches, the storm clears Loguetown, the route crosses Reverse Mountain, and the Knock Up Stream and balloon carry the ship up and down. |
 | Water 7 through Thriller Bark | The [Usopp duel](https://www.grandlinearchives.com/foreshadowing/usopp-quits-the-crew-and-challenges-luffy-to-a-duel-for-the-going-merry) precedes Rocketman. Merry sails back from Enies Lobby and burns without the crew. Sunny launches on the second Water 7 visit and uses Coup de Burst. |
-| Sabaody through Rusukaina | [Kuma separates the crew](https://onepiecewiki.org/chapters/one-piece-513) from Zoro to Luffy. The journey continues with Luffy, Marine vessels, the Polar Tang and the Perfume Yuda. The [Hannyabal](https://www.grandlinearchives.com/characters/hannyabal) and [Garp](https://onepiecewiki.org/chapters/one-piece-571) encounters are brief clashes. |
+| Sabaody through Rusukaina | [Kuma separates the crew](https://onepiece.fandom.com/wiki/Chapter_513) from Zoro to Luffy. The journey continues with Luffy, Marine vessels, the Polar Tang and the Perfume Yuda. The [Hannyabal](https://www.grandlinearchives.com/characters/hannyabal) and [Garp](https://onepiece.fandom.com/wiki/Chapter_571) encounters are brief clashes. |
 | Return to Sabaody through Elbaf | Reunite the crew, dive in the coated Sunny, surface, escape Whole Cake, descend Wano’s falls and escape Egghead. Burst effects only play on forward departures from Back to Water 7, Whole Cake and Egghead. |
 
 The 43 fight scenes span 27 stops. Of these scenes, 24 use existing gallery techniques or forms. The remaining 19 use staged strikes with the available outfits. PX-5 uses Kuma’s model. Encounters can show a decisive hit without implying a knockout. The Island of Rare Animals, Loguetown, Reverse Mountain, Twin Cape, the return to Water 7, Rusukaina, Zou and Elbaf have no combat vignette.
@@ -118,7 +118,7 @@ Ships and Rocketman use 40% of their original playback scale. The camera keeps t
 | Punk Hazard | A flashback to [the admirals’ duel during the timeskip](https://thelibraryofohara.com/the-one-piece-timeline/) raises ice and volcanic terrain on opposite shores. The Straw Hats arrive after the duel. |
 | Dressrosa, Zou, Whole Cake | The Birdcage contracts and falls across two scenes. Zunesha showers Zou. Big Mom rides a wave. |
 | Wano | [The sky splits](https://oneplacethreads.com/list-of-chapters/chapter-1026/) above Luffy and Kaido. |
-| Egghead | Five separate forms appear. Mars leaves first. The Sunny launches before [Emet releases the stored Haki](https://onepiecewiki.org/chapters/one-piece-1122). Warcury, Nusjuro and Ju Peter disappear, leaving Saturn in human form. |
+| Egghead | Five separate forms appear. Mars leaves first. The Sunny launches before [Emet releases the stored Haki](https://onepiece.fandom.com/wiki/Chapter_1122). Warcury, Nusjuro and Ju Peter disappear, leaving Saturn in human form. |
 
 Run `npm run test:route-render` against the Vite development server to compile the shaders and sample each environment at three times in WebKit. Set `ATLAS_CAPTURE` to an existing directory to save midpoint previews.
 

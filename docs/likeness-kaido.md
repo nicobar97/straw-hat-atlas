@@ -1,6 +1,6 @@
 # 357 · Kaido · person-kaido
 
-[Wiki close-up](https://one-piecewiki.com/wiki/kaidou/) · [Standing drawing](https://pbs.twimg.com/media/G_FVjH4XcAABO3t.jpg) · [Before body](../reference/.work/cast/v2-before/Kaido.jpg) · [Before face](../reference/.work/cast/v2-before-face/Kaido.jpg)
+[Wiki close-up](https://onepiece.fandom.com/wiki/Kaidou) · [Standing drawing](https://pbs.twimg.com/media/G_FVjH4XcAABO3t.jpg) · [Before body](../reference/.work/cast/v2-before/Kaido.jpg) · [Before face](../reference/.work/cast/v2-before-face/Kaido.jpg)
 
 The starting figure has short facial hair, an oversized head, flat horns, a central X and a raised club. The linked appearance has high curving horns, an extremely long moustache, branching scar on his right abdomen, orange scales and skull on his left arm, spiked cuffs, thick white rope, hanging paper strips, chains and a feathered cape. He grips the top of a lowered club with his right hand. Horn span is 76/176 of height in the starting figure versus approximately 45/139 in the standing drawing. Ankle separation is 88/176 versus 44/139.
 

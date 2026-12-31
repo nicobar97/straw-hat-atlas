@@ -20,8 +20,8 @@ Use the same keys after a revision. Run `npm run capture:models -- person-crocus
 | Subject | Observation and action |
 |---|---|
 | Conqueror’s Haki | Weapon extent shifted the center, particularly on giant attacks. Share the authored anchor, waist or local body axis between viewers. Check 325 eligible appearances paused and at two moving poses. Test off-axis orthographic cameras too. |
-| Gaimon | The old torso stood above the chest. Lowered the body, crossed the arms on the rim, added a beard, feet, brass bands and lock. [Character study](https://one-piecewiki.com/wiki/gaimon/) |
-| Genzo | A star stood in for the windmill. Added a four-bladed pinwheel, spindle and pale cap. The local portrait shows a different point in his story. [Genzo](https://onepiecewiki.org/characters/genzo) |
+| Gaimon | The old torso stood above the chest. Lowered the body, crossed the arms on the rim, added a beard, feet, brass bands and lock. [Character study](https://onepiece.fandom.com/wiki/Gaimon) |
+| Genzo | A star stood in for the windmill. Added a four-bladed pinwheel, spindle and pale cap. The local portrait shows a different point in his story. [Genzo](https://onepiece.fandom.com/wiki/Genzo) |
 | Crocus | The flower ornament gave no silhouette from behind. Used the striped shirt, cloak, split beard and glasses from the crew-era study. This outfit is era-specific. |
 | Borsalino and Sakazuki | The open jackets obscured the double-breasted tailoring. Revised the lapels, buttons and colors in both standard and elemental forms. Checked [Borsalino](https://one-piece.com/character/Borsalino/index.html) and [Sakazuki](https://one-piece.com/character/Sakazuki/index.html). |
 | Karoo and Hattori | An almost identical hat and orange bill hid their differences. Added a fitted blue helmet, goggles and flask to Karoo. Gave [Hattori](https://one-piece.com/character/Hattori/index.html) a pointed bill, tie and tall hat. |

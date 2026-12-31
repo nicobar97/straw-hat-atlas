@@ -1,6 +1,6 @@
 # 131 · Foxy · person-foxy
 
-[Wiki close-up](https://one-piecewiki.com/wiki/foxy/) · [Standing study](https://i.pinimg.com/736x/90/26/57/90265797c34ae8906bbbdbb9bd31af21.jpg) · [Before face](../reference/.work/cast/v2-before-face/Foxy.jpg) · [Before body](../reference/.work/cast/v2-before/Foxy.jpg)
+[Wiki close-up](https://onepiece.fandom.com/wiki/Foxy) · [Standing study](https://i.pinimg.com/736x/90/26/57/90265797c34ae8906bbbdbb9bd31af21.jpg) · [Before face](../reference/.work/cast/v2-before-face/Foxy.jpg) · [Before body](../reference/.work/cast/v2-before/Foxy.jpg)
 
 Use the close-up for the pink spike nose, eyelids, zigzag moustache, square grimace, pointed beard, necklace and two raised hands. The secondary standing study shows split hair, open wine coat, large fur collar, orange balloon trousers, thin legs and curled shoes. Starting ankle spacing is approximately 97/400 against 75/270. The starting head is round, smiles and has short bangs. The collar covers his chin and the gloves hide his gesture.
 

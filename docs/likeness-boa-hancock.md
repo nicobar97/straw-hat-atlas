@@ -1,6 +1,6 @@
 # 204 · Boa Hancock · person-boahancock
 
-[Wiki](https://one-piecewiki.com/wiki/boa-hancock/) · [Standing reference](https://i.pinimg.com/736x/ef/28/c0/ef28c0bae7b2cd037cdda7c030070cbb.jpg) · [Before face](../reference/.work/cast/v2-before-face/Boa-Hancock.jpg) · [Before body](../reference/.work/cast/v2-before/Boa-Hancock.jpg)
+[Wiki](https://onepiece.fandom.com/wiki/Boa_Hancock) · [Standing reference](https://i.pinimg.com/736x/ef/28/c0/ef28c0bae7b2cd037cdda7c030070cbb.jpg) · [Before face](../reference/.work/cast/v2-before-face/Boa-Hancock.jpg) · [Before body](../reference/.work/cast/v2-before/Boa-Hancock.jpg)
 
 The starting figure smiles, wears short sleeves and a yellow sash, and lacks the white cape. The drawing shows a stern expression, snake earrings, fitted red sleeves, scale cuffs, pink sash, asymmetric skirt with large floral scrollwork and dark lining. Ankle separation is about 62/315 compared with 38/400 in the starting figure. Head including hair is roughly 33/315 versus 71/400.
 

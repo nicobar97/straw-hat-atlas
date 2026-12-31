@@ -1,6 +1,6 @@
 # 1 · Shanks · person-shanks
 
-[Seated study](https://one-piecewiki.com/wiki/shanks/) · [Starting face](../reference/.work/cast/v2-before-face/Shanks.jpg) · [Starting body](../reference/.work/cast/v2-before/Shanks.jpg)
+[Seated study](https://onepiece.fandom.com/wiki/Shanks) · [Starting face](../reference/.work/cast/v2-before-face/Shanks.jpg) · [Starting body](../reference/.work/cast/v2-before/Shanks.jpg)
 
 The seated study shows the one-armed captain. Compare the stern gaze, three scars across his left eye, swept red hair, upper lip and jaw stubble, white buttoned shirt, dark cape, flowered trousers and relaxed right hand. His left arm is absent. The local hat-holding portrait shows a different pose.
 

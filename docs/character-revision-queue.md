@@ -2,9 +2,9 @@
 
 [Filter the full list](character-revision-queue.csv) · [Visual comparison](character-revision-queue.html) · [Review criteria](base-character-likeness.md) · [Wardrobe audit](character-outfits.csv)
 
-[Complete gallery inventory](character-gallery.csv) · 475 characters · 1941 selectable appearances including the accepted crew. Run `node reference/tools/revision-geometry.mjs` to check the meshes for every entry. This check cannot establish visual likeness.
+[Complete gallery inventory](character-gallery.csv) · 475 characters · 1950 selectable appearances including the accepted crew. Run `node reference/tools/revision-geometry.mjs` to check the meshes for every entry. This check cannot establish visual likeness.
 
-**Outfit check** · 146 open characters appear at multiple islands with no alternate outfit or story look listed. Filter the visual comparison by “Multiple islands, standard outfit only” to review them. Some characters keep the same clothes across visits.
+**Outfit check** · 142 open characters appear at multiple islands with no alternate outfit or story look listed. Filter the visual comparison by “Multiple islands, standard outfit only” to review them. Some characters keep the same clothes across visits.
 
 The ten accepted Straw Hats are excluded. Scene means a named actor in a scripted story beat or fight. Island lead means a named priority actor on a location model who is absent from scripted scenes. Crew covers every pirate group in the atlas, including former members. Scene and island lead take priority over crew, so each open character appears once. Island appearances are counted separately.
 
@@ -12,28 +12,24 @@ Retained means the earlier review kept the model. It does not prove that the mod
 
 | Priority | Pending | Corrections |
 |---|---:|---:|
-| Scene | 30 | 49 |
+| Scene | 26 | 53 |
 | Island lead | 14 | 4 |
 | Crew | 131 | 0 |
 | Other | 237 | 0 |
 
-## Largest front-view differences (118)
+## Largest front-view differences (114)
 
 The [front-view screening](character-visual-triage.csv) compares the earlier model with one reference at thumbnail size. Major means a substantial discrepancy in silhouette, visible anatomy, equipment or clothing. A different story era may account for the difference. Detail means a closer inspection is still required. Neither rating establishes visual approval.
 
 | Group | Major | Other pending |
 |---|---:|---:|
-| Scene | 17 | 13 |
+| Scene | 13 | 13 |
 | Island lead | 6 | 8 |
 | Crew | 42 | 89 |
 | Other | 53 | 184 |
 
 | Character | Group | Compare next |
 |---|---|---|
-| [Gecko Moria](character-revision-queue.html#168) | Scene | Neck length, coat spread and raised hands |
-| [Pica](character-revision-queue.html#273) | Scene | Spiked shoulder armor, bare chest and oversized legs |
-| [Inuarashi](character-revision-queue.html#303) | Scene | Long muzzle, open shirt and fur collar |
-| [Nekomamushi](character-revision-queue.html#304) | Scene | Round feline body, mane, striped robe and tail |
 | [Mr. 9](character-revision-queue.html#65) | Scene | Crown, flared hair and royal coat |
 | [Wapol](character-revision-queue.html#84) | Scene | Fur collar, iron jaw, crown and red cloak |
 | [Charlos](character-revision-queue.html#186) | Scene | Oversized round suit and collar |
@@ -184,8 +180,8 @@ Counts include scene participants and overlap across crews. Click a name in the 
 | Kuja Pirates | 6 | 1 | Boa Sandersonia, Boa Marigold, Marguerite, Gloriosa, Sweet Pea, Aphelandra |
 | Sun Pirates | 3 | 2 | Kuroobi, Fisher Tiger, Chew |
 | Fish-Man Island pirates | 8 | 0 | Hody Jones, Hyouzou, Wadatsumi, Vander Decken IX, Zeo, Daruma, Ikaros Much, Dosun |
-| Thriller Bark | 10 | 0 | Gecko Moria, Ryuma, Absalom, Oars, Kumashi, Perona, Lola, Hildon, Hogback, Cindry |
-| Donquixote Pirates | 15 | 2 | Pica, Trebol, Donquixote Rosinante, Sugar, Senor Pink, Baby 5, Vergo, Monet, Gladius, Buffalo, Diamante, Giolla, Lao G, Dellinger, Machvise |
+| Thriller Bark | 9 | 1 | Ryuma, Absalom, Oars, Kumashi, Perona, Lola, Hildon, Hogback, Cindry |
+| Donquixote Pirates | 14 | 3 | Trebol, Donquixote Rosinante, Sugar, Senor Pink, Baby 5, Vergo, Monet, Gladius, Buffalo, Diamante, Giolla, Lao G, Dellinger, Machvise |
 | Cross Guild | 4 | 4 | Mr. 1, Cabaji, Mohji, Alvida |
 | Buggy & Alvida | 3 | 1 | Cabaji, Mohji, Alvida |
 | Black Cat Pirates | 4 | 0 | Kuro, Jango, Sham, Buchi |
@@ -198,14 +194,10 @@ Counts include scene participants and overlap across crews. Click a name in the 
 | Jaya crews | 5 | 0 | Mont Blanc Cricket, Bellamy, Masira, Shoujou, Sarquiss |
 | Other crews | 14 | 2 | Caribou, Urouge, Gyogyo, Basil Hawkins, Demalo Black, X Drake, Scratchmen Apoo, Byron, Chocolat, Coribou, Brownbeard, Diez Barrels, Bluejam, Porchemy |
 
-## Scene · Review (30)
+## Scene · Review (26)
 
 | Character | Earlier pass | Scenes | Islands | Evidence |
 |---|---|---:|---:|---|
-| [Gecko Moria](character-revision-queue.html#168) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Gecko_Moria) |
-| [Pica](character-revision-queue.html#273) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Pica) |
-| [Inuarashi](character-revision-queue.html#303) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Inuarashi) |
-| [Nekomamushi](character-revision-queue.html#304) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Nekomamushi) |
 | [Mr. 9](character-revision-queue.html#65) | Reviewed | 1 | 2 | [Reference](https://onepiece.fandom.com/wiki/Mr._9) |
 | [Wapol](character-revision-queue.html#84) | Reviewed | 1 | 2 | [Reference](https://onepiece.fandom.com/wiki/Wapol) |
 | [Charlos](character-revision-queue.html#186) | Reviewed | 1 | 2 | [Reference](https://onepiece.fandom.com/wiki/Rosward_Charlos) |
@@ -233,7 +225,7 @@ Counts include scene participants and overlap across crews. Click a name in the 
 | [Mocha](character-revision-queue.html#264) | Reviewed | 1 | 1 | [Reference](https://onepiece.fandom.com/wiki/Mocha) |
 | [Black Maria](character-revision-queue.html#363) | Reviewed | 1 | 1 | [Reference](https://onepiece.fandom.com/wiki/Black_Maria) |
 
-## Scene · Correct (49)
+## Scene · Correct (53)
 
 | Character | Earlier pass | Scenes | Islands | Evidence |
 |---|---|---:|---:|---|
@@ -286,6 +278,10 @@ Counts include scene participants and overlap across crews. Click a name in the 
 | [Emporio Ivankov](character-revision-queue.html#214) | Reviewed | 1 | 7 | [Reference](https://onepiece.fandom.com/wiki/Emporio_Ivankov) · [Notes](likeness-emporio-ivankov.md) |
 | [Tashigi](character-revision-queue.html#59) | Reviewed | 1 | 5 | [Reference](https://onepiece.fandom.com/wiki/Tashigi) · [Notes](likeness-tashigi.md) |
 | [Hatchan](character-revision-queue.html#51) | Reviewed | 1 | 4 | [Reference](https://onepiece.fandom.com/wiki/Hatchan) · [Notes](likeness-hatchan.md) |
+| [Gecko Moria](character-revision-queue.html#168) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Gecko_Moria) · [Notes](likeness-gecko-moria.md) |
+| [Pica](character-revision-queue.html#273) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Pica) · [Notes](likeness-pica.md) |
+| [Inuarashi](character-revision-queue.html#303) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Inuarashi) · [Notes](likeness-inuarashi.md) |
+| [Nekomamushi](character-revision-queue.html#304) | Reviewed | 1 | 3 | [Reference](https://onepiece.fandom.com/wiki/Nekomamushi) · [Notes](likeness-nekomamushi.md) |
 
 ## Island lead · Review (14)
 

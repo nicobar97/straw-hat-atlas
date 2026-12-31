@@ -1,6 +1,6 @@
 # 196 · Jewelry Bonney · person-jewelrybonney
 
-[Wiki](https://one-piecewiki.com/wiki/jewelry-bonney/) · [Before face](../reference/.work/cast/v2-before-face/Jewelry-Bonney.jpg) · [Before body](../reference/.work/cast/v2-before/Jewelry-Bonney.jpg)
+[Wiki](https://onepiece.fandom.com/wiki/Jewelry_Bonney) · [Before face](../reference/.work/cast/v2-before-face/Jewelry-Bonney.jpg) · [Before body](../reference/.work/cast/v2-before/Jewelry-Bonney.jpg)
 
 The starting figure smiles under a red peaked hat and stands eating. The reference is seated, one hand braced and the other behind the head. The green striped cap, long pink locks, angry eyes, cheek stud, brown jacket and gold circular motifs on wine fabric are missing. Cap to chin is about 105/470 in the seated image. Standing limb lengths cannot be established. Use a high-neck white shirt and full trousers as a costume adaptation.
 

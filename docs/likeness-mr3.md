@@ -1,6 +1,6 @@
 # 76 · Mr. 3 · person-mr3
 
-[Wiki study](https://one-piecewiki.com/wiki/galdino/) · [Before face](../reference/.work/cast/v2-before-face/Mr.-3.jpg) · [Before body](../reference/.work/cast/v2-before/Mr.-3.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Galdino) · [Before face](../reference/.work/cast/v2-before-face/Mr.-3.jpg) · [Before body](../reference/.work/cast/v2-before/Mr.-3.jpg)
 
 The seated study shows a high forehead, narrow tinted glasses, frown, numeral hair, striped blue and white vest, magenta bow, white ruffles, teacup in his right hand and watch on his left wrist. The model has overlapping circular frames, a grin, blue bow and an open shirt. Head width below the numeral spans approximately 65/69 versus 34/58 in the study. The crossed knee and crop prevent standing leg comparisons.
 

@@ -1,8 +1,8 @@
 # 75 · Brogy · person-brogy
 
-[Wiki study](https://one-piecewiki.com/wiki/brogy/) · [Before body](../reference/.work/cast/v2-before/Brogy.jpg) · [Before face](../reference/.work/cast/v2-before-face/Brogy.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Brogy) · [Before body](../reference/.work/cast/v2-before/Brogy.jpg) · [Before face](../reference/.work/cast/v2-before-face/Brogy.jpg)
 
-The linked crouching appearance shows a dark red helmet with metal bands and two thick horns, a wide yellow fan beard, square teeth, blue cape, red and white fur tunic, leather harness, striped pants and round shield. The starting helmet is silver with thin curved horns. Only an orange moustache shows above the bow. At 480 px the study’s beard is about 190 px wide versus 107 px of helmet dome. The baseline moustache is 123 px versus 171 px. The [alternate portrait](https://onepiecewiki.org/characters/brogy) has a different beard and outfit. Do not mix them.
+The linked crouching appearance shows a dark red helmet with metal bands and two thick horns, a wide yellow fan beard, square teeth, blue cape, red and white fur tunic, leather harness, striped pants and round shield. The starting helmet is silver with thin curved horns. Only an orange moustache shows above the bow. At 480 px the study’s beard is about 190 px wide versus 107 px of helmet dome. The baseline moustache is 123 px versus 171 px. The [alternate portrait](https://onepiece.fandom.com/wiki/Brogy) has a different beard and outfit. Do not mix them.
 
 ## Needs correction
 

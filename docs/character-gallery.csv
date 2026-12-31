@@ -1142,6 +1142,8 @@ Van Augur,Standard,Van Augur,base,/models/#person-vanaugur,36,8
 Van Augur,Techniques,Warp,base~move-warp,/models/#person-vanaugur-base~move-warp,122,1
 Inuarashi,Standard,Inuarashi,base,/models/#person-inuarashi,16,6
 Inuarashi,Form,Sulong,sulong,/models/#person-inuarashi-sulong,16,7
+Inuarashi,Outfit or outfit variant,Before Zou · Uninjured,look-voyage,/models/#person-inuarashi-look-voyage,147,0
+Inuarashi,Outfit or outfit variant,Onigashima · Sword leg,look-raid,/models/#person-inuarashi-look-raid,147,1
 Inuarashi,Techniques,Sulong · Sulong sword leg,sulong~move-sulong-sword-leg,/models/#person-inuarashi-sulong~move-sulong-sword-leg,122,2
 Benn Beckman,Standard,Benn Beckman,base,/models/#person-bennbeckman,4,6
 Borsalino,Standard,Borsalino,base,/models/#person-borsalino,5,9
@@ -1199,8 +1201,12 @@ Eustass Kid,Techniques,Punk Gibson,base~move-punk-gibson,/models/#person-eustass
 Eustass Kid,Techniques,Assign,base~move-assign,/models/#person-eustasskid-base~move-assign,123,5
 Gecko Moria,Standard,Gecko Moria,base,/models/#person-geckomoria,13,4
 Gecko Moria,Form,Shadows Asgard,asgard,/models/#person-geckomoria-asgard,13,5
+Gecko Moria,Outfit or outfit variant,Marineford · Fur mantle,look-ford,/models/#person-geckomoria-look-ford,147,2
+Gecko Moria,Outfit or outfit variant,Marineford · Fur mantle · Shadows Asgard,look-ford-asgard,/models/#person-geckomoria-look-ford-asgard,147,3
 Gecko Moria,Techniques,Doppelman,base~move-doppelman,/models/#person-geckomoria-base~move-doppelman,123,6
 Gecko Moria,Techniques,Brick Bat,base~move-brick-bat,/models/#person-geckomoria-base~move-brick-bat,123,7
+Gecko Moria,Techniques,Marineford · Fur mantle · Doppelman,look-ford~move-doppelman,/models/#person-geckomoria-look-ford~move-doppelman,147,4
+Gecko Moria,Techniques,Marineford · Fur mantle · Brick Bat,look-ford~move-brick-bat,/models/#person-geckomoria-look-ford~move-brick-bat,147,5
 Hajrudin,Standard,Hajrudin,base,/models/#person-hajrudin,14,6
 Hajrudin,Techniques,Gungnir,base~move-gungnir,/models/#person-hajrudin-base~move-gungnir,123,8
 Inazuma,Standard,Inazuma,base,/models/#person-inazuma,16,4
@@ -1220,6 +1226,8 @@ Kokoro,Standard,Kokoro,base,/models/#person-kokoro,20,1
 Kokoro,Form,Walking on land,land,/models/#person-kokoro-land,20,2
 Nekomamushi,Standard,Nekomamushi,base,/models/#person-nekomamushi,25,14
 Nekomamushi,Form,Sulong,sulong,/models/#person-nekomamushi-sulong,25,15
+Nekomamushi,Outfit or outfit variant,Before Zou · Uninjured,look-voyage,/models/#person-nekomamushi-look-voyage,147,6
+Nekomamushi,Outfit or outfit variant,Onigashima · Double-barreled gun,look-raid,/models/#person-nekomamushi-look-raid,147,7
 Nekomamushi,Techniques,Sulong · Sulong claw,sulong~move-sulong-claw,/models/#person-nekomamushi-sulong~move-sulong-claw,123,14
 Paulie,Standard,Paulie,base,/models/#person-paulie,27,2
 Paulie,Techniques,Rope Action,base~move-rope-action,/models/#person-paulie-base~move-rope-action,123,15
@@ -1230,6 +1238,7 @@ Pekoms,Form,Turtle,turtle,/models/#person-pekoms-turtle,27,9
 Pekoms,Techniques,Turtle · Shell defense,turtle~move-shell-defense,/models/#person-pekoms-turtle~move-shell-defense,124,0
 Pica,Standard,Pica,base,/models/#person-pica,28,1
 Pica,Form,Stone giant,stone,/models/#person-pica-stone,28,2
+Pica,Outfit or outfit variant,Donquixote family · Vest,look-family,/models/#person-pica-look-family,147,8
 Pica,Techniques,Stone giant · Stone fist,stone~move-stone-fist,/models/#person-pica-stone~move-stone-fist,124,1
 Rocks D. Xebec,Standard,Rocks D. Xebec,base,/models/#person-rocksdxebec,29,15
 Rocks D. Xebec,Form,Demonic form,reversi,/models/#person-rocksdxebec-reversi,30,0

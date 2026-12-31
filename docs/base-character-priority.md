@@ -40,11 +40,11 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 262 | [Kozuki Momonosuke](base-character-likeness.html#262) | 1 | 0 | 4 | needs correction |
 | 42 | [Dracule Mihawk](base-character-likeness.html#42) | 0 | 1 | 3 | needs correction |
 | 95 | [Crocodile](base-character-likeness.html#95) | 0 | 1 | 3 | needs correction |
-| 168 | [Gecko Moria](base-character-likeness.html#168) | 0 | 1 | 3 | pending |
+| 168 | [Gecko Moria](base-character-likeness.html#168) | 0 | 1 | 3 | needs correction |
 | 230 | [Sakazuki](base-character-likeness.html#230) | 1 | 0 | 3 | needs correction |
-| 273 | [Pica](base-character-likeness.html#273) | 0 | 1 | 3 | pending |
-| 303 | [Inuarashi](base-character-likeness.html#303) | 1 | 0 | 3 | pending |
-| 304 | [Nekomamushi](base-character-likeness.html#304) | 1 | 0 | 3 | pending |
+| 273 | [Pica](base-character-likeness.html#273) | 0 | 1 | 3 | needs correction |
+| 303 | [Inuarashi](base-character-likeness.html#303) | 1 | 0 | 3 | needs correction |
+| 304 | [Nekomamushi](base-character-likeness.html#304) | 1 | 0 | 3 | needs correction |
 | 319 | [Charlotte Pudding](base-character-likeness.html#319) | 1 | 0 | 3 | pending |
 | 380 | [Jaygarcia Saturn](base-character-likeness.html#380) | 1 | 0 | 3 | needs correction |
 | 46 | [Arlong](base-character-likeness.html#46) | 0 | 1 | 2 | needs correction |

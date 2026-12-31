@@ -1,6 +1,6 @@
 # 216 · Magellan · person-magellan
 
-[Wiki close-up](https://one-piecewiki.com/wiki/magellan/) · [Standing reference](https://i.imgur.com/Bh5Q38j.png) · [Before face](../reference/.work/cast/v2-before-face/Magellan.jpg) · [Before body](../reference/.work/cast/v2-before/Magellan.jpg)
+[Wiki close-up](https://onepiece.fandom.com/wiki/Magellan) · [Standing reference](https://i.imgur.com/Bh5Q38j.png) · [Before face](../reference/.work/cast/v2-before-face/Magellan.jpg) · [Before body](../reference/.work/cast/v2-before/Magellan.jpg)
 
 The starting figure has bangs, a horizontal moustache, duplicate horns, stars, exposed trousers and separated hands. The close-up shows a peaked cap, jagged scar, bared teeth and a beard following the jaw. The standing image has crossed forearms, a metal brace on his left wing, a long coat ending 78/484 above the soles and ankle separation about 68/484 versus 64/225 in the starting render. Use the close-up for face and sleeve details.
 

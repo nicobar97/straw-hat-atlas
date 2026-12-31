@@ -1,6 +1,6 @@
 # 98 · Bon Clay · person-bonclay
 
-[Wiki study](https://one-piecewiki.com/wiki/bentham/) · [Before body](../reference/.work/cast/v2-before/Bon-Clay.jpg) · [Before face](../reference/.work/cast/v2-before-face/Bon-Clay.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Bentham) · [Before body](../reference/.work/cast/v2-before/Bon-Clay.jpg) · [Before face](../reference/.work/cast/v2-before-face/Bon-Clay.jpg)
 
 The standing reference has blue striped balloon shorts, bare marked legs, pink lace-up slippers, two outward-facing swans, a purple-lined pink coat with three pom-poms on each side, a gold buckle and two hair ornaments. His right hand rests at his hip and the left is raised. The starting render has a short skirt, white trousers, inward-facing swans and closed fists. Eye makeup is present. The smile lacks the tooth grid. Head height excluding hair ornaments is roughly 65/400 versus 59/543 in the study. Ankle spacing is 78/400 versus 146/543.
 

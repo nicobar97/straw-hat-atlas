@@ -12,7 +12,7 @@ With the local server running, run `npx playwright install chromium webkit` and 
 
 Open [the wiki](http://localhost:4187/reference/) or select **Story & characters** in any map location. Search for people, aliases and events, or select a name to find related places. The two visits to [Water 7](http://localhost:4187/reference/#17) and [Sabaody](http://localhost:4187/reference/#21) have separate stories and casts. The reference page links back to each visit on the map with `/?place=ID`.
 
-The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `src/data/places.js`. Each entry has an original account, a manga reading guide and links to the wiki articles used for research. Sources include [One Piece Wiki](https://onepiecewiki.org/arcs/water-7) and [SBS Volume 84](https://one-piecewiki.com/wiki/sbs-volume-84/). Reading ranges can cover a whole arc. Stories include manga spoilers through Elbaf.
+The atlas and wiki share `src/data/lore.js`. Each key matches a place name in `src/data/places.js`. Each entry has an original account, a manga reading guide and links to the corresponding One Piece Fandom articles. Sources include [One Piece Wiki](https://onepiece.fandom.com/wiki/Water_7_Arc) and [SBS Volume 84](https://onepiece.fandom.com/wiki/SBS_Volume_84). Reading ranges can cover a whole arc. Stories include manga spoilers through Elbaf.
 
 - `characters` lists selected appearances, including local flashbacks and nearby waters. The cast is curated and omits some cameos.
 - `connections` identifies people associated through reports, origins or plans without a local scene in the account. These results carry a **Related** label.
@@ -96,7 +96,7 @@ The Map layers menu includes World animation. The preference is saved locally. R
 
 | Species | Habitat | Story reference |
 | --- | --- | --- |
-| Sea Kings | Both Calm Belts | [Chapter 101](https://onepiecewiki.org/chapters/one-piece-101) and [episode 410](https://one-piece.com/anime/410/index.html) |
+| Sea Kings | Both Calm Belts | [Chapter 101](https://onepiece.fandom.com/wiki/Chapter_101) and [episode 410](https://one-piece.com/anime/410/index.html) |
 | Sea Cat | Sandy Island, off Alabasta | [Official species profile](https://one-piece.com/character/SeaCat/index.html) |
 | Island Whales | New World entrance beyond Fish-Man Island | [Chapter 654](https://www.grandlinearchives.com/chapters/654) |
 | Fighting Fish | Waters north of Dressrosa toward Green Bit | [Chapter 710](https://www.grandlinearchives.com/chapters/710) and [official commentary](https://one-piece.com/greg/o20140917_0265/index.html) |
@@ -105,8 +105,8 @@ The Map layers menu includes World animation. The preference is saved locally. R
 
 - [Official story archive](https://one-piece.com/story/index.html)
 - [Volume 111](https://one-piece.com/comics/73357/index.html)
-- [Chapter 22 and Gaimon](https://onepiecewiki.org/chapters/one-piece-22)
+- [Chapter 22 and Gaimon](https://onepiece.fandom.com/wiki/Chapter_22)
 - [Four Blues and Red Line](https://www.grandlinearchives.com/world/four-blues-and-the-red-line)
-- [Reverse Mountain](https://one-piecewiki.com/wiki/reverse-mountain/)
-- [Location index](https://one-piecewiki.com/wiki/list-of-locations/)
+- [Reverse Mountain](https://onepiece.fandom.com/wiki/Reverse_Mountain)
+- [Location index](https://onepiece.fandom.com/wiki/List_of_Locations)
 

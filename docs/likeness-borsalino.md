@@ -1,6 +1,6 @@
 # 202 · Borsalino · person-borsalino
 
-[Standing study](https://one-piecewiki.com/wiki/borsalino/) · [Before body](../reference/.work/cast/v2-before/Borsalino.jpg) · [Before face](../reference/.work/cast/v2-before-face/Borsalino.jpg)
+[Standing study](https://onepiece.fandom.com/wiki/Borsalino) · [Before body](../reference/.work/cast/v2-before/Borsalino.jpg) · [Before face](../reference/.work/cast/v2-before-face/Borsalino.jpg)
 
 The linked figure has a lined forehead, close curls, amber glasses, a narrow beard, green shirt, purple tie, striped mustard suit, flared trousers, white shoes and a white officer coat. Both hands rest in pockets. The starting model has large curls, raised hand with star, black shoes and narrow pinstripes. Head height is about 69/400 versus 55/562, ankle spacing 51/400 versus 112/562 and coat clearance 17/400 versus 84/562.
 

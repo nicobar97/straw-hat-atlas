@@ -1,6 +1,6 @@
 # 74 · Dorry · person-dorry
 
-[Wiki study](https://one-piecewiki.com/wiki/dorry/) · [Before body](../reference/.work/cast/v2-before/Dorry.jpg) · [Before face](../reference/.work/cast/v2-before-face/Dorry.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Dorry) · [Before body](../reference/.work/cast/v2-before/Dorry.jpg) · [Before face](../reference/.work/cast/v2-before-face/Dorry.jpg)
 
 The front study shows a decorated bronze helmet, square teeth, long olive beard reaching the buckle, violet cowl and cape, exposed chest, diagonal strap, rectangular metal plates and a shaggy pale overskirt. The helmet brim spans about 68 px across 365 px of cloak. The starting head spans 50 px on 166 px of shoulder width, with no helmet. The beard disappears into a cream collar. The [sword study](https://cdn.shopify.com/s/files/1/0400/9767/7479/files/One_piece_Dorry_fighting_Luffy.png) shows a broad blade, fur cuffs and dark boots in a crouch. Standing height is unresolved.
 

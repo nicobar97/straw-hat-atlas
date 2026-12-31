@@ -1,6 +1,6 @@
 # 94 · Portgas D. Ace · person-portgasdace
 
-[Wiki study](https://one-piecewiki.com/wiki/portgas-d-ace/) · [Before face](../reference/.work/cast/v2-before-face/Portgas-D.-Ace.jpg) · [Before body](../reference/.work/cast/v2-before/Portgas-D.-Ace.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Portgas_D._Ace) · [Before face](../reference/.work/cast/v2-before-face/Portgas-D.-Ace.jpg) · [Before body](../reference/.work/cast/v2-before/Portgas-D.-Ace.jpg)
 
 The starting model has a 104/400 hat span and 99/400 ankle spacing. The reference shows 130/680 and 213/680 respectively, with the boot soles cropped. His bangs hide both eyes. The orange hat badges, freckles, red beads and crossed S are present. His right hand should grasp a bag strap and his left hand should hang beside the sheathed knife. The studded belt buckle, blue thigh pouch and heavy boots need work. Check the watch and bracelets on his left wrist.
 

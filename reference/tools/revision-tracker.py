@@ -127,7 +127,7 @@ print(len(priority),'previously retained priority characters')
 if __name__=='__main__' and '--archive' in sys.argv:
     import zipfile
     files=set(docs.glob('likeness-*.md'))
-    for pattern in ['character-revision-queue.*','base-character-likeness.*','character-outfits.csv','character-visual-triage.csv','character-gallery.csv','base-character-priority.md']:
+    for pattern in ['character-before-after.html','character-review-*','character-revision-queue.*','base-character-likeness.*','character-outfits.csv','character-visual-triage.csv','character-gallery.csv','base-character-priority.md']:
         files.update(docs.glob(pattern))
     for pattern in ['cast/v2-*/*.jpg','cast/body-after/*.jpg','likeness-v1/wiki/*.jpg']:
         files.update(work.glob(pattern))

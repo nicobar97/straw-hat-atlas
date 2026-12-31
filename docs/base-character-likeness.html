@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1550px;background:#0b1823;color:#eaf1f5;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}small,label,figcaption{color:#abc2cf}a,strong{color:#ffda8b}h1{font-size:clamp(23px,3vw,40px);margin:18px 0}button,select{background:#183449;color:inherit;padding:12px;border:1px solid #456478;border-radius:8px;font:inherit;cursor:pointer}select{flex:1;min-width:0}button:disabled{opacity:.42}nav{margin:20px 0}main{display:grid;grid-template-columns:1fr 2fr;gap:16px}figure,section{margin:0;background:#12293a;padding:16px;border-radius:12px}figcaption{margin-bottom:12px}img{width:100%;height:clamp(260px,43vh,560px);object-fit:contain;display:block;background:#abc4cf;border-radius:6px}section{margin:16px 0}footer{justify-content:space-between}ul{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}li{padding:7px 12px;border:1px solid #456478;border-radius:6px}li:before{content:'○ ';color:#ffda8b}@media(max-width:750px){main{grid-template-columns:1fr}body{padding:12px}img{height:auto;max-height:380px}select{flex-basis:100%}}
 </style>
-<header><strong>STRAW HAT ATLAS &nbsp; / &nbsp; 1:1 LIKENESS REVIEW</strong><span>0 verified · 10 accepted by user · 53 needs correction · 412 pending</span></header>
+<header><strong>STRAW HAT ATLAS &nbsp; / &nbsp; 1:1 LIKENESS REVIEW</strong><span>0 verified · 10 accepted by user · 57 needs correction · 408 pending</span></header>
 <nav><button id="prev">← Previous</button><select id="pick" aria-label="Character"></select><button id="next">Next →</button></nav>
 <h1 id="name"></h1>
 <main><figure><figcaption><a id="source" target="_blank" rel="noopener">Reference ↗</a></figcaption><a id="studyLink" target="_blank"><img id="study" alt="Reference portrait"></a></figure>
@@ -13,2220 +13,2220 @@
 <small>Click an image to enlarge it. Use the arrow keys to browse. Record findings in the checklist. Browsing follows scene priority.</small></section>
 <footer><span id="key"></span><a href="base-character-likeness.md">Checklist</a><a href="base-character-likeness.csv">CSV</a></footer>
 <script>
-const reviews={"0": ["accepted by user", ""], "1": ["needs correction", "likeness-shanks.md"], "2": ["needs correction", "likeness-makino.md"], "8": ["needs correction", "likeness-lord-of-the-coast.md"], "9": ["accepted by user", ""], "10": ["needs correction", "likeness-koby.md"], "15": ["accepted by user", ""], "16": ["needs correction", "likeness-buggy.md"], "18": ["needs correction", "likeness-chouchou.md"], "22": ["needs correction", "likeness-gaimon.md"], "24": ["accepted by user", ""], "35": ["accepted by user", ""], "42": ["needs correction", "likeness-mihawk.md"], "46": ["needs correction", "likeness-arlong.md"], "51": ["needs correction", "likeness-hatchan.md"], "56": ["needs correction", "likeness-gol-d-roger.md"], "58": ["needs correction", "likeness-smoker.md"], "59": ["needs correction", "likeness-tashigi.md"], "61": ["needs correction", "likeness-monkey-d-dragon.md"], "62": ["needs correction", "likeness-laboon.md"], "64": ["needs correction", "likeness-vivi.md"], "66": ["accepted by user", ""], "69": ["needs correction", "likeness-igaram.md"], "70": ["needs correction", "likeness-miss-monday.md"], "73": ["accepted by user", ""], "74": ["needs correction", "likeness-dorry.md"], "75": ["needs correction", "likeness-brogy.md"], "76": ["needs correction", "likeness-mr3.md"], "80": ["accepted by user", ""], "94": ["needs correction", "likeness-ace.md"], "95": ["needs correction", "likeness-crocodile.md"], "98": ["needs correction", "likeness-bon-clay.md"], "123": ["needs correction", "likeness-enel.md"], "131": ["needs correction", "likeness-foxy.md"], "138": ["accepted by user", ""], "141": ["needs correction", "likeness-lucci.md"], "143": ["needs correction", "likeness-kaku.md"], "145": ["needs correction", "likeness-blueno.md"], "157": ["needs correction", "likeness-jabra.md"], "166": ["needs correction", "likeness-monkey-d-garp.md"], "180": ["needs correction", "likeness-kuma.md"], "181": ["needs correction", "likeness-rayleigh.md"], "192": ["needs correction", "likeness-trafalgar-law.md"], "193": ["needs correction", "likeness-bepo.md"], "196": ["needs correction", "likeness-jewelry-bonney.md"], "202": ["needs correction", "likeness-borsalino.md"], "204": ["needs correction", "likeness-boa-hancock.md"], "213": ["accepted by user", ""], "214": ["needs correction", "likeness-emporio-ivankov.md"], "216": ["needs correction", "likeness-magellan.md"], "217": ["needs correction", "likeness-hannyabal.md"], "230": ["needs correction", "likeness-sakazuki.md"], "231": ["needs correction", "likeness-donquixote-doflamingo.md"], "238": ["needs correction", "likeness-shirahoshi.md"], "258": ["needs correction", "likeness-caesar.md"], "262": ["needs correction", "likeness-momonosuke.md"], "287": ["needs correction", "likeness-sabo.md"], "320": ["needs correction", "likeness-charlotte-katakuri.md"], "357": ["needs correction", "likeness-kaido.md"], "359": ["needs correction", "likeness-king.md"], "360": ["needs correction", "likeness-queen.md"], "380": ["needs correction", "likeness-jaygarcia-saturn.md"], "395": ["needs correction", "likeness-loki.md"]}
+const reviews={"0": ["accepted by user", ""], "1": ["needs correction", "likeness-shanks.md"], "2": ["needs correction", "likeness-makino.md"], "8": ["needs correction", "likeness-lord-of-the-coast.md"], "9": ["accepted by user", ""], "10": ["needs correction", "likeness-koby.md"], "15": ["accepted by user", ""], "16": ["needs correction", "likeness-buggy.md"], "18": ["needs correction", "likeness-chouchou.md"], "22": ["needs correction", "likeness-gaimon.md"], "24": ["accepted by user", ""], "35": ["accepted by user", ""], "42": ["needs correction", "likeness-mihawk.md"], "46": ["needs correction", "likeness-arlong.md"], "51": ["needs correction", "likeness-hatchan.md"], "56": ["needs correction", "likeness-gol-d-roger.md"], "58": ["needs correction", "likeness-smoker.md"], "59": ["needs correction", "likeness-tashigi.md"], "61": ["needs correction", "likeness-monkey-d-dragon.md"], "62": ["needs correction", "likeness-laboon.md"], "64": ["needs correction", "likeness-vivi.md"], "66": ["accepted by user", ""], "69": ["needs correction", "likeness-igaram.md"], "70": ["needs correction", "likeness-miss-monday.md"], "73": ["accepted by user", ""], "74": ["needs correction", "likeness-dorry.md"], "75": ["needs correction", "likeness-brogy.md"], "76": ["needs correction", "likeness-mr3.md"], "80": ["accepted by user", ""], "94": ["needs correction", "likeness-ace.md"], "95": ["needs correction", "likeness-crocodile.md"], "98": ["needs correction", "likeness-bon-clay.md"], "123": ["needs correction", "likeness-enel.md"], "131": ["needs correction", "likeness-foxy.md"], "138": ["accepted by user", ""], "141": ["needs correction", "likeness-lucci.md"], "143": ["needs correction", "likeness-kaku.md"], "145": ["needs correction", "likeness-blueno.md"], "157": ["needs correction", "likeness-jabra.md"], "166": ["needs correction", "likeness-monkey-d-garp.md"], "168": ["needs correction", "likeness-gecko-moria.md"], "180": ["needs correction", "likeness-kuma.md"], "181": ["needs correction", "likeness-rayleigh.md"], "192": ["needs correction", "likeness-trafalgar-law.md"], "193": ["needs correction", "likeness-bepo.md"], "196": ["needs correction", "likeness-jewelry-bonney.md"], "202": ["needs correction", "likeness-borsalino.md"], "204": ["needs correction", "likeness-boa-hancock.md"], "213": ["accepted by user", ""], "214": ["needs correction", "likeness-emporio-ivankov.md"], "216": ["needs correction", "likeness-magellan.md"], "217": ["needs correction", "likeness-hannyabal.md"], "230": ["needs correction", "likeness-sakazuki.md"], "231": ["needs correction", "likeness-donquixote-doflamingo.md"], "238": ["needs correction", "likeness-shirahoshi.md"], "258": ["needs correction", "likeness-caesar.md"], "262": ["needs correction", "likeness-momonosuke.md"], "273": ["needs correction", "likeness-pica.md"], "287": ["needs correction", "likeness-sabo.md"], "303": ["needs correction", "likeness-inuarashi.md"], "304": ["needs correction", "likeness-nekomamushi.md"], "320": ["needs correction", "likeness-charlotte-katakuri.md"], "357": ["needs correction", "likeness-kaido.md"], "359": ["needs correction", "likeness-king.md"], "360": ["needs correction", "likeness-queen.md"], "380": ["needs correction", "likeness-jaygarcia-saturn.md"], "395": ["needs correction", "likeness-loki.md"]}
 const rows=[
  [
   "Monkey D. Luffy",
   "person-monkeydluffy",
-  "https://one-piecewiki.com/wiki/monkey-d-luffy/",
+  "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
   "wiki"
  ],
  [
   "Shanks",
   "person-shanks",
-  "https://one-piecewiki.com/wiki/shanks/",
+  "https://onepiece.fandom.com/wiki/Shanks",
   "wiki"
  ],
  [
   "Makino",
   "person-makino",
-  "https://one-piecewiki.com/wiki/makino/",
+  "https://onepiece.fandom.com/wiki/Makino",
   "wiki"
  ],
  [
   "Woop Slap",
   "person-woopslap",
-  "https://one-piecewiki.com/wiki/woop-slap/",
+  "https://onepiece.fandom.com/wiki/Woop_Slap",
   "wiki"
  ],
  [
   "Higuma",
   "person-higuma",
-  "https://one-piecewiki.com/wiki/higuma/",
+  "https://onepiece.fandom.com/wiki/Higuma",
   "wiki"
  ],
  [
   "Benn Beckman",
   "person-bennbeckman",
-  "https://one-piecewiki.com/wiki/benn-beckman/",
+  "https://onepiece.fandom.com/wiki/Benn_Beckman",
   "wiki"
  ],
  [
   "Lucky Roux",
   "person-luckyroux",
-  "https://one-piecewiki.com/wiki/lucky-roux/",
+  "https://onepiece.fandom.com/wiki/Lucky_Roux",
   "wiki"
  ],
  [
   "Yasopp",
   "person-yasopp",
-  "https://one-piecewiki.com/wiki/yasopp/",
+  "https://onepiece.fandom.com/wiki/Yasopp",
   "wiki"
  ],
  [
   "Lord of the Coast",
   "animal-lordofthecoast",
-  "https://one-piecewiki.com/wiki/lord-of-the-coast/",
+  "https://onepiece.fandom.com/wiki/Lord_of_the_Coast",
   "wiki"
  ],
  [
   "Roronoa Zoro",
   "person-roronoazoro",
-  "https://one-piecewiki.com/wiki/roronoa-zoro/",
+  "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
   "wiki"
  ],
  [
   "Koby",
   "person-koby",
-  "https://one-piecewiki.com/wiki/koby/",
+  "https://onepiece.fandom.com/wiki/Koby",
   "wiki"
  ],
  [
   "Rika",
   "person-rika",
-  "https://one-piecewiki.com/wiki/rika/",
+  "https://onepiece.fandom.com/wiki/Rika",
   "wiki"
  ],
  [
   "Ririka",
   "person-ririka",
-  "https://one-piecewiki.com/wiki/ririka/",
+  "https://onepiece.fandom.com/wiki/Ririka",
   "wiki"
  ],
  [
   "Helmeppo",
   "person-helmeppo",
-  "https://one-piecewiki.com/wiki/helmeppo/",
+  "https://onepiece.fandom.com/wiki/Helmeppo",
   "wiki"
  ],
  [
   "Morgan",
   "person-morgan",
-  "https://one-piecewiki.com/wiki/morgan/",
+  "https://onepiece.fandom.com/wiki/Morgan",
   "wiki"
  ],
  [
   "Nami",
   "person-nami",
-  "https://one-piecewiki.com/wiki/nami/",
+  "https://onepiece.fandom.com/wiki/Nami",
   "wiki"
  ],
  [
   "Buggy",
   "person-buggy",
-  "https://one-piecewiki.com/wiki/buggy/",
+  "https://onepiece.fandom.com/wiki/Buggy",
   "wiki"
  ],
  [
   "Boodle",
   "person-boodle",
-  "https://one-piecewiki.com/wiki/boodle/",
+  "https://onepiece.fandom.com/wiki/Boodle",
   "wiki"
  ],
  [
   "Chouchou",
   "animal-chouchou",
-  "https://one-piecewiki.com/wiki/chouchou/",
+  "https://onepiece.fandom.com/wiki/Chouchou",
   "wiki"
  ],
  [
   "Mohji",
   "person-mohji",
-  "https://one-piecewiki.com/wiki/mohji/",
+  "https://onepiece.fandom.com/wiki/Mohji",
   "wiki"
  ],
  [
   "Richie",
   "animal-richie",
-  "https://one-piecewiki.com/wiki/richie/",
+  "https://onepiece.fandom.com/wiki/Richie",
   "wiki"
  ],
  [
   "Cabaji",
   "person-cabaji",
-  "https://one-piecewiki.com/wiki/cabaji/",
+  "https://onepiece.fandom.com/wiki/Cabaji",
   "wiki"
  ],
  [
   "Gaimon",
   "person-gaimon",
-  "https://one-piecewiki.com/wiki/gaimon/",
+  "https://onepiece.fandom.com/wiki/Gaimon",
   "wiki"
  ],
  [
   "Sarfunkel",
   "person-sarfunkel",
-  "https://one-piecewiki.com/wiki/sarfunkel/",
+  "https://onepiece.fandom.com/wiki/Sarfunkel",
   "wiki"
  ],
  [
   "Usopp",
   "person-usopp",
-  "https://one-piecewiki.com/wiki/usopp/",
+  "https://onepiece.fandom.com/wiki/Usopp",
   "wiki"
  ],
  [
   "Kaya",
   "person-kaya",
-  "https://one-piecewiki.com/wiki/kaya/",
+  "https://onepiece.fandom.com/wiki/Kaya",
   "wiki"
  ],
  [
   "Merry",
   "person-merry",
-  "https://one-piecewiki.com/wiki/merry/",
+  "https://onepiece.fandom.com/wiki/Merry",
   "wiki"
  ],
  [
   "Kuro",
   "person-kuro",
-  "https://one-piecewiki.com/wiki/kuro/",
+  "https://onepiece.fandom.com/wiki/Kuro",
   "wiki"
  ],
  [
   "Jango",
   "person-jango",
-  "https://one-piecewiki.com/wiki/jango/",
+  "https://onepiece.fandom.com/wiki/Jango",
   "wiki"
  ],
  [
   "Sham",
   "person-sham",
-  "https://one-piecewiki.com/wiki/sham/",
+  "https://onepiece.fandom.com/wiki/Sham",
   "wiki"
  ],
  [
   "Buchi",
   "person-buchi",
-  "https://one-piecewiki.com/wiki/buchi/",
+  "https://onepiece.fandom.com/wiki/Buchi",
   "wiki"
  ],
  [
   "Ninjin",
   "person-ninjin",
-  "https://one-piecewiki.com/wiki/ninjin/",
+  "https://onepiece.fandom.com/wiki/Ninjin",
   "wiki"
  ],
  [
   "Piiman",
   "person-piiman",
-  "https://one-piecewiki.com/wiki/piiman/",
+  "https://onepiece.fandom.com/wiki/Piiman",
   "wiki"
  ],
  [
   "Tamanegi",
   "person-tamanegi",
-  "https://one-piecewiki.com/wiki/tamanegi/",
+  "https://onepiece.fandom.com/wiki/Tamanegi",
   "wiki"
  ],
  [
   "Banchina",
   "person-banchina",
-  "https://one-piecewiki.com/wiki/banchina/",
+  "https://onepiece.fandom.com/wiki/Banchina",
   "wiki"
  ],
  [
   "Sanji",
   "person-sanji",
-  "https://one-piecewiki.com/wiki/sanji/",
+  "https://onepiece.fandom.com/wiki/Sanji",
   "wiki"
  ],
  [
   "Zeff",
   "person-zeff",
-  "https://one-piecewiki.com/wiki/zeff/",
+  "https://onepiece.fandom.com/wiki/Zeff",
   "wiki"
  ],
  [
   "Gin",
   "person-gin",
-  "https://one-piecewiki.com/wiki/gin/",
+  "https://onepiece.fandom.com/wiki/Gin",
   "wiki"
  ],
  [
   "Don Krieg",
   "person-donkrieg",
-  "https://one-piecewiki.com/wiki/krieg/",
+  "https://onepiece.fandom.com/wiki/Krieg",
   "wiki"
  ],
  [
   "Pearl",
   "person-pearl",
-  "https://one-piecewiki.com/wiki/pearl/",
+  "https://onepiece.fandom.com/wiki/Pearl",
   "wiki"
  ],
  [
   "Patty",
   "person-patty",
-  "https://one-piecewiki.com/wiki/patty/",
+  "https://onepiece.fandom.com/wiki/Patty",
   "wiki"
  ],
  [
   "Carne",
   "person-carne",
-  "https://one-piecewiki.com/wiki/carne/",
+  "https://onepiece.fandom.com/wiki/Carne",
   "wiki"
  ],
  [
   "Dracule Mihawk",
   "person-draculemihawk",
-  "https://one-piecewiki.com/wiki/dracule-mihawk/",
+  "https://onepiece.fandom.com/wiki/Dracule_Mihawk",
   "wiki"
  ],
  [
   "Johnny",
   "person-johnny",
-  "https://one-piecewiki.com/wiki/johnny/",
+  "https://onepiece.fandom.com/wiki/Johnny",
   "wiki"
  ],
  [
   "Yosaku",
   "person-yosaku",
-  "https://one-piecewiki.com/wiki/yosaku/",
+  "https://onepiece.fandom.com/wiki/Yosaku",
   "wiki"
  ],
  [
   "Fullbody",
   "person-fullbody",
-  "https://one-piecewiki.com/wiki/fullbody/",
+  "https://onepiece.fandom.com/wiki/Fullbody",
   "wiki"
  ],
  [
   "Arlong",
   "person-arlong",
-  "https://one-piecewiki.com/wiki/arlong/",
+  "https://onepiece.fandom.com/wiki/Arlong",
   "wiki"
  ],
  [
   "Nojiko",
   "person-nojiko",
-  "https://one-piecewiki.com/wiki/nojiko/",
+  "https://onepiece.fandom.com/wiki/Nojiko",
   "wiki"
  ],
  [
   "Genzo",
   "person-genzo",
-  "https://one-piecewiki.com/wiki/genzo/",
+  "https://onepiece.fandom.com/wiki/Genzo",
   "wiki"
  ],
  [
   "Bell-mère",
   "person-bellmere",
-  "https://one-piecewiki.com/wiki/bell-mere/",
+  "https://onepiece.fandom.com/wiki/Bell-m%C3%A8re",
   "wiki"
  ],
  [
   "Nezumi",
   "person-nezumi",
-  "https://one-piecewiki.com/wiki/nezumi/",
+  "https://onepiece.fandom.com/wiki/Nezumi",
   "wiki"
  ],
  [
   "Hatchan",
   "person-hatchan",
-  "https://one-piecewiki.com/wiki/hatchan/",
+  "https://onepiece.fandom.com/wiki/Hatchan",
   "wiki"
  ],
  [
   "Kuroobi",
   "person-kuroobi",
-  "https://one-piecewiki.com/wiki/kuroobi/",
+  "https://onepiece.fandom.com/wiki/Kuroobi",
   "wiki"
  ],
  [
   "Chew",
   "person-chew",
-  "https://one-piecewiki.com/wiki/chew/",
+  "https://onepiece.fandom.com/wiki/Chew",
   "wiki"
  ],
  [
   "Nako",
   "person-nako",
-  "https://one-piecewiki.com/wiki/nako/",
+  "https://onepiece.fandom.com/wiki/Nako",
   "wiki"
  ],
  [
   "Momoo",
   "animal-momoo",
-  "https://one-piecewiki.com/wiki/momoo/",
+  "https://onepiece.fandom.com/wiki/Momoo",
   "wiki"
  ],
  [
   "Gol D. Roger",
   "person-goldroger",
-  "https://one-piecewiki.com/wiki/gol-d-roger/",
+  "https://onepiece.fandom.com/wiki/Gol_D._Roger",
   "wiki"
  ],
  [
   "Alvida",
   "person-alvida",
-  "https://one-piecewiki.com/wiki/alvida/",
+  "https://onepiece.fandom.com/wiki/Alvida",
   "wiki"
  ],
  [
   "Smoker",
   "person-smoker",
-  "https://one-piecewiki.com/wiki/smoker/",
+  "https://onepiece.fandom.com/wiki/Smoker",
   "wiki"
  ],
  [
   "Tashigi",
   "person-tashigi",
-  "https://one-piecewiki.com/wiki/tashigi/",
+  "https://onepiece.fandom.com/wiki/Tashigi",
   "wiki"
  ],
  [
   "Ipponmatsu",
   "person-ipponmatsu",
-  "https://one-piecewiki.com/wiki/ipponmatsu/",
+  "https://onepiece.fandom.com/wiki/Ipponmatsu",
   "wiki"
  ],
  [
   "Monkey D. Dragon",
   "person-monkeyddragon",
-  "https://one-piecewiki.com/wiki/monkey-d-dragon/",
+  "https://onepiece.fandom.com/wiki/Monkey_D._Dragon",
   "wiki"
  ],
  [
   "Laboon",
   "animal-laboon",
-  "https://one-piecewiki.com/wiki/laboon/",
+  "https://onepiece.fandom.com/wiki/Laboon",
   "wiki"
  ],
  [
   "Crocus",
   "person-crocus",
-  "https://one-piecewiki.com/wiki/crocus/",
+  "https://onepiece.fandom.com/wiki/Crocus",
   "wiki"
  ],
  [
   "Nefertari Vivi",
   "person-nefertarivivi",
-  "https://one-piecewiki.com/wiki/nefertari-vivi/",
+  "https://onepiece.fandom.com/wiki/Nefertari_Vivi",
   "wiki"
  ],
  [
   "Mr. 9",
   "person-mr9",
-  "https://one-piecewiki.com/wiki/mr-9/",
+  "https://onepiece.fandom.com/wiki/Mr._9",
   "wiki"
  ],
  [
   "Brook",
   "person-brook",
-  "https://one-piecewiki.com/wiki/brook/",
+  "https://onepiece.fandom.com/wiki/Brook",
   "wiki"
  ],
  [
   "Yorki",
   "person-yorki",
-  "https://one-piecewiki.com/wiki/yorki/",
+  "https://onepiece.fandom.com/wiki/Yorki",
   "wiki"
  ],
  [
   "Karoo",
   "animal-karoo",
-  "https://one-piecewiki.com/wiki/karoo/",
+  "https://onepiece.fandom.com/wiki/Karoo",
   "wiki"
  ],
  [
   "Igaram",
   "person-igaram",
-  "https://one-piecewiki.com/wiki/igaram/",
+  "https://onepiece.fandom.com/wiki/Igaram",
   "wiki"
  ],
  [
   "Miss Monday",
   "person-missmonday",
-  "https://one-piecewiki.com/wiki/miss-monday/",
+  "https://onepiece.fandom.com/wiki/Miss_Monday",
   "wiki"
  ],
  [
   "Mr. 5",
   "person-mr5",
-  "https://one-piecewiki.com/wiki/gem/",
+  "https://onepiece.fandom.com/wiki/Gem",
   "wiki"
  ],
  [
   "Miss Valentine",
   "person-missvalentine",
-  "https://one-piecewiki.com/wiki/mikita/",
+  "https://onepiece.fandom.com/wiki/Mikita",
   "wiki"
  ],
  [
   "Nico Robin",
   "person-nicorobin",
-  "https://one-piecewiki.com/wiki/nico-robin/",
+  "https://onepiece.fandom.com/wiki/Nico_Robin",
   "wiki"
  ],
  [
   "Dorry",
   "person-dorry",
-  "https://one-piecewiki.com/wiki/dorry/",
+  "https://onepiece.fandom.com/wiki/Dorry",
   "wiki"
  ],
  [
   "Brogy",
   "person-brogy",
-  "https://one-piecewiki.com/wiki/brogy/",
+  "https://onepiece.fandom.com/wiki/Brogy",
   "wiki"
  ],
  [
   "Mr. 3",
   "person-mr3",
-  "https://one-piecewiki.com/wiki/galdino/",
+  "https://onepiece.fandom.com/wiki/Galdino",
   "wiki"
  ],
  [
   "Miss Goldenweek",
   "person-missgoldenweek",
-  "https://one-piecewiki.com/wiki/marianne/",
+  "https://onepiece.fandom.com/wiki/Marianne",
   "wiki"
  ],
  [
   "Mr. 13",
   "animal-mr13",
-  "https://one-piecewiki.com/wiki/mr-13/",
+  "https://onepiece.fandom.com/wiki/Mr._13",
   "wiki"
  ],
  [
   "Miss Friday",
   "animal-missfriday",
-  "https://one-piecewiki.com/wiki/miss-friday/",
+  "https://onepiece.fandom.com/wiki/Miss_Friday",
   "wiki"
  ],
  [
   "Tony Tony Chopper",
   "person-tonytonychopper",
-  "https://one-piecewiki.com/wiki/tony-tony-chopper/",
+  "https://onepiece.fandom.com/wiki/Tony_Tony_Chopper",
   "wiki"
  ],
  [
   "Kureha",
   "person-kureha",
-  "https://one-piecewiki.com/wiki/kureha/",
+  "https://onepiece.fandom.com/wiki/Kureha",
   "wiki"
  ],
  [
   "Hiriluk",
   "person-hiriluk",
-  "https://one-piecewiki.com/wiki/hiriluk/",
+  "https://onepiece.fandom.com/wiki/Hiriluk",
   "wiki"
  ],
  [
   "Dalton",
   "person-dalton",
-  "https://one-piecewiki.com/wiki/dalton/",
+  "https://onepiece.fandom.com/wiki/Dalton",
   "wiki"
  ],
  [
   "Wapol",
   "person-wapol",
-  "https://one-piecewiki.com/wiki/wapol/",
+  "https://onepiece.fandom.com/wiki/Wapol",
   "wiki"
  ],
  [
   "Chess",
   "person-chess",
-  "https://one-piecewiki.com/wiki/chess/",
+  "https://onepiece.fandom.com/wiki/Chess",
   "wiki"
  ],
  [
   "Kuromarimo",
   "person-kuromarimo",
-  "https://one-piecewiki.com/wiki/kuromarimo/",
+  "https://onepiece.fandom.com/wiki/Kuromarimo",
   "wiki"
  ],
  [
   "Chessmarimo",
   "person-chessmarimo",
-  "https://one-piecewiki.com/wiki/chessmarimo/",
+  "https://onepiece.fandom.com/wiki/Chessmarimo",
   "wiki"
  ],
  [
   "Nefertari Cobra",
   "person-nefertaricobra",
-  "https://one-piecewiki.com/wiki/nefertari-cobra/",
+  "https://onepiece.fandom.com/wiki/Nefertari_Cobra",
   "wiki"
  ],
  [
   "Koza",
   "person-koza",
-  "https://one-piecewiki.com/wiki/koza/",
+  "https://onepiece.fandom.com/wiki/Koza",
   "wiki"
  ],
  [
   "Pell",
   "person-pell",
-  "https://one-piecewiki.com/wiki/pell/",
+  "https://onepiece.fandom.com/wiki/Pell",
   "wiki"
  ],
  [
   "Chaka",
   "person-chaka",
-  "https://one-piecewiki.com/wiki/chaka/",
+  "https://onepiece.fandom.com/wiki/Chaka",
   "wiki"
  ],
  [
   "Toto",
   "person-toto",
-  "https://one-piecewiki.com/wiki/toto/",
+  "https://onepiece.fandom.com/wiki/Toto",
   "wiki"
  ],
  [
   "Kappa",
   "person-kappa",
-  "https://one-piecewiki.com/wiki/kappa/",
+  "https://onepiece.fandom.com/wiki/Kappa",
   "wiki"
  ],
  [
   "Portgas D. Ace",
   "person-portgasdace",
-  "https://one-piecewiki.com/wiki/portgas-d-ace/",
+  "https://onepiece.fandom.com/wiki/Portgas_D._Ace",
   "wiki"
  ],
  [
   "Crocodile",
   "person-crocodile",
-  "https://one-piecewiki.com/wiki/crocodile/",
+  "https://onepiece.fandom.com/wiki/Crocodile",
   "wiki"
  ],
  [
   "Mr. 1",
   "person-mr1",
-  "https://one-piecewiki.com/wiki/daz-bonez/",
+  "https://onepiece.fandom.com/wiki/Daz_Bonez",
   "wiki"
  ],
  [
   "Miss Doublefinger",
   "person-missdoublefinger",
-  "https://one-piecewiki.com/wiki/zala/",
+  "https://onepiece.fandom.com/wiki/Zala",
   "wiki"
  ],
  [
   "Bon Clay",
   "person-bonclay",
-  "https://one-piecewiki.com/wiki/bentham/",
+  "https://onepiece.fandom.com/wiki/Bentham",
   "wiki"
  ],
  [
   "Mr. 4",
   "person-mr4",
-  "https://one-piecewiki.com/wiki/babe/",
+  "https://onepiece.fandom.com/wiki/Babe",
   "wiki"
  ],
  [
   "Miss Merry Christmas",
   "person-missmerrychristmas",
-  "https://one-piecewiki.com/wiki/drophy/",
+  "https://onepiece.fandom.com/wiki/Drophy",
   "wiki"
  ],
  [
   "Lassoo",
   "animal-lassoo",
-  "https://one-piecewiki.com/wiki/lassoo/",
+  "https://onepiece.fandom.com/wiki/Lassoo",
   "wiki"
  ],
  [
   "Hina",
   "person-hina",
-  "https://one-piecewiki.com/wiki/hina/",
+  "https://onepiece.fandom.com/wiki/Hina",
   "wiki"
  ],
  [
   "Mont Blanc Cricket",
   "person-montblanccricket",
-  "https://one-piecewiki.com/wiki/mont-blanc-cricket/",
+  "https://onepiece.fandom.com/wiki/Mont_Blanc_Cricket",
   "wiki"
  ],
  [
   "Masira",
   "person-masira",
-  "https://one-piecewiki.com/wiki/masira/",
+  "https://onepiece.fandom.com/wiki/Masira",
   "wiki"
  ],
  [
   "Shoujou",
   "person-shoujou",
-  "https://one-piecewiki.com/wiki/shoujou/",
+  "https://onepiece.fandom.com/wiki/Shoujou",
   "wiki"
  ],
  [
   "Bellamy",
   "person-bellamy",
-  "https://one-piecewiki.com/wiki/bellamy/",
+  "https://onepiece.fandom.com/wiki/Bellamy",
   "wiki"
  ],
  [
   "Sarquiss",
   "person-sarquiss",
-  "https://one-piecewiki.com/wiki/sarquiss/",
+  "https://onepiece.fandom.com/wiki/Sarquiss",
   "wiki"
  ],
  [
   "Marshall D. Teach",
   "person-marshalldteach",
-  "https://one-piecewiki.com/wiki/marshall-d-teach/",
+  "https://onepiece.fandom.com/wiki/Marshall_D._Teach",
   "wiki"
  ],
  [
   "Jesus Burgess",
   "person-jesusburgess",
-  "https://one-piecewiki.com/wiki/jesus-burgess/",
+  "https://onepiece.fandom.com/wiki/Jesus_Burgess",
   "wiki"
  ],
  [
   "Van Augur",
   "person-vanaugur",
-  "https://one-piecewiki.com/wiki/van-augur/",
+  "https://onepiece.fandom.com/wiki/Van_Augur",
   "wiki"
  ],
  [
   "Doc Q",
   "person-docq",
-  "https://one-piecewiki.com/wiki/doc-q/",
+  "https://onepiece.fandom.com/wiki/Doc_Q",
   "wiki"
  ],
  [
   "Stronger",
   "animal-stronger",
-  "https://one-piecewiki.com/wiki/stronger/",
+  "https://onepiece.fandom.com/wiki/Stronger",
   "wiki"
  ],
  [
   "Mont Blanc Noland",
   "person-montblancnoland",
-  "https://one-piecewiki.com/wiki/mont-blanc-noland/",
+  "https://onepiece.fandom.com/wiki/Mont_Blanc_Noland",
   "wiki"
  ],
  [
   "Kalgara",
   "person-kalgara",
-  "https://one-piecewiki.com/wiki/kalgara/",
+  "https://onepiece.fandom.com/wiki/Kalgara",
   "wiki"
  ],
  [
   "Conis",
   "person-conis",
-  "https://one-piecewiki.com/wiki/conis/",
+  "https://onepiece.fandom.com/wiki/Conis",
   "wiki"
  ],
  [
   "Pagaya",
   "person-pagaya",
-  "https://one-piecewiki.com/wiki/pagaya/",
+  "https://onepiece.fandom.com/wiki/Pagaya",
   "wiki"
  ],
  [
   "Gan Fall",
   "person-ganfall",
-  "https://one-piecewiki.com/wiki/gan-fall/",
+  "https://onepiece.fandom.com/wiki/Gan_Fall",
   "wiki"
  ],
  [
   "Pierre",
   "animal-pierre",
-  "https://one-piecewiki.com/wiki/pierre/",
+  "https://onepiece.fandom.com/wiki/Pierre",
   "wiki"
  ],
  [
   "Wyper",
   "person-wyper",
-  "https://one-piecewiki.com/wiki/wyper/",
+  "https://onepiece.fandom.com/wiki/Wyper",
   "wiki"
  ],
  [
   "Aisa",
   "person-aisa",
-  "https://one-piecewiki.com/wiki/aisa/",
+  "https://onepiece.fandom.com/wiki/Aisa",
   "wiki"
  ],
  [
   "Raki",
   "person-raki",
-  "https://one-piecewiki.com/wiki/raki/",
+  "https://onepiece.fandom.com/wiki/Raki",
   "wiki"
  ],
  [
   "Kamakiri",
   "person-kamakiri",
-  "https://one-piecewiki.com/wiki/kamakiri/",
+  "https://onepiece.fandom.com/wiki/Kamakiri",
   "wiki"
  ],
  [
   "Enel",
   "person-enel",
-  "https://one-piecewiki.com/wiki/enel/",
+  "https://onepiece.fandom.com/wiki/Enel",
   "wiki"
  ],
  [
   "Satori",
   "person-satori",
-  "https://one-piecewiki.com/wiki/satori/",
+  "https://onepiece.fandom.com/wiki/Satori",
   "wiki"
  ],
  [
   "Shura",
   "person-shura",
-  "https://one-piecewiki.com/wiki/shura/",
+  "https://onepiece.fandom.com/wiki/Shura",
   "wiki"
  ],
  [
   "Gedatsu",
   "person-gedatsu",
-  "https://one-piecewiki.com/wiki/gedatsu/",
+  "https://onepiece.fandom.com/wiki/Gedatsu",
   "wiki"
  ],
  [
   "Ohm",
   "person-ohm",
-  "https://one-piecewiki.com/wiki/ohm/",
+  "https://onepiece.fandom.com/wiki/Ohm",
   "wiki"
  ],
  [
   "Nola",
   "animal-nola",
-  "https://one-piecewiki.com/wiki/nola/",
+  "https://onepiece.fandom.com/wiki/Nola",
   "wiki"
  ],
  [
   "Tonjit",
   "person-tonjit",
-  "https://one-piecewiki.com/wiki/tonjit/",
+  "https://onepiece.fandom.com/wiki/Tonjit",
   "wiki"
  ],
  [
   "Shelly",
   "animal-shelly",
-  "https://one-piecewiki.com/wiki/shelly/",
+  "https://onepiece.fandom.com/wiki/Shelly",
   "wiki"
  ],
  [
   "Foxy",
   "person-foxy",
-  "https://one-piecewiki.com/wiki/foxy/",
+  "https://onepiece.fandom.com/wiki/Foxy",
   "wiki"
  ],
  [
   "Porche",
   "person-porche",
-  "https://one-piecewiki.com/wiki/porche/",
+  "https://onepiece.fandom.com/wiki/Porche",
   "wiki"
  ],
  [
   "Hamburg",
   "person-hamburg",
-  "https://one-piecewiki.com/wiki/hamburg/",
+  "https://onepiece.fandom.com/wiki/Hamburg",
   "wiki"
  ],
  [
   "Pickles",
   "person-pickles",
-  "https://one-piecewiki.com/wiki/pickles/",
+  "https://onepiece.fandom.com/wiki/Pickles",
   "wiki"
  ],
  [
   "Big Pan",
   "person-bigpan",
-  "https://one-piecewiki.com/wiki/big-pan/",
+  "https://onepiece.fandom.com/wiki/Big_Pan",
   "wiki"
  ],
  [
   "Itomimizu",
   "person-itomimizu",
-  "https://one-piecewiki.com/wiki/itomimizu/",
+  "https://onepiece.fandom.com/wiki/Itomimizu",
   "wiki"
  ],
  [
   "Kuzan",
   "person-kuzan",
-  "https://one-piecewiki.com/wiki/kuzan/",
+  "https://onepiece.fandom.com/wiki/Kuzan",
   "wiki"
  ],
  [
   "Franky",
   "person-franky",
-  "https://one-piecewiki.com/wiki/franky/",
+  "https://onepiece.fandom.com/wiki/Franky",
   "wiki"
  ],
  [
   "Iceburg",
   "person-iceburg",
-  "https://one-piecewiki.com/wiki/iceburg/",
+  "https://onepiece.fandom.com/wiki/Iceburg",
   "wiki"
  ],
  [
   "Paulie",
   "person-paulie",
-  "https://one-piecewiki.com/wiki/paulie/",
+  "https://onepiece.fandom.com/wiki/Paulie",
   "wiki"
  ],
  [
   "Rob Lucci",
   "person-roblucci",
-  "https://one-piecewiki.com/wiki/rob-lucci/",
+  "https://onepiece.fandom.com/wiki/Rob_Lucci",
   "wiki"
  ],
  [
   "Hattori",
   "animal-hattori",
-  "https://one-piecewiki.com/wiki/hattori/",
+  "https://onepiece.fandom.com/wiki/Hattori",
   "wiki"
  ],
  [
   "Kaku",
   "person-kaku",
-  "https://one-piecewiki.com/wiki/kaku/",
+  "https://onepiece.fandom.com/wiki/Kaku",
   "wiki"
  ],
  [
   "Kalifa",
   "person-kalifa",
-  "https://one-piecewiki.com/wiki/kalifa/",
+  "https://onepiece.fandom.com/wiki/Kalifa",
   "wiki"
  ],
  [
   "Blueno",
   "person-blueno",
-  "https://one-piecewiki.com/wiki/blueno/",
+  "https://onepiece.fandom.com/wiki/Blueno",
   "wiki"
  ],
  [
   "Kokoro",
   "person-kokoro",
-  "https://one-piecewiki.com/wiki/kokoro/",
+  "https://onepiece.fandom.com/wiki/Kokoro",
   "wiki"
  ],
  [
   "Chimney",
   "person-chimney",
-  "https://one-piecewiki.com/wiki/chimney/",
+  "https://onepiece.fandom.com/wiki/Chimney",
   "wiki"
  ],
  [
   "Gonbe",
   "animal-gonbe",
-  "https://one-piecewiki.com/wiki/gonbe/",
+  "https://onepiece.fandom.com/wiki/Gonbe",
   "wiki"
  ],
  [
   "Yokozuna",
   "animal-yokozuna",
-  "https://one-piecewiki.com/wiki/yokozuna/",
+  "https://onepiece.fandom.com/wiki/Yokozuna",
   "wiki"
  ],
  [
   "Zambai",
   "person-zambai",
-  "https://one-piecewiki.com/wiki/zambai/",
+  "https://onepiece.fandom.com/wiki/Zambai",
   "wiki"
  ],
  [
   "Mozu",
   "person-mozu",
-  "https://one-piecewiki.com/wiki/mozu-and-kiwi/",
+  "https://onepiece.fandom.com/wiki/Mozu_and_Kiwi",
   "wiki"
  ],
  [
   "Kiwi",
   "person-kiwi",
-  "https://one-piecewiki.com/wiki/mozu-and-kiwi/",
+  "https://onepiece.fandom.com/wiki/Mozu_and_Kiwi",
   "wiki"
  ],
  [
   "Tilestone",
   "person-tilestone",
-  "https://one-piecewiki.com/wiki/tilestone/",
+  "https://onepiece.fandom.com/wiki/Tilestone",
   "wiki"
  ],
  [
   "Peepley Lulu",
   "person-peepleylulu",
-  "https://one-piecewiki.com/wiki/peepley-lulu/",
+  "https://onepiece.fandom.com/wiki/Peepley_Lulu",
   "wiki"
  ],
  [
   "Tom",
   "person-tom",
-  "https://one-piecewiki.com/wiki/tom/",
+  "https://onepiece.fandom.com/wiki/Tom",
   "wiki"
  ],
  [
   "Spandam",
   "person-spandam",
-  "https://one-piecewiki.com/wiki/spandam/",
+  "https://onepiece.fandom.com/wiki/Spandam",
   "wiki"
  ],
  [
   "Jabra",
   "person-jabra",
-  "https://one-piecewiki.com/wiki/jabra/",
+  "https://onepiece.fandom.com/wiki/Jabra",
   "wiki"
  ],
  [
   "Kumadori",
   "person-kumadori",
-  "https://one-piecewiki.com/wiki/kumadori/",
+  "https://onepiece.fandom.com/wiki/Kumadori",
   "wiki"
  ],
  [
   "Fukurou",
   "person-fukurou",
-  "https://one-piecewiki.com/wiki/fukurou/",
+  "https://onepiece.fandom.com/wiki/Fukurou",
   "wiki"
  ],
  [
   "Oimo",
   "person-oimo",
-  "https://one-piecewiki.com/wiki/oimo/",
+  "https://onepiece.fandom.com/wiki/Oimo",
   "wiki"
  ],
  [
   "Kashii",
   "person-kashii",
-  "https://one-piecewiki.com/wiki/kashii/",
+  "https://onepiece.fandom.com/wiki/Kashii",
   "wiki"
  ],
  [
   "Baskerville",
   "person-baskerville",
-  "https://one-piecewiki.com/wiki/baskerville/",
+  "https://onepiece.fandom.com/wiki/Baskerville",
   "wiki"
  ],
  [
   "Funkfreed",
   "animal-funkfreed",
-  "https://one-piecewiki.com/wiki/funkfreed/",
+  "https://onepiece.fandom.com/wiki/Funkfreed",
   "wiki"
  ],
  [
   "Very Good",
   "person-verygood",
-  "https://one-piecewiki.com/wiki/very-good/",
+  "https://onepiece.fandom.com/wiki/Very_Good",
   "wiki"
  ],
  [
   "Shu",
   "person-shu",
-  "https://one-piecewiki.com/wiki/shu/",
+  "https://onepiece.fandom.com/wiki/Shu",
   "wiki"
  ],
  [
   "Monkey D. Garp",
   "person-monkeydgarp",
-  "https://one-piecewiki.com/wiki/monkey-d-garp/",
+  "https://onepiece.fandom.com/wiki/Monkey_D._Garp",
   "wiki"
  ],
  [
   "Bogard",
   "person-bogard",
-  "https://one-piecewiki.com/wiki/bogard/",
+  "https://onepiece.fandom.com/wiki/Bogard",
   "wiki"
  ],
  [
   "Gecko Moria",
   "person-geckomoria",
-  "https://one-piecewiki.com/wiki/gecko-moria/",
+  "https://onepiece.fandom.com/wiki/Gecko_Moria",
   "wiki"
  ],
  [
   "Perona",
   "person-perona",
-  "https://one-piecewiki.com/wiki/perona/",
+  "https://onepiece.fandom.com/wiki/Perona",
   "wiki"
  ],
  [
   "Absalom",
   "person-absalom",
-  "https://one-piecewiki.com/wiki/absalom/",
+  "https://onepiece.fandom.com/wiki/Absalom",
   "wiki"
  ],
  [
   "Hogback",
   "person-hogback",
-  "https://one-piecewiki.com/wiki/hogback/",
+  "https://onepiece.fandom.com/wiki/Hogback",
   "wiki"
  ],
  [
   "Cindry",
   "person-cindry",
-  "https://one-piecewiki.com/wiki/victoria-cindry/",
+  "https://onepiece.fandom.com/wiki/Victoria_Cindry",
   "wiki"
  ],
  [
   "Ryuma",
   "person-ryuma",
-  "https://one-piecewiki.com/wiki/ryuma-zombie/",
+  "https://onepiece.fandom.com/wiki/Ryuma_%28Zombie%29",
   "wiki"
  ],
  [
   "Oars",
   "person-oars",
-  "https://one-piecewiki.com/wiki/oars/",
+  "https://onepiece.fandom.com/wiki/Oars",
   "wiki"
  ],
  [
   "Lola",
   "person-lola",
-  "https://one-piecewiki.com/wiki/charlotte-lola/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Lola",
   "wiki"
  ],
  [
   "Kumashi",
   "person-kumashi",
-  "https://one-piecewiki.com/wiki/kumashi/",
+  "https://onepiece.fandom.com/wiki/Kumashi",
   "wiki"
  ],
  [
   "Tararan",
   "animal-tararan",
-  "https://one-piecewiki.com/wiki/tararan/",
+  "https://onepiece.fandom.com/wiki/Tararan",
   "wiki"
  ],
  [
   "Hildon",
   "person-hildon",
-  "https://one-piecewiki.com/wiki/hildon/",
+  "https://onepiece.fandom.com/wiki/Hildon",
   "wiki"
  ],
  [
   "Cerberus",
   "animal-cerberus",
-  "https://one-piecewiki.com/wiki/cerberus/",
+  "https://onepiece.fandom.com/wiki/Cerberus",
   "wiki"
  ],
  [
   "Bartholomew Kuma",
   "person-bartholomewkuma",
-  "https://one-piecewiki.com/wiki/bartholomew-kuma/",
+  "https://onepiece.fandom.com/wiki/Bartholomew_Kuma",
   "wiki"
  ],
  [
   "Silvers Rayleigh",
   "person-silversrayleigh",
-  "https://one-piecewiki.com/wiki/silvers-rayleigh/",
+  "https://onepiece.fandom.com/wiki/Silvers_Rayleigh",
   "wiki"
  ],
  [
   "Shakuyaku",
   "person-shakuyaku",
-  "https://one-piecewiki.com/wiki/shakuyaku/",
+  "https://onepiece.fandom.com/wiki/Shakuyaku",
   "wiki"
  ],
  [
   "Camie",
   "person-camie",
-  "https://one-piecewiki.com/wiki/camie/",
+  "https://onepiece.fandom.com/wiki/Camie",
   "wiki"
  ],
  [
   "Pappag",
   "animal-pappag",
-  "https://one-piecewiki.com/wiki/pappag/",
+  "https://onepiece.fandom.com/wiki/Pappag",
   "wiki"
  ],
  [
   "Duval",
   "person-duval",
-  "https://one-piecewiki.com/wiki/duval/",
+  "https://onepiece.fandom.com/wiki/Duval",
   "wiki"
  ],
  [
   "Charlos",
   "person-charlos",
-  "https://one-piecewiki.com/wiki/rosward-charlos/",
+  "https://onepiece.fandom.com/wiki/Rosward_Charlos",
   "wiki"
  ],
  [
   "Shalria",
   "person-shalria",
-  "https://one-piecewiki.com/wiki/rosward-shalria/",
+  "https://onepiece.fandom.com/wiki/Rosward_Shalria",
   "wiki"
  ],
  [
   "Rosward",
   "person-rosward",
-  "https://one-piecewiki.com/wiki/rosward-rosward/",
+  "https://onepiece.fandom.com/wiki/Rosward_Rosward",
   "wiki"
  ],
  [
   "Disco",
   "person-disco",
-  "https://one-piecewiki.com/wiki/disco/",
+  "https://onepiece.fandom.com/wiki/Disco",
   "wiki"
  ],
  [
   "Byron",
   "person-byron",
-  "https://one-piecewiki.com/wiki/byron/",
+  "https://onepiece.fandom.com/wiki/Byron",
   "wiki"
  ],
  [
   "Jean Bart",
   "person-jeanbart",
-  "https://one-piecewiki.com/wiki/jean-bart/",
+  "https://onepiece.fandom.com/wiki/Jean_Bart",
   "wiki"
  ],
  [
   "Trafalgar Law",
   "person-trafalgarlaw",
-  "https://one-piecewiki.com/wiki/trafalgar-d-water-law/",
+  "https://onepiece.fandom.com/wiki/Trafalgar_D._Water_Law",
   "wiki"
  ],
  [
   "Bepo",
   "person-bepo",
-  "https://one-piecewiki.com/wiki/bepo/",
+  "https://onepiece.fandom.com/wiki/Bepo",
   "wiki"
  ],
  [
   "Eustass Kid",
   "person-eustasskid",
-  "https://one-piecewiki.com/wiki/eustass-kid/",
+  "https://onepiece.fandom.com/wiki/Eustass_Kid",
   "wiki"
  ],
  [
   "Killer",
   "person-killer",
-  "https://one-piecewiki.com/wiki/killer/",
+  "https://onepiece.fandom.com/wiki/Killer",
   "wiki"
  ],
  [
   "Jewelry Bonney",
   "person-jewelrybonney",
-  "https://one-piecewiki.com/wiki/jewelry-bonney/",
+  "https://onepiece.fandom.com/wiki/Jewelry_Bonney",
   "wiki"
  ],
  [
   "Capone Bege",
   "person-caponebege",
-  "https://one-piecewiki.com/wiki/capone-bege/",
+  "https://onepiece.fandom.com/wiki/Capone_Bege",
   "wiki"
  ],
  [
   "X Drake",
   "person-xdrake",
-  "https://one-piecewiki.com/wiki/x-drake/",
+  "https://onepiece.fandom.com/wiki/X_Drake",
   "wiki"
  ],
  [
   "Basil Hawkins",
   "person-basilhawkins",
-  "https://one-piecewiki.com/wiki/basil-hawkins/",
+  "https://onepiece.fandom.com/wiki/Basil_Hawkins",
   "wiki"
  ],
  [
   "Scratchmen Apoo",
   "person-scratchmenapoo",
-  "https://one-piecewiki.com/wiki/scratchmen-apoo/",
+  "https://onepiece.fandom.com/wiki/Scratchmen_Apoo",
   "wiki"
  ],
  [
   "Urouge",
   "person-urouge",
-  "https://one-piecewiki.com/wiki/urouge/",
+  "https://onepiece.fandom.com/wiki/Urouge",
   "wiki"
  ],
  [
   "Borsalino",
   "person-borsalino",
-  "https://one-piecewiki.com/wiki/borsalino/",
+  "https://onepiece.fandom.com/wiki/Borsalino",
   "wiki"
  ],
  [
   "Sentomaru",
   "person-sentomaru",
-  "https://one-piecewiki.com/wiki/sentomaru/",
+  "https://onepiece.fandom.com/wiki/Sentomaru",
   "wiki"
  ],
  [
   "Boa Hancock",
   "person-boahancock",
-  "https://one-piecewiki.com/wiki/boa-hancock/",
+  "https://onepiece.fandom.com/wiki/Boa_Hancock",
   "wiki"
  ],
  [
   "Boa Sandersonia",
   "person-boasandersonia",
-  "https://one-piecewiki.com/wiki/boa-sandersonia/",
+  "https://onepiece.fandom.com/wiki/Boa_Sandersonia",
   "wiki"
  ],
  [
   "Boa Marigold",
   "person-boamarigold",
-  "https://one-piecewiki.com/wiki/boa-marigold/",
+  "https://onepiece.fandom.com/wiki/Boa_Marigold",
   "wiki"
  ],
  [
   "Marguerite",
   "person-marguerite",
-  "https://one-piecewiki.com/wiki/marguerite/",
+  "https://onepiece.fandom.com/wiki/Marguerite",
   "wiki"
  ],
  [
   "Sweet Pea",
   "person-sweetpea",
-  "https://one-piecewiki.com/wiki/sweet-pea/",
+  "https://onepiece.fandom.com/wiki/Sweet_Pea",
   "wiki"
  ],
  [
   "Aphelandra",
   "person-aphelandra",
-  "https://one-piecewiki.com/wiki/aphelandra/",
+  "https://onepiece.fandom.com/wiki/Aphelandra",
   "wiki"
  ],
  [
   "Gloriosa",
   "person-gloriosa",
-  "https://one-piecewiki.com/wiki/gloriosa/",
+  "https://onepiece.fandom.com/wiki/Gloriosa",
   "wiki"
  ],
  [
   "Salome",
   "animal-salome",
-  "https://one-piecewiki.com/wiki/salome/",
+  "https://onepiece.fandom.com/wiki/Salome",
   "wiki"
  ],
  [
   "Bacura",
   "animal-bacura",
-  "https://one-piecewiki.com/wiki/bacura/",
+  "https://onepiece.fandom.com/wiki/Bacura",
   "wiki"
  ],
  [
   "Jinbe",
   "person-jinbe",
-  "https://one-piecewiki.com/wiki/jinbe/",
+  "https://onepiece.fandom.com/wiki/Jinbe",
   "wiki"
  ],
  [
   "Emporio Ivankov",
   "person-emporioivankov",
-  "https://one-piecewiki.com/wiki/emporio-ivankov/",
+  "https://onepiece.fandom.com/wiki/Emporio_Ivankov",
   "wiki"
  ],
  [
   "Inazuma",
   "person-inazuma",
-  "https://one-piecewiki.com/wiki/inazuma/",
+  "https://onepiece.fandom.com/wiki/Inazuma",
   "wiki"
  ],
  [
   "Magellan",
   "person-magellan",
-  "https://one-piecewiki.com/wiki/magellan/",
+  "https://onepiece.fandom.com/wiki/Magellan",
   "wiki"
  ],
  [
   "Hannyabal",
   "person-hannyabal",
-  "https://one-piecewiki.com/wiki/hannyabal/",
+  "https://onepiece.fandom.com/wiki/Hannyabal",
   "wiki"
  ],
  [
   "Domino",
   "person-domino",
-  "https://one-piecewiki.com/wiki/domino/",
+  "https://onepiece.fandom.com/wiki/Domino",
   "wiki"
  ],
  [
   "Sadi",
   "person-sadi",
-  "https://one-piecewiki.com/wiki/sadi/",
+  "https://onepiece.fandom.com/wiki/Sadi",
   "wiki"
  ],
  [
   "Saldeath",
   "person-saldeath",
-  "https://one-piecewiki.com/wiki/saldeath/",
+  "https://onepiece.fandom.com/wiki/Saldeath",
   "wiki"
  ],
  [
   "Shiryu",
   "person-shiryu",
-  "https://one-piecewiki.com/wiki/shiryu/",
+  "https://onepiece.fandom.com/wiki/Shiryu",
   "wiki"
  ],
  [
   "Laffitte",
   "person-laffitte",
-  "https://one-piecewiki.com/wiki/laffitte/",
+  "https://onepiece.fandom.com/wiki/Laffitte",
   "wiki"
  ],
  [
   "Edward Newgate",
   "person-edwardnewgate",
-  "https://one-piecewiki.com/wiki/edward-newgate/",
+  "https://onepiece.fandom.com/wiki/Edward_Newgate",
   "wiki"
  ],
  [
   "Marco",
   "person-marco",
-  "https://one-piecewiki.com/wiki/polo-marco/",
+  "https://onepiece.fandom.com/wiki/Polo_Marco",
   "wiki"
  ],
  [
   "Jozu",
   "person-jozu",
-  "https://one-piecewiki.com/wiki/jozu/",
+  "https://onepiece.fandom.com/wiki/Jozu",
   "wiki"
  ],
  [
   "Vista",
   "person-vista",
-  "https://one-piecewiki.com/wiki/vista/",
+  "https://onepiece.fandom.com/wiki/Vista",
   "wiki"
  ],
  [
   "Squard",
   "person-squard",
-  "https://one-piecewiki.com/wiki/squard/",
+  "https://onepiece.fandom.com/wiki/Squard",
   "wiki"
  ],
  [
   "Little Oars Jr.",
   "person-littleoarsjr",
-  "https://one-piecewiki.com/wiki/little-oars-jr/",
+  "https://onepiece.fandom.com/wiki/Little_Oars_Jr.",
   "wiki"
  ],
  [
   "Sengoku",
   "person-sengoku",
-  "https://one-piecewiki.com/wiki/sengoku/",
+  "https://onepiece.fandom.com/wiki/Sengoku",
   "wiki"
  ],
  [
   "Sakazuki",
   "person-sakazuki",
-  "https://one-piecewiki.com/wiki/sakazuki/",
+  "https://onepiece.fandom.com/wiki/Sakazuki",
   "wiki"
  ],
  [
   "Donquixote Doflamingo",
   "person-donquixotedoflamingo",
-  "https://one-piecewiki.com/wiki/donquixote-doflamingo/",
+  "https://onepiece.fandom.com/wiki/Donquixote_Doflamingo",
   "wiki"
  ],
  [
   "Demalo Black",
   "person-demaloblack",
-  "https://one-piecewiki.com/wiki/demalo-black/",
+  "https://onepiece.fandom.com/wiki/Demalo_Black",
   "wiki"
  ],
  [
   "Chocolat",
   "person-chocolat",
-  "https://one-piecewiki.com/wiki/chocolat/",
+  "https://onepiece.fandom.com/wiki/Chocolat",
   "wiki"
  ],
  [
   "Caribou",
   "person-caribou",
-  "https://one-piecewiki.com/wiki/caribou/",
+  "https://onepiece.fandom.com/wiki/Caribou",
   "wiki"
  ],
  [
   "Coribou",
   "person-coribou",
-  "https://one-piecewiki.com/wiki/coribou/",
+  "https://onepiece.fandom.com/wiki/Coribou",
   "wiki"
  ],
  [
   "Heracles",
   "person-heracles",
-  "https://one-piecewiki.com/wiki/heracles/",
+  "https://onepiece.fandom.com/wiki/Heracles",
   "wiki"
  ],
  [
   "Haredas",
   "person-haredas",
-  "https://one-piecewiki.com/wiki/haredas/",
+  "https://onepiece.fandom.com/wiki/Haredas",
   "wiki"
  ],
  [
   "Shirahoshi",
   "person-shirahoshi",
-  "https://one-piecewiki.com/wiki/shirahoshi/",
+  "https://onepiece.fandom.com/wiki/Shirahoshi",
   "wiki"
  ],
  [
   "Neptune",
   "person-neptune",
-  "https://one-piecewiki.com/wiki/neptune/",
+  "https://onepiece.fandom.com/wiki/Neptune",
   "wiki"
  ],
  [
   "Otohime",
   "person-otohime",
-  "https://one-piecewiki.com/wiki/otohime/",
+  "https://onepiece.fandom.com/wiki/Otohime",
   "wiki"
  ],
  [
   "Fukaboshi",
   "person-fukaboshi",
-  "https://one-piecewiki.com/wiki/fukaboshi/",
+  "https://onepiece.fandom.com/wiki/Fukaboshi",
   "wiki"
  ],
  [
   "Ryuboshi",
   "person-ryuboshi",
-  "https://one-piecewiki.com/wiki/ryuboshi/",
+  "https://onepiece.fandom.com/wiki/Ryuboshi",
   "wiki"
  ],
  [
   "Manboshi",
   "person-manboshi",
-  "https://one-piecewiki.com/wiki/manboshi/",
+  "https://onepiece.fandom.com/wiki/Manboshi",
   "wiki"
  ],
  [
   "Hody Jones",
   "person-hodyjones",
-  "https://one-piecewiki.com/wiki/hody-jones/",
+  "https://onepiece.fandom.com/wiki/Hody_Jones",
   "wiki"
  ],
  [
   "Vander Decken IX",
   "person-vanderdeckenix",
-  "https://one-piecewiki.com/wiki/vander-decken-ix/",
+  "https://onepiece.fandom.com/wiki/Vander_Decken_IX",
   "wiki"
  ],
  [
   "Zeo",
   "person-zeo",
-  "https://one-piecewiki.com/wiki/zeo/",
+  "https://onepiece.fandom.com/wiki/Zeo",
   "wiki"
  ],
  [
   "Daruma",
   "person-daruma",
-  "https://one-piecewiki.com/wiki/daruma/",
+  "https://onepiece.fandom.com/wiki/Daruma",
   "wiki"
  ],
  [
   "Ikaros Much",
   "person-ikarosmuch",
-  "https://one-piecewiki.com/wiki/ikaros-much/",
+  "https://onepiece.fandom.com/wiki/Ikaros_Much",
   "wiki"
  ],
  [
   "Dosun",
   "person-dosun",
-  "https://one-piecewiki.com/wiki/dosun/",
+  "https://onepiece.fandom.com/wiki/Dosun",
   "wiki"
  ],
  [
   "Hyouzou",
   "person-hyouzou",
-  "https://one-piecewiki.com/wiki/hyouzou/",
+  "https://onepiece.fandom.com/wiki/Hyouzou",
   "wiki"
  ],
  [
   "Wadatsumi",
   "person-wadatsumi",
-  "https://one-piecewiki.com/wiki/wadatsumi/",
+  "https://onepiece.fandom.com/wiki/Wadatsumi",
   "wiki"
  ],
  [
   "Shyarly",
   "person-shyarly",
-  "https://one-piecewiki.com/wiki/shyarly/",
+  "https://onepiece.fandom.com/wiki/Shyarly",
   "wiki"
  ],
  [
   "Fisher Tiger",
   "person-fishertiger",
-  "https://one-piecewiki.com/wiki/fisher-tiger/",
+  "https://onepiece.fandom.com/wiki/Fisher_Tiger",
   "wiki"
  ],
  [
   "Mjosgard",
   "person-mjosgard",
-  "https://one-piecewiki.com/wiki/donquixote-mjosgard/",
+  "https://onepiece.fandom.com/wiki/Donquixote_Mjosgard",
   "wiki"
  ],
  [
   "Pekoms",
   "person-pekoms",
-  "https://one-piecewiki.com/wiki/pekoms/",
+  "https://onepiece.fandom.com/wiki/Pekoms",
   "wiki"
  ],
  [
   "Tamago",
   "person-tamago",
-  "https://one-piecewiki.com/wiki/tamago/",
+  "https://onepiece.fandom.com/wiki/Tamago",
   "wiki"
  ],
  [
   "Megalo",
   "animal-megalo",
-  "https://one-piecewiki.com/wiki/megalo/",
+  "https://onepiece.fandom.com/wiki/Megalo",
   "wiki"
  ],
  [
   "Caesar Clown",
   "person-caesarclown",
-  "https://one-piecewiki.com/wiki/caesar-clown/",
+  "https://onepiece.fandom.com/wiki/Caesar_Clown",
   "wiki"
  ],
  [
   "Monet",
   "person-monet",
-  "https://one-piecewiki.com/wiki/monet/",
+  "https://onepiece.fandom.com/wiki/Monet",
   "wiki"
  ],
  [
   "Vergo",
   "person-vergo",
-  "https://one-piecewiki.com/wiki/vergo/",
+  "https://onepiece.fandom.com/wiki/Vergo",
   "wiki"
  ],
  [
   "Kin’emon",
   "person-kinemon",
-  "https://one-piecewiki.com/wiki/kinemon/",
+  "https://onepiece.fandom.com/wiki/Kin%27emon",
   "wiki"
  ],
  [
   "Kozuki Momonosuke",
   "person-kozukimomonosuke",
-  "https://one-piecewiki.com/wiki/kouzuki-momonosuke/",
+  "https://onepiece.fandom.com/wiki/Kouzuki_Momonosuke",
   "wiki"
  ],
  [
   "Brownbeard",
   "person-brownbeard",
-  "https://one-piecewiki.com/wiki/chadros-higelyges/",
+  "https://onepiece.fandom.com/wiki/Chadros_Higelyges",
   "wiki"
  ],
  [
   "Mocha",
   "person-mocha",
-  "https://one-piecewiki.com/wiki/mocha/",
+  "https://onepiece.fandom.com/wiki/Mocha",
   "wiki"
  ],
  [
   "Sind",
   "person-sind",
-  "https://one-piecewiki.com/wiki/sind/",
+  "https://onepiece.fandom.com/wiki/Sind",
   "wiki"
  ],
  [
   "Smiley",
   "person-smiley",
-  "https://one-piecewiki.com/wiki/smiley/",
+  "https://onepiece.fandom.com/wiki/Smiley",
   "wiki"
  ],
  [
   "Baby 5",
   "person-baby5",
-  "https://one-piecewiki.com/wiki/baby-5/",
+  "https://onepiece.fandom.com/wiki/Baby_5",
   "wiki"
  ],
  [
   "Buffalo",
   "person-buffalo",
-  "https://one-piecewiki.com/wiki/buffalo/",
+  "https://onepiece.fandom.com/wiki/Buffalo",
   "wiki"
  ],
  [
   "Kanjuro",
   "person-kanjuro",
-  "https://one-piecewiki.com/wiki/kurozumi-kanjuro/",
+  "https://onepiece.fandom.com/wiki/Kurozumi_Kanjuro",
   "wiki"
  ],
  [
   "Sugar",
   "person-sugar",
-  "https://one-piecewiki.com/wiki/sugar/",
+  "https://onepiece.fandom.com/wiki/Sugar",
   "wiki"
  ],
  [
   "Trebol",
   "person-trebol",
-  "https://one-piecewiki.com/wiki/trebol/",
+  "https://onepiece.fandom.com/wiki/Trebol",
   "wiki"
  ],
  [
   "Diamante",
   "person-diamante",
-  "https://one-piecewiki.com/wiki/diamante/",
+  "https://onepiece.fandom.com/wiki/Diamante",
   "wiki"
  ],
  [
   "Pica",
   "person-pica",
-  "https://one-piecewiki.com/wiki/pica/",
+  "https://onepiece.fandom.com/wiki/Pica",
   "wiki"
  ],
  [
   "Senor Pink",
   "person-senorpink",
-  "https://one-piecewiki.com/wiki/senor-pink/",
+  "https://onepiece.fandom.com/wiki/Senor_Pink",
   "wiki"
  ],
  [
   "Gladius",
   "person-gladius",
-  "https://one-piecewiki.com/wiki/gladius/",
+  "https://onepiece.fandom.com/wiki/Gladius",
   "wiki"
  ],
  [
   "Lao G",
   "person-laog",
-  "https://one-piecewiki.com/wiki/lao-g/",
+  "https://onepiece.fandom.com/wiki/Lao_G",
   "wiki"
  ],
  [
   "Dellinger",
   "person-dellinger",
-  "https://one-piecewiki.com/wiki/dellinger/",
+  "https://onepiece.fandom.com/wiki/Dellinger",
   "wiki"
  ],
  [
   "Machvise",
   "person-machvise",
-  "https://one-piecewiki.com/wiki/machvise/",
+  "https://onepiece.fandom.com/wiki/Machvise",
   "wiki"
  ],
  [
   "Giolla",
   "person-giolla",
-  "https://one-piecewiki.com/wiki/giolla/",
+  "https://onepiece.fandom.com/wiki/Giolla",
   "wiki"
  ],
  [
   "Kyros",
   "person-kyros",
-  "https://one-piecewiki.com/wiki/kyros/",
+  "https://onepiece.fandom.com/wiki/Kyros",
   "wiki"
  ],
  [
   "Rebecca",
   "person-rebecca",
-  "https://one-piecewiki.com/wiki/rebecca/",
+  "https://onepiece.fandom.com/wiki/Rebecca",
   "wiki"
  ],
  [
   "Scarlett",
   "person-scarlett",
-  "https://one-piecewiki.com/wiki/scarlett/",
+  "https://onepiece.fandom.com/wiki/Scarlett",
   "wiki"
  ],
  [
   "Viola",
   "person-viola",
-  "https://one-piecewiki.com/wiki/viola/",
+  "https://onepiece.fandom.com/wiki/Viola",
   "wiki"
  ],
  [
   "Riku Doldo III",
   "person-rikudoldoiii",
-  "https://one-piecewiki.com/wiki/riku-doldo-iii/",
+  "https://onepiece.fandom.com/wiki/Riku_Doldo_III",
   "wiki"
  ],
  [
   "Leo",
   "person-leo",
-  "https://one-piecewiki.com/wiki/leo/",
+  "https://onepiece.fandom.com/wiki/Leo",
   "wiki"
  ],
  [
   "Mansherry",
   "person-mansherry",
-  "https://one-piecewiki.com/wiki/mansherry/",
+  "https://onepiece.fandom.com/wiki/Mansherry",
   "wiki"
  ],
  [
   "Sabo",
   "person-sabo",
-  "https://one-piecewiki.com/wiki/sabo/",
+  "https://onepiece.fandom.com/wiki/Sabo",
   "wiki"
  ],
  [
   "Koala",
   "person-koala",
-  "https://one-piecewiki.com/wiki/koala/",
+  "https://onepiece.fandom.com/wiki/Koala",
   "wiki"
  ],
  [
   "Hack",
   "person-hack",
-  "https://one-piecewiki.com/wiki/hack/",
+  "https://onepiece.fandom.com/wiki/Hack",
   "wiki"
  ],
  [
   "Bartolomeo",
   "person-bartolomeo",
-  "https://one-piecewiki.com/wiki/bartolomeo/",
+  "https://onepiece.fandom.com/wiki/Bartolomeo",
   "wiki"
  ],
  [
   "Cavendish",
   "person-cavendish",
-  "https://one-piecewiki.com/wiki/cavendish/",
+  "https://onepiece.fandom.com/wiki/Cavendish",
   "wiki"
  ],
  [
   "Sai",
   "person-sai",
-  "https://one-piecewiki.com/wiki/sai/",
+  "https://onepiece.fandom.com/wiki/Sai",
   "wiki"
  ],
  [
   "Boo",
   "person-boo",
-  "https://one-piecewiki.com/wiki/boo/",
+  "https://onepiece.fandom.com/wiki/Boo",
   "wiki"
  ],
  [
   "Chinjao",
   "person-chinjao",
-  "https://one-piecewiki.com/wiki/chinjao/",
+  "https://onepiece.fandom.com/wiki/Chinjao",
   "wiki"
  ],
  [
   "Hajrudin",
   "person-hajrudin",
-  "https://one-piecewiki.com/wiki/hajrudin/",
+  "https://onepiece.fandom.com/wiki/Hajrudin",
   "wiki"
  ],
  [
   "Ideo",
   "person-ideo",
-  "https://one-piecewiki.com/wiki/ideo/",
+  "https://onepiece.fandom.com/wiki/Ideo",
   "wiki"
  ],
  [
   "Orlumbus",
   "person-orlumbus",
-  "https://one-piecewiki.com/wiki/orlumbus/",
+  "https://onepiece.fandom.com/wiki/Orlumbus",
   "wiki"
  ],
  [
   "Issho",
   "person-issho",
-  "https://one-piecewiki.com/wiki/issho/",
+  "https://onepiece.fandom.com/wiki/Issho",
   "wiki"
  ],
  [
   "Tsuru",
   "person-tsuru",
-  "https://one-piecewiki.com/wiki/tsuru/",
+  "https://onepiece.fandom.com/wiki/Tsuru",
   "wiki"
  ],
  [
   "Shachi",
   "person-shachi",
-  "https://one-piecewiki.com/wiki/shachi/",
+  "https://onepiece.fandom.com/wiki/Shachi",
   "wiki"
  ],
  [
   "Penguin",
   "person-penguin",
-  "https://one-piecewiki.com/wiki/penguin/",
+  "https://onepiece.fandom.com/wiki/Penguin",
   "wiki"
  ],
  [
   "Raizo",
   "person-raizo",
-  "https://one-piecewiki.com/wiki/raizo/",
+  "https://onepiece.fandom.com/wiki/Raizo",
   "wiki"
  ],
  [
   "Inuarashi",
   "person-inuarashi",
-  "https://one-piecewiki.com/wiki/inuarashi/",
+  "https://onepiece.fandom.com/wiki/Inuarashi",
   "wiki"
  ],
  [
   "Nekomamushi",
   "person-nekomamushi",
-  "https://one-piecewiki.com/wiki/nekomamushi/",
+  "https://onepiece.fandom.com/wiki/Nekomamushi",
   "wiki"
  ],
  [
   "Wanda",
   "person-wanda",
-  "https://one-piecewiki.com/wiki/wanda/",
+  "https://onepiece.fandom.com/wiki/Wanda",
   "wiki"
  ],
  [
   "Carrot",
   "person-carrot",
-  "https://one-piecewiki.com/wiki/carrot/",
+  "https://onepiece.fandom.com/wiki/Carrot",
   "wiki"
  ],
  [
   "Pedro",
   "person-pedro",
-  "https://one-piecewiki.com/wiki/pedro/",
+  "https://onepiece.fandom.com/wiki/Pedro",
   "wiki"
  ],
  [
   "Sicilian",
   "person-sicilian",
-  "https://one-piecewiki.com/wiki/shishilian/",
+  "https://onepiece.fandom.com/wiki/Shishilian",
   "wiki"
  ],
  [
   "Tristan",
   "person-tristan",
-  "https://one-piecewiki.com/wiki/tristan/",
+  "https://onepiece.fandom.com/wiki/Tristan",
   "wiki"
  ],
  [
   "Miyagi",
   "person-miyagi",
-  "https://one-piecewiki.com/wiki/miyagi/",
+  "https://onepiece.fandom.com/wiki/Miyagi",
   "wiki"
  ],
  [
   "Bariete",
   "person-bariete",
-  "https://one-piecewiki.com/wiki/bariete/",
+  "https://onepiece.fandom.com/wiki/Bariete",
   "wiki"
  ],
  [
   "Zunesha",
   "animal-zunesha",
-  "https://one-piecewiki.com/wiki/zunesha/",
+  "https://onepiece.fandom.com/wiki/Zunesha",
   "wiki"
  ],
  [
   "Jack",
   "person-jack",
-  "https://one-piecewiki.com/wiki/jack/",
+  "https://onepiece.fandom.com/wiki/Jack",
   "wiki"
  ],
  [
   "Sheepshead",
   "person-sheepshead",
-  "https://one-piecewiki.com/wiki/sheepshead/",
+  "https://onepiece.fandom.com/wiki/Sheepshead",
   "wiki"
  ],
  [
   "Vito",
   "person-vito",
-  "https://one-piecewiki.com/wiki/vito/",
+  "https://onepiece.fandom.com/wiki/Vito",
   "wiki"
  ],
  [
   "Kingbaum",
   "person-kingbaum",
-  "https://one-piecewiki.com/wiki/kingbaum/",
+  "https://onepiece.fandom.com/wiki/Kingbaum",
   "wiki"
  ],
  [
   "Pound",
   "person-pound",
-  "https://one-piecewiki.com/wiki/pound/",
+  "https://onepiece.fandom.com/wiki/Pound",
   "wiki"
  ],
  [
   "Charlotte Linlin",
   "person-charlottelinlin",
-  "https://one-piecewiki.com/wiki/charlotte-linlin/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Linlin",
   "wiki"
  ],
  [
   "Charlotte Pudding",
   "person-charlottepudding",
-  "https://one-piecewiki.com/wiki/charlotte-pudding/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Pudding",
   "wiki"
  ],
  [
   "Charlotte Katakuri",
   "person-charlottekatakuri",
-  "https://one-piecewiki.com/wiki/charlotte-katakuri/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Katakuri",
   "wiki"
  ],
  [
   "Charlotte Brûlée",
   "person-charlottebrulee",
-  "https://one-piecewiki.com/wiki/charlotte-brulee/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Br%C3%BBl%C3%A9e",
   "wiki"
  ],
  [
   "Charlotte Cracker",
   "person-charlottecracker",
-  "https://one-piecewiki.com/wiki/charlotte-cracker/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Cracker",
   "wiki"
  ],
  [
   "Charlotte Perospero",
   "person-charlotteperospero",
-  "https://one-piecewiki.com/wiki/charlotte-perospero/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Perospero",
   "wiki"
  ],
  [
   "Charlotte Smoothie",
   "person-charlottesmoothie",
-  "https://one-piecewiki.com/wiki/charlotte-smoothie/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Smoothie",
   "wiki"
  ],
  [
   "Charlotte Chiffon",
   "person-charlottechiffon",
-  "https://one-piecewiki.com/wiki/charlotte-chiffon/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Chiffon",
   "wiki"
  ],
  [
   "Charlotte Oven",
   "person-charlotteoven",
-  "https://one-piecewiki.com/wiki/charlotte-oven/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Oven",
   "wiki"
  ],
  [
   "Charlotte Daifuku",
   "person-charlottedaifuku",
-  "https://one-piecewiki.com/wiki/charlotte-daifuku/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Daifuku",
   "wiki"
  ],
  [
   "Charlotte Mont-d’Or",
   "person-charlottemontdor",
-  "https://one-piecewiki.com/wiki/charlotte-mont-dor/",
+  "https://onepiece.fandom.com/wiki/Charlotte_Mont-d%27Or",
   "wiki"
  ],
  [
   "Zeus",
   "person-zeus",
-  "https://one-piecewiki.com/wiki/zeus/",
+  "https://onepiece.fandom.com/wiki/Zeus",
   "wiki"
  ],
  [
   "Prometheus",
   "person-prometheus",
-  "https://one-piecewiki.com/wiki/prometheus/",
+  "https://onepiece.fandom.com/wiki/Prometheus",
   "wiki"
  ],
  [
   "Napoleon",
   "person-napoleon",
-  "https://one-piecewiki.com/wiki/napoleon/",
+  "https://onepiece.fandom.com/wiki/Napoleon",
   "wiki"
  ],
  [
   "Gotti",
   "person-gotti",
-  "https://one-piecewiki.com/wiki/gotti/",
+  "https://onepiece.fandom.com/wiki/Gotti",
   "wiki"
  ],
  [
   "Capone Pez",
   "person-caponepez",
-  "https://one-piecewiki.com/wiki/capone-pez/",
+  "https://onepiece.fandom.com/wiki/Capone_Pez",
   "wiki"
  ],
  [
   "Du Feld",
   "person-dufeld",
-  "https://one-piecewiki.com/wiki/lu-feld/",
+  "https://onepiece.fandom.com/wiki/Lu_Feld",
   "wiki"
  ],
  [
   "Morgans",
   "person-morgans",
-  "https://one-piecewiki.com/wiki/morgans/",
+  "https://onepiece.fandom.com/wiki/Morgans",
   "wiki"
  ],
  [
   "Stussy",
   "person-stussy",
-  "https://one-piecewiki.com/wiki/stussy/",
+  "https://onepiece.fandom.com/wiki/Stussy",
   "wiki"
  ],
  [
   "Vinsmoke Judge",
   "person-vinsmokejudge",
-  "https://one-piecewiki.com/wiki/vinsmoke-judge/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Judge",
   "wiki"
  ],
  [
   "Vinsmoke Reiju",
   "person-vinsmokereiju",
-  "https://one-piecewiki.com/wiki/vinsmoke-reiju/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Reiju",
   "wiki"
  ],
  [
   "Vinsmoke Ichiji",
   "person-vinsmokeichiji",
-  "https://one-piecewiki.com/wiki/vinsmoke-ichiji/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Ichiji",
   "wiki"
  ],
  [
   "Vinsmoke Niji",
   "person-vinsmokeniji",
-  "https://one-piecewiki.com/wiki/vinsmoke-niji/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Niji",
   "wiki"
  ],
  [
   "Vinsmoke Yonji",
   "person-vinsmokeyonji",
-  "https://one-piecewiki.com/wiki/vinsmoke-yonji/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Yonji",
   "wiki"
  ],
  [
   "Kozuki Hiyori",
   "person-kozukihiyori",
-  "https://one-piecewiki.com/wiki/kouzuki-hiyori/",
+  "https://onepiece.fandom.com/wiki/Kouzuki_Hiyori",
   "wiki"
  ],
  [
   "Kozuki Oden",
   "person-kozukioden",
-  "https://one-piecewiki.com/wiki/kouzuki-oden/",
+  "https://onepiece.fandom.com/wiki/Kouzuki_Oden",
   "wiki"
  ],
  [
   "Kozuki Toki",
   "person-kozukitoki",
-  "https://one-piecewiki.com/wiki/kouzuki-toki/",
+  "https://onepiece.fandom.com/wiki/Kouzuki_Toki",
   "wiki"
  ],
  [
   "Kozuki Sukiyaki",
   "person-kozukisukiyaki",
-  "https://one-piecewiki.com/wiki/kouzuki-sukiyaki/",
+  "https://onepiece.fandom.com/wiki/Kouzuki_Sukiyaki",
   "wiki"
  ],
  [
   "Denjiro",
   "person-denjiro",
-  "https://one-piecewiki.com/wiki/denjiro/",
+  "https://onepiece.fandom.com/wiki/Denjiro",
   "wiki"
  ],
  [
   "Kiku",
   "person-kiku",
-  "https://one-piecewiki.com/wiki/kikunojo/",
+  "https://onepiece.fandom.com/wiki/Kikunojo",
   "wiki"
  ],
  [
   "Ashura Doji",
   "person-ashuradoji",
-  "https://one-piecewiki.com/wiki/ashura-doji/",
+  "https://onepiece.fandom.com/wiki/Ashura_Doji",
   "wiki"
  ],
  [
   "Kawamatsu",
   "person-kawamatsu",
-  "https://one-piecewiki.com/wiki/kawamatsu/",
+  "https://onepiece.fandom.com/wiki/Kawamatsu",
   "wiki"
  ],
  [
   "Shinobu",
   "person-shinobu",
-  "https://one-piecewiki.com/wiki/shinobu/",
+  "https://onepiece.fandom.com/wiki/Shinobu",
   "wiki"
  ],
  [
   "Yamato",
   "person-yamato",
-  "https://one-piecewiki.com/wiki/yamato/",
+  "https://onepiece.fandom.com/wiki/Yamato",
   "wiki"
  ],
  [
   "Tama",
   "person-tama",
-  "https://one-piecewiki.com/wiki/kurozumi-tama/",
+  "https://onepiece.fandom.com/wiki/Kurozumi_Tama",
   "wiki"
  ],
  [
   "Toko",
   "person-toko",
-  "https://one-piecewiki.com/wiki/toko/",
+  "https://onepiece.fandom.com/wiki/Toko",
   "wiki"
  ],
  [
   "Shimotsuki Yasuie",
   "person-shimotsukiyasuie",
-  "https://one-piecewiki.com/wiki/shimotsuki-yasuie/",
+  "https://onepiece.fandom.com/wiki/Shimotsuki_Yasuie",
   "wiki"
  ],
  [
   "Hyogoro",
   "person-hyogoro",
-  "https://one-piecewiki.com/wiki/hyougoro/",
+  "https://onepiece.fandom.com/wiki/Hyougoro",
   "wiki"
  ],
  [
   "Izo",
   "person-izo",
-  "https://one-piecewiki.com/wiki/izou/",
+  "https://onepiece.fandom.com/wiki/Izou",
   "wiki"
  ],
  [
   "Kaido",
   "person-kaido",
-  "https://one-piecewiki.com/wiki/kaidou/",
+  "https://onepiece.fandom.com/wiki/Kaidou",
   "wiki"
  ],
  [
   "Kurozumi Orochi",
   "person-kurozumiorochi",
-  "https://one-piecewiki.com/wiki/kurozumi-orochi/",
+  "https://onepiece.fandom.com/wiki/Kurozumi_Orochi",
   "wiki"
  ],
  [
   "King",
   "person-king",
-  "https://one-piecewiki.com/wiki/king/",
+  "https://onepiece.fandom.com/wiki/King",
   "wiki"
  ],
  [
   "Queen",
   "person-queen",
-  "https://one-piecewiki.com/wiki/queen/",
+  "https://onepiece.fandom.com/wiki/Queen",
   "wiki"
  ],
  [
   "Ulti",
   "person-ulti",
-  "https://one-piecewiki.com/wiki/ulti/",
+  "https://onepiece.fandom.com/wiki/Ulti",
   "wiki"
  ],
  [
   "Page One",
   "person-pageone",
-  "https://one-piecewiki.com/wiki/page-one/",
+  "https://onepiece.fandom.com/wiki/Page_One",
   "wiki"
  ],
  [
   "Black Maria",
   "person-blackmaria",
-  "https://one-piecewiki.com/wiki/black-maria/",
+  "https://onepiece.fandom.com/wiki/Black_Maria",
   "wiki"
  ],
  [
   "Sasaki",
   "person-sasaki",
-  "https://one-piecewiki.com/wiki/sasaki/",
+  "https://onepiece.fandom.com/wiki/Sasaki",
   "wiki"
  ],
  [
   "Who’s-Who",
   "person-whoswho",
-  "https://one-piecewiki.com/wiki/whos-who/",
+  "https://onepiece.fandom.com/wiki/Who%27s-Who",
   "wiki"
  ],
  [
   "Babanuki",
   "person-babanuki",
-  "https://one-piecewiki.com/wiki/babanuki/",
+  "https://onepiece.fandom.com/wiki/Babanuki",
   "wiki"
  ],
  [
   "Aramaki",
   "person-aramaki",
-  "https://one-piecewiki.com/wiki/aramaki/",
+  "https://onepiece.fandom.com/wiki/Aramaki",
   "wiki"
  ],
  [
   "Dr. Vegapunk",
   "person-drvegapunk",
-  "https://one-piecewiki.com/wiki/vegapunk/",
+  "https://onepiece.fandom.com/wiki/Vegapunk",
   "wiki"
  ],
  [
@@ -2268,601 +2268,601 @@ const rows=[
  [
   "Emet",
   "person-emet",
-  "https://one-piecewiki.com/wiki/emet/",
+  "https://onepiece.fandom.com/wiki/Emet",
   "wiki"
  ],
  [
   "S-Hawk",
   "person-shawk",
-  "https://one-piecewiki.com/wiki/s-hawk/",
+  "https://onepiece.fandom.com/wiki/S-Hawk",
   "wiki"
  ],
  [
   "S-Snake",
   "person-ssnake",
-  "https://one-piecewiki.com/wiki/s-snake/",
+  "https://onepiece.fandom.com/wiki/S-Snake",
   "wiki"
  ],
  [
   "S-Bear",
   "person-sbear",
-  "https://one-piecewiki.com/wiki/s-bear/",
+  "https://onepiece.fandom.com/wiki/S-Bear",
   "wiki"
  ],
  [
   "S-Shark",
   "person-sshark",
-  "https://one-piecewiki.com/wiki/s-shark/",
+  "https://onepiece.fandom.com/wiki/S-Shark",
   "wiki"
  ],
  [
   "Jaygarcia Saturn",
   "person-jaygarciasaturn",
-  "https://one-piecewiki.com/wiki/jaygarcia-saturn/",
+  "https://onepiece.fandom.com/wiki/Jaygarcia_Saturn",
   "wiki"
  ],
  [
   "Marcus Mars",
   "person-marcusmars",
-  "https://one-piecewiki.com/wiki/marcus-mars/",
+  "https://onepiece.fandom.com/wiki/Marcus_Mars",
   "wiki"
  ],
  [
   "Topman Warcury",
   "person-topmanwarcury",
-  "https://one-piecewiki.com/wiki/topman-warcury/",
+  "https://onepiece.fandom.com/wiki/Topman_Warcury",
   "wiki"
  ],
  [
   "Ethanbaron V. Nusjuro",
   "person-ethanbaronvnusjuro",
-  "https://one-piecewiki.com/wiki/ethanbaron-v-nusjuro/",
+  "https://onepiece.fandom.com/wiki/Ethanbaron_V._Nusjuro",
   "wiki"
  ],
  [
   "Shepherd Ju Peter",
   "person-shepherdjupeter",
-  "https://one-piecewiki.com/wiki/shepherd-ju-peter/",
+  "https://onepiece.fandom.com/wiki/Shepherd_Ju_Peter",
   "wiki"
  ],
  [
   "Doll",
   "person-doll",
-  "https://one-piecewiki.com/wiki/doll/",
+  "https://onepiece.fandom.com/wiki/Doll",
   "wiki"
  ],
  [
   "Bluegrass",
   "person-bluegrass",
-  "https://one-piecewiki.com/wiki/bluegrass/",
+  "https://onepiece.fandom.com/wiki/Bluegrass",
   "wiki"
  ],
  [
   "Vice Admiral Tosa",
   "person-viceadmiraltosa",
-  "https://one-piecewiki.com/wiki/tosa/",
+  "https://onepiece.fandom.com/wiki/Tosa",
   "wiki"
  ],
  [
   "Catarina Devon",
   "person-catarinadevon",
-  "https://one-piecewiki.com/wiki/catarina-devon/",
+  "https://onepiece.fandom.com/wiki/Catarina_Devon",
   "wiki"
  ],
  [
   "Gerd",
   "person-gerd",
-  "https://one-piecewiki.com/wiki/gerd/",
+  "https://onepiece.fandom.com/wiki/Gerd",
   "wiki"
  ],
  [
   "Goldberg",
   "person-goldberg",
-  "https://one-piecewiki.com/wiki/goldberg/",
+  "https://onepiece.fandom.com/wiki/Goldberg",
   "wiki"
  ],
  [
   "Road",
   "person-road",
-  "https://one-piecewiki.com/wiki/road/",
+  "https://onepiece.fandom.com/wiki/Road",
   "wiki"
  ],
  [
   "Stansen",
   "person-stansen",
-  "https://one-piecewiki.com/wiki/stansen/",
+  "https://onepiece.fandom.com/wiki/Stansen",
   "wiki"
  ],
  [
   "Jaguar D. Saul",
   "person-jaguardsaul",
-  "https://one-piecewiki.com/wiki/jaguar-d-saul/",
+  "https://onepiece.fandom.com/wiki/Jaguar_D._Saul",
   "wiki"
  ],
  [
   "Biblo",
   "animal-biblo",
-  "https://one-piecewiki.com/wiki/biblo/",
+  "https://onepiece.fandom.com/wiki/Biblo",
   "wiki"
  ],
  [
   "Loki",
   "person-loki",
-  "https://one-piecewiki.com/wiki/loki/",
+  "https://onepiece.fandom.com/wiki/Loki",
   "wiki"
  ],
  [
   "Harald",
   "person-harald",
-  "https://one-piecewiki.com/wiki/harald/",
+  "https://onepiece.fandom.com/wiki/Harald",
   "wiki"
  ],
  [
   "Ida",
   "person-ida",
-  "https://one-piecewiki.com/wiki/ida/",
+  "https://onepiece.fandom.com/wiki/Ida",
   "wiki"
  ],
  [
   "Estrid",
   "person-estrid",
-  "https://one-piecewiki.com/wiki/estrid/",
+  "https://onepiece.fandom.com/wiki/Estrid",
   "wiki"
  ],
  [
   "Scopper Gaban",
   "person-scoppergaban",
-  "https://one-piecewiki.com/wiki/scopper-gaban/",
+  "https://onepiece.fandom.com/wiki/Scopper_Gaban",
   "wiki"
  ],
  [
   "Ripley",
   "person-ripley",
-  "https://one-piecewiki.com/wiki/ripley/",
+  "https://onepiece.fandom.com/wiki/Ripley",
   "wiki"
  ],
  [
   "Colon",
   "person-colon",
-  "https://one-piecewiki.com/wiki/colon/",
+  "https://onepiece.fandom.com/wiki/Colon",
   "wiki"
  ],
  [
   "Figarland Shamrock",
   "person-figarlandshamrock",
-  "https://one-piecewiki.com/wiki/figarland-shamrock/",
+  "https://onepiece.fandom.com/wiki/Figarland_Shamrock",
   "wiki"
  ],
  [
   "Gunko",
   "person-gunko",
-  "https://one-piecewiki.com/wiki/manmayer-gunko/",
+  "https://onepiece.fandom.com/wiki/Manmayer_Gunko",
   "wiki"
  ],
  [
   "Sommers",
   "person-sommers",
-  "https://one-piecewiki.com/wiki/shepherd-sommers/",
+  "https://onepiece.fandom.com/wiki/Shepherd_Sommers",
   "wiki"
  ],
  [
   "Killingham",
   "person-killingham",
-  "https://one-piecewiki.com/wiki/rimoshifu-killingham/",
+  "https://onepiece.fandom.com/wiki/Rimoshifu_Killingham",
   "wiki"
  ],
  [
   "Rocks D. Xebec",
   "person-rocksdxebec",
-  "https://one-piecewiki.com/wiki/rocks-d-xebec/",
+  "https://onepiece.fandom.com/wiki/Rocks_D._Xebec",
   "wiki"
  ],
  [
   "Mother Carmel",
   "person-mothercarmel",
-  "https://one-piecewiki.com/wiki/carmel/",
+  "https://onepiece.fandom.com/wiki/Carmel",
   "wiki"
  ],
  [
   "Nico Olvia",
   "person-nicoolvia",
-  "https://one-piecewiki.com/wiki/nico-olvia/",
+  "https://onepiece.fandom.com/wiki/Nico_Olvia",
   "wiki"
  ],
  [
   "Clover",
   "person-clover",
-  "https://one-piecewiki.com/wiki/clou-d-clover/",
+  "https://onepiece.fandom.com/wiki/Clou_D._Clover",
   "wiki"
  ],
  [
   "Spandine",
   "person-spandine",
-  "https://one-piecewiki.com/wiki/spandine/",
+  "https://onepiece.fandom.com/wiki/Spandine",
   "wiki"
  ],
  [
   "Roji",
   "person-roji",
-  "https://one-piecewiki.com/wiki/roji/",
+  "https://onepiece.fandom.com/wiki/Roji",
   "wiki"
  ],
  [
   "Oran",
   "person-oran",
-  "https://one-piecewiki.com/wiki/oran/",
+  "https://onepiece.fandom.com/wiki/Oran",
   "wiki"
  ],
  [
   "Vinsmoke Sora",
   "person-vinsmokesora",
-  "https://one-piecewiki.com/wiki/vinsmoke-sora/",
+  "https://onepiece.fandom.com/wiki/Vinsmoke_Sora",
   "wiki"
  ],
  [
   "Cosette",
   "person-cosette",
-  "https://one-piecewiki.com/wiki/cosette/",
+  "https://onepiece.fandom.com/wiki/Cosette",
   "wiki"
  ],
  [
   "Lami",
   "person-lami",
-  "https://one-piecewiki.com/wiki/trafalgar-lami/",
+  "https://onepiece.fandom.com/wiki/Trafalgar_Lami",
   "wiki"
  ],
  [
   "Aruyutayan V",
   "person-aruyutayanv",
-  "https://one-piecewiki.com/wiki/aruyutayan-v/",
+  "https://onepiece.fandom.com/wiki/Aruyutayan_V",
   "wiki"
  ],
  [
   "Donquixote Rosinante",
   "person-donquixoterosinante",
-  "https://one-piecewiki.com/wiki/donquixote-rosinante/",
+  "https://onepiece.fandom.com/wiki/Donquixote_Rosinante",
   "wiki"
  ],
  [
   "Diez Barrels",
   "person-diezbarrels",
-  "https://one-piecewiki.com/wiki/diez-barrels/",
+  "https://onepiece.fandom.com/wiki/Diez_Barrels",
   "wiki"
  ],
  [
   "Thalassa Lucas",
   "person-thalassalucas",
-  "https://one-piecewiki.com/wiki/thalassa-lucas/",
+  "https://onepiece.fandom.com/wiki/Thalassa_Lucas",
   "wiki"
  ],
  [
   "Cezar",
   "person-cezar",
-  "https://one-piecewiki.com/wiki/cezar/",
+  "https://onepiece.fandom.com/wiki/Cezar",
   "wiki"
  ],
  [
   "Ramen",
   "person-ramen",
-  "https://one-piecewiki.com/wiki/ramen/",
+  "https://onepiece.fandom.com/wiki/Ramen",
   "wiki"
  ],
  [
   "Uholisia",
   "person-uholisia",
-  "https://one-piecewiki.com/wiki/uholisia/",
+  "https://onepiece.fandom.com/wiki/Uholisia",
   "wiki"
  ],
  [
   "Ginny",
   "person-ginny",
-  "https://one-piecewiki.com/wiki/ginny/",
+  "https://onepiece.fandom.com/wiki/Ginny",
   "wiki"
  ],
  [
   "Figarland Garling",
   "person-figarlandgarling",
-  "https://one-piecewiki.com/wiki/figarland-garling/",
+  "https://onepiece.fandom.com/wiki/Figarland_Garling",
   "wiki"
  ],
  [
   "Eris",
   "person-eris",
-  "https://one-piecewiki.com/wiki/davy-d-eris/",
+  "https://onepiece.fandom.com/wiki/Davy_D._Eris",
   "wiki"
  ],
  [
   "Shiki",
   "person-shiki",
-  "https://one-piecewiki.com/wiki/shiki/",
+  "https://onepiece.fandom.com/wiki/Shiki",
   "wiki"
  ],
  [
   "Portgas D. Rouge",
   "person-portgasdrouge",
-  "https://one-piecewiki.com/wiki/portgas-d-rouge/",
+  "https://onepiece.fandom.com/wiki/Portgas_D._Rouge",
   "wiki"
  ],
  [
   "Shanba",
   "person-shanba",
-  "https://one-piecewiki.com/wiki/shanba/",
+  "https://onepiece.fandom.com/wiki/Shanba",
   "wiki"
  ],
  [
   "Clapp",
   "person-clapp",
-  "https://one-piecewiki.com/wiki/clapp/",
+  "https://onepiece.fandom.com/wiki/Clapp",
   "wiki"
  ],
  [
   "Bekori",
   "person-bekori",
-  "https://one-piecewiki.com/wiki/bekori/",
+  "https://onepiece.fandom.com/wiki/Bekori",
   "wiki"
  ],
  [
   "Bulldog",
   "person-bulldog",
-  "https://one-piecewiki.com/wiki/bulldog/",
+  "https://onepiece.fandom.com/wiki/Bulldog",
   "wiki"
  ],
  [
   "Conney",
   "person-conney",
-  "https://one-piecewiki.com/wiki/conney/",
+  "https://onepiece.fandom.com/wiki/Conney",
   "wiki"
  ],
  [
   "Alpha",
   "person-alpha",
-  "https://one-piecewiki.com/wiki/alpha/",
+  "https://onepiece.fandom.com/wiki/Alpha",
   "wiki"
  ],
  [
   "Gyogyo",
   "person-gyogyo",
-  "https://one-piecewiki.com/wiki/gyogyo/",
+  "https://onepiece.fandom.com/wiki/Gyogyo",
   "wiki"
  ],
  [
   "Terry Gilteo",
   "person-terrygilteo",
-  "https://one-piecewiki.com/wiki/terry-gilteo/",
+  "https://onepiece.fandom.com/wiki/Terry_Gilteo",
   "wiki"
  ],
  [
   "Jerry",
   "person-jerry",
-  "https://one-piecewiki.com/wiki/jerry/",
+  "https://onepiece.fandom.com/wiki/Jerry",
   "wiki"
  ],
  [
   "Kuina",
   "person-kuina",
-  "https://one-piecewiki.com/wiki/shimotsuki-kuina/",
+  "https://onepiece.fandom.com/wiki/Shimotsuki_Kuina",
   "wiki"
  ],
  [
   "Koushirou",
   "person-koushirou",
-  "https://one-piecewiki.com/wiki/shimotsuki-koushirou/",
+  "https://onepiece.fandom.com/wiki/Shimotsuki_Koushirou",
   "wiki"
  ],
  [
   "Shimotsuki Kozaburo",
   "person-shimotsukikozaburo",
-  "https://one-piecewiki.com/wiki/shimotsuki-kouzaburou/",
+  "https://onepiece.fandom.com/wiki/Shimotsuki_Kouzaburou",
   "wiki"
  ],
  [
   "Bunny Joe",
   "person-bunnyjoe",
-  "https://one-piecewiki.com/wiki/bunny-joe/",
+  "https://onepiece.fandom.com/wiki/Bunny_Joe",
   "wiki"
  ],
  [
   "Curly Dadan",
   "person-curlydadan",
-  "https://one-piecewiki.com/wiki/curly-dadan/",
+  "https://onepiece.fandom.com/wiki/Curly_Dadan",
   "wiki"
  ],
  [
   "Dogra",
   "person-dogra",
-  "https://one-piecewiki.com/wiki/dogra/",
+  "https://onepiece.fandom.com/wiki/Dogra",
   "wiki"
  ],
  [
   "Magura",
   "person-magura",
-  "https://one-piecewiki.com/wiki/magra/",
+  "https://onepiece.fandom.com/wiki/Magra",
   "wiki"
  ],
  [
   "Bluejam",
   "person-bluejam",
-  "https://one-piecewiki.com/wiki/bluejam/",
+  "https://onepiece.fandom.com/wiki/Bluejam",
   "wiki"
  ],
  [
   "Porchemy",
   "person-porchemy",
-  "https://one-piecewiki.com/wiki/porchemy/",
+  "https://onepiece.fandom.com/wiki/Porchemy",
   "wiki"
  ],
  [
   "Stelly",
   "person-stelly",
-  "https://one-piecewiki.com/wiki/sterry/",
+  "https://onepiece.fandom.com/wiki/Sterry",
   "wiki"
  ],
  [
   "Outlook III",
   "person-outlookiii",
-  "https://one-piecewiki.com/wiki/outlook-iii/",
+  "https://onepiece.fandom.com/wiki/Outlook_III",
   "wiki"
  ],
  [
   "Saint Jalmack",
   "person-saintjalmack",
-  "https://one-piecewiki.com/wiki/jalmack/",
+  "https://onepiece.fandom.com/wiki/Jalmack",
   "wiki"
  ],
  [
   "Abdullah",
   "person-abdullah",
-  "https://one-piecewiki.com/wiki/abdullah/",
+  "https://onepiece.fandom.com/wiki/Abdullah",
   "wiki"
  ],
  [
   "Jeet",
   "person-jeet",
-  "https://one-piecewiki.com/wiki/jeet/",
+  "https://onepiece.fandom.com/wiki/Jeet",
   "wiki"
  ],
  [
   "Kitton",
   "person-kitton",
-  "https://one-piecewiki.com/wiki/kitton/",
+  "https://onepiece.fandom.com/wiki/Kitton",
   "wiki"
  ],
  [
   "Taroimo",
   "animal-taroimo",
-  "https://one-piecewiki.com/wiki/taroimo/",
+  "https://onepiece.fandom.com/wiki/Taroimo",
   "wiki"
  ],
  [
   "Dr. Tsukimi",
   "person-drtsukimi",
-  "https://one-piecewiki.com/wiki/tsukimi/",
+  "https://onepiece.fandom.com/wiki/Tsukimi",
   "wiki"
  ],
  [
   "Spacey",
   "person-spacey",
-  "https://one-piecewiki.com/wiki/spacey/",
+  "https://onepiece.fandom.com/wiki/Spacey",
   "wiki"
  ],
  [
   "Cosmo",
   "person-cosmo",
-  "https://one-piecewiki.com/wiki/cosmo/",
+  "https://onepiece.fandom.com/wiki/Cosmo",
   "wiki"
  ],
  [
   "Galaxy",
   "person-galaxy",
-  "https://one-piecewiki.com/wiki/galaxy/",
+  "https://onepiece.fandom.com/wiki/Galaxy",
   "wiki"
  ],
  [
   "Macro",
   "person-macro",
-  "https://one-piecewiki.com/wiki/macro/",
+  "https://onepiece.fandom.com/wiki/Macro",
   "wiki"
  ],
  [
   "Belo Betty",
   "person-belobetty",
-  "https://one-piecewiki.com/wiki/belo-betty/",
+  "https://onepiece.fandom.com/wiki/Belo_Betty",
   "wiki"
  ],
  [
   "Karasu",
   "person-karasu",
-  "https://one-piecewiki.com/wiki/karasu/",
+  "https://onepiece.fandom.com/wiki/Karasu",
   "wiki"
  ],
  [
   "Morley",
   "person-morley",
-  "https://one-piecewiki.com/wiki/morley/",
+  "https://onepiece.fandom.com/wiki/Morley",
   "wiki"
  ],
  [
   "Lindbergh",
   "person-lindbergh",
-  "https://one-piecewiki.com/wiki/lindbergh/",
+  "https://onepiece.fandom.com/wiki/Lindbergh",
   "wiki"
  ],
  [
   "Pekkori",
   "person-pekkori",
-  "https://one-piecewiki.com/wiki/pekkori/",
+  "https://onepiece.fandom.com/wiki/Pekkori",
   "wiki"
  ],
  [
   "Sancrin",
   "person-sancrin",
-  "https://one-piecewiki.com/wiki/sancrin/",
+  "https://onepiece.fandom.com/wiki/Sancrin",
   "wiki"
  ],
  [
   "Imu",
   "person-imu",
-  "https://one-piecewiki.com/wiki/nerona-imu/",
+  "https://onepiece.fandom.com/wiki/Nerona_Imu",
   "wiki"
  ],
  [
   "Hibari",
   "person-hibari",
-  "https://one-piecewiki.com/wiki/hibari/",
+  "https://onepiece.fandom.com/wiki/Hibari",
   "wiki"
  ],
  [
   "Kujaku",
   "person-kujaku",
-  "https://one-piecewiki.com/wiki/kujaku/",
+  "https://onepiece.fandom.com/wiki/Kujaku",
   "wiki"
  ],
  [
   "Prince Grus",
   "person-princegrus",
-  "https://one-piecewiki.com/wiki/prince-grus/",
+  "https://onepiece.fandom.com/wiki/Prince_Grus",
   "wiki"
  ],
  [
   "Avalo Pizarro",
   "person-avalopizarro",
-  "https://one-piecewiki.com/wiki/avalo-pizarro/",
+  "https://onepiece.fandom.com/wiki/Avalo_Pizarro",
   "wiki"
  ],
  [
   "Vasco Shot",
   "person-vascoshot",
-  "https://one-piecewiki.com/wiki/vasco-shot/",
+  "https://onepiece.fandom.com/wiki/Vasco_Shot",
   "wiki"
  ],
  [
   "Sanjuan Wolf",
   "person-sanjuanwolf",
-  "https://one-piecewiki.com/wiki/sanjuan-wolf/",
+  "https://onepiece.fandom.com/wiki/Sanjuan_Wolf",
   "wiki"
  ],
  [
   "Ochoku",
   "person-ochoku",
-  "https://one-piecewiki.com/wiki/ochoku/",
+  "https://onepiece.fandom.com/wiki/Ochoku",
   "wiki"
  ],
  [
   "Hakugan",
   "person-hakugan",
-  "https://one-piecewiki.com/wiki/hakugan/",
+  "https://onepiece.fandom.com/wiki/Hakugan",
   "wiki"
  ],
  [
   "McKinley",
   "person-mckinley",
-  "https://one-piecewiki.com/wiki/mckinley/",
+  "https://onepiece.fandom.com/wiki/McKinley",
   "wiki"
  ],
  [
   "Hototogisu",
   "person-hototogisu",
-  "https://one-piecewiki.com/wiki/hototogisu/",
+  "https://onepiece.fandom.com/wiki/Hototogisu",
   "wiki"
  ]
 ]

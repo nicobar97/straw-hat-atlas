@@ -40,7 +40,7 @@ The original planning notes below are retained for further visual review. Some i
 
 ### Reference notes
 
-The [atlas reading guides](../src/data/lore.js) give chapter ranges. Costume references include OPwiki’s galleries for [Luffy](https://opwiki.org/wiki/Monkey_D._Ruffys_Kleidung), [Zoro](https://opwiki.org/wiki/Lorenor_Zorros_Kleidung), [Nami](https://opwiki.org/wiki/Namis_Kleidung), [Franky](https://opwiki.org/wiki/Frankys_Kleidung), [Brook](https://opwiki.org/wiki/Brooks_Kleidung) and [Jinbe](https://opwiki.org/wiki/Jinbeis_Kleidung). The Onigashima disguises follow [chapter 978](https://onepiecewiki.org/chapters/one-piece-978) and [episode 983](https://www.youtube.com/watch?v=zWtwAiVatBo). See also [Egghead chapter 1092](https://onepiecewiki.org/chapters/one-piece-1092) and [chapter 1108](https://onepiecewiki.org/chapters/one-piece-1108).
+The [atlas reading guides](../src/data/lore.js) give chapter ranges. Costume references include Fandom’s appearance sections for [Luffy](https://onepiece.fandom.com/wiki/Monkey_D._Luffy#Appearance), [Zoro](https://onepiece.fandom.com/wiki/Roronoa_Zoro#Appearance), [Nami](https://onepiece.fandom.com/wiki/Nami#Appearance), [Franky](https://onepiece.fandom.com/wiki/Franky#Appearance), [Brook](https://onepiece.fandom.com/wiki/Brook#Appearance) and [Jinbe](https://onepiece.fandom.com/wiki/Jinbe#Appearance). The Onigashima disguises follow [chapter 978](https://onepiece.fandom.com/wiki/Chapter_978) and [episode 983](https://www.youtube.com/watch?v=zWtwAiVatBo). See also [Egghead chapter 1092](https://onepiece.fandom.com/wiki/Chapter_1092) and [chapter 1108](https://onepiece.fandom.com/wiki/Chapter_1108).
 
 ## Original per-character plan
 

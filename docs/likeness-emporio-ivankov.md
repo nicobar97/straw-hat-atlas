@@ -1,6 +1,6 @@
 # 214 · Emporio Ivankov · person-emporioivankov
 
-[Wiki performance](https://one-piecewiki.com/wiki/emporio-ivankov/) · [Before face](../reference/.work/cast/v2-before-face/Emporio-Ivankov.jpg) · [Before body](../reference/.work/cast/v2-before/Emporio-Ivankov.jpg)
+[Wiki performance](https://onepiece.fandom.com/wiki/Emporio_Ivankov) · [Before face](../reference/.work/cast/v2-before-face/Emporio-Ivankov.jpg) · [Before body](../reference/.work/cast/v2-before/Emporio-Ivankov.jpg)
 
 The starting figure has a closed smile and short fringe, no stage makeup, black trousers, a belt and raised fists. The reference shows a large open singing mouth, black star lashes, violet lipstick, curls, a red and gold crown, microphone, pearl necklace, skull tattoo, fishnets and pink boots. Crown to chin spans roughly 230/459 versus 90/248. The reference ankle separation is about 111/459 versus 78/248.
 

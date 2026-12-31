@@ -1,6 +1,6 @@
 # 62 · Laboon · animal-laboon
 
-[Wiki study](https://one-piecewiki.com/wiki/laboon/) · [Before body](../reference/.work/cast/v2-before/Laboon.jpg) · [Before face](../reference/.work/cast/v2-before-face/Laboon.jpg)
+[Wiki study](https://onepiece.fandom.com/wiki/Laboon) · [Before body](../reference/.work/cast/v2-before/Laboon.jpg) · [Before face](../reference/.work/cast/v2-before-face/Laboon.jpg)
 
 The starting model has parallel scratches, no painted crest, high round eyes and an open red oval mouth. Eye separation is 78/141 of head width versus 285/344 in the reference. The reference shows irregular branching scars beneath an asymmetric painted skull, a straw hat with a tilted band, four bones, low oval eyes and a narrow tooth row. The sea covers the lower jaw and hides the fins and tail. The existing Twin Cape and Brook scenes supply their own crest.
 

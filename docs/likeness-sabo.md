@@ -1,6 +1,6 @@
 # 287 · Sabo · person-sabo
 
-[Wiki](https://one-piecewiki.com/wiki/sabo/) · [Standing drawing](https://static.zerochan.net/Sabo.1024.3424174.webp) · [Before face](../reference/.work/cast/v2-before-face/Sabo.jpg) · [Before body](../reference/.work/cast/v2-before/Sabo.jpg)
+[Wiki](https://onepiece.fandom.com/wiki/Sabo) · [Standing drawing](https://static.zerochan.net/Sabo.1024.3424174.webp) · [Before face](../reference/.work/cast/v2-before-face/Sabo.jpg) · [Before body](../reference/.work/cast/v2-before/Sabo.jpg)
 
 The starting figure has small eyes, round gold goggles, a black shirt, ungloved hands, fire and floor-length trousers. The wiki has wide eyes beneath a shadowed brim, a burn around his left eye, angular blue goggles, white ruffles, a double-breasted blue waistcoat and lowered brown gloves. The secondary image shows boot tops around 55/310 above the soles versus about 13/400. Ankle separation around 76/310 versus 58/400. Use the wiki stance and a lowered pipe in the left hand.
 
