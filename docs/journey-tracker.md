@@ -1,6 +1,15 @@
 # Journey Mode handoff
 
-Saved 31 December 2026, Europe/Rome. The expanded journey is paused at the user's request. The current task is the East Blue projection defect. Resume the wider checklist only on a new request.
+Saved 31 December 2026, Europe/Rome. The user confirmed the East Blue fix. The requested Fish-Man Island and Zou follow-up is complete. Resume the wider Journey Mode checklist only on a new request.
+
+## Latest fixes and review links
+
+- **East Blue** — `2245079` corrected globe proportions while preserving the original chart shoreline. The user confirmed the result.
+- **Fish-Man Island** — [Dive from Sabaody](http://localhost:4187/?place=26&scene=dive) · [Enter the bubble](http://localhost:4187/?place=26&scene=sail) · [Arrive](http://localhost:4187/?place=27&scene=visit) · [Surface](http://localhost:4187/?place=27&scene=surface). The Sunny descends west of the cliffs, follows a submerged reef passage to the southern shore, crosses the chart seam under the Red Line and rises in open water on the New World side. The cutaway and berth are based on the atlas models. The source chart does not resolve an underwater channel at ship scale.
+- **Zou** — [Sail from Dressrosa](http://localhost:4187/?place=29&scene=sail) · [Moor beside Zunesha](http://localhost:4187/?place=30&scene=visit) · [Leave for Totto Land](http://localhost:4187/?place=30&scene=sail). The Sunny ties up beside the western foreleg, facing the trunk. Its center is now 31.3 model units from Zunesha’s center, previously about 54.
+- The passage, reef and shared moorings first landed in `3cac94f` alongside concurrent work. `9a2fbf0` aligned the two projections, ship motion and camera. `ebfb48b` cleared the inspection camera, lowered the Sunny to the waterline and enlarged the bubble to fit the full hull. Both vessels at each stop remain available for inspection.
+- Verified with `npm run build` (includes typecheck), `test:travel`, `test:route-render`, `test:depth`, `test:seas`, `node tests/ships.mjs` and `node tests/harbor.mjs`. The build retains the Vite large-chunk warning. `tests/passages.mjs` samples both projections against the Red Line, the bubble, the trunk and all four legs. `tests/harbor.mjs` checks the moving hull and deck selection.
+- Checked the live scenes on desktop Chromium and mobile WebKit, plus both inspection views and their Sunny deck links. Local captures are in `reference/.work/journey/` under `approach-before`, `approach2`, `approach3`, `arrivals-final` and `manual4`. No new full-voyage frame audit was run.
 
 ## Source and constraints
 
@@ -28,7 +37,7 @@ The original simulation covered 139 scenes and 43 fights. The new timeline has 2
 - Passed playback across 35 stops and 46 fights, including a clean staged snapshot. The travel and route-render suites passed after the fight changes. The move suite checked 302 moves and 451 outfit pairings.
 - The motion suite passed in Chromium and WebKit, including reduced motion. Directory and landmark tests passed before Blue Station and Yuba were added. Recheck these after final changes.
 - Reviewed 92 fight stills, targeted follow-up frames, model front, back, overhead and lightweight previews, and sample landmark cameras. The final comprehensive rerender remains outstanding.
-- The concurrent untracked `src/scene/characters/crew/kuma.js` needed a local fix for an invalid vertex stride on miniatures. The two paw scenes use a separate warlord pose. The standalone model file belongs to the concurrent character work and is excluded from these commits.
+- The miniature vertex stride fix in `src/scene/characters/crew/kuma.js` is saved in `3cac94f` with the concurrent character work. The two paw scenes use a separate warlord pose.
 
 ## Next run
 
