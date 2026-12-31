@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 27 needs correction · 438 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 28 needs correction · 437 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -484,7 +484,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 203 | Sentomaru | `person-sentomaru` | [study](https://one-piecewiki.com/wiki/sentomaru/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 204 | Boa Hancock | `person-boahancock` | [study](https://one-piecewiki.com/wiki/boa-hancock/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 204 | Boa Hancock | `person-boahancock` | [study](https://one-piecewiki.com/wiki/boa-hancock/) | needs correction | Stern gaze, dark irises and center part | White cape, gold fringe, pink sash and patterned skirt | Ankles 83/400 vs 62/315, head 52/400 vs 33/315 | Snake earrings, gold clasp and scale cuffs | Right hand on hip, both soles at zero | Head size, cuff scales, shading, hair coverage and skirt design differ | [record](likeness-boa-hancock.md) |
 | pending |  |  |  |  |  |  |  |
 | 205 | Boa Sandersonia | `person-boasandersonia` | [study](https://one-piecewiki.com/wiki/boa-sandersonia/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
