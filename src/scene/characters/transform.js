@@ -107,7 +107,7 @@ export function transform(root,name,key,look){
         const a=dark?i*.466-.918:i*.427-.579,x=s*(.708+(dark?1.548:1.946)*Math.cos(a)),y=5.171+1.876*Math.sin(a)
         const c=dark?0x762e49:0xffd0ad
         const arm=joint(q,parts,'Fleur arm',s*.349,5.251,-.093)
-        sweep(arm,c,[[s*.349,5.251,-.093,.138],[x*.632,(5.1+y)/2,-.394,dark?.129:.183],[x,y,-.367,dark?.079:.112]])
+        sweep(arm,c,[[s*.349,5.251,-.093,.138],[x*(i%2?.593:.67),(5.1+y)/2,i%2?-.54:-.309,dark?.129:.183],[x,y,-.367,dark?.079:.112]])
         const palm=hand(arm,parts,[x,y,-.367],s,s*(Math.PI/2+a),c)
         palm.scale.setScalar(dark?1.27:1.55)
       }

@@ -40,7 +40,7 @@ export function createPanel(
     clear()
     panel.hidden = true
     panel.className = ''
-    if (restore) {
+    if (restore && panel.isConnected) {
       const target =
         opener?.isConnected && !opener.matches(':disabled')
           ? opener

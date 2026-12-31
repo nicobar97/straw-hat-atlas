@@ -4,6 +4,7 @@ import {sides,shade} from '../shapes.js'
 
 export function emperorPortrait(p,d){
   const {name,skin,parts,hair}=d
+  const agent=d.basePose&&name==='Rob Lucci'
   const red=name==='Shanks',clown=name==='Buggy',teach=name==='Marshall D. Teach'
   const mom=name==='Charlotte Linlin',white=name==='Edward Newgate',kaido=name==='Kaido'
   if(red||kaido)p.ball(hair,0,.423,-.025,.704,.506,.681)
@@ -31,12 +32,12 @@ export function emperorPortrait(p,d){
   face(q,'Zoro',skin,({pen,oval,fill,eyeLine,noseBase,mouth})=>{
     if(red)for(let i=0;i<3;i++){
       const x=.106+i*.044
-      pen(0x9e4236,.009,[[x+.068,.209-i*.018],[x,.01],[x-.048,-.187+i*.017]],.004)
+      pen(0x9e4236,.009,[[x-.033,.209-i*.018],[x+.043,.01],[x+.117,-.187+i*.017]],.004)
     }
     for(const s of sides){
       const x=s*.175,y=eyeLine-.046
-      const h=clown?.065:mom?.054:teach?.045:young?.062:relaxed?.028:senior?.032:.041
-      const arc=(u,t)=>[s*(.064+.225*u),y+(relaxed?.019:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
+      const h=agent?.022:red?.026:clown?.065:mom?.054:teach?.045:young?.062:relaxed?.028:senior?.032:.041
+      const arc=(u,t)=>[s*(red?.084+.182*u:.064+.225*u),y+(red?.029:relaxed?.019:young?.038:.075)*(u-.5)+Math.sin(Math.PI*u)*h*t]
       if(name==='Bon Clay')oval(0x169674,x,y+.04,.139,.085,.005)
       if(mom||clown)oval(mom?0x852456:0x256fa6,x,y+.019,.128,.09,.005)
       fill('white',(u,t)=>arc(u,t*2-1),.01)
@@ -46,7 +47,8 @@ export function emperorPortrait(p,d){
       oval('white',x-.006,y+.009,.005,.006,.023)
       pen(ink,.009,[0,.3,.65,1].map(u=>arc(u,1)),.016)
       pen(ink,.004,[0,.4,.7,1].map(u=>arc(u,-1)),.014)
-      pen(red?hair:ink,kaido?.029:.018,[[s*.042,.031],[s*.14,.075],[s*.264,.127],[s*.324,.106]])
+      if(red)pen(ink,.011,[[s*.064,.002],[s*.154,.027],[s*.278,.068]])
+      else pen(ink,kaido?.029:.018,[[s*.042,.031],[s*.14,.075],[s*.264,.127],[s*.324,.106]])
       if(mom)for(let i=0;i<4;i++)pen(ink,.007,[[s*(.21+i*.024),.055],[s*(.232+i*.026),.105]])
       if(!red&&!clown){
         pen(shade(skin,.548),.004,[[s*.071,.036],[s*.183,h+.025],[s*.282,.064]])
@@ -117,7 +119,16 @@ export function emperorPortrait(p,d){
         const u=.5+i*.115
         pen(ink,teach&&(i===-2||i===1)?.027:.002,[smile(u,-.023),smile(u,.05)],.025)
       }
-    }else pen(ink,.006,[[-.151,mouth+.022],[0,mouth],[.143,mouth+(red?.037:.012)]])
+    }else if(red){
+      pen(ink,.006,[[-.17,mouth-.012],[-.145,mouth+.004],[0,mouth],[.145,mouth+.004],[.17,mouth-.012]])
+      for(const s of sides)for(let i=0;i<7;i++){
+        const x=s*(.018+i*.02)
+        pen(ink,.003,[[x,mouth+.027],[x+s*.004,mouth+.043]])
+      }
+    }else if(agent){
+      pen(ink,.008,[[-.108,mouth-.017],[0,mouth],[.108,mouth-.017]])
+      for(const s of sides)pen(ink,.012,[[s*.094,mouth-.045],[s*.074,-.414],[0,-.463]])
+    }else pen(ink,.006,[[-.151,mouth+.022],[0,mouth],[.143,mouth+.012]])
   })
   if(clown)q.ball('red',0,-.156,.473,.112)
   for(const s of sides){

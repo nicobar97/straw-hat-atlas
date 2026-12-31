@@ -43,6 +43,9 @@ export const outposts={
       const x=j*.293
       box(x,.166,0,.082,.518,.346,0x898c95)
       box(x,.027,0,.119,.149,.397,0x747c8a)
+      // Dark spring course and a projecting snow cap separate each pier.
+      box(x,.199,0,.104,.026,.376,0x606a7c)
+      box(x,.216,0,.113,.013,.387,snow)
       if(j<4){
         const vault=new T.Shape()
         vault.moveTo(-.119,.41);vault.lineTo(-.119,.22)

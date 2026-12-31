@@ -1,3 +1,5 @@
+import { DebugMenu } from '../features/atlas/debug'
+
 function MapCanvas() {
   return (
     <>
@@ -131,6 +133,7 @@ export default function Atlas() {
       <main id="atlas">
         <MapCanvas />
         <MapControls />
+        <DebugMenu />
         <JourneyDock />
         <aside id="panel" hidden></aside>
         <dialog id="travel" aria-labelledby="travelTitle"></dialog>

@@ -1,5 +1,5 @@
 import {around,shade,sides} from './shapes.js'
-import {sweep,surface,sample} from './crew/sculpt.js'
+import {joint,sweep,surface,sample} from './crew/sculpt.js'
 import {emit} from './effects.js'
 
 function eyes(q,x,y,z,r){
@@ -131,15 +131,16 @@ export function avian(p,parts,name,c){
     sweep(p,'gold',[[s*.207,h,.053,.133],[s*.285,h*.533,-.121,.074],[s*.267,.154,.143,.071]])
     for(let j=-1;j<=1;j++)sweep(p,'gold',[[s*.267,.151,.117,.069],[s*.267+j*.131,.089,.377,.053],[s*.267+j*.192,.016,.403,0]])
     const span=small?1.737:monster?3.836:phoenix?3.467:2.814
+    const wing=joint(p,parts,'Flight feathers',s*.282,h,-.14)
     for(let i=0;i<15;i++){
       const t=i/14,x=.282+t*span*.503
-      const end=[s*(.776+span*t),h-.577+t*(monster?2.939:phoenix?3.11:1.888),-1.11+.469*t]
-      sweep(p,i%2?c:shade(c,.824),[[s*x,h+t*.894,-.141,.171],[s*(x+.236),h-.054+t*1.075,-.552,.214],[...end,0]])
-      p.ball(c,s*x,h+t*.894,-.092,.236,.184,.236)
+      const end=[s*(.776+span*t),h-.577+t*(monster?3.364:phoenix?3.56:2.276)+.32*Math.sin(Math.PI*t),-1.11+.469*t-.25*t*t]
+      sweep(wing,i%2?c:shade(c,.824),[[s*x,h+t*.894,-.141,.171],[s*(x+.236),h-.054+t*1.075,-.552,.214],[...end,0]])
+      wing.ball(c,s*x,h+t*.894,-.092,.236,.184,.236)
       if(phoenix){
         const root=[s*x,h+t*.894,-.141]
-        sweep(p,i%3?0x46ecff:'gold',[[...root,.089],[s*(x+.513),h+.124+t*1.43,-.587,.081],[...end,0]])
-        emit(p,'fire',...end,.32,.938,'sky','gold')
+        sweep(wing,i%3?0x46ecff:'gold',[[...root,.089],[s*(x+.513),h+.124+t*1.43,-.587,.081],[...end,0]])
+        emit(wing,'fire',...end,.32,.938,'sky','gold')
       }
     }
   }
@@ -158,4 +159,49 @@ export function pelt(p,c,x,y,z,w,h,d){
       return [x+(w+.008)*Math.sin(l)*Math.cos(b),y+(h+.008)*Math.sin(b),z+(d+.008)*Math.cos(l)*Math.cos(b)]
     })
   })
+}
+
+// Lassoo's long receiver sits between the legs. Its rear bell and front
+// collar follow the spine, with a matching handle and lock on each flank.
+export function lassoo(p,parts){
+  const fur=0xd6c284,metal=0xa49b68,edge=0xd2c98c,dark=0x62563a
+  const y=.86
+  p.rod(metal,[0,y,-1.19],[0,y,1.05],.408,.502)
+  p.ball(fur,0,y,-1.22,.458,.464,.338)
+  p.ball(fur,0,y,1.032,.47,.461,.433)
+  for(const z of [-1.17,-.956,-.746,.864,1.02]){
+    const r=z<0?.438:.501
+    p.ring(edge,0,y,z,r,.057)
+    p.ring(dark,0,y,z-.061,r-.008,.018)
+  }
+  p.line(fur,.052,[0,1.2,-1.327],[0,1.42,-1.395],[.044,1.46,-1.236])
+  for(const s of sides){
+    const x=s*.48
+    p.line(edge,.053,[x,y,.533],[x,1.358,.39],[s*.337,1.708,.176],[s*.337,1.638,-.065],[x,y,-.418])
+    p.rod(metal,[s*.29,y,.08],[s*.547,y,.08],.343)
+    p.rod(edge,[s*.54,y,.08],[s*.596,y,.08],.296)
+    for(const [dy,dz] of [[.078,.119],[.078,-.119],[-.093,0]])p.ball('ink',s*.595,y+dy,.08,.019,.062,.047)
+    for(const j of sides){
+      const hip=j>0?.947:-.947,foot=hip+s*j*.077+.053
+      sweep(p,fur,[[s*.312,.782,hip,.117],[s*.344,.478,hip-j*.044,.085],[s*.354,.266,foot-.089,.068],[s*.355,.078,foot,.061]])
+      p.ball(fur,s*.355,.079,foot+.048,.101,.079,.149)
+      for(const i of [-1,0,1])p.ball(fur,s*.355+i*.056,.054,foot+.146,.041,.054,.072)
+    }
+  }
+  const h=parts(p.group('Head',0,1.137,1.434))
+  h.ball(fur,0,0,0,.446,.411,.492)
+  h.ball(fur,0,.045,.434,.341,.282,.471)
+  h.ball('wine',0,.177,.822,.14,.081,.104)
+  h.ball('ink',0,-.179,.576,.294,.159,.246)
+  for(let i=-3;i<=3;i++){
+    const x=i*.076,z=.798-.011*i*i
+    h.rod('cream',[x,-.08,z],[x,-.177,z+.004],.044,0,5)
+  }
+  sweep(h,'rose',[[0,-.215,.664,.129],[0,-.287,.863,.128],[0,-.432,.994,.109],[0,-.518,1.009,.045]])
+  for(const s of sides){
+    h.ball(shade(fur,.8),s*.422,-.161,-.011,.142,.394,.211).rotation.z=s*.189
+    h.ball('white',s*.299,.209,.317,.087,.074,.071)
+    h.ball('ink',s*.292,.21,.376,.044,.052,.031)
+    h.rod(dark,[s*.193,.237,.41],[s*.369,.294,.259],.023,.014)
+  }
 }

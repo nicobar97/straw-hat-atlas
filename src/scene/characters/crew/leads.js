@@ -1,3 +1,5 @@
+import {standingVivi} from './vivi.js'
+import {standingKuma} from './kuma.js'
 import {swordFinish} from '../../../data/treasures.js'
 import {ace} from './ace.js'
 import {face} from './faces.js'
@@ -11,7 +13,7 @@ import {mantle} from './captains.js'
 
 // A fitted double-breasted front closes below the tie. Keep the two
 // rows of buttons on the panel so they follow the same chest motion.
-function admiralSuit(p,color,stripes){
+function admiralSuit(p,color,stripes,buttons=brass){
   const sections=[[3.69,.526,.394],[3.93,.529,.412],[4.32,.459,.37],
     [4.75,.594,.382,0,0,.105],[5.16,.735,.416,0,0,.341],
     [5.432,.724,.405,0,0,.419],[5.625,.331,.274,0,0,.651]]
@@ -21,7 +23,7 @@ function admiralSuit(p,color,stripes){
     const edge=[[s*.358,5.641,.178],[s*.427,5.426,.355],[s*.491,5.15,.33],[s*.212,4.747,.371],[-s*.068,4.547,.386]]
     strip(p,shade(color,1.126),seam,edge)
     p.line(shade(color,.49),.013,...seam)
-    for(let i=0;i<3;i++)p.ball(stripes?0x673c16:brass,s*(.184+i*.028),4.006+i*.28,i===1?.348:.377,.044)
+    for(let i=0;i<3;i++)p.ball(stripes?0x673c16:buttons,s*(.184+i*.028),4.006+i*.28,i===1?.348:.377,.044)
     if(stripes)for(let i=0;i<4;i++){
       const angle=.13+i*.216
       const path=sections.filter(row=>!(row[5]>angle)).map(([y,w,r])=>[s*w*Math.sin(angle),y,r*Math.cos(angle)+.004])
@@ -193,14 +195,20 @@ export const featured={
       for(let j=0;j<5;j++)p.rod('brown',[.401+j*.057,4.748,.279],[.411+j*.057,5.121,.306],.027)
     }},
   'Rob Lucci':{width:1.074,leg:.986,spread:.459,pose:[[-.566,3.682,.273],[.802,4.539,.695]],shirt:'white',tie:ink,turn:.262,belt:ink,
-    finish(p,q){
+    finish(p,q,d){
+      const hat=d.basePose?'white':ink
       q.rod(ink,[0,-.644,.509],[0,-.988,.405],.099,.003)
       p.ball('white',-.702,5.739,.041,.163,.241,.15)
       p.ball('white',-.683,5.959,.095,.116)
       p.rod('orange',[-.683,5.946,.167],[-.683,5.929,.311],.056,0)
       for(const s of sides)p.ball(ink,-.683+s*.071,5.972,.177,.019)
-      p.drum(ink,-.683,6.072,.095,.156,.154,.031)
-      p.drum(ink,-.683,6.148,.095,.114,.111,.144)
+      p.drum(hat,-.683,6.072,.095,.156,.154,.031)
+      p.drum(hat,-.683,6.148,.095,.114,.111,.144)
+      if(d.basePose){
+        p.drum(ink,-.683,6.113,.095,.116,.116,.034)
+        p.line(ink,.016,[-.786,5.881,.129],[-.702,5.769,.213],[-.607,5.881,.129])
+        p.rod(ink,[-.702,5.787,.21],[-.702,5.622,.195],.022,.031)
+      }
     }},
   'Bartholomew Kuma':{width:1.946,leg:.567,spread:.438,pose:[[-1.126,4.987,.685],[.717,4.194,.512]],shirt:ink,cuff:'white',size:.734,skin:tan,
     finish(p,q,d,legs,{left,right}){
@@ -284,14 +292,24 @@ export const featured={
       for(let j=-4;j<=4;j++)q.rod('blond',[j*.093,.55,0],[j*.154,1.116-.067*Math.abs(j),-.076],.124,0)
     }},
   'Kozuki Oden':{width:1.381,leg:.79,spread:.649,shorts:true,sash:0x7962a8,pose:[[-1.126,4.676,.53],[1.182,4.419,.567]],skin:tan,
+    baseHands:[[-1.097,4.997,.604],[1.126,4.035,.488]],
     finish(p,q,d,legs,{left,right}){
-      for(const s of sides)p.ring('purple',s*.614,4.959,-.397,.646,.187).scale.y=1.293
+      if(d.basePose){
+        // Twisted cord returns to the front of the obi below the sword arms.
+        for(const s of sides)for(let j=0;j<20;j++){
+          const a=j*Math.PI/10,x=s*(.298+.303*Math.cos(a)),y=4.026+.301*Math.sin(a)
+          const b=p.ball(j%2?'white':'purple',x,y,.489+.032*Math.sin(2*a),.112,.141,.131)
+          b.rotation.z=s*a+.37
+        }
+        p.ball('purple',0,3.951,.59,.146,.155,.132)
+      }else for(const s of sides)p.ring('purple',s*.614,4.959,-.397,.646,.187).scale.y=1.293
       q.drum(ink,0,.681,0,1.071,.923,.446)
       form(p,'orange',[[2.865,.831,.523],[3.581,.572,.451],[3.842,.493,.338]],{folds:12,ripple:.039})
-      for(const [arm,name,x,y,z,s] of [[left,'Ame no Habakiri',-1.126,4.676,.53,-1],[right,'Enma',1.182,4.419,.567,1]]){
+      const hands=d.basePose?this.baseHands:this.pose
+      for(const [arm,name,hand,s] of [[left,'Ame no Habakiri',hands[0],-1],[right,'Enma',hands[1],1]]){
         const {color}=swordFinish(name)
-        const grip=arm.group(name,x,y,z)
-        grip.rotation.z=-s*.47
+        const grip=arm.group(name,...hand)
+        grip.rotation.z=-s*(d.basePose&&s>0?.791:.47)
         const blade=d.parts(grip)
         blade.drum(color,0,0,0,.066,.066,.61)
         for(let i=-3;i<=3;i++)blade.drum(brass,0,i*.083,0,.072,.072,.018)
@@ -500,16 +518,28 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Nefertari Vivi')return standingVivi(parent,d)
+  if(d.basePose&&d.name==='Bartholomew Kuma')return standingKuma(parent,d)
   if(d.name==='Trafalgar Law'&&d.form==='disease')return winnerIslandLaw(parent,d)
   const {name,parts,top,bottom,has,accent,hair}=d
-  const spec=featured[name],{width,leg,spread,pose}=spec,c=spec.skin??skin
+  const agent=d.basePose&&name==='Rob Lucci'
+  const travel=d.basePose&&name==='Portgas D. Ace'
+  const spec=agent?{...featured[name],size:.476,turn:-.117,shirt:0xcbd8ee,tie:null,belt:'white',cuff:'white',baseHands:[[-.741,3.664,.113],[.48,3.703,.572]]}:featured[name]
+  const {width,leg,spread,pose}=spec,c=spec.skin??skin
   if(spec.silhouette)return throne(parent)
-  const [legs,p]=stance(parent,parts,3.78,leg,width)
+  const [legs,p]=stance(parent,parts,3.78,travel?.937:leg,width)
   if(spec.court)return court(legs,p,d,spec)
   const limbs={}
   if(spec.shorts)for(const s of sides){
-    const x=s*spread
-    shoe(legs,parts,x,0,s,ink)
+    const x=s*(travel?.954:spread)
+    shoe(legs,parts,x,0,s,ink,'shoe',travel?1.378:1)
+    if(travel){
+      sweep(legs,c,[[x,.276,0,.112],[s*.924,.788,0,.127],[s*.798,1.48,0,.19],[s*.636,2.264,0,.168]])
+      legs.rod(ink,[x,.232,0],[x*.944,.884,0],.208,.225)
+      legs.drum(ink,x*.944,.844,0,.254,.215,.173)
+      sweep(legs,bottom,[[s*.212,3.89,0,.235],[s*.311,3.49,0,.316],[s*.537,2.541,0,.314],[s*.632,2.107,0,.354],[s*.636,2.023,0,.178]])
+      continue
+    }
     legs.rod(c,[x,.25,0],[s*.38,2.284,0],.124,.172)
     legs.rod(ink,[x,.179,0],[x*.944,.828,0],.148,.172)
     sweep(legs,bottom,[[s*.212,3.89,0,.235],[s*.265,3.47,0,.291],[s*.389,2.416,0,.25],[s*.42,2.042,0,.291],[s*.42,2.019,0,.154]])
@@ -522,7 +552,7 @@ export function buildLead(parent,d){
     trousers(kicking,parts,bottom,{spread,legs:[1]})
     limbs.kicking=kicking
   }else if(['Enel','Eustass Kid','Donquixote Doflamingo'].includes(name))printedTrousers(legs,parts,name,spread)
-  else trousers(legs,parts,bottom,{spread})
+  else trousers(legs,parts,agent?'white':bottom,{spread})
   if(name==='Charlotte Katakuri')for(const s of sides){
     const x=s*spread
     legs.drum(ink,x,.786,0,.239,.206,1.234)
@@ -533,7 +563,20 @@ export function buildLead(parent,d){
   }
   chest(p,c,.609)
   if(spec.shirt)form(p,spec.shirt,[[3.765,.463,.326],[4.52,.403,.292],[5.19,.629,.34],[5.483,.576,.329],[5.641,.201,.174]],{distort:([x,y,z])=>[x*(z<0?.85:1),y,z<0?z*.72:z]})
-  if(!spec.bare)jacket(p,top,true)
+  if(agent){
+    admiralSuit(p,0xe8ecf1,false,0x89909a)
+    p.drum('white',0,3.682,0,.512,.487,.174,.716)
+    sweep(p,c,[[0,5.182,.346,.012],[0,5.43,.335,.121,.049],[0,5.639,.188,.139,.058],[0,5.764,.027,.119]])
+    for(const s of sides){
+      p.line(0x788494,.013,[s*.033,5.157,.357],[s*.142,5.438,.393],[s*.154,5.598,.264])
+    }
+    form(p,'white',[[.257,1.614,.898,0,-.499,1.248],[3.56,1.234,.691,0,-.268,1.124],[5.344,.994,.51,0,-.041,.666],[5.646,.621,.387,0,-.049,.539],[5.842,.433,.34,0,0,.719]],{folds:14,ripple:.039})
+    for(let i=0;i<9;i++){
+      const a=i*2.39
+      p.ball(i%2?0x704797:0x9b6abd,.392+.104*Math.cos(a),5.158+.096*Math.sin(a),.413,.068,.071,.046)
+    }
+    p.ball(0x643881,.392,5.158,.469,.074)
+  }else if(!spec.bare)jacket(p,top,true)
   if(spec.tie){
     p.ball(spec.tie,0,5.536,.319,.08,.096,.073)
     sweep(p,spec.tie,[[0,5.486,.339,.041,.019],[0,4.837,.351,.098,.021],[0,4.571,.316,0,0]])
@@ -543,10 +586,10 @@ export function buildLead(parent,d){
   if(spec.sash)sash(p,spec.sash,3.894,.56,.395)
   else p.drum(spec.belt??'brown',0,3.854,0,.515,.512,.177,.719)
   const arms=parts(p.group('Arms'))
-  const hands=d.form==='fire'&&spec.firePose?spec.firePose:pose
+  const hands=d.basePose&&spec.baseHands?spec.baseHands:d.form==='fire'&&spec.firePose?spec.firePose:pose
   for(const s of sides){
-    const hand=hands[s<0?0:1],elbow=[s*.932,4.52,hand[2]*.266]
-    const sleeve=spec.bare?c:top
+    const hand=hands[s<0?0:1],elbow=travel&&s<0?[-.917,4.41,.331]:[s*.932,4.52,hand[2]*.266]
+    const sleeve=agent?'white':spec.bare?c:top
     const p=joint(arms,parts,'Shoulder',s*.441,5.422,0)
     limbs[s<0?'left':'right']=p
     const arm=sweep(p,sleeve,[[s*.441,5.422,0,.161],[s*.659,5.308,0,.232],[s*.817,4.927,.039,.18],[...elbow,.156],
@@ -556,13 +599,26 @@ export function buildLead(parent,d){
     if(spec===ace&&s>0)ace.lettering(p,arm)
     if(spec!==ace)equipment(p.parent,s,hand,{...d,has:k=>!['pigeon gull','vines snakes','wings darkWings batWings swans','drums','book paper cards scroll','swords'].includes(k)&&has(k)})
   }
-  const g=p.group('Head',0,6.148,.036),q=parts(g),k=spec.size??.65
+  const g=p.group('Head',0,6.148,.036),q=parts(g),k=travel?.542:spec.size??.65
   g.scale.set(k/width,k,k/width)
-  g.rotation.y=spec.turn??-.123
+  g.rotation.y=travel?-.055:spec.turn??-.123
+  if(travel)g.position.y-=.162
   emperorPortrait(q,{...d,skin:c,marks:spec.marks})
   if(d.style!=='bald')q.ball(hair,0,.434,-.066,.675,.479,.655)
   hairdo(q,d)
-  if(name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
+  if(agent){
+    q.drum('white',0,1.093,0,.739,.647,1.284)
+    q.drum('white',0,.447,0,1.012,1.014,.08)
+    q.drum(ink,0,.619,0,.68,.682,.209)
+    for(const s of sides){
+      for(let j=0;j<4;j++){
+        const x=s*(.563+.051*j),z=.162-j*.173
+        sweep(q,ink,[[x,.38,z,.129],[x*1.059,-.219,z,.122],[x*1.263,-.591,z,.132],[x*1.051,-.86,z,.123],[x*1.315,-1.194,z,.092],[x*1.196,-1.506,z,0]])
+      }
+      q.line(ink,.031,[s*.243,-.661,.439],[s*.135,-.734,.488],[0,-.733,.506])
+    }
+    q.rod(ink,[0,-.691,.512],[0,-1.254,.488],.092,.014)
+  }else if(name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
   spec.finish?.(p,q,d,legs,limbs)
 }
 

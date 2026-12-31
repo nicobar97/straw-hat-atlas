@@ -1,5 +1,5 @@
 import {routeStage} from './route-stage.js'
-import {course} from '../data/course.js'
+import {course,anchorage,sunnyBerths} from '../data/course.js'
 import {routeTrack} from './route-track.js'
 import {W,H} from '../data/chart.js'
 import * as T from 'three'
@@ -18,6 +18,7 @@ import {buildModel,modelId} from './models.js'
 import {addHarbor,fitHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
+import {below,undersea} from './undersea.js'
 export {W,H}
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
@@ -26,6 +27,7 @@ const shipScale=17
 // Keep the ship out of the label below each island. Use the north or west
 // shore where a neighbouring island or sea creature occupies the east side.
 function offshore(p){
+  if(sunnyBerths[p.id])return anchorage(p,siteWidth)
   const distance=siteWidth(p)+25
   if([3,4,7,18,22,23,24,28].includes(p.id))return {id:p.id,x:p.x,y:p.y-distance}
   const side=[0,13,21,25,26].includes(p.id)?-1:1
@@ -36,6 +38,9 @@ function offshore(p){
 export function makeWorld(canvas,shipButton,createButton){
   if(!canvas.getContext('webgl2',{alpha:true,antialias:true}))return null
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+  // The world and the journey foreground are two passes of one map frame.
+  renderer.info.autoReset=false
+  let frames=0
   if(import.meta.env?.PROD)renderer.debug.checkShaderErrors=false
   // Limit the offscreen pixel budget for the animated layer. HTML and type retain full device resolution.
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.01,10)
@@ -55,7 +60,7 @@ export function makeWorld(canvas,shipButton,createButton){
   const shores=new Map()
   function detailRoute(ids){
     for(const [id,mesh] of shores){
-      if(ids.includes(id))continue
+      if(ids.includes(id)&&mesh.parent.parent===(view.globe?world:flat))continue
       mesh.parent.children[0].visible=true
       mesh.removeFromParent()
       disposeModel(mesh)
@@ -67,6 +72,7 @@ export function makeWorld(canvas,shipButton,createButton){
       if(!model)continue
       const site=view.globe?model.globeSite:model.chartSite
       const mesh=buildModel(model.p,true)
+      if(id===27)mesh.traverse(node=>node.layers.enable(below))
       if(view.globe)mesh.rotation.x=pi/2
       else{
         mesh.matrixAutoUpdate=false
@@ -171,9 +177,11 @@ export function makeWorld(canvas,shipButton,createButton){
   const islets=archipelago(world,flat)
   const mysteries=strangeSeas(world,flat)
   const surf=seas.surf.concat(islets.surf)
+  const trench=undersea(world,flat)
   const water=ocean(false,models,surf)
+  water.layers.enable(below)
   world.add(water,mountain)
-  let maps
+  let maps,chartWater
   function buildChart(){
     for(const {globeSite,chartSite} of models){
       const model=globeSite.children[0].clone()
@@ -184,6 +192,8 @@ export function makeWorld(canvas,shipButton,createButton){
     }
     const plane=ocean(true,models,surf),a=ridge('flat'),b=ridge('flat',1)
     chartMountain=a
+    chartWater=plane.material.uniforms.submerged
+    plane.layers.enable(below)
     return [-1,0,1].map(i=>{
       const m=new T.Group(),edge=b.clone()
       edge.position.x=W/2;m.add(plane.clone(),a.clone(),edge);flat.add(m)
@@ -269,7 +279,9 @@ export function makeWorld(canvas,shipButton,createButton){
   light.target.position.set(0,0,1);scene.add(light.target)
   renderer.shadowMap.type=T.PCFShadowMap
   const bounce=new T.DirectionalLight(0xade6ff,1.3);bounce.position.set(4,1,-2)
-  scene.add(light,bounce,new T.HemisphereLight(0xfffbef,0xacc5ec,1.77))
+  const skyLight=new T.HemisphereLight(0xfffbef,0xacc5ec,1.77)
+  for(const lamp of [light,bounce,skyLight])lamp.layers.enable(below)
+  scene.add(light,bounce,skyLight)
   const halo=new T.Mesh(new T.SphereGeometry(1.09,128,64),new T.ShaderMaterial({
     side:T.BackSide,transparent:true,depthWrite:false,
     vertexShader:'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -383,6 +395,8 @@ export function makeWorld(canvas,shipButton,createButton){
       if(site.visible)animateModel(site.children.at(-1))
     }
     if(focused?.globeSite===channel)animateModel(focused.mesh)
+    renderer.info.reset()
+    if(camera.layers.isEnabled(below))trench(view)
     renderer.render(scene,camera)
     if(playing){
       const {beat,progress,unit}=playing
@@ -391,9 +405,12 @@ export function makeWorld(canvas,shipButton,createButton){
       if(shipButton)shipButton.hidden=true
     }else projectShip(ambient)
     latestFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+    frames++
   }
   return {
     pick,sail,onShip,follow,stopTracking,busy,retainIsland,prepareIsland,
+    get frames(){return frames},
+    get renderStats(){return renderer.info.render},
     get port(){return port},
     get inHarbor(){return !!focused},
     riverLift(x,inlet){
@@ -419,7 +436,7 @@ export function makeWorld(canvas,shipButton,createButton){
       const tilt=site>=0&&globe&&!playing
         ?T.MathUtils.smoothstep(Math.log(nav.zoom),Math.log(2.7),Math.log(Math.min(10,nav.landingZoom||5.2))):t
       scene.fog=null
-      const submerged=site===27?t:0
+      const submerged=playing?.depth??(site===27?t:0)
       water.material.uniforms.submerged.value=submerged
       canvas.closest('main')?.classList.toggle('submerged',submerged>.5)
       const close=t>.1&&site>=0
@@ -444,6 +461,7 @@ export function makeWorld(canvas,shipButton,createButton){
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)
       orbit.position.z+=1
       camera=t>.004?perspective:ortho
+      camera.layers.set(playing?.depth>=.5?below:0)
       const size=globe?r:scale
       if(camera===perspective){
         camera.fov=Math.max(.45,36*t);camera.aspect=w/h
@@ -467,6 +485,7 @@ export function makeWorld(canvas,shipButton,createButton){
       world.visible=globe;halo.visible=globe&&t<.1;flat.visible=!globe
       world.rotation.set(-y*pi/H,-x*pi/1800,-.21*(1-tilt),'ZXY')
       if(!globe)(maps??=buildChart()).forEach((m,i)=>m.position.set((i-1)*W-x,y,0))
+      if(chartWater)chartWater.value=submerged
       if(playing){
         const id=playing.beat.stop
         detailRoute(journey[id+1]?[id,id+1]:[id])

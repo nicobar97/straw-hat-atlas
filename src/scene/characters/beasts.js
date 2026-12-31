@@ -1,7 +1,7 @@
 import {avian,raptor,equine,pelt} from './wildlife.js'
 import {emit} from './effects.js'
 import {workshop,sides,around,shade} from './shapes.js'
-import {sweep,sample,surface} from './crew/sculpt.js'
+import {joint,sweep,sample,surface} from './crew/sculpt.js'
 
 export const species={
   Kaido:['blue','dragon'],Yamato:['white','wolf'],Marco:['sky','bird'],'Rob Lucci':['ochre','cat'],
@@ -169,7 +169,10 @@ export function beast(root,name,key){
   if(name==='Marco')for(let i=-2;i<=2;i++)sweep(head,'gold',[[i*.117,.4,0,.112],[i*.145,.71,-.07,.082],[i*.202,.99-.07*i*i,-.41,0]])
 
   if(beak||is('dragon'))wings(parts(p.group('Wings',0,h+.12,-.29)),c,!is('bird'))
-  if(!is('trike','sauropod','mole'))sweep(p,c,[[0,h,-.62,.35],[.24,h-.21,-1.58,.22],[.81,h-.38,-2.14,.115],[1.24,h+.17,-2.58,0]])
+  if(!is('trike','sauropod','mole')){
+    const tail=is('newt')?joint(p,parts,'Newt tail',0,h,-.62):p
+    sweep(tail,c,[[0,h,-.62,.35],[.24,h-.21,-1.58,.22],[.81,h-.38,-2.14,.115],[1.24,h+.17,-2.58,0]])
+  }
   if(name==='Marco')for(let i=-2;i<=2;i++)sweep(p,i%2?'sun':'sky',[[0,h,-.53,.22],[i*.33,h-.59,-1.62,.18],[i*.74,.39,-2.63,0]])
   if(['itsumade','fengxi','bakotsu'].includes(key))clouds(parts(p.group('Mantle',0,h+.59,.04)),'ink')
 }

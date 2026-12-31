@@ -5,6 +5,38 @@ import {head} from './head.js'
 // The pelvis and shoulders are independent. Changing height alone stretches
 // the face, weapons and footwear on the old small and giant bodies.
 const proportions={
+  // Independent leg, shoulder, waist and portrait proportions keep
+  // similar uniforms readable in silhouette without stretching faces.
+  Shachi:[1.67,.993,.857,.491],Penguin:[1.414,1.022,.991,.527],
+  'Jean Bart':[1.50,1.52,1.19,.47],Zambai:[1.346,1.24,.91,.548],
+  Boo:[1.563,1.46,1.01,.481],Igaram:[1.247,1.275,1.188,.579],
+  Kashii:[1.38,1.876,1.535,.538],Gerd:[1.875,1.427,1.097,.493],
+  'Mr. 5':[1.39,1.03,.921,.487],Vito:[2.045,.956,.796,.47],
+  Johnny:[1.76,1.01,.823,.448],Yosaku:[1.47,1.121,.891,.513],
+  'Thalassa Lucas':[1.13,1.107,1.122,.558],'Aruyutayan V':[1.44,.893,.922,.563],
+  Banchina:[1.48,.806,.764,.523],Bluegrass:[1.054,.891,.986,.62],
+  Bluejam:[1.267,1.378,1.104,.539],Bulldog:[1.55,1.334,1.125,.48],
+  'Charlotte Daifuku':[1.65,1.532,1.04,.472],Chew:[1.897,.965,.784,.496],
+  Doll:[1.823,.926,.735,.46],Domino:[1.699,.776,.694,.47],
+  Dosun:[1.237,1.495,1.175,.551],'Dr. Tsukimi':[.884,.832,.918,.688],
+  'Figarland Shamrock':[1.898,1.29,.926,.45],Fukurou:[.87,1.412,1.839,.566],
+  Fullbody:[1.637,1.247,.913,.493],Gyogyo:[1.314,1.497,1.125,.528],
+  Hamburg:[1.075,1.318,1.079,.562],Harald:[1.561,1.916,1.422,.539],
+  Hina:[1.845,.823,.714,.444],Kalgara:[1.795,1.466,.913,.463],
+  Killingham:[1.851,1.135,.907,.493],Koza:[1.749,.948,.831,.46],
+  Kumashi:[1.097,1.564,1.531,.735],Marguerite:[1.526,.87,.731,.498],
+  Nako:[1.376,.911,.948,.539],
+  Pekkori:[1.11,1.069,1.131,.598],Pickles:[1.347,1.506,1.041,.542],
+  'Portgas D. Rouge':[1.691,.788,.773,.466],Pound:[.99,1.577,1.962,.574],
+  Ririka:[1.473,.868,.857,.523],'Saint Jalmack':[1.277,1.318,1.453,.553],
+  Shalria:[1.887,.796,.71,.452],'Shimotsuki Kozaburo':[1.401,1.077,.947,.509],
+  Shoujou:[1.767,1.372,.985,.558],Shu:[1.713,1.072,.903,.496],
+  Shura:[1.475,1.061,.948,.481],Spandine:[1.803,.992,.873,.457],
+  Squard:[1.708,1.337,.937,.455],Stansen:[1.439,1.711,1.232,.611],
+  Stelly:[1.365,.926,.924,.553],Toto:[1.294,.815,.86,.514],
+  'Vice Admiral Tosa':[1.49,1.418,1.133,.463],'Vinsmoke Sora':[1.572,.736,.699,.504],
+  Jerry:[2.315,1.027,.822,.456],'Terry Gilteo':[1.709,.927,.834,.48],
+  Hack:[1.32,1.43,1.018,.49],Vergo:[1.79,1.25,.875,.462],
   'Don Krieg':[1.62,1.52,1.114,.43],Pearl:[1.14,1.487,1.36,.428],
   Kalifa:[2.11,.778,.722,.411],Jabra:[1.76,1.187,.839,.422],
   'Basil Hawkins':[1.94,.994,.793,.424],Killer:[1.82,1.33,.87,.434],
@@ -33,13 +65,14 @@ const proportions={
   'Charlotte Pudding':[1.67,.788,.694,.499],Bepo:[1.159,1.175,1.227,.631]
 }
 export function frame(d,standard){
+  if(d.name==='Miss Merry Christmas')return d.form==='base'?[.68,1.32,1.93,.621]:[.958,1.229,1.461,.696]
   const [leg,width,waist,size]=proportions[d.name]??standard
   if(d.has('barrel chestBox'))return [1.207,width,waist,size]
   if(d.form==='sulong')return [leg*1.126,width*1.158,waist*.956,size*1.043]
   if(d.form==='female')return [1.737,.895,.799,.511]
   if(d.form==='adult')return [1.81,1.14,.92,.491]
   if(d.form==='drained'||d.form==='revealed')return standard
-  if(d.form==='disease')return [1.676,.811,.741,.489]
+  if(d.form==='disease')return d.name==='Shachi'?[1.812,.83,.72,.461]:[1.676,.811,.741,.489]
   if(d.form==='before')return [1.161,1.396,1.766,.627]
   if(proportions[d.name])return [leg,width,waist,size]
   const heavy=d.has('armor hammer axe fists'),fencer=d.has('sword spear trident'),young=d.build==='kid'||d.build==='tiny'

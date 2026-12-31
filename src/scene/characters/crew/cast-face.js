@@ -5,6 +5,7 @@ import {sides,shade} from '../shapes.js'
 // Hair, earrings and hats use the older head coordinates. Keep the projected
 // features together under a single transform inside that accessory frame.
 export function castFace(p,d){
+  const makino=d.name==='Makino'&&d.basePose
   const {parts,has,slim,build,skin,hair}=d
   const young=build==='kid'||build==='tiny',elder=build==='elder'
   const stern=has('stern sword armor open scarEye')&&!has('grin')&&!young
@@ -17,7 +18,7 @@ export function castFace(p,d){
   face(q,slim?'Robin':young?'Luffy':'Zoro',skin,({pen,oval,fill,mouth})=>{
     const fold=shade(skin,.52)
     for(const s of sides){
-      const h=young?.081:slim?.061:elder?.026:stern?.034:has('grin')?.055:.043
+      const h=makino?.081:young?.081:slim?.061:elder?.026:stern?.034:has('grin')?.055:.043
       const x=s*.175,y=young?-.048:-.031,tilt=stern?.078:slim?.032:elder?-.024:.012
       const lid=(u,t)=>[s*(.061+.228*u),y+tilt*(u-.5)+Math.sin(Math.PI*u)*h*t]
       if(has('blind')||has('scarEye eyePatch')&&s===1){
@@ -39,7 +40,7 @@ export function castFace(p,d){
       }
       pen(shade(hair,.427),slim?.009:.015,[[s*.063,stern?.018:.078],[s*.194,.114],[s*.302,.096]])
       if(elder)for(let j=0;j<2;j++)pen(fold,.004,[[s*.129,-.097-j*.027],[s*.234,-.107-j*.019],[s*.301,-.067-j*.014]])
-      if(has('blush'))oval('rose',s*.237,-.161,.046,.017,.007)
+      if(!makino&&has('blush'))oval('rose',s*.237,-.161,.046,.017,.007)
       if(has('freckles'))for(let j=0;j<3;j++)oval('brown',s*(.164+j*.043),-.158+.027*(j%2),.009,.008)
     }
     if(!young){
@@ -48,7 +49,11 @@ export function castFace(p,d){
       pen(fold,.004,[[-.053,mouth-.067],[0,mouth-.072],[.049,mouth-.066]])
     }
     const smile=has('grin shark teeth vampire')
-    if(smile){
+    if(d.basePose&&d.name==='Mr. 3'){
+      pen(ink,.009,[[-.124,mouth-.021],[0,mouth+.014],[.124,mouth-.021]])
+      pen(fold,.006,[[-.058,mouth-.044],[0,mouth-.031],[.058,mouth-.044]])
+    }else if(makino)pen(ink,.005,[[-.067,mouth],[0,mouth+.014],[.067,mouth]])
+    else if(smile){
       const arc=(u,t)=>{
         const x=u*2-1
         return [x*(has('shark vampire teeth')?.282:.236),mouth+.043+.066*x*x+t*(1-x*x)]

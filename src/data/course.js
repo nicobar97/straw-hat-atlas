@@ -100,9 +100,25 @@ export const railway=[
 ]
 const railOffset=(port,width)=>(width(port)+14)/legs[18].length
 
+// Berths in the island model's local east/south axes. Enter the southern
+// edge of the protective bubble and tie up beside Zunesha's west foreleg.
+export const sunnyBerths={
+  27:[0,.961,0],
+  30:[-.49,.718,-.19]
+}
+
+function joined(a,b){
+  const length=a.length+b.length,split=a.length/length
+  return {length,first:a,second:b,at:t=>t<split?a.at(t/split):b.at((t-split)/(1-split))}
+}
+
 // Chart bends were drawn to island centers. At deck scale, join the open
 // water part to each berth along the short arc around its coastline.
 export function anchorage(port,width){
+  if(sunnyBerths[port.id]){
+    const [east,south]=sunnyBerths[port.id],r=width(port)
+    return {x:port.x+east*r/Math.cos(port.y*Math.PI/H),y:port.y+south*r,id:port.id}
+  }
   if(port.id===17||port.id===18){
     const train=legs[18]
     const offset=railOffset(port,width)
@@ -118,6 +134,35 @@ export function anchorage(port,width){
 }
 export function sailingCourse(from,to,width,river=null){
   const start=anchorage(from,width),end=anchorage(to,width)
+  if(from.id===26&&to.id===27){
+    // Drop beneath the surface before the western cliff. Stay clear of
+    // the roots at Sabaody and follow the southern lip of the reef.
+    const mouth={x:from.x+34,y:from.y+34}
+    return joined(through(roundBends([start,{x:from.x-17,y:from.y+48},
+      {x:from.x+12,y:from.y+47},mouth])),through(roundBends([mouth,
+      {x:to.x-58,y:to.y+20},{x:to.x-38,y:to.y+22},{x:to.x-24,y:to.y+32},end])))
+  }
+  if(from.id===27&&to.id===28){
+    // The New World side of the tunnel lies beyond the chart seam.
+    // Keep x continuous until the ship is safely east of the cliffs.
+    const mouth=chartPoint(4096+159,1044)
+    const tunnel=through(roundBends([start,{x:from.x+26,y:start.y},
+      {x:from.x+59,y:from.y+2},chartPoint(4096,1057),chartPoint(4096+112,1040),mouth]))
+    const x=to.x+W
+    const sea=through(roundBends([mouth,{x:x-63,y:to.y-55},{x:x-53,y:to.y-13},
+      {x:x-48,y:to.y+33},{x:x-27,y:end.y},{x:end.x+W,y:end.y}]))
+    return joined(tunnel,sea)
+  }
+  if(from.id===29&&to.id===30){
+    return through(roundBends([start,...bends[30].slice(1).map(pair=>chartPoint(...pair)),
+      {x:to.x-44,y:to.y+10},{x:to.x-31,y:end.y-2},end]))
+  }
+  if(from.id===30&&to.id===31){
+    // Round the legs to the west without crossing the trunk or the town.
+    return through(roundBends([start,{x:from.x-31,y:from.y+22},
+      {x:from.x-37,y:from.y+5},{x:from.x-33,y:from.y-23},
+      {x:from.x-19,y:from.y-42},...bends[31].slice(1,4).map(pair=>chartPoint(...pair)),end]))
+  }
   if(river&&from.id===7&&to.id===8){
     // Leave room between the headland and the ship until the entry gates.
     const mouth=river.at(0)

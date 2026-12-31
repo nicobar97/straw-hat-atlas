@@ -95,7 +95,10 @@ export function crewIdle(root,name,form){
       duration=period
       const hop=t=>beat(t,.2,.36)+.53*beat(t,.6,.26)
       if(height)animate(body,'position','y',t=>height*(baked?.08:1)*hop(t))
-      breathe(t=>-squash*(height?beat(t,.06,.22)+beat(t,.48,.2):lift(t)))
+      if(form==='jump'){
+        // Separate the load, landing and smaller rebound from the airborne arcs.
+        breathe(t=>-squash*(beat(t,.07,.17)+beat(t,.495,.12)+.54*beat(t,.809,.12)))
+      }else breathe(t=>-squash*(height?beat(t,.06,.22)+beat(t,.48,.2):lift(t)))
       turn(head,'x',t=>nod*(height?hop(t):lift(t)))
       turn(head,'z',t=>(form==='guard'?.19:.071)*wave(t))
       break
@@ -106,7 +109,7 @@ export function crewIdle(root,name,form){
       turn(head,'z',t=>.105*lift(t))
       turn(find('Raised arm'),'z',t=>.31*lift(t))
       all('Fleur arm').forEach((arm,i)=>{
-        const side=Math.sign(arm.position.x),delay=(i%5)*.064
+        const side=Math.sign(arm.position.x),delay=(i%5)*.057+(side>0?.041:0)
         turn(arm,'z',t=>side*(form==='demonio'?-.24:.18)*beat(t,delay,.72))
         turn(arm,'y',t=>-side*.16*beat(t,delay,.72))
       })

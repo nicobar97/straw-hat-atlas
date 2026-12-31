@@ -2,6 +2,7 @@ import {reveal,refreshView,zoomSteps} from './ui/motion.js'
 import {showLocation} from './features/atlas/location.js'
 import {createPanel} from './features/atlas/panel'
 import {showLayers} from './features/atlas/layers'
+import {bindDebugMenu} from './features/atlas/debug'
 import {showAbout} from './features/atlas/about.js'
 import {showDirectory} from './features/atlas/directory'
 import {showLandmark} from './features/atlas/landmark'
@@ -53,9 +54,12 @@ export function mount(initialLoad=false){
     lock=target;Object.assign(nav,{target,yaw:target===8?.83:.38,tilt:target===8?.5:.97,panX:0,panY:0})
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let selected=0,hover=-1,hits:Hit[]=[],options={safe:false,route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true}
+  let selected=0,hover=-1,hits:Hit[]=[],options={safe:false,route:true,names:true,regions:true,extra:true,wildlife:true,motion:!reduced.matches,acceleration:true,tips:false,debug:false}
   const mapShip=$<HTMLButtonElement>('#mapShip'),travel=$<HTMLDialogElement>('#travel')
-  const world=makeWorld($<HTMLCanvasElement>('#globe'),mapShip,createButton),viewer=inspector(undefined,world?.retainIsland)
+  const globeCanvas=$<HTMLCanvasElement>('#globe')
+  const world=makeWorld(globeCanvas,mapShip,createButton),viewer=inspector(undefined,world?.retainIsland)
+  let canvasFrames=0
+  const debug=bindDebugMenu($('#debug'),world?globeCanvas:map,()=>world?.frames??canvasFrames,()=>world?.renderStats)
   if(!world)globe=false
   function resize(){
     w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio,2)
@@ -111,6 +115,7 @@ export function mount(initialLoad=false){
     }
     if(world)world.draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav)
     else {
+      canvasFrames++
       g.fillStyle='#13507a';g.fillRect(0,0,w,h)
       g.lineWidth=scale*126;g.strokeStyle='#c45233'
       for(const lon of [0,1800]){
@@ -137,7 +142,7 @@ export function mount(initialLoad=false){
   function measureTools(){
     if(!map.isConnected)return
     $('#atlas').style.setProperty('--dock-height',$('#dock').offsetHeight+'px')
-    exclusions=[...document.querySelectorAll<HTMLElement>('header,#dock,#panel,#zoom,#modes,#layers,#compass,#local')]
+    exclusions=[...document.querySelectorAll<HTMLElement>('header,#dock,#panel,#zoom,#modes,#layers,#compass,#local,#debug')]
       .filter(el=>!el.hidden&&el.offsetWidth).map(el=>{
         const {left,top,right,bottom}=el.getBoundingClientRect()
         return [left-5,top-5,right+5,bottom+5]
@@ -528,7 +533,12 @@ export function mount(initialLoad=false){
   $('#layers').onclick=()=>{
     if(panel.classList.contains('layers'))return closePanel()
     pause()
-    showLayers({world,show,options,findAnimal,onChange(){
+    showLayers({world,show,options,findAnimal,onChange(key){
+      if(key==='debug'||key==='tips'){
+        save()
+        if(key==='debug')debug(options.debug)
+        return
+      }
       if(landmark&&(options.safe||!options.extra)){
         clearLandmark()
         focusPlace(places[bookmark],globe?1.85:3)
@@ -710,7 +720,9 @@ export function mount(initialLoad=false){
   function syncClock(){
     cancelAnimationFrame(ambientFrame)
     lastFrame=nextPaint=0
-    if(map.isConnected&&world&&options.motion&&!document.hidden)ambientFrame=requestAnimationFrame(animate)
+    const active=map.isConnected&&!document.hidden
+    debug(active&&options.debug)
+    if(active&&world&&options.motion)ambientFrame=requestAnimationFrame(animate)
   }
   document.addEventListener('visibilitychange',syncClock)
   reduced.addEventListener('change',()=>{
@@ -728,7 +740,7 @@ export function mount(initialLoad=false){
     cancelAnimationFrame(measureFrame)
     measureFrame=requestAnimationFrame(measureTools)
   })
-  for(const el of [panel,$('#dock'),map,$('header'),$('#local')])observer.observe(el)
+  for(const el of [panel,$('#dock'),map,$('header'),$('#local'),$('#debug')])observer.observe(el)
   if(document.fonts.status==='loading')document.fonts.ready.then(()=>{if(map.isConnected)refreshLabels()})
 
   function findAnimal(habitat:Pick<typeof seaLife[number],"sightings">){
@@ -775,6 +787,7 @@ export function mount(initialLoad=false){
   return {
     finishStartup:followLink,
     leave(){
+      debug(false)
       pause()
       cancelAnimationFrame(frame);frame=0
       cancelAnimationFrame(ambientFrame)

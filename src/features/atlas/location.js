@@ -5,7 +5,7 @@ import {reveal,refreshView} from '../../ui/motion.js'
 import {escapeText} from '../../ui/escape.js'
 import {characterName,localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
 
-const modelView=`<div id="viewer"><span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>
+const modelView=tips=>`<div id="viewer">${tips?`<span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>`:''}
 <div class="view-tools">
 <button class="big" id="near" aria-label="${t('Zoom into model')}"><i data-lucide="plus"></i></button>
 <button class="big" id="far" aria-label="${t('Zoom out of model')}"><i data-lucide="minus"></i></button>
@@ -36,7 +36,7 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
   ${p.extra?'':`<button id="tripSummary">${joined.length?escapeText(joined.join(' · '))+' · ':''}${status} ›</button>`}
   ${trip?`<div class="view-choice"><button id="island" aria-pressed="true">${t('Island')}</button>
   <button id="aboard" aria-pressed="false">${t(trip.title)}</button></div>`:''}
-  ${world?modelView+`<button class="surface" id="land"><i data-lucide="locate-fixed"></i>${t('Explore on map')}</button>`:''}
+  ${world?modelView(options.tips)+`<button class="surface" id="land"><i data-lucide="locate-fixed"></i>${t('Explore on map')}</button>`:''}
   ${hint?'<p class="meta">'+escapeText(hint)+'</p>':''}
   <article class="lore"></article>
   <a class="wiki" href="${localizedHref('/reference/#'+p.id)}">${t('View references ↗')}</a>

@@ -117,7 +117,7 @@ export function playbackAt(stop){
     event(['haki','Emet releases Joy Boy’s Haki',4900])
   }
   const exit=departures[stop]
-  if(exit)add(exit[0],exit[1],stop===21?4800:stop===8?8500:stop===14?5600:2400,stop===21?{order:separationOrder}:{})
+  if(exit)add(exit[0],exit[1],({8:8500,14:5600,21:4800,26:3600,27:6200})[stop]??2400,stop===21?{order:separationOrder}:{})
   if(stop+1<journey.length){
     const burst=usesBurst(stop,stop+1)&&stop!==33
     const label=burst?'Coup de Burst':stop===17?'Rocketman':stop===24?'Polar Tang':stop===25?'Perfume Yuda':''

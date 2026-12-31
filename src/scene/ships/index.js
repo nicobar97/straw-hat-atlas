@@ -13,7 +13,7 @@ const vessels=new Map(fleet.map(ship=>[ship.id,ship]))
 export function fleetModel(id,localCast,miniature=false){
   const ship=vessels.get(id)
   if(!ship)return
-  const root=new Group(),yard=shipyard()
+  const root=new Group(),yard=shipyard(miniature)
   const build=specialShips[ship.key]
   const positions=build?build(yard):sailingShip(yard,ship.key)
   const hull=yard.finish()
@@ -31,14 +31,34 @@ export function fleetModel(id,localCast,miniature=false){
     placeCharacter(crew,name,x,y,z,unit*scales[i],yaw,'base',false,undefined,miniature)
   })
   // Deck figures share the existing voyage cache. Only the hull is owned here.
+  const flags=hull.getObjectByName('Mast pennants')?.geometry
+  const rest=flags?.attributes.position.array.slice()
+  function flutter(t){
+    if(!flags)return
+    if(t==null){
+      flags.attributes.position.array.set(rest)
+      flags.attributes.position.needsUpdate=true
+      flags.computeVertexNormals()
+      return
+    }
+    const {position,uv}=flags.attributes
+    for(let i=0;i<position.count;i++){
+      const u=uv.getX(i),gust=6*u-4.9*t+rest[3*i+1]*1.3
+      position.setY(i,rest[3*i+1]+.019*u*Math.sin(gust))
+      position.setZ(i,rest[3*i+2]+.066*u*Math.cos(gust))
+    }
+    position.needsUpdate=true
+    flags.computeVertexNormals()
+  }
   const flying=ship.key==='maxim'
   const idles=crew.children.map(actor=>characterIdle(actor))
   function tick(motion=true){
     const t=motion?time.value:0
+    flutter(motion?t:null)
     for(const idle of idles)idle(motion?t:null)
     root.position.y=(flying?.075:.025)*Math.sin(t*1.35)
     root.rotation.x=.022*Math.sin(t*1.12)
     root.rotation.z=.014*Math.sin(t*1.6)
   }
-  return {root,tick,dispose(){hull.geometry.dispose()}}
+  return {root,tick,dispose(){flags?.dispose();hull.geometry.dispose()}}
 }

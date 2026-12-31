@@ -1,3 +1,4 @@
+import { Fragment, useState } from 'react'
 import { habitats } from '../../data/wildlife.js'
 import { t } from '../../i18n/index.js'
 import type { ShowPanel } from './panel'
@@ -11,6 +12,8 @@ const labels = {
   wildlife: 'Sea life',
   motion: 'World animation',
   acceleration: 'Globe acceleration',
+  tips: 'Show tips',
+  debug: 'Debug menu',
 }
 type Layer = keyof typeof labels
 type Props = {
@@ -18,7 +21,7 @@ type Props = {
   show: ShowPanel
   options: Record<Layer, boolean>
   findAnimal: (habitat: (typeof habitats)[number]) => void
-  onChange: () => void
+  onChange: (key: Layer) => void
   about: () => void
 }
 
@@ -41,43 +44,49 @@ function Wildlife({ findAnimal }: Pick<Props, 'findAnimal'>) {
 }
 
 function Layers({ world, options, onChange, about, show, findAnimal }: Props) {
-  const tip = t('Turn off for precise dragging and no spin after release.')
+  const [tips, setTips] = useState(options.tips)
   const keys = Object.keys(labels) as Layer[]
   return (
     <div className="detail">
       {keys.map((key) => {
         const acceleration = key === 'acceleration'
-        if (!world && (key === 'wildlife' || acceleration)) return null
+        if (!world && (key === 'wildlife' || acceleration || key === 'tips')) return null
+        const showTip = acceleration && tips
         return (
-          <label key={key} title={acceleration ? tip : undefined}>
-            {t(labels[key])}
-            <input
-              type="checkbox"
-              data-key={key}
-              defaultChecked={options[key]}
-              aria-describedby={acceleration ? 'accelerationTip' : undefined}
-              onChange={(event) => {
-                options[key] = event.currentTarget.checked
-                onChange()
-              }}
-            />
-          </label>
+          <Fragment key={key}>
+            <label>
+              {t(labels[key])}
+              <input
+                type="checkbox"
+                data-key={key}
+                defaultChecked={options[key]}
+                aria-describedby={showTip ? 'accelerationTip' : undefined}
+                onChange={(event) => {
+                  options[key] = event.currentTarget.checked
+                  if (key === 'tips') setTips(options.tips)
+                  onChange(key)
+                }}
+              />
+            </label>
+            {showTip && (
+              <small id="accelerationTip">
+                {t('Turn off for precise dragging and no spin after release.')}
+              </small>
+            )}
+          </Fragment>
         )
       })}
       {Boolean(world) && (
-        <>
-          <small id="accelerationTip">{tip}</small>
-          <button
-            className="surface"
-            id="findLife"
-            onClick={() =>
-              show('wildlife', <h2>{t('Find sea life')}</h2>, <Wildlife findAnimal={findAnimal} />)
-            }
-          >
-            <i data-lucide="locate-fixed" />
-            {t('Find sea life')}
-          </button>
-        </>
+        <button
+          className="surface"
+          id="findLife"
+          onClick={() =>
+            show('wildlife', <h2>{t('Find sea life')}</h2>, <Wildlife findAnimal={findAnimal} />)
+          }
+        >
+          <i data-lucide="locate-fixed" />
+          {t('Find sea life')}
+        </button>
       )}
       <button className="surface" id="about" onClick={about}>
         <i data-lucide="info" />

@@ -273,10 +273,10 @@ export const paradise={
     circle(8,.923,(x,z,a)=>{
       const run=[[0,1.326,0],[x*.331,1.186,z*.331],[x*.422,1.134,z*.422],[x*.531,.86,z*.531],[x*.682,.692,z*.682],[x*.882,.47,z*.882],[x,.065,z]]
       const start=parts.length
-      bend(run,.033,sea)
+      bend(run,.041,sea)
       if(detail){
         for(const j of [-1,1]){
-          bend(run.map(([u,v,w])=>[u+j*.031*Math.cos(a),v,w-j*.031*Math.sin(a)]),.009,0xc0faff)
+          bend(run.map(([u,v,w])=>[u+j*.038*Math.cos(a),v,w-j*.038*Math.sin(a)]),.009,0xc0faff)
         }
         for(let j=0;j<5;j++)ball(x+(rand()-.5)*.092,.029+rand()*.026,z+(rand()-.5)*.089,.041,.045,.04,snow)
       }

@@ -1,9 +1,11 @@
+import {makinoHead} from './crew/makino.js'
 import {sweep} from './crew/sculpt.js'
 import {castFace} from './crew/cast-face.js'
 import {emperorPortrait} from './crew/emperors.js'
 import {around,pi,shade,sides} from './shapes.js'
 
 export function head(parent,d){
+  if(d.basePose&&d.name==='Makino')return makinoHead(d.parts(parent),d)
   const {parts,has,hair,style,skin,accent,top}=d
   const p=parts(parent)
   const {ball,ring,rod,line,box,drum}=p
@@ -57,7 +59,7 @@ export function head(parent,d){
   const sculpted=!skull&&!animal&&!has('shadow robot mask beak bird trunk')
   if(sculpted){
     castFace(p,d)
-    if(style!=='bald')ball(hair,0,.396,-.085,.675,.479,.637)
+    if(style!=='bald'&&!(d.basePose&&d.name==='Mr. 3'))hairline(p,d)
   }else ball(face,0,0,0,.679,.682,.624)
   if(!has('shadow')){
     for(const s of sides){
@@ -133,6 +135,10 @@ export function head(parent,d){
         }
       }
     }
+    if(d.name==='Zeff')for(const s of sides){
+      for(let j=0;j<9;j++)ball(hair,s*(.42+.028*(j%2)),-.311-.103*j,.59,.071,.091,.066).rotation.z=j%2?.54:-.54
+      drum('red',s*.431,-1.205,.59,.066,.066,.063)
+    }
     if(d.name!=='Gaimon'&&has('mustache beard crescent'))for(const s of sides){
       const c=has('crescent')?'white':hair
       const end=has('crescent')?[s*.95,.082,.52]:[s*.484,-.307,.46]
@@ -158,6 +164,7 @@ export function head(parent,d){
 }
 
 function eyes({ball,line,ring,box,rod},d,skull,sculpted){
+  if(d.basePose&&d.name==='Mr. 3')return
   const {has,style,slim,hair}=d
   const fierce=has('stern scarEye scars sword cape armor open')&&!has('grin')&&!slim
   for(const s of sides){
@@ -185,12 +192,12 @@ function eyes({ball,line,ring,box,rod},d,skull,sculpted){
       if(has('curl'))ring('ochre',s*.109,.133,.614,.048,.014)
     }
     if(has('glasses specs shades scope')&&(!has('scope')||s===1)){
-      ring('gold',x,-.061,.683,.185,.018).rotation.y=s*.19
+      ring(has('shades scope')?'gold':'ink',x,-.061,.691,.185,.021).rotation.y=s*.19
       if(has('shades scope'))lens('ink',.667,.193,.18,.063)
       line('gold',.016,[s*.437,-.06,.646],[s*.592,-.041,.36],[s*.683,-.027,0])
     }
   }
-  if(has('glasses specs shades'))box('gold',0,-.044,.695,.178,.028,.028)
+  if(has('glasses specs shades'))box(has('shades')?'gold':'ink',0,-.044,.719,.178,.028,.028)
   if(has('thirdEye')){ball('white',0,.228,.592,.121,.071,.04);ball('brown',0,.228,.627,.048)}
   if(has('visor')){ball('ink',0,-.049,.463,.607,.158,.246);box('sky',0,-.044,.714,.38,.027,.02)}
 }
@@ -211,10 +218,76 @@ function mouth({ball,line,rod,ring},d,sculpted){
   if(has('pacifier'))ring(accent,0,-.445,.605,.083,.027)
 }
 
+// Fit the crown to the projected human face. The back hair and headwear
+// share a smaller frame with the animal and mask builders.
+function hairline(p,{hair,style,has,name}){
+  const hat=has('straw cap top crossHat pirate helmet viking brim bucket spotted fedora wide hat cowboy')
+  const parted=['long','part','bob','braid','mane','locs','tails'].includes(style)
+  const short=['shag','crop','spikes','tuft','fox','hornsHair'].includes(style)
+  const pulled=['slick','bun','pony','pompadour'].includes(style)
+  const shamrock=name==='Figarland Shamrock'
+  const part=style==='part'?-.24:style==='bob'?.15:0
+  const wrapped=has('kerchief turban')
+  if(!wrapped)p.ball(hair,0,.49,-.035,.728,.456,.725)
+  for(const s of sides){
+    const length=shamrock?1.18:style==='bob'?.56:parted&&style!=='part'?.84:.215
+    // Temple locks curve past the cheek instead of ending on the brow.
+    sweep(p,hair,[[s*.42,.552,.199,.15],[s*.592,.299,.309,.159],
+      [s*.645,.032,.285,.108],[s*.637,-length*.61,.323,.082],
+      [s*(parted?.72:.592),-length,.388,0]],10)
+    if(shamrock){
+      sweep(p,shade(hair,.84),[[s*.53,.512,.289,.115],[s*.616,.091,.438,.116],
+        [s*.554,-.338,.535,.081],[s*.604,-.858,.754,.06],[s*.51,-1.223,.949,0]])
+    }
+    if(parted&&!wrapped){
+      for(let j=0;j<2;j++){
+        const x=part+s*.12
+        sweep(p,j?shade(hair,1.18):hair,[[x,.655,.216,.124],[x,.637+j*.071,.451,.19],
+          [part*.58+s*.363,.498+j*.103,.539-j*.067,.177],
+          [s*.592,.27+j*.144,.415-j*.078,.129],[s*.682,.052+j*.094,.24,0]],10)
+      }
+    }
+  }
+  if(!wrapped&&(short||pulled||style==='sweep')){
+    const count=style==='crop'?11:7
+    for(let i=0;i<count;i++){
+      const u=i/(count-1)*2-1,x=.507*u,z=.656-.194*u*u
+      const tint=i%3===1?shade(hair,1.2):hair
+      if(pulled){
+        sweep(p,tint,[[x,.285+.083*Math.abs(u),z,.006],[x,.546,z-.086,.117],
+          [x,.788-u*u*.153,.204,.137],[x,.67-u*u*.143,-.364,0]],9)
+      }else if(style==='sweep'){
+        sweep(p,tint,[[.27,.61,.298,.117],[.141+x*.37,.511,.611,.154],
+          [x*.622-.21,.269+.132*u,.68+.071*u,.118],[x*.531-.37,-.115+.214*u,.689+.136*u,0]],10)
+      }else{
+        const y=(style==='crop'?.263:style==='shag'?.047:.155)+.054*Math.sin(i*4)
+        const raised=style==='spikes'&&!hat
+        sweep(p,tint,[[x*.78,.565,.242,.112],[x,.514,z-.083,.144],
+          [x+.041,.362,z,.093],[x-.075,y,z+.04,0]],9)
+        if(raised)p.rod(tint,[x,.526,.18],[x*1.336,.971+.161*Math.cos(i*4),-.167],.18,.002)
+      }
+    }
+  }
+  if(shamrock||style==='braid'){
+    const x=shamrock?.713:-.74
+    for(let i=0;i<10;i++){
+      const dir=i%2?1:-1
+      p.ball(dir===1?hair:shade(hair,.76),x+.031*dir,.12-.114*i,.424+.042*i,.082,.107,.079).rotation.z=dir*.55
+    }
+    p.drum('gold',x,-.983,.811,.075,.075,.08)
+    p.rod(hair,[x,-.998,.816],[x*1.07,-1.27,.912],.087,0)
+  }
+}
+
 export function hairdo(p,d){
   const {ball,rod,drum,box}=p
   const {style,hair,has}=d
   if(style==='bald')return
+  if(d.basePose&&d.name==='Mr. 3'){
+    ball(hair,0,.209,-.214,.704,.631,.591)
+    for(const s of sides)sweep(p,hair,[[0,.764,.029,.074],[s*.451,.625,.102,.113],[s*.629,.333,.144,.122],[s*.606,-.108,.239,.027]])
+    return
+  }
   const long=['long','mane','locs','braid','pony','bob'].includes(style)
   const full=['afro','curls','mane'].includes(style)
   const hatted=has('straw cap top crossHat pirate helmet viking brim bucket spotted fedora wide hat cowboy')
@@ -252,7 +325,7 @@ export function hairdo(p,d){
       const a=i*.239
       if(style==='pony'&&Math.abs(i)>3)continue
       const x=Math.sin(a),z=-Math.cos(a)
-      const l=style==='bob'?.518:1.324
+      const l=style==='bob'?.518:d.name==='Figarland Shamrock'?1.852:1.324
       const length=l*(d.slim?1.31:style==='mane'?1.195:1)+.124*Math.cos(i*3)
       const wave=.116*Math.sin(i*2.39)
       sweep(p,i%3?hair:shade(hair,.841),[[x*.442,.529,z*.363,.157],[x*.651,.119,z*.588-.086,.191],
@@ -261,10 +334,6 @@ export function hairdo(p,d){
       if(has('ombre'))rod('teal',[x*(.821+wave),-length*.713,z*.704-.297],[x*.984+wave,-length,z*.694-.383],.15,.006)
     }
     if(style==='braid')for(let j=0;j<7;j++)ball(hair,Math.sin(j*3.4)*.068,-.12-j*.21,-.831,.216-.016*j)
-  }
-  if(style==='sweep')for(let i=0;i<8;i++){
-    const a=[.339-i*.049,.447,.444+i*.014]
-    rod(i%2?hair:shade(hair,1.15),a,[-.126-i*.056,-.199-i*.017,.689-i*.011],.16,.007)
   }
   if(style==='tails')for(const s of sides){
     ball(hair,s*.735,.19,-.22,.29,.327,.278)
@@ -479,13 +548,13 @@ function signature(p,d){
   }
   if(name==='Trebol'&&d.form!=='revealed'){
     p.rod(skin,[0,-.129,.582],[0,-.462,.941],.091,.066)
-    p.ball('olive',0,-.622,.981,.062,.197,.058)
+    p.ball(d.top,0,-.622,.981,.062,.197,.058)
   }
   if(name==='Hyogoro'&&d.form!=='restored')for(let i=-2;i<=2;i++)
     sweep(p,'sky',[[i*.193,.444,0,.196],[i*.208,.977,.14,.181],[i*.213,1.457-.061*i*i,-.346,0]])
 }
 
-function portraitDetails(p,{name,hair}){
+function portraitDetails(p,{name,hair,basePose}){
   const {ball,line,drum,rod}=p
   if(name==='Pearl'){
     ball('silver',0,.539,0,.739,.442,.695)
@@ -499,6 +568,14 @@ function portraitDetails(p,{name,hair}){
     sweep(p,hair,[[-.152,1.452,0,.074],[.333,1.386,0,.093],[.477,1.104,0,.105],
       [.267,.927,0,.084],[-.245,.97,0,.064],[-.796,1.009,0,0]])
     for(const s of sides){
+      if(basePose){
+        const rim=p.ring('ink',s*.257,-.061,.644,.198,.018)
+        rim.scale.y=.475
+        rim.rotation.y=s*.28
+        ball(0x356780,s*.257,-.061,.644,.198,.087,.031).rotation.y=s*.28
+        line('silver',.017,[0,-.041,.735],[s*.448,-.023,.598],[s*.678,.016,.005])
+        continue
+      }
       ball(0x356780,s*.257,-.061,.675,.198,.087,.031).rotation.z=s*.121
       line('silver',.017,[0,-.041,.707],[s*.448,-.023,.702],[s*.678,.016,.005])
     }

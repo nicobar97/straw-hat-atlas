@@ -1,10 +1,11 @@
-import {equine} from './wildlife.js'
+import {equine,lassoo} from './wildlife.js'
 import {emit} from './effects.js'
 import {sweep,form} from './crew/sculpt.js'
 import {around,pi,sides,shade} from './shapes.js'
 
-export function creature(root,{parts,build:k,hair:c,has,name}){
+export function creature(root,{parts,build:k,hair:c,has,name,basePose}){
   const p=parts(root)
+  if(basePose&&name==='Lassoo')return lassoo(p,parts)
   const {ball,box,rod,line,ring,drum,star}=p
   const is=(...kinds)=>kinds.includes(k)
   function eyes({ball,line},x,y,z,r){
@@ -48,6 +49,14 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       ball('wine',0,.87,.688,.429,.186,.087)
       for(let j=-4;j<=4;j++)ball('white',j*.085,.948+j*j*.002,.771-j*j*.006,.05,.058,.017)
       for(const s of sides)rod('ink',[s*.112,1.361,.791],[s*.527,1.589,.587],.057,.012)
+    }else if(k==='tree'&&has('fangs')){
+      ball('ink',0,.813,.795,.52,.222,.12)
+      for(let j=-4;j<=4;j++){
+        const z=.906-.006*j*j
+        rod('cream',[j*.098,.971-.003*j*j,z-.032],[j*.098,.801+.004*j*j,z+.014],.054,0)
+        rod('cream',[j*.098,.656+.004*j*j,z-.032],[j*.098,.781,z+.014],.048,0)
+      }
+      for(const s of sides)rod('ink',[s*.079,1.336,.791],[s*.52,1.563,.593],.066,.018)
     }else line('ink',.033,[-.39,1,.689],[0,.852,.733],[.39,1,.689])
     if(k==='tree')for(let j=-4;j<=4;j++)line(0x532918,.019,[j*.138,.068,.871-j*j*.023],[j*.123,.421,.834-j*j*.024],[j*.124,.727,.803-j*j*.023])
     if(k==='star')ring('gold',0,1.286,.879,.137,.018)
@@ -194,16 +203,25 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
   const z=biped?.147:.798
   for(const s of sides){
     for(const j of biped?[0]:[-1,1]){
-      const x=s*.367,t=j*.624
+      const stilt=name==='Zunesha'
+      const x=s*(stilt?.43:has('robot')?.46:.367),t=j*.624
       const r=elephant?.236:horse?.136:.178
-      const bend=elephant?.034:bird?-.174:j*.149
+      const bend=stilt?j*.19:elephant?.034:bird?-.174:j*.149
       sweep(p,bird?'orange':c,[[x,.096,t,r*.773],[x,y*.318,t,r*.793],
         [x,y*.531,t+bend,r*.893],[x,y*.782,t+bend*.55,r*1.251],[x,y,t,r*1.154]],18)
+      if(stilt){
+        ball(c,x,y*.531,t+bend,.232,.287,.248)
+        drum(shade(c,.88),x,.324,t,.215,.209,.081)
+      }
+      if(has('robot')){
+        drum('silver',x,.36,t,.213,.231,.25)
+        ball('ink',x,.18,t+.094,.238,.172,.31)
+      }
       ball(bird?'orange':horse?'ink':c,x,.124,t+.084,r*1.121,.144,.264)
       for(let i=-1;i<=1;i++)ball(bird?'orange':elephant?'cream':shade(c),x+i*r*.57,.098,t+.287,r*.319,.081,.065)
     }
     if(biped||bird){
-      ball(c,s*.557,y+.021,0,.169,.516,.354).rotation.z=s*.342
+      ball(c,s*.557,y+.021,0,.169,.516,.354).rotation.z=s*(k==='vulture'?.91:.342)
       if(bird)for(let i=0;i<6;i++)sweep(p,i%2?c:shade(c,.88),[[s*.521,y+.267,.216-i*.057,.094],
         [s*.704,y-.013,.131-i*.071,.112],[s*(.846-i*.033),y-.279-i*.039,-.184-i*.065,0]])
     }
@@ -215,12 +233,25 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     if(k==='panther'||k==='lion'||k==='dog'){
       for(const j of sides){
         if(k==='panther'||k==='lion')a.rod(c,[j*.394,.341,0],[j*.548,.791,-.128],.206,0)
+        else if(has('robot')){
+          a.ball('silver',j*.605,.148,-.043,.193,.224,.19)
+          a.ball('ink',j*.674,.154,.059,.132,.146,.114)
+          a.ball('gold',j*.704,.153,.143,.067)
+        }else if(name==='Lassoo')a.ball(shade(c,.71),j*.621,-.043,-.043,.182,.523,.187).rotation.z=j*.556
         else a.ball(shade(c,.71),j*.573,.041,-.028,.168,.409,.199).rotation.z=j*.372
         if(has('tripleHead')||k==='panther')a.rod('cream',[j*.191,-.321,.633],[j*.23,-.637,.786],.069,0)
       }
     }
+    if(k==='owl')for(const j of sides){
+      if(has('glasses')){
+        a.ring('ink',j*.243,.047,.666,.218,.026)
+        a.rod('ink',[j*.448,.047,.666],[j*.548,.079,.094],.022)
+      }
+      a.rod(c,[j*.328,.348,-.051],[j*.61,.671,-.067],.191,.012)
+      a.ball('cream',j*.246,.048,.419,.257,.293,.165)
+    }
     if(k==='frog')for(const j of sides)a.ball('green',j*.388,.473,.15,.265)
-    if(k==='lion')around(16,(x,v)=>a.ball('ochre',x*.614,v*.614,0,.292,.313,.22))
+    if(k==='lion')around(16,(x,v)=>a.ball(name==='Richie'?'lilac':'ochre',x*.614,v*.614,0,.292,.313,.22))
     a.ball(c,0,0,0,.653,.644,.604)
     if(!bird&&!is('frog','panther','dog','lion'))for(const j of sides){
       const ear=k==='rabbit'?.648:elephant?.481:.24
@@ -228,11 +259,23 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
       a.ball(elephant?c:shade(c),j*.546,ey,-.132,elephant?.413:.184,ear,.162).rotation.z=-j*.371
       if(k==='cow')a.rod('cream',[j*.398,.337,0],[j*.746,.912,0],.136,0)
     }
-    eyes(a,k==='frog'?.382:.243,k==='frog'?.457:.047,k==='frog'?.359:.546,k==='owl'?.177:.111)
+    if(name==='Taroimo'){
+      for(const j of sides){
+        a.rod(c,[j*.393,.389,0],[j*.617,.849,-.038],.221,0)
+        a.rod('pink',[j*.404,.477,.121],[j*.58,.747,.036],.111,0)
+      }
+      a.ball('silver',0,.113,.453,.627,.216,.233)
+      for(let i=-2;i<=2;i++){
+        a.box('red',i*.171,.115,.688-i*i*.011,.125,.203,.023).rotation.y=i*.123
+      }
+    }else eyes(a,k==='frog'?.382:.243,k==='frog'?.457:.047,k==='frog'?.359:.546,k==='owl'?.177:.111)
     if(k==='panther'||k==='lion'||has('tripleHead'))for(const j of sides)a.rod('ink',[j*.117,.108,.611],[j*.436,.239,.414],.055,.019)
     if(name==='Zunesha'){
       for(const j of sides)for(let i=0;i<5;i++)a.line(shade(c,.671),.014,[j*.09,.207+i*.054,.561-i*.03],[j*.213,.167+i*.063,.562-i*.036],[j*.431,.189+i*.047,.389-i*.019])
-      a.line(shade(c,.857),.132,[0,-.183,.477],[0,-.641,.844],[-.131,-1.991,1.147],[.139,-2.262,1.323])
+      sweep(a,shade(c,.857),[[0,-.183,.477,.183],[0,-.641,.844,.163],
+        [-.048,-1.461,1.123,.133],[-.026,-2.148,1.276,.116],
+        [.309,-2.537,1.452,.103],[.629,-2.395,1.511,.089]])
+      a.ball(shade(c,.46),.63,-2.357,1.52,.07,.042,.063)
     }
     if(elephant){
       if(name!=='Zunesha')a.line(c,.155,[0,-.133,.433],[0,-.553,.799],[.299,-1.319,.937],[.609,-1.016,.878])
@@ -245,6 +288,18 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
         a.rod('pink',[0,-.115,.522],[0,-.252,.825],.146,.008,6)
       }else a.ball('orange',0,-.164,.591,k==='duck'?.398:.247,.11,k==='duck'?.504:.297)
       if(name!=='Hattori')a.ball('ochre',0,-.242,.587,k==='duck'?.369:.219,.075,k==='duck'?.437:.236)
+    }else if(name==='Taroimo'){
+      a.ball(c,0,-.213,.484,.447,.295,.286)
+      a.ball('brown',0,-.087,.745,.082,.062,.059)
+      a.ball('ink',0,-.296,.71,.344,.104,.079)
+      for(let i=-3;i<=3;i++){
+        const d=i%2===0?1:-1
+        a.rod('white',[i*.082,-.296+.067*d,.787-i*i*.003],[i*.082,-.296-.059*d,.788-i*i*.003],.055,0,4)
+      }
+    }else if(name==='Lassoo'){
+      a.ball('cream',0,-.224,.593,.351,.238,.437)
+      a.ball('ink',0,-.116,.971,.154,.103,.096)
+      a.line('brown',.016,[-.186,-.304,.935],[0,-.356,.956],[.186,-.304,.935])
     }else if(name==='Chouchou'){
       for(const j of sides){
         a.ball(c,j*.136,-.217,.526,.232,.251,.276)
@@ -278,6 +333,9 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     if(name==='Chouchou'){
       a.drum('brown',0,-.584,0,.446,.483,.168)
       around(10,(x,z)=>a.rod('silver',[x*.439,-.584,z*.439],[x*.542,-.584,z*.542],.051,.004))
+    }else if(name==='Taroimo'){
+      a.drum('silver',0,-.537,0,.54,.589,.14)
+      around(16,(x,z)=>a.ball('ink',x*.562,-.537,z*.562,.032))
     }else if(k==='dog'||k==='rabbit'||k==='lion'){
       a.drum('red',0,-.591,0,.424,.457,.137)
       a.ball('gold',0,-.648,.447,.086)
@@ -285,6 +343,22 @@ export function creature(root,{parts,build:k,hair:c,has,name}){
     if(k==='otter')for(const j of sides)a.ring('gold',j*.243,.047,.617,.168,.022)
     if(k==='vulture')a.line('red',.068,[-.457,-.408,.12],[0,-.637,.423],[.457,-.408,.12])
   }
-  if(has('cannon')){box('brown',0,y+.482,0,.638,.317,.625);for(const s of sides)rod('silver',[.521*s,y+.523,-.695],[.521*s,y+.54,.663],.136)}
+  if(name==='Lassoo'&&has('cannon')){
+    // Keep the muzzle above the ears and support the barrel on the saddle.
+    box('brown',0,y+.51,-.39,.69,.32,.72)
+    rod('bronze',[0,y+.65,-.42],[0,y+1.41,-.42],.21)
+    rod('olive',[0,y+1.52,-1.13],[0,y+1.52,.62],.277)
+    rod('sand',[0,y+1.52,.56],[0,y+1.52,.77],.32)
+    rod('ink',[0,y+1.52,.77],[0,y+1.52,.78],.208)
+  }else if(has('cannon')){
+    const span=has('robot')?.826:.521
+    box(has('robot')?'ink':'brown',0,y+.482,0,span*2,.238,.481)
+    for(const s of sides){
+      const x=span*s
+      rod('silver',[x,y+.523,-.695],[x,y+.54,.663],.136)
+      rod('gray',[x,y+.54,.548],[x,y+.54,.67],.161)
+      rod('ink',[x,y+.54,.67],[x,y+.54,.675],.107)
+    }
+  }
   if(has('blade'))rod('silver',[0,y,-.711],[0,y,-2.588],.181,.006,4)
 }

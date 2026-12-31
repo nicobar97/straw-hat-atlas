@@ -73,6 +73,12 @@ export function equipment(parent,s,fist,d,grip=parent){
           for(const y of [.29,.384,len-.088,len])blade.drum('gold',.09*y/len,y,0,.072,.072,.034)
         }
       }
+      if(d.basePose&&d.name==='Ryuma'){
+        // Keep the katana at the obi, clear of the legs through the cut.
+        prop.rotation.z=-2.039
+        prop.rotation.x=-.12
+        return
+      }
       prop.rotation.z=n>1?.781:.418
       prop.rotation.x=n>1?-.424:.26
     }

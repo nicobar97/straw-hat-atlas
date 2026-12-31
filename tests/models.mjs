@@ -228,6 +228,18 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await view('0')
     await p.goBack()
     await p.waitForSelector('dialog',{state:'hidden'})
+    // The preview worker must receive the treasure kind and fruit style.
+    for(const category of ['fruits','swords']){
+      await p.click('[data-type='+category+']')
+      const tile=p.locator('.card.'+category).first()
+      await tile.scrollIntoViewIfNeeded()
+      await p.click('#animate')
+      const canvas=tile.locator('canvas')
+      await canvas.waitFor()
+      assert(await canvas.evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height)
+        .data.some((v,i)=>i%4===3&&v>128)),category+' preview is empty')
+      await p.click('#animate')
+    }
     await p.click('[data-type=animals]')
     const animals=collections.filter(group=>group.base.type==='animals')
     assert.deepEqual(await p.locator('.character h2').allTextContents(),animals.map(group=>group.base.label))

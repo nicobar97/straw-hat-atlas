@@ -87,6 +87,33 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
   margin-top: -6px;
 }
 #atlas:has(#local:not([hidden])) #modes { visibility: hidden }
+#debug {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--tools-top) + 56px);
+  left: var(--gutter);
+  width: 202px;
+  margin: 0;
+  padding: 9px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  pointer-events: none;
+}
+#debug div { display: flex; justify-content: space-between; gap: 6px }
+#debug dd { margin: 0; color: var(--cream); font-weight: 600; font-variant-numeric: tabular-nums }
+#debug div:first-child {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+#debug div:first-child, #debug #fps { color: var(--primary) }
+@media (max-height: 480px), (max-width: 650px) {
+  #debug { padding: 5px 10px; line-height: 1.35 }
+  #debug div:first-child { font-size: 13px; margin: 0; padding: 0; border: 0 }
+}
 #compass, #zoom, #dock { bottom: var(--bottom) }
 #compass { background: none; filter: drop-shadow(0 2px 3px #0009) }
 #compass img { width: 94px; transition: transform .35s }
@@ -183,6 +210,10 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 .detail a{color:var(--gold);display:block;margin:10px 0;font-size:15px}
 .detail label{display:flex;align-items:center;justify-content:space-between;padding:11px 0;cursor:pointer}
 .detail input{width:20px;height:20px;accent-color:var(--gold)}
+.layers .detail { padding-block: 10px }
+.layers .detail label { min-height: var(--touch); padding: 6px 0 }
+.layers .detail input { flex: none }
+#accelerationTip { margin: -3px 28px 5px 0; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: normal; text-transform: none }
 .detail button{width:100%;height:43px;border-radius:13px;margin:10px 0}
 .detail .sep{border-top:1px solid var(--border);padding-top:18px}
 .detail .meta{font-size:14px;color:#a6c0d8}

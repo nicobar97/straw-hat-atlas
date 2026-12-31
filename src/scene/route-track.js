@@ -23,6 +23,20 @@ export function routeTrack(beat,globe,getRiver){
       return point
     }
     if(kind==='farewell')return path.at(1)
+    if(stop===26&&(kind==='dive'||kind==='sail')||stop===27){
+      const down=kind==='dive',up=kind==='surface',moving=down||up||kind==='sail'
+      const leg=down||up?path.first:path.second
+      this.depth=down?MathUtils.smoothstep(progress,.07,.68):
+        up?1-MathUtils.smoothstep(progress,.71,.985):stop===27&&kind==='sail'?0:1
+      if(!moving){
+        if(kind==='visit')this.heading={yaw:0,pitch:0,tilt:globe?.78:1.02,depth:1}
+        return start
+      }
+      this.heading=sailingHeading(leg,t,globe)
+      this.heading.depth=this.depth
+      this.heading.pitch=(down?-.38:up?.38:0)*Math.sin(Math.PI*this.depth)
+      return leg.at(t)
+    }
     if(stop===14&&(kind==='sky'||kind==='sail')){
       const climb=kind==='sky',course=climb?path.sea:path.cloud
       const f=climb?MathUtils.smoothstep(progress,0,.21):t

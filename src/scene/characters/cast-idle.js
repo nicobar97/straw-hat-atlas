@@ -39,7 +39,9 @@ export function castIdle(root,name,form){
   }
   // Start the answer during recovery, leaving a short rest before the loop.
   function blend(t,x,y,delay=0){
-    return x*envelope(first,(t-delay)/a.seconds)+y*envelope(second,(t-delay-a.seconds*.86)/b.seconds)
+    // Ease the phase lead in from zero so the first frame stays at rest.
+    const local=t-delay*Math.min(1,t/.18)
+    return x*envelope(first,local/a.seconds)+y*envelope(second,(local-a.seconds*.86)/b.seconds)
   }
   function turn(node,from,to,amount=1,delay=0){
     axes.forEach((axis,i)=>track(node,'rotation',axis,t=>radians*amount*blend(t,from[i],to[i],delay)))
@@ -47,9 +49,20 @@ export function castIdle(root,name,form){
   const whole=body===root
   const torso=pose=>whole?[pose.torso[0]*.39,pose.torso[1]*.78,pose.torso[2]*.49]:pose.torso
   turn(body,torso(a),torso(b),baked?.62:1)
+  // Shift over the supporting leg before a reach. Keep the legs and feet
+  // outside the pivot, and counterbalance the shoulder during recovery.
+  if(!whole&&body.name==='Waist'){
+    const transfer=(pose,key)=>Math.max(-.065,Math.min(.065,
+      -.004*pose.torso[2]+(quick.has(key)?.028:0)))
+    track(body,'position','x',t=>blend(t,transfer(a,first),transfer(b,second),-.052))
+    track(body,'position','y',t=>-.021*Math.abs(blend(t,a.lift/45,b.lift/45,.04)))
+  }
   const heads=root.getObjectsByProperty('name','Head')
   if(!heads.length)heads.push(...root.getObjectsByProperty('name','Portrait'))
-  heads.forEach((head,i)=>turn(head,a.neck,b.neck,.92,.035*(i%4)))
+  heads.forEach((head,i)=>turn(head,a.neck,b.neck,.92,
+    .035*(i%4)+(quick.has(first)?-.042:.052)))
+  const newt=root.getObjectByName('Newt tail')
+  if(newt)track(newt,'rotation','y',t=>-.14*blend(t,1,-1,.16))
   const tail=root.getObjectByName('Leopard tail')
   if(tail){
     track(tail,'rotation','y',t=>.39*Math.sin(4*Math.PI*t/duration))
@@ -82,6 +95,16 @@ export function castIdle(root,name,form){
         if(node===root)continue
         track(node,'rotation','x',t=>-.004*blend(t,a.open,b.open,.09))
       }
+    }
+    for(const wing of root.getObjectsByProperty('name','Flight feathers')){
+      const side=Math.sign(wing.position.x)
+      track(wing,'rotation','z',t=>side*.104*Math.sin(4*Math.PI*t/duration))
+      track(wing,'rotation','x',t=>.072*(1-Math.cos(4*Math.PI*t/duration)))
+    }
+    const lining=root.getObjectByName('Cape lining')
+    if(lining){
+      track(lining,'rotation','x',t=>.048*Math.abs(blend(t,1,.75,.14)))
+      track(lining,'rotation','z',t=>-.002*blend(t,a.torso[1],b.torso[1],.12))
     }
     if(form==='chop'){
       const head=heads[0]

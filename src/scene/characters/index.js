@@ -23,6 +23,7 @@ import {transform} from './transform.js'
 import {formsFor,detailsFor} from '../../data/transformations.js'
 import {featured,buildLead} from './crew/leads.js'
 import {captain,captains} from './crew/captains.js'
+import {officers} from './crew/officers.js'
 import {shanks} from './crew/shanks.js'
 import { Group } from 'three'
 import { designs } from './designs.js'
@@ -38,7 +39,7 @@ export function createCharacter(name,form='base',miniature=false,stop,costume){
     const body=assemble(name,move.source,miniature,stop,costume)
     return sculptMove(body,move,miniature)
   }
-  const root=assemble(name,form,miniature,stop,costume)
+  const root=assemble(name,form,miniature,stop,costume,form==='base'&&!costume)
   if(!crew[name]){
     root.animations.push(castIdle(root,name,form))
   }else{
@@ -49,9 +50,9 @@ export function createCharacter(name,form='base',miniature=false,stop,costume){
   return root
 }
 
-function assemble(name,form,miniature,stop,costume){
+function assemble(name,form,miniature,stop,costume,basePose=false){
   const kick=choreography[name]?.[form]?.split(' ').includes('kick')
-  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick,stop,costume)
+  const build=(design,power,look)=>buildCharacter(name,power,design,look,miniature,kick,stop,costume,basePose)
   const look=lookFor(name,form)
   if(look){
     const power=look.power
@@ -135,7 +136,7 @@ function assemble(name,form,miniature,stop,costume){
   return build(designs[name],form)
 }
 
-function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
+function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePose){
   // Temporary battle dress belongs to one scene, never the global catalog.
   if(costume==='unmasked')design='strong white long black black gray darkWings sword stern'
   if(costume==='axe-hand')design=design.replace(' axeHand','')
@@ -156,6 +157,10 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
   root.name=name
   const builder=name==='Shanks'?shanks:crew[name]
   const parts=workshop(miniature)
+  if(form==='base'&&!look&&officers[name]){
+    officers[name](parts(root),parts)
+    return root
+  }
   if(muscleForms.has(form)||(name==='Bepo'&&form==='sulong')){
     powerBody(root,{name,form,parts,hair,style,top,bottom,accent,has,build})
     return form==='sulong'?transform(root,name,form):root
@@ -175,7 +180,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
   }
   if(captains[name]||featured[name]){
     const sculpt=captains[name]?captain:buildLead
-    sculpt(parts(root),{name,form,parts,hair,style,top,bottom,accent,has,build,kick,costume})
+    sculpt(parts(root),{name,form,basePose,parts,hair,style,top,bottom,accent,has,build,kick,costume})
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
@@ -188,7 +193,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume){
   if(form==='sulong')traits.delete('shades')
   const animalBase=animalBases.has(form)
   if(animalBase)traits.delete('spider')
-  model(root,{form,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  model(root,{form,basePose,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

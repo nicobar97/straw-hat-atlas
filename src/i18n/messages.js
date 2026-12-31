@@ -193,6 +193,12 @@ Other islands|Altre isole|Autres îles|Otras islas|Weitere Inseln|その他の�
 Sea life|Fauna marina|Faune marine|Fauna marina|Meereslebewesen|海の生き物
 World animation|Animazione del mondo|Animation du monde|Animación del mundo|Weltanimation|世界のアニメーション
 Globe acceleration|Accelerazione del globo|Accélération du globe|Aceleración del globo|Globusbeschleunigung|地球儀の加速
+Show tips|Mostra suggerimenti|Afficher les conseils|Mostrar consejos|Tipps anzeigen|ヒントを表示
+Debug menu|Menu di debug|Menu de débogage|Menú de depuración|Debug-Menü|デバッグメニュー
+Frame time|Tempo per frame|Durée par image|Tiempo por fotograma|Framezeit|フレーム時間
+Draw calls|Chiamate di disegno|Appels de dessin|Llamadas de dibujo|Zeichenaufrufe|描画コール
+Triangles|Triangoli|Triangles|Triángulos|Dreiecke|三角形
+Resolution|Risoluzione|Résolution|Resolución|Auflösung|解像度
 Turn off for precise dragging and no spin after release.|Disattiva per ruotare con precisione e fermare il globo al rilascio.|Désactivez pour tourner le globe avec précision et l’arrêter dès que vous le relâchez.|Desactiva esta opción para girar el globo con precisión y detenerlo al soltarlo.|Für präzises Drehen ohne Nachlauf beim Loslassen deaktivieren.|オフにすると細かく回転でき、指やマウスを離すとすぐに止まります。
 Find sea life|Cerca la fauna marina|Observer la faune marine|Buscar fauna marina|Meereslebewesen finden|海の生き物を探す
 About this atlas|Informazioni sull’atlante|À propos de cet atlas|Acerca de este atlas|Über diesen Atlas|この地図について

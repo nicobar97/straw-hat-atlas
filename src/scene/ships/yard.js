@@ -6,8 +6,8 @@ export const ink=0x201c30,gold=0xf5b648,cream=0xffefcd,oak=0x84462e,red=0xc52c39
 const {sin,cos,PI}=Math
 
 // Bow points along +X, deck is Y=0. Batch the fixed fittings into one draw.
-export function shipyard(){
-  const parts=[]
+export function shipyard(miniature=false){
+  const parts=[],pennants=[]
   function part(g,c,x=0,y=0,z=0){parts.push([g,x,y,z,c])}
   function box(c,x,y,z,w,h,d,roll=0,pitch=0){
     part(new T.BoxGeometry(w,h,d).rotateZ(roll).rotateX(pitch),c,x,y,z)
@@ -32,11 +32,11 @@ export function shipyard(){
     if(axis==='y')g.rotateX(PI/2)
     part(g,c,x,y,z)
   }
-  function surface(c,n,m,point){
+  function surface(c,n,m,point,batch=parts){
     const g=new T.PlaneGeometry(1,1,n,m),p=g.attributes.position
     for(let i=0;i<p.count;i++)p.setXYZ(i,...point(i%(n+1)/n,Math.floor(i/(n+1))/m))
     g.computeVertexNormals()
-    part(g,c)
+    batch.push([g,0,0,0,c])
   }
   function port(x,y,z,r=.065){
     ball(ink,x,y,z,r,r,.025)
@@ -136,7 +136,7 @@ export function shipyard(){
     }
     rod(brass,[x,h+.015,0],[x,h+.115,0],.09,.15)
     ring(gold,x,h+.11,0,.15,.016,'y')
-    surface(accent,10,2,(u,v)=>[x-u*.49,h+.31-v*.17+.05*sin(5*u),.065*sin(6*u)])
+    surface(accent,10,2,(u,v)=>[x-u*.49,h+.31-v*.17+.05*sin(5*u),.065*sin(6*u)],miniature?parts:pennants)
     ball(gold,x,h+.33,0,.042)
     const y=(h+low)/2+.05,k=Math.min(1.48,w*.71,(h-low)*1.3)
     if(mark==='skull')skull(x+.31,y,0,k,cloth===ink||cloth===0x42343e?cream:ink)
@@ -148,5 +148,16 @@ export function shipyard(){
       }
     }
   }
-  return {box,ball,rod,curve,ring,port,hull,cabin,mast,skull,surface,finish:()=>join(parts)}
+  // Only the small pennant buffer changes. Embroidered sails, hull
+  // fittings and deck geometry stay in their static batch.
+  function finish(){
+    const hull=join(parts)
+    if(pennants.length){
+      const flags=join(pennants)
+      flags.name='Mast pennants'
+      hull.add(flags)
+    }
+    return hull
+  }
+  return {box,ball,rod,curve,ring,port,hull,cabin,mast,skull,surface,finish}
 }

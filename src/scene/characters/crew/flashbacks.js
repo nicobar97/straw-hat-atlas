@@ -38,7 +38,7 @@ export function childhood(p,parts,name,look){
   const swordsman=who==='Zoro',shipwright=who==='Franky',cook=who==='Sanji'
   const dress=has('dress'),gi=has('dojo'),luffy=who==='Luffy'
   const c=who==='Jinbe'?0x8bc4f3:who==='Nami'||who==='Robin'?fair:who==='Usopp'?0xd38c5d:swordsman?tan:skin
-  const reach=shipwright?.499:.36
+  const reach=shipwright?.499:cook?.274:.36
   for(const s of sides){
     const ankle=[s*reach,.164,0],hip=[s*.192,1.78,0],knee=[s*(reach-.051),.947,.064]
     limb(p,c,ankle,knee,[[0,.106],[.518,.121],[1.13,.124]])
@@ -55,7 +55,10 @@ export function childhood(p,parts,name,look){
   const q=parts(head),arms={}
   for(const s of sides){
     const a=[s*.426,2.814,0],b=[s*.621,2.241,.063]
-    const end=s<0&&has('book')?[-.318,2.134,.476]:[s*.618,1.706,.26]
+    // Keep Robin's book tucked in, with the free hand near the cover.
+    const reading=who==='Robin'&&s>0
+    const end=reading?[.211,2.087,.519]:s<0&&has('book')?[-.318,2.134,.476]:[s*.618,1.706,.26]
+    if(reading)b[2]=.235
     const arm=arms[s]=joint(p,parts,'Child shoulder',...a)
     sweep(arm,c,[[...a,.137],[...b,.121],[...end,.091]])
     limb(arm,top,a,b,[[-.151,.123],[.066,.188],[.548,.177],[.656,.189]])

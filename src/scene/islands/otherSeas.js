@@ -11,7 +11,12 @@ export const otherSeas={
       ball(x*1.35,.168,z*1.25,.105,.032,.098,0x6da43d)
     })
     drum(0,.17,0,.28,.59,wood,.215)
-    circle(12,.246,(x,z,a)=>box(x,.492,z,.071,.133,.035,gold,a));town(6,.71,.17,wood);
+    circle(12,.25,(x,z,a)=>{
+      box(x,.492,z,.093,.149,.037,ink,a)
+      box(x*1.045,.492,z*1.045,.068,.123,.039,gold,a)
+      if(detail)box(x*1.11,.492,z*1.11,.009,.125,.012,wood,a)
+    })
+    town(6,.71,.17,wood)
     // Intact Ohara. Smaller islands rise just offshore of the library tree.
     for(const i of [-1,1]){
       isle(i*.899,-.437,.164,.149,0x68a552)

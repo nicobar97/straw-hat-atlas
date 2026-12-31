@@ -51,6 +51,7 @@ export function addLife(model,id,visit=id){
   }
   if(![8,15,20,21,27,28,40,54,60,61].includes(id)){
     const birds=new T.Group()
+    birds.userData.flightPhase=id*2.399963
     birds.userData.life='gulls'
     for(let i=0;i<3;i++){
       const bird=new T.Group()
@@ -76,9 +77,9 @@ export function animateModel(model){
       }
       if(kind==='trunk')node.rotation.set(.072*sin(t*.71),0,.19*sin(t*.94))
       if(kind==='smoke'){
-        const f=(t*.33+rate)%1
+        const f=(t*.33+rate+.17*x+1)%1
         node.position.set(x+f*f*.38,y+f*.713,z+.041*sin(f*6))
-        node.scale.setScalar(.22+1.23*sin(f*PI))
+        node.scale.setScalar(1.43*sin(f*PI)**1.4)
       }
     }
     if(life==='fish')node.children.forEach((fish,i)=>{
@@ -89,10 +90,10 @@ export function animateModel(model){
     })
     if(life==='beacon')node.rotation.y=t*.83
     if(life==='gulls')node.children.forEach((gull,i)=>{
-      const a=t*(.365+.019*i)+i*.47
+      const a=t*(.365+.019*i)+i*.47+node.userData.flightPhase
       const r=1.1+.12*i
       gull.position.set(r*cos(a),.73+.16*i+.094*sin(a*3+i),r*sin(a))
-      gull.rotation.set(0,-a,.196*sin(a*2),'YXZ')
+      gull.rotation.set(.052*cos(a*3+i),-a,.196*sin(a*2),'YXZ')
       const flap=.085+.46*sin(t*8.83+i*1.57)*Math.max(0,sin(t*1.73+i))
       gull.children[0].rotation.z=flap
       gull.children[1].rotation.z=-flap

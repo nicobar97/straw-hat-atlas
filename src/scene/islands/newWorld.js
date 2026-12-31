@@ -337,8 +337,8 @@ export const newWorld={
     // Two distinct layers of foliage separated by a visible trunk.
     drum(0,.17,0,.226,1.534,wood,.154,12)
     circle(9,.534,(x,z,a,j)=>{
-      bend([[x*.77,.17,z*.77],[x*.23,.469,z*.23],[x*.18,1.421,z*.18],[x,1.719,z]],.055,wood)
-      ball(x,1.782+.047*Math.sin(j*4),z,.523,.175,.458,j%2?0x268650:0x368d44)
+      bend([[x*1.16,.17,z*1.16],[x*.42,.469,z*.42],[x*.18,1.421,z*.18],[x,1.719,z]],.055,wood)
+      ball(x,1.782+.082*Math.sin(j*4),z,.523,.149+.034*(j%3),.458,j%2?0x268650:0x368d44)
     })
     ball(0,1.851,0,.706,.201,.711,0x489e56)
     underworld(tools)
