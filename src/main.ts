@@ -19,7 +19,7 @@ import {overlay} from './ui/overlay.js'
 import {merryStart,sunnyStart,vesselName} from './data/crew.js'
 import {seaLife} from './data/wildlife.js'
 import {places,journey} from './data/places.js'
-import {characterName,loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
+import {itemName,characterName,loadContent,localizedHref,localizePage,placeName,t} from './i18n/index.js'
 import {playbackAt,playbackShipScale,routeFraming,sceneKey} from './data/playback.js'
 import {scenePicker,sceneTitle} from './features/atlas/scene-picker.js'
 import {routeTrack} from './scene/route-track.js'
@@ -316,7 +316,7 @@ export function mount(initialLoad=false){
     const src=current<merryStart?'/icons/flag.svg':current<sunnyStart?'/icons/ship-going-merry.webp':'/icons/ship-thousand-sunny.webp'
     if(icon.getAttribute('src')!==src){icon.src=src;refreshView(icon)}
     for(const button of [mapShip,$('#ship')]){
-      button.title=t(vesselName(current))+' · '+t('Travel summary')
+      button.title=itemName(vesselName(current))+' · '+t('Travel summary')
       button.setAttribute('aria-label',button.title)
     }
     const name=placeName(journey[bookmark])
@@ -367,7 +367,7 @@ export function mount(initialLoad=false){
     button.hidden=true
     button.setAttribute('aria-haspopup','dialog')
     button.setAttribute('aria-controls','travel')
-    button.setAttribute('aria-label',ship.name+' · '+t('Deck crew'))
+    button.setAttribute('aria-label',itemName(ship.name)+' · '+t('Deck crew'))
     bindShip(button,()=>selectLocal(ship,place))
     mapShip.after(button)
     return button

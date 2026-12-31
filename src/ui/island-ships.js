@@ -1,6 +1,6 @@
 import {Box,createElement} from 'lucide'
 import {shipsAt} from '../catalog/island-ships.js'
-import {localizedHref,t} from '../i18n/index.js'
+import {itemName,localizedHref,t} from '../i18n/index.js'
 import './island-ships.css'
 
 export function islandShips(place,selectShip){
@@ -15,9 +15,9 @@ export function islandShips(place,selectShip){
   for(const {ship,note} of sightings){
     const link=document.createElement('a')
     link.href=localizedHref('/models/?type=ships#'+ship.id)
-    link.title=t('{name} 3D model',{name:ship.name})
+    link.title=t('{name} 3D model',{name:itemName(ship.name)})
     if(selectShip){
-      link.title=ship.name+' · '+t(ship.crewStop!=null?'Travel summary':'Deck crew')
+      link.title=itemName(ship.name)+' · '+t(ship.crewStop!=null?'Travel summary':'Deck crew')
       link.setAttribute('aria-haspopup','dialog')
       link.onclick=e=>{
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -30,7 +30,7 @@ export function islandShips(place,selectShip){
     image.loading='lazy'
     image.src='/icons/'+ship.id+'.webp'
     const label=document.createElement('span')
-    label.textContent=ship.name
+    label.textContent=itemName(ship.name)
     const details=[note,ship.study].filter(Boolean)
     if(details.length){
       const detail=document.createElement('span')

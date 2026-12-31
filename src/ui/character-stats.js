@@ -4,7 +4,7 @@ import {lookFor} from '../data/wardrobe.js'
 import {possessions} from '../data/treasures.js'
 import {thumbnail} from '../viewer/thumbnail.js'
 import {createElement,Swords,Crown,Eye,Shield} from 'lucide'
-import {characterName,locale,localizedHref,t} from '../i18n/index.js'
+import {itemName,characterName,locale,localizedHref,t} from '../i18n/index.js'
 import {characterHeight} from '../data/character-heights.js'
 import './character-stats.css'
 
@@ -67,7 +67,7 @@ export function renderCharacterStats(list,stats,appearance=stats?.base){
         '#'+item.id:localizedHref('/reference/#'+item.id)
       const name=item.alias&&stop<32?item.alias:item.name
       if(!item.textOnly)badge.append(fruit?thumbnail({key:item.id}):createElement(Swords))
-      badge.append(name)
+      badge.append(itemName(name))
       if(item.history.some(h=>h.owner===stats.name&&h.start&&h.start===stats.stop))badge.classList.add('new-stat')
       row.append(badge)
     }

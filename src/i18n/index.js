@@ -1,5 +1,5 @@
 import {messages} from './messages.js'
-import {japaneseNames,placeNames} from './names.js'
+import {japaneseItems,japaneseNames,placeNames} from './names.js'
 
 const languages={en:'English',it:'Italiano',fr:'Français',es:'Español',de:'Deutsch',ja:'日本語'}
 const locales=['it','fr','es','de','ja']
@@ -14,7 +14,12 @@ const numberFormat=new Intl.NumberFormat(locale)
 const pluralRules=new Intl.PluralRules(locale)
 
 export function t(english,values={}){
-  return (messages.get(english)?.[index]||english).replace(/\{(\w+)\}/g,(token,key)=>values[key]??token)
+  const translated=messages.get(english)?.[index]||placeNames.get(english)?.[index]
+  // Outfits and scene labels share place, costume and power names.
+  if(!translated&&index>=0&&english?.includes(' · ')){
+    return english.split(' · ').map(part=>formName(part)).join(' · ')
+  }
+  return (translated||english).replace(/\{(\w+)\}/g,(token,key)=>values[key]??token)
 }
 
 export function count(n,singular,plural){
@@ -23,6 +28,11 @@ export function count(n,singular,plural){
 
 export const placeName=place=>placeNames.get(place.name)?.[index]||place.name
 export const characterName=name=>locale==='ja'?japaneseNames.get(name)??name:locale==='de'&&name==='Monkey D. Luffy'?'Monkey D. Ruffy':name
+export function itemName(name){
+  const [base,variant]=name.split(' · ')
+  const label=locale==='ja'?japaneseItems.get(base)??t(base):base==='Mammoth'?base:t(base)
+  return variant?label+' · '+t(variant==='King Cobra'?'King cobra':variant):label
+}
 export function formName(label){
   const hybrid=label.match(/^(.+) hybrid$/)
   return hybrid?t('{animal} hybrid',{animal:t(hybrid[1])}):t(label)
@@ -35,11 +45,15 @@ const catalogs={
   de:()=>import('./content/de.json'),
   ja:()=>import('./content/ja.json')
 }
-let content={}
+let content={},notes={}
 export async function loadContent(){
   const load=catalogs[locale]
-  if(load)content=(await load()).default
+  if(!load)return
+  const [places,descriptions]=await Promise.all([load(),import(`./notes/${locale}.json`)])
+  content=places.default
+  notes=descriptions.default
 }
+export const modelNote=english=>notes[english]??english
 export const placeCopy=place=>content[place.name]??place
 
 export function localizedHref(path){

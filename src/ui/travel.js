@@ -11,7 +11,7 @@ import {cast} from '../catalog/index.js'
 import {journey} from '../data/places.js'
 import {storySource} from '../data/fandom.js'
 import {chapter,lore} from '../data/lore.js'
-import {characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
+import {itemName,characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
 import {escapeText,readingLabel} from './lore.js'
 import {voyage} from '../scene/voyage.js'
 import {thumbnail} from '../viewer/thumbnail.js'
@@ -63,7 +63,7 @@ function travelReferences(stop,member,key,total,appearance){
     addStop(member.posterStop,t('Bounty'))
     for(const [id,labels] of milestones)entries.push(placeLink(id,labels.join(' · ')))
   }else if(stop.id>=merryStart){
-    entries.push(link(localizedHref('/reference/#ship-'+ship.toLowerCase().replace(' ','-')),ship,t('Ships')))
+    entries.push(link(localizedHref('/reference/#ship-'+ship.toLowerCase().replace(' ','-')),itemName(ship),t('Ships')))
   }
   const references=[
     link(sources[0],placeName(stop),new URL(sources[0]).hostname),
@@ -147,7 +147,7 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
     dialog.classList.remove('profile')
     reveal(preview)
     for(const row of list.children)row.setAttribute('aria-pressed','false')
-    const name=t(vesselName(current))
+    const name=itemName(vesselName(current))
     preview.innerHTML=`
       <div class="travel-heading">
         <small><i data-lucide="users"></i>${current>=22&&current<=25?t('Separated crew'):t('{n} aboard',{n:crew.length})}</small>
@@ -193,11 +193,11 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
     const stats=[
       ['Age',age],['Height',height+' cm'],['Birthday',date.format(new Date('2000-'+birthday))],
       ['Joined',placeName(journey[join])],
-      ...member.fruits.map(item=>['Devil Fruits',`<a class="fruit-link" href="${localizedHref('/models/?type=fruits#'+item.id)}">${escapeText(current<32&&item.alias||item.name)}</a>`]),
-      ...(member.swords.length?[['Swords',member.swords.map(item=>`<a class="equipment-link" href="${localizedHref('/reference/#'+item.id)}">${escapeText(item.name)}</a>`).join(' · ')]]:[])
+      ...member.fruits.map(item=>['Devil Fruits',`<a class="fruit-link" href="${localizedHref('/models/?type=fruits#'+item.id)}">${escapeText(itemName(current<32&&item.alias||item.name))}</a>`]),
+      ...(member.swords.length?[['Swords',member.swords.map(item=>`<a class="equipment-link" href="${localizedHref('/reference/#'+item.id)}">${escapeText(itemName(item.name))}</a>`).join(' · ')]]:[])
     ]
     preview.innerHTML=`
-      <button class="back-ship"><i data-lucide="arrow-left"></i>${t(vesselName(current))}</button>
+      <button class="back-ship"><i data-lucide="arrow-left"></i>${itemName(vesselName(current))}</button>
       <div class="travel-heading">
         <small>${t(role)} · ${placeName(stop)}</small>
         <h3>${characterName(name)}</h3>${amount(bounty)}
@@ -348,10 +348,10 @@ export function openFleet(dialog,ship,place,viewer,search){
       <section class="travel-preview">
         <div class="travel-heading">
           <small><i data-lucide="map-pin"></i>${placeName(place)}</small>
-          <h3>${ship.name}</h3>
+          <h3>${itemName(ship.name)}</h3>
         </div>
         <div class="travel-stage"></div>
-        <a class="travel-refs" href="${localizedHref('/models/?type=ships#'+ship.id)}">${t('{name} 3D model',{name:ship.name})}<i data-lucide="chevron-right"></i></a>
+        <a class="travel-refs" href="${localizedHref('/models/?type=ships#'+ship.id)}">${t('{name} 3D model',{name:itemName(ship.name)})}<i data-lucide="chevron-right"></i></a>
       </section>
       <section class="manifest">
         <div class="manifest-head"><h3>${t('Deck crew')} · ${crew.length}</h3></div>
@@ -387,7 +387,7 @@ export function openFleet(dialog,ship,place,viewer,search){
     root.scale.setScalar(scale)
     root.position.y=-min.y*scale*.4
     root.add(vessel.root)
-    viewer.mount(host,place,{root,title:ship.name,tick:vessel.tick})
+    viewer.mount(host,place,{root,title:itemName(ship.name),tick:vessel.tick})
     resetControl(host,viewer.reset)
   }else host.textContent=t('Enable WebGL to explore this model.')
   createIcons({icons,root:dialog})

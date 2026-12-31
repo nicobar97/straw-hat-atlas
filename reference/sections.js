@@ -10,9 +10,10 @@ import {places} from '../src/data/places.js'
 import {categories,subgroups,groupOptions} from '../src/ui/character-groups.js'
 import {lore} from '../src/data/lore.js'
 import {characterFor,normalize} from '../src/data/lore-search.js'
-import {locale,placeCopy,placeName,t} from '../src/i18n/index.js'
+import {itemName,locale,modelNote,placeCopy,placeName,t} from '../src/i18n/index.js'
 
 const groups={...originalGroups,...topics}
+const noteFor=entry=>entry.note??islandNotes[entry.id]??shipNotes[entry.key]
 const birthday=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
 const $=selector=>document.querySelector(selector)
 function showMemberships(entry){
@@ -139,8 +140,8 @@ export function listEntries(entry){
       if(entry.section==='people'&&![...item.appearances,...item.related].some(p=>p.region===filter))continue
       if(filter==='sea'&&!item.model||filter==='named'&&!item.animal||filter==='kings'&&!item.seaKing)continue
     }
-    const names=[...item.keywords??[],wikiRecord(item)?.title,item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
-    if(item.history)names.push(item.study,...item.relations.map(h=>h.owner),item.alias)
+    const names=[...item.keywords??[],modelNote(noteFor(item)),wikiRecord(item)?.title,item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
+    if(item.history)names.push(item.study,t(item.study),...item.relations.map(h=>h.owner),item.alias)
     if(deckFor(item))names.push(item.alias,...deckFor(item))
     if(term&&affiliations){
       for(const {label,category} of affiliations)names.push(label,t(label),category,t(category))
@@ -260,14 +261,14 @@ export function fieldNotes(entry,visit){
   $('.article-index')?.remove()
   box.replaceChildren()
   const subject=entry.owner??entry
-  const note=entry.note??islandNotes[entry.id]??shipNotes[entry.key]
+  const note=noteFor(entry)
   if(note){
     const text=document.createElement('p')
     const heading=document.createElement('strong')
     heading.textContent=t('Model notes')
     const body=document.createElement('span')
-    body.lang='en'
-    body.textContent=note
+    body.textContent=modelNote(note)
+    body.lang=body.textContent===note?'en':locale
     text.append(heading,body)
     box.append(text)
   }
@@ -341,7 +342,7 @@ export function fieldNotes(entry,visit){
   if(visit){
     const region=regions.find(r=>r.name===visit.region)
     groupLinks('Regions',[region],r=>r.label,()=>placeName(visit))
-    groupLinks('Ships',shipsAt(visit.id).map(e=>({...e,id:e.ship.id})),e=>e.ship.name,e=>t(e.note??''))
+    groupLinks('Ships',shipsAt(visit.id).map(e=>({...e,id:e.ship.id})),e=>itemName(e.ship.name),e=>t(e.note??''))
     for(const topic of [topics.outfits,topics.scenes,topics.forms,topics.techniques]){
       groupLinks(topic.title,topic.items.filter(e=>e.stop===visit),e=>e.label,e=>e.owner.label)
     }
@@ -354,7 +355,8 @@ export function fieldNotes(entry,visit){
 export function globalSearch(sites,clear){
   const index=[]
   function add(item,label,section){
-    const names=[label,item.name,item.alias,wikiRecord(item)?.title].filter(Boolean).map(normalize)
+    const note=noteFor(item)
+    const names=[label,item.name,item.alias,wikiRecord(item)?.title,note,modelNote(note)].filter(Boolean).map(normalize)
     index.push({item,label,section,names})
   }
   for(const p of sites)add(p,placeName(p),'Places')

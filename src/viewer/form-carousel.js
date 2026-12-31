@@ -6,7 +6,7 @@ import {appearanceSelect} from './appearance-select.js'
 import {createAppearanceMotion} from './appearance-motion.js'
 import {lookFor,outfitOptions} from '../data/wardrobe.js'
 import {detailsFor,formsFor} from '../data/transformations.js'
-import {formName,t} from '../i18n/index.js'
+import {formName,modelNote,t} from '../i18n/index.js'
 import {previewAppearances} from './appearance-preview.js'
 import './form-carousel.css'
 
@@ -129,7 +129,7 @@ export function createFormCarousel(canvas){
       outfits.sync(picker)
       forms.sync(picker)
       const detail=detailsFor(character,shapeKey(character,canvas.dataset.form))??detailsFor(character,power)
-      forms.trigger.title=forms.select.title=detail?[detail.arc,detail.description].filter(Boolean).join(' · '):t('Base form')
+      forms.trigger.title=forms.select.title=detail?[detail.arc&&t(detail.arc),modelNote(detail.description)].filter(Boolean).join(' · '):t('Base form')
       for(const [i,button] of Array.from(track.children).entries()){
         const active=i===picker.selectedIndex
         button.setAttribute('aria-pressed',String(active))

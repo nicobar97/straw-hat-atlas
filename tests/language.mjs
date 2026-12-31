@@ -2,12 +2,53 @@ import assert from 'node:assert/strict'
 import {chromium,webkit} from 'playwright'
 import {transformationNames,formsFor} from '../src/data/transformations.js'
 import {messages} from '../src/i18n/messages.js'
-import {japaneseNames} from '../src/i18n/names.js'
+import {readFileSync} from 'node:fs'
+import {topics,islandNotes} from '../src/catalog/wiki.js'
+import {shipNotes} from '../src/catalog/ship-notes.js'
+import {models} from '../src/catalog/models.js'
+import {groups,cast,memberships} from '../src/catalog/index.js'
+import {studiesFor} from '../src/data/transformations.js'
+import {gearShapes} from '../src/data/gear-shapes.js'
+import {japaneseNames,placeNames} from '../src/i18n/names.js'
 import {journey} from '../src/data/places.js'
 import {playbackAt} from '../src/data/playback.js'
 import {landmarks} from '../src/data/sea-chart.js'
 import {journeyNames} from '../src/i18n/journey.js'
 import {landmarkNames} from '../src/i18n/landmarks.js'
+
+const notes=new Set([
+  ...Object.values(islandNotes),...Object.values(shipNotes),
+  ...Object.values(topics).flatMap(topic=>topic.items.map(item=>item.note)),
+  ...transformationNames.flatMap(name=>studiesFor(name).map(row=>row.description))
+].filter(Boolean))
+const locales=['it','fr','es','de','ja']
+for(const locale of locales){
+  const translations=JSON.parse(readFileSync(new URL(`../src/i18n/notes/${locale}.json`,import.meta.url)))
+  for(const note of notes){
+    const text=translations[note]
+    assert(text?.trim()&&text===text.trim()&&text!==note,`${locale}: ${note}`)
+  }
+}
+for(const name of cast.keys())assert(japaneseNames.has(name),name)
+function checkLabel(label){
+  if(!label||placeNames.has(label))return
+  const row=messages.get(label)
+  if(!row&&label.includes(' · '))return label.split(' · ').forEach(checkLabel)
+  if(!row&&label.endsWith(' hybrid'))return checkLabel(label.slice(0,-7))
+  assert.equal(row?.length,locales.length,label)
+  assert(row.every(value=>value.trim()===value&&value.length),label)
+}
+for(const model of models)checkLabel(model.originalTitle)
+for(const shape of gearShapes)checkLabel(shape.label)
+for(const group of Object.values(groups)){
+  checkLabel(group.title)
+  for(const item of group.items)checkLabel(item.study)
+}
+for(const group of new Set([...memberships.values()].flat())){
+  checkLabel(group.category)
+  checkLabel(group.label)
+}
+console.log(notes.size,'model notes checked in',locales.length,'languages')
 
 const beats=journey.flatMap(p=>playbackAt(p.id))
 const atlasRows=[...journeyNames,...landmarkNames]
@@ -44,6 +85,13 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
     const errors=[]
     page.on('pageerror',error=>errors.push(error.message))
     const $=selector=>page.locator(selector)
+    const sample=topics.forms.items.find(item=>item.note)
+    for(const lang of locales){
+      await page.goto(new URL('/reference/?lang='+lang+'#'+sample.id,base).href)
+      const note=$('#field-notes p > span[lang="'+lang+'"]').first()
+      const translations=JSON.parse(readFileSync(new URL(`../src/i18n/notes/${lang}.json`,import.meta.url)))
+      assert.equal(await note.textContent(),translations[sample.note])
+    }
     await page.goto(new URL('/reference/?lang=en#person-monkeydluffy',base).href)
     await $('.form-picker').selectOption('g4')
     await $('.shape-heading .picker-value').click()

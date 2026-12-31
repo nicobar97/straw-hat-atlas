@@ -3,7 +3,7 @@ import {lore} from '../../data/lore.js'
 import {journey} from '../../data/places.js'
 import {captureLayout,reveal,refreshView} from '../../ui/motion.js'
 import {escapeText} from '../../ui/escape.js'
-import {characterName,localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
+import {itemName,characterName,localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
 
 const modelView=tips=>`<div id="viewer">${tips?`<span class="hint">${t('Drag to rotate · Scroll or pinch to zoom')}</span>`:''}
 <div class="view-tools">
@@ -19,7 +19,7 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
   const {story,hint}=placeCopy(p)
   const crew=p.extra?[]:crewAt(id)
   const joined=crew.filter(m=>id&&m.join===id).map(m=>t('{name} joins',{name:characterName(m.name)}))
-  if(id===merryStart||id===sunnyStart)joined.push(vesselName(id))
+  if(id===merryStart||id===sunnyStart)joined.push(itemName(vesselName(id)))
   if(id===26)joined.push(t('Crew reunited'))
   const count=t('{n} aboard',{n:crew.length})
   const status=id>=22&&id<=25?t('Separated crew'):count
