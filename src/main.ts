@@ -8,6 +8,7 @@ import {showDirectory} from './features/atlas/directory'
 import {showLandmark} from './features/atlas/landmark'
 import {framingZoom,landmarkForId,landmarksByView} from './scene/landmark-view.js'
 import {globeRotation} from './features/atlas/rotation.js'
+import {bindJourneyScrubber} from './features/atlas/journey-scrubber.js'
 import {bindGestures} from './features/atlas/gestures.js'
 import {makeWorld,wrap,W,H} from './scene/world.js'
 import {createIcons,Map as MapIcon,Globe,Search,Layers,Play,Pause,SkipBack,SkipForward,Plus,Minus,LocateFixed,List,X,MapPin,BookOpen,Box,Info,Maximize2,Minimize2,RotateCcw,Languages} from 'lucide'
@@ -305,6 +306,10 @@ export function mount(initialLoad=false){
     const shift=w>650&&w<1250&&!panel.hidden?(w<821?210:130):0
     fly(p.x+shift,p.y+dy,zoom)
   }
+  const scrubber=bindJourneyScrubber($('#dock'),{
+    pause,options,hiddenStop,
+    visit:(id:number)=>hiddenStop(journey[id])?revealNext():choose(id,{advance:true})
+  })
   function update(withShip=true){
     if(withShip)world?.sail(journey[current])
     const icon=$<HTMLImageElement>('#ship img')
@@ -340,7 +345,7 @@ export function mount(initialLoad=false){
     $('#play').setAttribute('aria-label',play)
     $('#list span').textContent=t(end?'Review journey':'Journey log')
     $('#dock').classList.toggle('watching',!!timer)
-    $('#dock').style.setProperty('--progress',100*(bookmark+1)/journey.length+'%')
+    scrubber.sync(bookmark)
     createIcons({icons});save()
   }
   function pause(){
@@ -819,6 +824,7 @@ export function mount(initialLoad=false){
   return {
     finishStartup:followLink,
     leave(){
+      scrubber.cancel()
       debug(false)
       pause()
       cancelAnimationFrame(frame);frame=0

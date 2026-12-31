@@ -92,7 +92,7 @@
   from {opacity:.25;translate:0 3px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  #dock::after {transition:--progress 420ms var(--ease-out)}
+  #scrub:not(.moving) {transition:--progress 420ms var(--ease-out)}
   #ship img, #stop, .route .no, .model-views label, .ui-field, .ui-card,
   .crew-list em, .ap-badge, .form-track .tile, .am-list button span span,
   .character-stats :is(dt,dd), .cast-name, .article-index summary {

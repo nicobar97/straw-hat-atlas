@@ -123,6 +123,11 @@ function JourneyDock() {
           <i data-lucide="list"></i>
           <span data-i18n="">Journey log</span>
         </button>
+        <div id="scrub" role="slider" aria-label="Journey log" data-i18n-attrs="aria-label"
+          tabIndex={0} aria-valuemin={1} aria-valuenow={1}><i /></div>
+        <div id="peek" aria-hidden="true">
+          <canvas /><span /><strong />
+        </div>
       </div>
     </>
   )
