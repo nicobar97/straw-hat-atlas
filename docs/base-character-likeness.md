@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 23 needs correction · 442 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 24 needs correction · 441 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -504,7 +504,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 213 | Jinbe | `person-jinbe` | [study](https://one-piecewiki.com/wiki/jinbe/) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |
-| 214 | Emporio Ivankov | `person-emporioivankov` | [study](https://one-piecewiki.com/wiki/emporio-ivankov/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 214 | Emporio Ivankov | `person-emporioivankov` | [study](https://one-piecewiki.com/wiki/emporio-ivankov/) | needs correction | Star lashes, open mouth, violet lips and curls | Pink stage costume, fishnet cape, stockings and boots | Crown to chin 138/272 vs 230/459. Ankles 71/272 vs 111/459 | Pearls, crown, skull tattoo and microphone | Leaning singer, extended left hand and bent knees | Leg lean, teeth, heels, cheek shading, curls and rear neckline differ | [record](likeness-emporio-ivankov.md) |
 | pending |  |  |  |  |  |  |  |
 | 215 | Inazuma | `person-inazuma` | [study](https://one-piecewiki.com/wiki/inazuma/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
