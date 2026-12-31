@@ -1,7 +1,7 @@
 #travel {
-  color:var(--cream); padding:0; background:#102935;
+  color:var(--cream); padding:0; background:var(--surface);
   width:min(986px,96vw); height:min(758px,94dvh); overflow:hidden;
-  border:1px solid var(--border); border-radius:22px; box-shadow:0 30px 90px #0008;
+  border:1px solid var(--border); border-radius:var(--radius-card); box-shadow:0 30px 90px #0008;
 }
 #travel::backdrop { background:#02101ed1; backdrop-filter:blur(5px) }
 #travel[open] { display:flex; flex-direction:column }
@@ -9,11 +9,11 @@
   display:flex; align-items:center; gap:10px;
 }
 .travel-bar,.manifest-head { justify-content:space-between }
-.travel-bar { padding:12px 20px; border-bottom:1px solid var(--border); background:#0d222e }
+.travel-bar { padding:12px 20px; border-bottom:1px solid var(--border); background:var(--sidebar) }
 .travel-bar h2 { margin:0; font-size:16px; font-weight:600 }
 .travel-bar h2 svg { color:var(--primary); width:23px; height:23px }
 .travel-refs {
-  margin-left:auto; padding:8px 11px; border-radius:9px; gap:7px;
+  margin-left:auto; padding:8px 11px; border-radius:var(--radius-control); gap:7px;
   color:var(--muted); font-size:14px; font-weight:600;
 }
 .travel-refs[aria-expanded=true] { background:#56c9c120; color:var(--primary) }
@@ -24,14 +24,14 @@
 #travelSources small { color:var(--primary); margin-bottom:8px }
 #travelSources a + small { margin-top:22px }
 #travelSources a {
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:10px 12px; font-size:15px; font-weight:600; border-radius:10px;
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-3);
+  padding:10px 12px; font-size:15px; font-weight:600; border-radius:var(--radius-control);
 }
 #travelSources a:hover,#travelSources a:focus-visible { background:#56c9c120; color:var(--gold) }
 #travelSources svg { width:16px; color:var(--muted) }
 #travelSources em { display:block; font-size:13px; font-style:normal; font-weight:400; margin-top:3px; color:var(--muted) }
 #travelSources p { border-bottom:1px solid var(--border); padding-bottom:12px; margin:0 0 16px; font-size:13px; color:var(--gold) }
-#travel .dismiss,.stage-reset { width:34px; height:34px; border-radius:50%; background:#cee8ff12 }
+#travel .dismiss,.stage-reset { width:var(--touch); height:var(--touch); border-radius:50%; background:#cee8ff12 }
 #travel .dismiss:hover,.stage-reset:hover { background:#cee8ff28 }
 .travel-body { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:100% }
 .travel-preview,.manifest { display:flex; flex-direction:column; min-width:0 }
@@ -42,14 +42,14 @@
 .travel-preview small { color:var(--primary); justify-content:center; gap:7px }
 .travel-preview small svg { width:16px; height:16px }
 .travel-heading { text-align:center }
-#travel h3,#travel h4 { font:600 32px/1.05 var(--serif); margin:7px 0 0; letter-spacing:-.02em }
+#travel h3,#travel h4 { font:var(--heading); margin:7px 0 0; letter-spacing:-.02em }
 #travel .travel-heading h3 { font-size:clamp(30px,3.8vw,46px) }
 .travel-stage { position:relative; flex:1 0 190px; width:100%; min-height:0 }
 #travel .outfit-heading { max-width:100%; flex:none }
 #travel .picker-value {
   display:flex; align-items:center; gap:var(--space-2); max-width:100%;
   min-height:var(--touch); padding:6px 12px; border:1px solid var(--border);
-  border-radius:var(--radius-control); background:#10374a; color:var(--cream);
+  border-radius:var(--radius-control); background:var(--soft); color:var(--cream);
   font-size:var(--text-small); font-weight:600;
 }
 #travel .picker-value svg { color:var(--gold); width:16px }
@@ -62,7 +62,7 @@
 .stage-reset { position:absolute; right:0; bottom:6px; color:var(--muted) }
 .stage-reset svg { width:16px }
 #travel .back-ship {
-  font-size:14px; font-weight:600; color:var(--gold); padding:9px 14px; border-radius:10px;
+  font-size:14px; font-weight:600; color:var(--gold); padding:9px 14px; border-radius:var(--radius-control);
 }
 .travel-route { width:100%; border-top:1px solid var(--border); padding-top:20px }
 .travel-route small { justify-content:flex-start }
@@ -83,12 +83,12 @@
 .manifest-head .berries { display:block; margin-top:5px; font-size:20px }
 .crew-list { padding:6px 10px; overflow:auto; scrollbar-width:thin; scrollbar-color:#446674 transparent }
 .crew-list button {
-  text-align:left; width:100%; padding:5px 8px; border-radius:12px; height:60px;
+  text-align:left; width:100%; padding:5px 8px; border-radius:var(--radius-control); height:60px;
   font-size:15px; font-weight:600; gap:11px; justify-content:flex-start;
 }
 .crew-list button[aria-pressed=true] { background:#56c9c120 }
 .crew-list button[aria-pressed=true] > svg { color:var(--primary) }
-.crew-list .tile { width:56px; flex:none; background:#85ced510; border-radius:10px }
+.crew-list .tile { width:56px; flex:none; background:#85ced510; border-radius:var(--radius-control) }
 .travel-stage:has(.tile) { container-type:size }
 #travel .travel-stage:not(.deck-portraits) .tile { position:absolute; inset:0; width:min(100%,116cqh); margin:auto }
 .deck-portraits { display:flex; flex-wrap:wrap; align-content:center; justify-content:center }
@@ -154,7 +154,7 @@
   .manifest-head .berries { font-size:17px }
 }
 @media (max-width:760px) {
-  #travel { border-radius:16px; width:96vw; max-width:96vw; max-height:96dvh }
+  #travel { border-radius:var(--radius-card); width:96vw; max-width:96vw; max-height:96dvh }
   .travel-bar { padding:8px 14px }
   .travel-bar h2 { font-size:14px }
   .travel-refs { font-size:13px; padding:8px; flex:none }

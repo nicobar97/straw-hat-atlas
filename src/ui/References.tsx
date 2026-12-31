@@ -10,15 +10,15 @@ function ReferenceDirectory() {
             <i data-lucide="map-pin"></i>
             <span data-i18n="">Locations</span>
           </h2>
-          <select id="filter" aria-label="Filter locations" data-i18n-attrs="aria-label">
+          <select className="ui-field" id="filter" aria-label="Filter locations" data-i18n-attrs="aria-label">
             <option value="" data-i18n="">
               All locations
             </option>
           </select>
         </div>
         <div id="people-filters" hidden>
-          <select id="category" aria-label="All categories" data-i18n-attrs="aria-label"></select>
-          <select id="subgroup" aria-label="All groups" data-i18n-attrs="aria-label"></select>
+          <select className="ui-field" id="category" aria-label="All categories" data-i18n-attrs="aria-label"></select>
+          <select className="ui-field" id="subgroup" aria-label="All groups" data-i18n-attrs="aria-label"></select>
         </div>
         <div className="list-summary">
           <div id="count" aria-live="polite"></div>
@@ -49,6 +49,7 @@ function ModelStudies() {
               </button>
               <button
                 id="expand"
+                className="ui-icon"
                 aria-label="Enlarge model"
                 title="Enlarge model"
                 data-i18n-attrs="aria-label title"

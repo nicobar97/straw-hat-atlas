@@ -1,3 +1,4 @@
+import {reveal} from '../../ui/motion.js'
 import {characterName,placeName,t} from '../../i18n/index.js'
 import {journey} from '../../data/places.js'
 import {sceneKey} from '../../data/playback.js'
@@ -38,6 +39,7 @@ export function scenePicker(panel,beats,play){
   row.append(prev,label,control('Replay scene','rotate-ccw',0),next)
   panel.querySelector('#tripSummary').before(row)
   function show(i){
+    if(index!==i)reveal(caption)
     index=i
     prev.disabled=i<=0
     next.disabled=i>=beats.length-1

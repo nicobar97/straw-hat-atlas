@@ -12,7 +12,9 @@ Each section mounts once. The router parks inactive containers in document fragm
 | --- | --- |
 | Brand, links, language and header actions | `src/ui/Masthead.tsx` |
 | Section layout and routing | `src/ui/{Atlas,Models,References}.tsx` and `src/navigation.tsx` |
-| Type, space, focus, radius and shared palette | `src/ui/base.css` |
+| Palette, type scale, spacing, shape and motion tokens | `src/ui/tokens.css` |
+| Fields, filters, cards and icon buttons | `src/ui/controls.css` |
+| Fonts, global focus, layout and masthead | `src/ui/base.css` |
 | Reading surfaces and theme preference | `src/ui/catalog-theme.css` and `catalog-theme.js` |
 | Map, camera and journey state | `src/main.ts` |
 | Pointer gestures, panel lifetime and individual panels | `src/features/atlas/` |
@@ -25,7 +27,13 @@ Keep page controllers responsible for navigation and storage. Pass state and cal
 
 ## Visual conventions
 
-Use Newsreader for place names and headings, DM Sans for controls and prose. The globe has a dark background. References and Models share the system or saved theme. Compose surfaces from `--canvas`, `--surface`, `--sidebar`, `--hairline`, `--sea` and `--subtle`. Use `--selected` with `--selected-text`. Gold highlights the voyage and turquoise highlights map controls. Use the four spacing steps (4, 8, 12 and 16 px), control and card radii, and the 44 px touch token for new primary touch controls. Avoid global canvas rules.
+Use Newsreader for place names and headings, DM Sans for controls and prose. The globe has a dark background. References and Models share the system or saved theme. Compose surfaces from `--canvas`, `--surface`, `--sidebar`, `--hairline`, `--sea` and `--subtle`. Use `--selected` with `--selected-text`. Gold highlights the voyage and turquoise highlights map controls. Use spacing steps 1–4 (4–16 px) for controls and steps 6 and 8 (24 and 32 px) between groups. Reserve `--hairline` for decoration. Use `--edge` on fields and keep selected counts opaque.
+
+Use `.ui-field` on search labels, search triggers and selects. Use `.ui-filter` on filter buttons and section links, `.ui-icon` for icon actions and `.ui-card` for preview cards. The shared sheet owns geometry and selected states. Route styles handle layout. Allow 44 px for primary touch targets, 12 px corners for controls and 18 px for cards. Connected edges can be square. Keep circular actions, model preview tints, scene materials and map gradients local. Avoid global canvas rules.
+
+The Guide build copies the token sheet to `dist/tokens.css`. The masthead, globe and dark viewer menus use dark roles even when the catalog uses light surfaces. Check both foreground and background on nested panels. The [design report](design-system.html) records the pre-migration measurements. Use the live token sheet for new work.
+
+Run `node tests/design-system.mjs` with Vite running to check target sizes, selected text contrast, layout, focus and empty search recovery. Set `ATLAS_URL` to test another server.
 
 ## Interaction checks
 
@@ -34,7 +42,9 @@ Use Newsreader for place names and headings, DM Sans for controls and prose. The
 | Masthead | One current page, visible keyboard focus and localized links. Theme name is stable, pressed state and action title change together. |
 | Search | Slash focuses the field outside dialogs. Enter follows the first relevant result. Escape returns focus from Atlas search. Check mixed case, aliases, empty results and composition input. |
 | Filters | Pressed state, counts and URL change together. Badges count groups. The status shows matching groups and individual appearances. Leaving Characters clears outfit filtering. |
-| Compact view | Off by default. Expand a group in place. Searches and outfit filters show matches in full. Dialog stepping follows displayed cards. |
+| Model display | The segmented control defaults to One per subject. Main forms shows primary forms. All models includes each variant. Animals omits Main forms. Hide the control during searches, appearance filtering and in categories without variants. Keep the saved view on return. |
+| Appearances | Show the filter in Characters when it can narrow the results or when a filter is active. Keep empty choices disabled and allow clearing a filter after an empty search. |
+| Model pickers | Use `modelField` for standalone model choices and `appearanceSelect` for carousel fields. Preview visible rows with the shared renderer. Verify keyboard selection, pause, reduced motion and focus return. |
 | References | Full list keeps the selected visit and active filters. Escape collapses it. Verify the return visits at #19 and #26. |
 | Atlas panels | Replace the prior content and detach the viewer. Keep the map interactive. Check the focus target when closing, including when a journey control becomes disabled. |
 | Viewer | Check the saved preview during loading, WebGL fallback, pause, reduced motion, drag, keyboard stepping and browser Back. Reopen after switching forms and check for stale effects. |

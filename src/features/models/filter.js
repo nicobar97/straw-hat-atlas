@@ -16,7 +16,11 @@ const index=new Map(models.map(item=>{
   const shape=item.form&&mainAppearance(item.character,item.form)!==item.form
   const kind=item.category==='Story appearances'?'scenes':shape?'shapes':look?'outfits':item.form?'forms':'base'
   terms.push(kind,kind==='forms'?'transformations':null)
-  return [item,{look,kind,terms:terms.filter(Boolean).map(normalize)}]
+  // Some techniques also belong to a specific outfit and era.
+  const modes=[]
+  if(kind!=='base'&&kind!=='outfits')modes.push(kind)
+  if(look)modes.push('outfits',look.early?'early':'late')
+  return [item,{modes,paired:look&&look.power!=='base',terms:terms.filter(Boolean).map(normalize)}]
 }))
 
 export function filterModels({q='',type='',wardrobe=''}){
@@ -25,24 +29,24 @@ export function filterModels({q='',type='',wardrobe=''}){
   const hits=new Set()
   const counts={'':0}
   const groups=[]
+  const appearances={'':0,forms:0,shapes:0,scenes:0,outfits:0,early:0,late:0}
   for(const {base,entries} of collections){
     const exact=person&&base.character===person
     let found=false
     const selected=entries.filter(entry=>{
-      const {terms,look,kind}=index.get(entry)
+      const {terms,modes,paired}=index.get(entry)
       const hit=words.every(word=>terms.some(term=>term.includes(word)))
       if(hit){
         found=true
         if(q&&!person)hits.add(entry)
       }
-      if(!wardrobe||base.type!=='people')return true
-      if(!exact&&!hit)return false
-      if(['forms','shapes','scenes'].includes(wardrobe))return kind===wardrobe
-      if(!look)return false
-      if(wardrobe==='pairs')return look.power!=='base'
-      if(wardrobe==='early')return look.early
-      if(wardrobe==='late')return !look.early
-      return true
+      if(base.type!=='people')return true
+      if(!exact&&!hit)return !wardrobe
+      // Count choices before applying the appearance filter so switching stays possible.
+      appearances['']++
+      for(const mode of modes)appearances[mode]++
+      if(wardrobe==='pairs')return paired
+      return !wardrobe||modes.includes(wardrobe)
     })
     if(!exact&&!found)continue
     // Leaving Characters clears wardrobe, so All predicts that destination.
@@ -52,5 +56,5 @@ export function filterModels({q='',type='',wardrobe=''}){
     if(!type||base.type===type)groups.push({base,entries:selected})
   }
   if(person)groups.sort((a,b)=>Number(b.base.character===person)-Number(a.base.character===person))
-  return {groups,counts,hits,total:groups.reduce((sum,g)=>sum+g.entries.length,0)}
+  return {groups,counts,appearances,hits,total:groups.reduce((sum,g)=>sum+g.entries.length,0)}
 }

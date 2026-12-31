@@ -16,6 +16,9 @@ Story|Storia|Histoire|Historia|Geschichte|物語
 Search all sections|Cerca in tutte le sezioni|Rechercher partout|Buscar en todas las secciones|Alle Bereiche durchsuchen|全項目を検索
 Browse sections|Sfoglia le sezioni|Parcourir les rubriques|Explorar secciones|Bereiche öffnen|項目一覧
 Subjects|Soggetti|Sujets|Temas|Motive|対象
+Model display|Visualizzazione modelli|Affichage des modèles|Vista de modelos|Modellansicht|モデル表示
+Main forms|Forme principali|Formes principales|Formas principales|Hauptformen|主な形態
+All models|Tutti i modelli|Tous les modèles|Todos los modelos|Alle Modelle|全モデル
 One per subject|Uno per soggetto|Un par sujet|Uno por tema|Eins pro Motiv|各対象を1点表示
 Compare previews|Confronta anteprime|Comparer les aperçus|Comparar vistas previas|Vorschauen vergleichen|プレビューを比較
 End comparison|Chiudi confronto|Terminer la comparaison|Cerrar comparación|Vergleich beenden|比較を終了

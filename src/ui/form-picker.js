@@ -3,15 +3,12 @@ import {shapePicker} from './shape-picker.js'
 import {appearancesFor,lookFor} from '../data/wardrobe.js'
 import {cast} from '../catalog/index.js'
 import {appearanceSelect} from '../viewer/appearance-select.js'
-import {createAppearanceMotion} from '../viewer/appearance-motion.js'
+import {modelMotion as motion} from './model-field.js'
 import {previewAppearances} from '../viewer/appearance-preview.js'
 import {createElement,LayoutGrid} from 'lucide'
 import {formName,placeName,t} from '../i18n/index.js'
 import '../viewer/form-carousel.css'
 import './form-picker.css'
-
-// The cast gallery and viewer menus never overlap. Reuse their WebGL surface.
-const motion=createAppearanceMotion()
 
 // A visit can mix outfit-specific and standard models. Preserve the exact
 // appearance keys chosen for the island in both the gallery and the selects.

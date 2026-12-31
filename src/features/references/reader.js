@@ -1,3 +1,4 @@
+import {cascade,reveal} from '../../ui/motion.js'
 import {journey} from '../../data/places.js'
 import {normalize} from '../../data/lore-search.js'
 import {placeCopy,placeName,localizedHref,t} from '../../i18n/index.js'
@@ -28,6 +29,7 @@ export function mountReader(value){
       return a
     })
     list.replaceChildren(...links)
+    cascade(list)
     if(!links.length)list.textContent=t('No results')
     const title=document.createElement('h1'),body=document.createElement('p'),exit=document.createElement('a')
     title.textContent=placeName(stop)
@@ -35,6 +37,7 @@ export function mountReader(value){
     body.textContent=placeCopy(stop).story??stop.story
     exit.href=localizedHref('/reference/#'+stop.id)
     exit.textContent=t('Full story')+' · '+t('Spoilers')+' ↗'
+    if(main.querySelector('h1')?.textContent!==title.textContent)reveal(main)
     main.replaceChildren(title,body,exit)
     document.querySelector('#references').href=location.href
   }

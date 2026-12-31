@@ -1,4 +1,6 @@
+@import './tokens.css';
 @import './motion.css';
+@import './controls.css';
 @import './creator.css';
 @font-face {
   font-family: Newsreader;
@@ -13,25 +15,11 @@
   font-display: swap;
 }
 :root {
-  --night: #091923;
-  --cream: #E8F1F4;
-  --gold: #F4C36D;
-  --turquoise: #56C9C1;
-  --muted: #afc7cf;
+  --muted: var(--subtle);
   --border: #8eb6bf55;
-  --focus: var(--gold);
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --radius-control: 12px;
-  --radius-card: 18px;
-  --text-small: 14px;
-  --touch: 44px;
   --gutter: clamp(20px, 2.6vw, 48px);
   --bar: 74px;
-  --serif: Newsreader, Georgia, serif;
-  font: 16px 'DM Sans', sans-serif;
+  font-family: var(--sans);
 }
 * { box-sizing: border-box }
 body { margin: 0 }
@@ -47,12 +35,12 @@ button, select, input {
   padding: 0;
 }
 button, select { cursor: pointer }
-button, a { transition: background-color .18s, color .18s, border-color .18s }
 button:disabled { opacity: .38; cursor: default }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
 svg { width: 19px; height: 19px; stroke-width: 1.75; flex: none }
 .masthead {
   --focus: var(--gold);
+  --muted: var(--subtle);
   position: relative;
   z-index: 3;
   display: grid;
@@ -67,18 +55,18 @@ svg { width: 19px; height: 19px; stroke-width: 1.75; flex: none }
 .brand, .pages, .pages > *, .lookup {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 .brand {
   justify-self: start;
-  gap: 13px;
+  gap: var(--space-3);
   font: 600 26px/1 var(--serif);
   white-space: nowrap;
   letter-spacing: -.035em;
 }
 .brand span { padding-top: 5px }
 .brand img { width: 44px }
-.pages { height: 100%; gap: 30px }
+.pages { height: 100%; gap: var(--space-8) }
 .pages > * {
   height: 100%;
   color: var(--muted);
@@ -92,18 +80,10 @@ svg { width: 19px; height: 19px; stroke-width: 1.75; flex: none }
 .lookup {
   justify-self: end;
   width: min(268px, 25vw);
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
   background: #ffffff08;
-  color: var(--muted);
-  font-size: 14px;
-  cursor: text;
+  color: var(--subtle);
 }
-.lookup:hover, .lookup:focus-within { border-color: #e3c99188 }
-.lookup input { outline: none; width: 100%; min-width: 0; color: var(--cream) }
-.lookup input::placeholder { color: var(--muted) }
+button.lookup { cursor: pointer }
 kbd {
   margin-left: auto;
   font: 13px 'DM Sans', sans-serif;
@@ -122,8 +102,9 @@ kbd {
 @media (max-width: 920px) {
   .brand span { display: none }
   :root { --bar: 64px }
-  .brand { font-size: 22px; gap: 8px }
+  .brand { font-size: 22px; gap: var(--space-2) }
   .brand img { width: 36px }
+  .brand { min-width:var(--touch); min-height:var(--touch); justify-content:center }
   .pages { gap: 14px }
   .pages > * { gap: 6px; font-size: 14px }
   .masthead { display: flex; justify-content: space-between }
@@ -132,9 +113,8 @@ kbd {
 @media (max-width: 760px) {
   :root { --gutter: 14px; --bar: 60px }
   .masthead { gap: 6px }
-  .lookup { width: 40px; justify-content: center; padding: 0 }
+  .lookup { width: var(--touch); justify-content: center; padding: 0 }
   .lookup span { display: none }
-  .lookup input { font-size: 16px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
@@ -145,12 +125,12 @@ kbd {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex: none;
-  height: 40px;
+  height: var(--touch);
   padding: 0 13px 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 11px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
   color: var(--cream);
   background: #0e2b3a80;
   font-size: 14px;
@@ -177,16 +157,16 @@ kbd {
     min-width: 194px;
     padding: 6px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    background: #102b3b;
+    border-radius: var(--radius-card);
+    background: var(--surface);
     color: var(--cream);
     box-shadow: 0 12px 32px #0004;
   }
   #language option {
     display: flex;
     align-items: center;
-    gap: 12px;
-    border-radius: 9px;
+    gap: var(--space-3);
+    border-radius: var(--radius-control);
     padding: 11px 12px;
     font: 550 15px 'DM Sans',sans-serif;
   }
@@ -207,34 +187,32 @@ kbd {
   .locale span { font-size: 0 }
   .locale span::before { content:attr(data-code); font-size:13px }
 }
-@media (max-width: 355px) {
-  .locale { padding:0; justify-content:center; width:36px }
-  .locale::after { display:none }
-}
 @media (max-width: 760px) {
-  .locale { height:36px; gap:5px }
+  .locale { gap:var(--space-1) }
   .locale svg { display:none }
-  .actions { gap: 4px }
-  .pages { gap: 8px }
+  .actions { gap: var(--space-1) }
+  .pages { gap: var(--space-2) }
   .pages > * { padding-inline: 3px }
 }
-@media (max-width: 510px) {
-  .pages svg { display: none }
-  .pages { gap: 4px }
-  .pages > * { font-size: 13px }
-}
-@media (max-width: 390px) {
-  .masthead { padding-inline: 7px; gap: 2px }
-  .pages > * { font-size: 12px; padding-inline: 2px }
+/* Stack labels under their icons while keeping full-size targets. */
+@media (max-width: 560px) {
+  .masthead { padding-inline: var(--space-2); gap: 0 }
+  .pages { gap: var(--space-3) }
+  .pages > * {
+    justify-content:center;
+    min-width:var(--touch);
+    padding-inline:0;
+    flex-direction:column;
+    gap:var(--space-1);
+    font-size:12px;
+    line-height:1.15;
+  }
+  .pages svg { width:20px; height:20px }
+  .locale { padding:0; justify-content:center; width:var(--touch) }
+  .locale::after { display:none }
   .brand img { width: 29px }
 }
-
-:where(.lookup,.search):has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px }
-
-:root[data-theme="dark"], :root:not([data-theme]) .appearance-preview {
-  color-scheme: dark;
-  --sea: var(--cream); --accent: var(--turquoise); --brass: var(--gold);
-  --hairline: #304A55; --surface: #142C38; --sidebar: #10232D;
-  --canvas: var(--night); --subtle: #a9bdc8; --selected: var(--accent);
-  --selected-text: var(--night); --soft: #203D48; --shadow: 0 12px 32px #0003;
+@media (max-width: 349px) {
+  .pages span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 }
+.pages a:focus-visible { outline-offset:-4px; border-radius:var(--radius-control) }

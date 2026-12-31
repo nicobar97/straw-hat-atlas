@@ -1,24 +1,7 @@
-:root[data-theme] { --focus:var(--accent); background:var(--canvas) }
-:root[data-theme="light"] {
-  color-scheme: light;
-  --sea: #183747; --accent: #087E83; --brass: #946124;
-  --hairline: #d9e2df; --surface: #FFFFFF; --sidebar: #ECEFE8;
-  --canvas: #F5F4ED; --subtle: #526975; --selected: var(--accent);
-  --selected-text: #fff; --soft: #E5F0EC; --shadow: 0 12px 32px #1837470a;
-}
+:root[data-theme] { background:var(--canvas) }
 body { background: var(--canvas); color: var(--sea); }
 .masthead { box-shadow: 0 4px 20px #0002; }
-#theme-toggle { display:grid; place-items:center; flex:none; width:40px; height:40px; border:1px solid var(--border); border-radius:var(--radius-control); color:var(--cream); }
+#theme-toggle { border:1px solid var(--edge); color:var(--cream); }
 #theme-toggle:hover { background:#ffffff15; color:var(--gold); }
 #theme-toggle .sun, [data-theme="dark"] #theme-toggle .moon { display:none; }
 [data-theme="dark"] #theme-toggle .sun { display:block; }
-@media(max-width:760px) { #theme-toggle { width:36px; height:36px; } }
-
-:where(#filters button,#wardrobe,#sections a,#filter,#category,#subgroup,dialog .steps button) {
-  border-radius:var(--radius-control);
-  font-size:var(--text-small);
-}
-@media(pointer:coarse){
-  :is(#theme-toggle,#filters button,#wardrobe,#filter,#category,#subgroup,dialog .steps button) { min-height:var(--touch) }
-  #theme-toggle { min-width:var(--touch) }
-}

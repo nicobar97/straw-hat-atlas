@@ -1,0 +1,66 @@
+/* Shared by the application and the generated reading guide. */
+:root {
+  --night: #091923;
+  --cream: #E8F1F4;
+  --turquoise: #56C9C1;
+  --gold: #F4C36D;
+  --serif: Newsreader, Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --display: 600 clamp(2.5rem, 5vw, 3.5rem)/1.05 var(--serif);
+  --heading: 600 2rem/1.1 var(--serif);
+  --body: 400 1rem/1.5 var(--sans);
+  --text-small: .875rem;
+  --label: 650 var(--text-small)/1.4 var(--sans);
+  --meta: 600 .8125rem/1.4 var(--sans);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --touch: 44px;
+  --motion-quick: 140ms;
+  --motion-enter: 260ms;
+  --ease-out: cubic-bezier(.2,.8,.25,1);
+}
+:root[data-theme="light"], [data-tone="light"] {
+  color-scheme: light;
+  --canvas: #F5F4ED;
+  --sidebar: #ECEFE8;
+  --surface: #FFFFFF;
+  --soft: #E5F0EC;
+  --hairline: #D9E2DF;
+  --edge: #72858A;
+  --sea: #183747;
+  --subtle: #526975;
+  --accent: #066D71;
+  --brass: #89571B;
+  --danger: #A73729;
+  --selected-text: #FFFFFF;
+  --shadow: 0 12px 32px #1837470A;
+}
+:root:not([data-theme]), :root[data-theme="dark"], :is(.masthead, .figure-viewer, .appearance-menu, [data-tone="dark"]) {
+  color-scheme: dark;
+  --canvas: var(--night);
+  --sidebar: #10232D;
+  --surface: #142C38;
+  --soft: #203D48;
+  --hairline: #304A55;
+  --edge: #819DA8;
+  --sea: var(--cream);
+  --subtle: #A9BDC8;
+  --accent: var(--turquoise);
+  --brass: var(--gold);
+  --danger: #FF9B86;
+  --selected-text: var(--night);
+  --shadow: 0 12px 32px #0003;
+}
+:root, .masthead, .figure-viewer, .appearance-menu, [data-tone] {
+  --selected: var(--accent);
+  --focus: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-quick: 0ms; --motion-enter: 0ms }
+}

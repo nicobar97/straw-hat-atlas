@@ -1,6 +1,6 @@
 body button.height-toggle.height-toggle {
   position:absolute; left:10px; bottom:auto; display:flex; align-items:center;
-  gap:4px; padding:0 10px; min-height:34px; height:34px; border-radius:9px;
+  gap:var(--space-1); padding:0 10px; min-height:var(--touch); height:var(--touch); border-radius:var(--radius-control);
   background:#102d3be6; color:white; border:1px solid #ffffff40;
   font:600 13px/1 'DM Sans',sans-serif; cursor:pointer;
 }

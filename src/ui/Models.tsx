@@ -16,8 +16,8 @@ function ModelToolbar() {
               <i data-lucide="plus"></i>
             </button>
           </div>
-          <button id="animate" hidden></button>
-          <label className="search">
+          <button id="animate" className="ui-icon" hidden></button>
+          <label className="search ui-field">
             <i data-lucide="search"></i>
             <input
               id="query"
@@ -39,13 +39,13 @@ function ModelToolbar() {
 function ModelDialog() {
   return (
     <>
-      <dialog aria-labelledby="name">
+      <dialog className="model-dialog" aria-labelledby="name">
         <div className="heading">
           <div aria-live="polite">
             <small id="subtitle"></small>
             <h2 id="name"></h2>
           </div>
-          <button id="close" aria-label="Close" data-i18n-attrs="aria-label">
+          <button id="close" className="ui-icon" aria-label="Close" data-i18n-attrs="aria-label">
             <i data-lucide="x"></i>
           </button>
         </div>
@@ -92,17 +92,24 @@ export default function Models() {
         <ModelToolbar />
         <div className="summary">
           <span id="result-count" role="status"></span>
-          <button id="clear-outfits" data-i18n="" hidden>
-            All appearances
-          </button>
-          <label>
-            <input id="subjects" type="checkbox" defaultChecked />
-            <span data-i18n="">One per subject</span>
-          </label>
-          <label>
-            <input id="compact" type="checkbox" />
-            <span data-i18n="">Compact view</span>
-          </label>
+          <select id="wardrobe" className="ui-field" aria-label="Appearances" data-i18n-attrs="aria-label" hidden />
+          <div className="model-views" role="radiogroup" aria-label="Model display" data-i18n-attrs="aria-label" hidden>
+            <label>
+              <input id="subjects" name="model-view" value="subjects" type="radio" defaultChecked />
+              <i data-lucide="box" aria-hidden="true"></i>
+              <span data-i18n="">One per subject</span>
+            </label>
+            <label title="Compact view" data-i18n-attrs="title">
+              <input id="compact" name="model-view" value="compact" type="radio" />
+              <i data-lucide="layers" aria-hidden="true"></i>
+              <span data-i18n="">Main forms</span>
+            </label>
+            <label>
+              <input id="all-models" name="model-view" value="all" type="radio" />
+              <i data-lucide="grid-2x2" aria-hidden="true"></i>
+              <span data-i18n="">All models</span>
+            </label>
+          </div>
         </div>
         <p id="empty" hidden>
           <span data-i18n="">No results</span> · <button data-i18n="">Clear filters</button>

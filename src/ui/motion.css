@@ -1,15 +1,11 @@
 /* Motion uses independent transform properties so map positioning stays intact. */
-:root {
-  --motion-quick: 140ms;
-  --motion-enter: 260ms;
-  --ease-out: cubic-bezier(.2,.8,.25,1);
-}
 @keyframes ui-rise {
   from { opacity:0; translate:0 9px }
 }
 @keyframes ui-surface {
   from { opacity:0; translate:0 12px; scale:.975 }
 }
+@keyframes ui-dim { to { opacity:0 } }
 @keyframes ui-fade { from { opacity:0 } }
 @keyframes ui-mark { from { scale:.65; opacity:.2 } }
 @keyframes ui-turn { from { rotate:-50deg; scale:.7 } }
@@ -42,6 +38,7 @@
   #dock,.toolbar { animation-delay:45ms }
   dialog[open] { animation:ui-surface var(--motion-enter) var(--ease-out) }
   dialog[open]::backdrop { animation:ui-fade 180ms ease-out }
+  dialog[open][data-closing]::backdrop { animation:ui-dim 125ms ease-in forwards }
   dialog.appearance-menu[open] { animation-duration:175ms; transform-origin:center }
   :is(.figure-results,.island-picker,.form-carousel,.crew-forms,#travelSources,.manifest,#empty):not([hidden]) {
     animation:ui-rise 200ms var(--ease-out);
@@ -80,3 +77,102 @@
 }
 
 @keyframes ui-wait { to { opacity:.5; rotate:-7deg } }
+
+/* Changes inside a persistent page or dialog. Keep continuous 3D transforms
+   and pointer tracking independent of these short UI transitions. */
+@property --progress {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+@keyframes ui-unfold {
+  from {opacity:0;translate:0 -6px}
+}
+@keyframes ui-update {
+  from {opacity:.25;translate:0 3px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #dock::after {transition:--progress 420ms var(--ease-out)}
+  #ship img, #stop, .route .no, .model-views label, .ui-field, .ui-card,
+  .crew-list em, .ap-badge, .form-track .tile, .am-list button span span,
+  .character-stats :is(dt,dd), .cast-name, .article-index summary {
+    transition-property:background-color,border-color,color,opacity,box-shadow,filter,translate,scale;
+    transition-duration:var(--motion-quick);
+    transition-timing-function:var(--ease-out);
+  }
+  :is(a,button,select,input,summary,.ui-field,.model-views label):focus-visible {
+    animation:ui-focus 180ms var(--ease-out);
+  }
+  .model-views label:has(input:checked) svg {animation:ui-mark 210ms var(--ease-out)}
+  .model-views label:active {scale:.97}
+  .model-views, #wardrobe, #other-results, #people-filters, #reset-directory,
+  #sections, .figure-matches, .appearance-fields > div, .ap-options, .scene-picker,
+  .view-choice, #accelerationTip, .changes-note, .cast-empty, .am-empty, .stage-fruits,
+  .height-toggle, .height-guide, #debug, #play:not([hidden]), .hint, #missing,
+  #transformation-catalog, #burst, #conquerors-haki, .figure-error, #pair:not(:empty) {
+    animation:ui-unfold 205ms var(--ease-out);
+  }
+  :is(#visits,#reading-mode,#memberships,.article-index,.visit-links,#field-notes) > *,
+  .route-cue:not(:empty), .chapters:not(:empty), .crew-haki, .travel-heading,
+  .shape-categories > *, .ap-options > *, .view-tools button {
+    animation:ui-update 190ms var(--ease-out);
+  }
+  :is(#play,.am-head,.ap-motion,.travel-refs,.stage-reset,.haki-toggle,.filters h2) > svg {
+    animation:ui-turn 190ms var(--ease-out);
+  }
+  .layers label {transition:color var(--motion-quick),background-color var(--motion-quick)}
+  :is(#modes,#compass,#zoom) {transition:opacity 175ms var(--ease-out),visibility 175ms}
+  #atlas:has(#local:not([hidden])) #modes {opacity:0;pointer-events:none}
+  #panel.story:not(.expanded) {transition:max-height var(--motion-enter) var(--ease-out)}
+  #panel :is(.story-tabs,.view-choice,.scene-picker) {transition:background-color 180ms}
+  .article-index[open] > :not(summary) {animation:ui-unfold 180ms var(--ease-out)}
+  @supports (interpolate-size:allow-keywords) {
+    details::details-content {
+      interpolate-size:allow-keywords;
+      block-size:0;
+      overflow:clip;
+      opacity:0;
+      transition:block-size 215ms var(--ease-out),opacity 165ms,content-visibility 215ms allow-discrete;
+    }
+    details[open]::details-content {block-size:auto;opacity:1}
+  }
+  /* Tints and reading surfaces should settle together with the page theme. */
+  :root[data-theme] :is(main,footer,.filters,.list-summary,.model-views,.article-index,
+    .plate,.miniature,.stage,.island-person,.character-stats,.line,.waters,#field-notes,
+    #connections section,.character h2,.variants,#memberships) {
+    transition:background-color 220ms var(--ease-out),color 200ms,border-color 220ms,box-shadow 220ms;
+  }
+  @media(max-width:650px) {
+    #atlas:has(.story:not([hidden])) :is(#zoom,#compass) {opacity:0;pointer-events:none}
+  }
+}
+@keyframes ui-focus {from {outline-offset:0}}
+@keyframes ui-paint {from {opacity:.55}}
+.layers label:has(input:checked) {color:var(--accent)}
+@media (prefers-reduced-motion:no-preference) {
+  /* A theme switch should only transition visible catalog rows. */
+  #grid .card:not([data-in-view]),
+  #grid .character:not(:has(> .variants > [data-in-view])) :is(h2,h2 button,.variants),
+  #grid .fruit-card:not(:has(> [data-in-view])),
+  #grid .fruit-card:not(:has(> [data-in-view])) .fruit-link {transition:none}
+  .tile canvas, .stage > img, .strip, .portrait-preview {animation:ui-paint 185ms var(--ease-out)}
+  .height-guide, #debug, .figure-matches {
+    transition:opacity 140ms ease-out,display 140ms allow-discrete;
+  }
+  :is(.height-guide,#debug,.figure-matches)[hidden] {opacity:0;pointer-events:none}
+  .locale::after {transition:rotate var(--motion-quick) var(--ease-out)}
+  .locale:has(select:open)::after {rotate:180deg}
+  :is(#language,select.ui-field)::picker(select) {
+    transition:opacity 155ms,translate 175ms var(--ease-out),display 175ms allow-discrete,overlay 175ms allow-discrete;
+    opacity:0;
+    translate:0 -5px;
+  }
+  :is(#language,select.ui-field):open::picker(select) {
+    opacity:1;
+    translate:0;
+    @starting-style {opacity:0;translate:0 -5px}
+  }
+  :is(#language,select.ui-field) option {
+    transition:color var(--motion-quick),background-color var(--motion-quick);
+  }
+}

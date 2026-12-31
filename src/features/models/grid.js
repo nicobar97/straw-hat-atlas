@@ -27,7 +27,7 @@ export function createGrid(grid,onChange){
     }
     for(const item of entries){
       const card=document.createElement('a')
-      card.className='card '+(item.form?'forms':item.type)
+      card.className='card ui-card '+(item.form?'forms':item.type)
       card.href='#'+item.key
       const title=document.createElement('strong')
       title.textContent=grouped&&!item.form?t('Standard'):item.title
@@ -48,7 +48,7 @@ export function createGrid(grid,onChange){
       if(item.kind==='fruit'){
         // Keep owner links outside the model link for keyboard and touch users.
         const panel=document.createElement('div')
-        panel.className='fruit-card'
+        panel.className='fruit-card ui-card'
         const names=document.createElement('small')
         item.history.forEach(({owner},index)=>{
           if(index)names.append(' · ')

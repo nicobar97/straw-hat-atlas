@@ -1,7 +1,7 @@
 import {crewAt,merryStart,sunnyStart,vesselName} from '../../data/crew.js'
 import {lore} from '../../data/lore.js'
 import {journey} from '../../data/places.js'
-import {reveal,refreshView} from '../../ui/motion.js'
+import {captureLayout,reveal,refreshView} from '../../ui/motion.js'
 import {escapeText} from '../../ui/escape.js'
 import {characterName,localizedHref,placeCopy,placeName,t} from '../../i18n/index.js'
 
@@ -48,6 +48,7 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
     const full=panel.classList.toggle('full')
     $('#sheet').setAttribute('aria-expanded',full)
     $('#sheet').textContent=t(full?'Collapse':'Expand')
+    reveal($('#sheet'))
   }
   if(world){
     $('#land').onclick=()=>enter(id)
@@ -100,7 +101,14 @@ export function showLocation(p,{panel,show,world,trip,pad,enter,selectShip,selec
         selectShip()
       }
     }
-    $('#expand').onclick=()=>{pause();panel.classList.toggle('expanded');refreshView(panel);requestAnimationFrame(viewer.reset)}
+    $('#expand').onclick=()=>{
+      pause()
+      const settle=captureLayout([host])
+      panel.classList.toggle('expanded')
+      settle()
+      refreshView(panel)
+      requestAnimationFrame(viewer.reset)
+    }
     $('#near').onclick=()=>viewer.zoom(.78)
     $('#far').onclick=()=>viewer.zoom(1.28)
     $('#resetModel').onclick=viewer.reset

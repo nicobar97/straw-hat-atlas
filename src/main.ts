@@ -111,7 +111,7 @@ export function mount(initialLoad=false){
     if($('#local').hidden===local)$('#local').hidden=!local
     if(local){
       const name=landmark?t(landmark.name):placeName(places[nav.target])
-      if($('#placeName').textContent!==name)$('#placeName').textContent=name
+      if($('#placeName').textContent!==name){$('#placeName').textContent=name;reveal($('#placeName'))}
     }
     if(world)world.draw(w,h,cx,cy,r,x,y,globe,scale,options,selected,nav)
     else {
@@ -208,7 +208,8 @@ export function mount(initialLoad=false){
     document.body.classList.toggle('chart',!globe)
     $<HTMLButtonElement>('#sphere').setAttribute('aria-pressed',String(globe))
     $('#flat').setAttribute('aria-pressed',String(!globe))
-    refreshView(world?$<HTMLCanvasElement>('#globe'):map)
+    if(world)refreshView($('#globe'))
+    if(!initial||!world)refreshView(map)
     if(!initial)draw()
     save()
   }
@@ -308,7 +309,7 @@ export function mount(initialLoad=false){
     if(withShip)world?.sail(journey[current])
     const icon=$<HTMLImageElement>('#ship img')
     const src=current<merryStart?'/icons/flag.svg':current<sunnyStart?'/icons/ship-going-merry.webp':'/icons/ship-thousand-sunny.webp'
-    if(icon.getAttribute('src')!==src)icon.src=src
+    if(icon.getAttribute('src')!==src){icon.src=src;refreshView(icon)}
     for(const button of [mapShip,$('#ship')]){
       button.title=t(vesselName(current))+' · '+t('Travel summary')
       button.setAttribute('aria-label',button.title)
@@ -328,10 +329,12 @@ export function mount(initialLoad=false){
     $<HTMLButtonElement>('#prev').disabled=current===0
     $<HTMLButtonElement>('#next').disabled=end
     const next=end?t('Final stop'):hiddenStop(journey[current+1])?t('Next stop'):placeName(journey[current+1])
+    if($('#destination').textContent!==next)reveal($('#destination'))
     $('#destination').textContent=next
     $<HTMLButtonElement>('#next').setAttribute('aria-label',t('Next stop')+' · '+next)
     const play=t(timer?'Pause journey':end?'Replay from Foosha':'Watch route')
     $('#play').hidden=!!options.safe
+    if($('#play').title!==play)reveal($('#play'))
     $('#play').innerHTML=`<i data-lucide="${timer?'pause':'play'}"></i><span>${play}</span>`
     $('#play').title=play
     $('#play').setAttribute('aria-label',play)

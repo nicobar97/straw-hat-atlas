@@ -1,0 +1,105 @@
+/* Shared geometry and states. Route styles own placement and available width. */
+.ui-field, .ui-filter, .ui-icon {
+  min-height: var(--touch);
+  border-radius: var(--radius-control);
+}
+.ui-icon {
+  display: grid;
+  place-items: center;
+  min-width: var(--touch);
+  flex: none;
+}
+.ui-field, .ui-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--surface);
+  color: var(--sea);
+  border: 1px solid var(--edge);
+}
+.ui-field {
+  min-width: 0;
+  height: var(--touch);
+  padding-inline: var(--space-3);
+  color: var(--subtle);
+}
+label.ui-field { cursor: text }
+.ui-field input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  color: var(--sea);
+  font-size: 1rem;
+}
+.ui-field input::placeholder { color: var(--subtle); opacity: 1 }
+select.ui-field { color: var(--sea); font: var(--label); text-overflow: ellipsis }
+/* Replace the platform-dependent select arrow with an inset, theme-aware chevron. */
+:root select.ui-field {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23526975' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 20px;
+}
+:root[data-theme="dark"] select.ui-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a9bdc8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+}
+@media (pointer:coarse) {
+  select.ui-field { font-size: 1rem }
+}
+.ui-field:is(:hover,:focus-within) { border-color: var(--focus) }
+.ui-field:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px }
+.ui-filter {
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  font: var(--label);
+  border-color: var(--hairline);
+}
+.ui-filter:hover { background: var(--soft); border-color: var(--accent) }
+.ui-filter:is([aria-pressed=true],[aria-current]) {
+  color: var(--selected-text);
+  background: var(--selected);
+  border-color: var(--selected);
+}
+.ui-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+/* Keep focus visible inside clipped scrollers and connected controls. */
+:is(#entries,#sections,#zoom,#grid-zoom,.strip,.scroll) :focus-visible {
+  outline-offset: -3px;
+}
+:is(#entries,#sections) [aria-current]:focus-visible { outline-color: var(--selected-text) }
+
+@supports (appearance:base-select) {
+  select.ui-field,select.ui-field::picker(select) {appearance:base-select}
+  select.ui-field::picker-icon {display:none}
+  select.ui-field::picker(select) {
+    margin-block:6px;
+    max-height:min(55dvh,420px);
+    padding:var(--space-1);
+    color:var(--sea);
+    background:var(--surface);
+    border:1px solid var(--edge);
+    border-radius:var(--radius-control);
+    box-shadow:var(--shadow);
+    overscroll-behavior:contain;
+  }
+  select.ui-field option {
+    font:var(--label);
+    border-radius:var(--space-2);
+    min-height:var(--touch);
+    padding:var(--space-2) var(--space-3);
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  select.ui-field option:checked {background:var(--selected);color:var(--selected-text)}
+  select.ui-field option:enabled:not(:checked):is(:hover,:focus-visible) {background:var(--soft)}
+  select.ui-field option:disabled {opacity:.55}
+}

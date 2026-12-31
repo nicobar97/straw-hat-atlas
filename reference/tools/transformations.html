@@ -2,6 +2,7 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transformations · Straw Hat Atlas</title>
+<link rel="stylesheet" href="/src/ui/tokens.css">
 <link rel="stylesheet" href="/src/ui/motion.css">
 <style>
 body{background:#102e3c;color:#ffedcd;font:16px/1.5 system-ui;margin:3rem auto;width:min(94%,1060px)}
@@ -20,7 +21,7 @@ a:hover,a:focus{background:white}article p{color:#c3d6df;font-size:.9rem;margin-
 <select aria-label="Status"><option>All known forms</option><option>Ready in 3D</option><option>Pending</option><option>No models</option><option>Needs research</option></select></header>
 <main></main>
 <script type="module">
-import {cascade} from '../../src/ui/motion.js'
+import {cascade,reveal} from '../../src/ui/motion.js'
 import {profileFor,notes,research} from './form-review.js'
 import {detailsFor,formsFor,pendingFor,transformationNames} from '../../src/data/transformations.js'
 import {designs} from '../../src/scene/characters/designs.js'
@@ -75,7 +76,7 @@ function draw(){
     main.append(card)
   }
   cascade(main)
-  if(!main.children.length)main.textContent='No matches'
+  if(!main.children.length){main.textContent='No matches';reveal(main)}
 }
 input.value=new URLSearchParams(location.search).get('character')??''
 input.oninput=status.onchange=draw

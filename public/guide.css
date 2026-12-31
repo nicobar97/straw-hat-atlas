@@ -1,17 +1,27 @@
 @font-face{font-family:Newsreader;src:url(/fonts/serif.woff2);font-weight:600;font-display:swap}
-@font-face{font-family:DM;src:url(/fonts/sans.woff2);font-display:swap}
-body{background:#091923;color:#e8f1f4;font:17px/1.65 DM,sans-serif;max-width:52rem;margin:auto;padding:0 6vw}
-header,nav,header a{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-header{justify-content:space-between;border-bottom:1px solid #8eb6bf55;padding:22px 0}
-header>a,h1,h2{font:600 1.6rem/1.1 Newsreader,serif;color:#f4c36d}
+@font-face{font-family:"DM Sans";font-weight:100 900;src:url(/fonts/sans.woff2);font-display:swap}
+body{background:var(--canvas);color:var(--sea);font:17px/1.65 var(--sans);max-width:52rem;margin:auto;padding:0 6vw}
+header,nav,header a{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--hairline);padding:22px 0}
+header>a,h1,h2{font:600 1.6rem/1.1 var(--serif);color:var(--brass)}
 header a{text-decoration:none}
-h1{font-size:clamp(2.6rem,7vw,4rem);margin:3rem 0 1rem;overflow-wrap:anywhere}
+h1{font-size:clamp(2.5rem,7vw,3.5rem);margin:3rem 0 1rem;overflow-wrap:anywhere}
 h2{font-size:2rem;margin:2.4rem 0 1rem}
 h3{margin-bottom:0}
 h3+p{margin-top:.4rem}
-a{color:#56c9c1;text-underline-offset:.2em}
+a{color:var(--accent);text-underline-offset:.2em}
 a:hover,a:focus{color:white;text-decoration:underline}
 ul,ol{columns:14rem;padding-left:1.5rem}
 li{break-inside:avoid;padding:.25rem 0}
-small,footer,li::marker{color:#afc7cf}
-footer{padding:1.5rem 0;margin-top:3rem;border-top:1px solid #8eb6bf55}
+small,footer,li::marker{color:var(--subtle)}
+footer{padding:1.5rem 0;margin-top:3rem;border-top:1px solid var(--hairline)}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(root){animation-duration:220ms}
+  header,main,footer{animation:guide-enter var(--motion-enter) var(--ease-out) backwards}
+  main{animation-delay:35ms}
+  footer{animation-delay:70ms}
+  a{transition:color var(--motion-quick),background-color var(--motion-quick),opacity var(--motion-quick)}
+  a:active{opacity:.7}
+}
+@keyframes guide-enter{from{opacity:0;translate:0 6px}}

@@ -65,7 +65,8 @@ for(const [engine,width,height] of [[chromium,1320,880],[webkit,390,844]]){
     await modal.locator('input').fill('Monkey D. Dragon')
     await page.keyboard.press('Enter')
     assert.equal(await stats.first().textContent(),'Amount unknown')
-    await modal.locator('.figure-groups').selectOption('Straw Hats')
+    await modal.locator('.group-heading .picker-value').click()
+    await page.locator('.appearance-menu [aria-label^="Straw Hats"]').click()
     assert.equal(await title.innerText(),'Monkey D. Luffy')
     await modal.locator('.figure-next').click()
     assert.equal(await title.innerText(),'Roronoa Zoro')
@@ -75,6 +76,13 @@ for(const [engine,width,height] of [[chromium,1320,880],[webkit,390,844]]){
     await page.keyboard.press('Enter')
     assert.equal(await title.innerText(),'Donquixote Rosinante')
     await modal.locator('input').fill('Laboon')
+    if(live){
+      await modal.locator('.figure-results canvas').first().waitFor()
+      assert(await modal.locator('.am-head button').evaluate(button=>{
+        const r=button.getBoundingClientRect()
+        return button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+      }),'Search playback must stay above the group picker')
+    }
     await modal.locator('.figure-results button').first().click()
     assert.equal(await title.innerText(),'Laboon')
     assert.deepEqual(await stats.allTextContents(),['None on record','40,000 cm','None confirmed'])

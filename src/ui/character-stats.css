@@ -19,11 +19,10 @@
   gap:4px 12px;
   margin:0;
 }
-.character-stats span { display:inline-flex; align-items:center; gap:4px }
+.character-stats span { display:inline-flex; align-items:center; gap:var(--space-1) }
 .character-stats svg { width:16px; height:16px; color:var(--accent) }
 .character-stats .haki-crown { color:var(--brass) }
 .figure-viewer .character-stats {
-  --accent:#7adecf; --brass:#f9cc79; --subtle:#b3c9d4;
   justify-content:center;
   margin-block:10px;
 }
@@ -34,7 +33,7 @@
   .character-stats dt { font-size:10px }
 }
 .character-stats .fruit-link, .profile .fruit-link {
-  display:inline-flex; align-items:center; gap:4px;
+  display:inline-flex; align-items:center; gap:var(--space-1);
   color:inherit; text-decoration:underline; text-decoration-color:var(--accent);
   text-underline-offset:3px;
 }
@@ -45,5 +44,4 @@
 .character-stats .fruit-link .tile img {
   position:absolute; width:400%; height:400%; max-width:none;
 }
-
 .character-stats .equipment-link { display:inline-flex; align-items:center; gap:4px; color:inherit; text-decoration:underline; text-underline-offset:3px }

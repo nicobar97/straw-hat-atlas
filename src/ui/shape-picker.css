@@ -1,28 +1,26 @@
 .shape-heading[hidden] {display:none}
 .shape-heading .shape-picker {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.shape-heading:not(.appearance-fields > *) {
+.shape-heading:not(.appearance-fields > *, .island-picker > *) {
   display:flex;
   align-items:center;
   gap:6px;
   max-width:100%;
   flex:none;
 }
-.shape-heading:not(.appearance-fields > *):not([hidden]) > button:first-child {
+.shape-heading:not(.appearance-fields > *, .island-picker > *):not([hidden]) > button:first-child {
   color:var(--gold);
   font:700 11px 'DM Sans',sans-serif;
   text-transform:uppercase;
   letter-spacing:.04em;
 }
-.shape-heading:not(.appearance-fields > *)[hidden],
-.shape-heading:not(.appearance-fields > *) small {display:none}
-.shape-heading:not(.appearance-fields > *) .picker-value {
-  display:flex;align-items:center;gap:8px;
-  color:#fff6e2;background:#10374a;
-  border:1px solid #85b4c459;border-radius:9px;
+.shape-heading:not(.appearance-fields > *, .island-picker > *)[hidden],
+.shape-heading:not(.appearance-fields > *, .island-picker > *) small {display:none}
+.shape-heading:not(.appearance-fields > *, .island-picker > *) .picker-value {
+  display:flex;align-items:center;gap:var(--space-2);
+  color:var(--cream);background:var(--night);min-height:var(--touch);
+  border:1px solid var(--edge);border-radius:var(--radius-control);
   padding:7px 10px;font:700 13px 'DM Sans',sans-serif;
 }
 .shape-heading .picker-value svg {width:16px;height:16px;color:var(--gold)}
 .shape-heading .picker-value[aria-expanded=true] svg {transform:rotate(180deg)}
-.island-picker .shape-heading button:first-child {display:none}
-.island-picker .shape-heading .picker-value {width:auto}
 .ap-description .shape-heading {justify-content:center;margin-top:8px}

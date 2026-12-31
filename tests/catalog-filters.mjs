@@ -16,6 +16,12 @@ for(const wardrobe of ['outfits','early','late','pairs']){
   assert.equal(counts[''],collections.length)
   assert.ok(total>0&&groups.every(group=>group.entries.length>0))
 }
+for(const q of ['','Loki','Luffy Enies Lobby','xyzxyzxyz']){
+  const {appearances}=filterModels({type:'people',q})
+  for(const wardrobe of ['outfits','early','late','forms','scenes','shapes']){
+    assert.equal(appearances[wardrobe],filterModels({type:'people',q,wardrobe}).total,q+' '+wardrobe)
+  }
+}
 const legacy=readFilters(new URL('https://example.test/models/?type=forms#person-monkeydluffy-g5'))
 assert.equal(legacy.type,'people')
 assert.equal(filterModels({type:'people',wardrobe:'pairs',q:'Luffy Enies Lobby'}).total,9)

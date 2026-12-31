@@ -1,3 +1,4 @@
+import {reveal} from './motion.js'
 import {moveFor} from '../data/shapes.js'
 import {lookFor} from '../data/wardrobe.js'
 import {possessions} from '../data/treasures.js'
@@ -16,6 +17,7 @@ export function renderCharacterStats(list,stats,appearance=stats?.base){
   list.replaceChildren()
   list.hidden=!stats
   if(!stats)return
+  if(list.isConnected)reveal(list)
   const {bounty,crossGuild,haki}=stats
 
   function field(label){

@@ -1,6 +1,7 @@
 import {createElement,Play,Pause} from 'lucide'
 import {thumbnail} from './thumbnail.js'
 import {previewRenderer} from './render.js'
+import {time} from '../scene/tide.js'
 import {t} from '../i18n/index.js'
 
 // One WebGL surface serves the rail, the open picker and the preview gallery.
@@ -9,7 +10,7 @@ export function createAppearanceMotion(track){
   const models=new WeakMap()
   const visible=new Set()
   const targets=new Map()
-  let render,last=0,overlay,playing,control
+  let render,last=0,overlay,playing,control,previewTime=0
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       if(entry.isIntersecting)visible.add(entry.target)
@@ -17,14 +18,14 @@ export function createAppearanceMotion(track){
     }
     if(!visible.size)render?.([])
     else queueStills()
-    if(!track&&motion.playing==null&&!playing)motion.sync()
+    if(!track)motion.sync()
   })
 
-  function picture(id,character,appearance){
+  function picture(id,character,appearance,loading='eager'){
     const form=appearance==='base'?undefined:appearance
     const key=form?id+'-'+form:id
     const parent=key.split('~')[0].replace(/-base$/,'')
-    const tile=thumbnail({key:parent},'eager')
+    const tile=thumbnail({key:parent},loading)
     models.set(tile,{key,id,character,form})
     return tile
   }
@@ -92,7 +93,17 @@ export function createAppearanceMotion(track){
         item.previewWidth=560
       }
     }
-    render([...targets.values()],track||motion.sharedClock||!playing?undefined:now)
+    const items=[...targets.values()]
+    if(track||motion.sharedClock)return render(items)
+    // Independent menus must not advance the underlying island or globe clock.
+    const worldTime=time.value
+    time.value=previewTime
+    try{
+      render(items,playing?now:undefined)
+    }finally{
+      previewTime=time.value
+      time.value=worldTime
+    }
   }
   function reset(){
     cancelAnimationFrame(pending)
@@ -126,7 +137,7 @@ export function createAppearanceMotion(track){
       queueStills()
     }
     button.onclick=()=>{playing=!playing;update()}
-    dialog.addEventListener('close',()=>{if(dialog===overlay)detach()},{once:true})
+    if(dialog instanceof HTMLDialogElement)dialog.addEventListener('close',()=>{if(dialog===overlay)detach()},{once:true})
     refresh()
     update()
   }
@@ -134,7 +145,7 @@ export function createAppearanceMotion(track){
     get overlay(){return overlay},
     get animating(){return playing},
     clear(){
-      overlay?.close()
+      overlay?.close?.()
       detach()
       reset()
     }
@@ -145,7 +156,7 @@ export function createAppearanceMotion(track){
     // Without a parent viewer, render each visible tile once even when
     // reduced motion is on. The renderer spreads new models across frames.
     function needsFrame(){
-      return overlay&&!control.hidden&&(playing||motion.playing==null&&
+      return overlay&&visible.size&&!control.hidden&&(playing||motion.playing==null&&
         [...visible].some(tile=>tile.isConnected&&models.has(tile)&&!tile.querySelector('canvas')))
     }
     function tick(now){

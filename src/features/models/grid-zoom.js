@@ -1,6 +1,7 @@
+import {reveal} from '../../ui/motion.js'
 import {t} from '../../i18n/index.js'
 
-export function connectGridZoom(grid,controls){
+export function connectGridZoom(grid,controls,captureGrid){
   const out=controls.querySelector('#grid-out')
   const reset=controls.querySelector('#grid-reset')
   const zoomIn=controls.querySelector('#grid-in')
@@ -38,9 +39,12 @@ export function connectGridZoom(grid,controls){
       }
     }
     const before=anchor?.getBoundingClientRect().top
+    const settle=captureGrid()
     offset=next-standard
     apply()
     if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before)
+    settle()
+    reveal(reset.querySelector('span'))
     try{localStorage.setItem(key,String(offset))}catch{}
   }
   out.onclick=()=>change(columns+1)

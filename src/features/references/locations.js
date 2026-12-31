@@ -1,4 +1,4 @@
-import {cascade,reveal} from '../../ui/motion.js'
+import {captureLayout,cascade,reveal} from '../../ui/motion.js'
 import {matchPlace,normalize,characterFor,relatedOnly} from '../../data/lore-search.js'
 import {count,placeName,t} from '../../i18n/index.js'
 
@@ -41,6 +41,7 @@ export function listLocations(site,sites,studies){
 export function connectFullList(){
   const toggle=$('#full-list'),list=$('#entries')
   function expand(open){
+    const settle=captureLayout([document.querySelector('main > .heading'),document.querySelector('#reading-mode')])
     list.classList.toggle('expanded',open)
     reveal(list)
     toggle.setAttribute('aria-expanded',String(open))
@@ -48,6 +49,7 @@ export function connectFullList(){
     const selected=list.querySelector('[aria-current]')??list.firstElementChild
     if(selected)selected.scrollIntoView({block:'nearest',inline:'nearest'})
     if(open)selected?.focus({preventScroll:true})
+    settle()
   }
   toggle.onclick=()=>expand(!list.classList.contains('expanded'))
   list.addEventListener('click',event=>{

@@ -1,6 +1,6 @@
 import {holderRelations} from '../../data/treasures.js'
 import {ownerLink} from './owners.js'
-import {dismiss,reveal} from '../../ui/motion.js'
+import {captureLayout,cascade,dismiss,reveal} from '../../ui/motion.js'
 import {models} from '../../catalog/models.js'
 import {renderCharacterStats} from '../../ui/character-stats.js'
 import {thumbnail} from '../../viewer/thumbnail.js'
@@ -27,7 +27,14 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     }
     if(current===pinned)pair.append(t('Select another model'))
   }
-  compare.onclick=()=>{pinned=pinned?null:current;comparison()}
+  compare.onclick=()=>{
+    const settle=captureLayout([dialog.querySelector('.heading'),compare,dialog.querySelector('.steps')])
+    pinned=pinned?null:current
+    comparison()
+    settle()
+    if(pinned)cascade(pair)
+    else reveal(dialog.querySelector('.stage'))
+  }
   async function show(keepPicker=false){
     const key=location.hash.slice(1)
     const item=byKey.get(key)
@@ -75,6 +82,8 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
         }
       }
     }
+    reveal($('#position'))
+    if(pinned)cascade(pair)
     $('#position').title=t('Appearances')
     $('#position').textContent=(navigation.indexOf(item)+1)+' / '+navigation.length
     $('#prev').disabled=$('#next').disabled=navigation.length<2
@@ -102,6 +111,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     const live=viewer?.(item,'front')
     $('#preview').hidden=!!live
     $('#motion').hidden=!live
+    if(!live)reveal($('#preview'))
     $('#controls').textContent=t(live?'Drag to rotate · Scroll or pinch to zoom':'Saved preview · WebGL 2 unavailable')
   }
   function step(n){

@@ -39,7 +39,7 @@ export function Masthead({ page }: { page: Page }) {
         {atlas ? (
           <button
             id="search"
-            className="lookup"
+            className="lookup ui-field"
             aria-label="Islands, characters or events"
             aria-keyshortcuts="/"
             data-i18n-attrs="aria-label"
@@ -49,7 +49,7 @@ export function Masthead({ page }: { page: Page }) {
             <kbd>/</kbd>
           </button>
         ) : page === 'references' ? (
-          <label className="lookup">
+          <label className="lookup ui-field">
             <i data-lucide="search"></i>
             <input
               id="query"
@@ -64,6 +64,7 @@ export function Masthead({ page }: { page: Page }) {
         {!atlas && (
           <button
             id="theme-toggle"
+            className="ui-icon"
             type="button"
             aria-label="Dark mode"
             aria-pressed="false"

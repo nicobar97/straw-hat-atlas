@@ -12,25 +12,25 @@
 .form-carousel {
   container-type:inline-size;
   display:grid;
-  grid-template-columns:38px minmax(0,1fr) 38px;
+  grid-template-columns:var(--touch) minmax(0,1fr) var(--touch);
   align-items:center;
   gap:6px;
   padding:8px 10px 10px;
-  color:#fff6e2;
+  color:var(--cream);
   background:#071b2b99;
   border-top:1px solid #ffffff20;
 }
 .appearance-fields {
   grid-column:1 / -1;
   display:flex;
-  gap:8px;
+  gap:var(--space-2);
 }
 .appearance-fields > div {
   min-width:0;
   flex:1 1 0;
   background:#ffffff09;
   border:1px solid #ffffff24;
-  border-radius:9px;
+  border-radius:var(--radius-control);
 }
 .appearance-fields .outfit-heading {flex-grow:1.28}
 .appearance-fields > div:has([aria-pressed=true]) {border-color:#f4c36d99;background:#ffdd9910}
@@ -38,7 +38,7 @@
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:4px;
+  gap:var(--space-1);
   width:100%;
   padding:0 10px;
 }
@@ -63,7 +63,7 @@
 .appearance-fields .picker-value {
   text-align:left;
   font:700 15px/1.3 'DM Sans',sans-serif;
-  min-height:30px;
+  min-height:var(--touch);
   padding-bottom:5px;
 }
 .appearance-fields .picker-value span {
@@ -81,7 +81,7 @@
 .appearance-fields :disabled {cursor:default}
 .appearance-fields button:focus-visible {outline:2px solid white;border-radius:6px}
 @container (max-width:525px) {
-  .appearance-fields .picker-value {min-height:44px;font-size:14px}
+  .appearance-fields .picker-value {min-height:var(--touch);font-size:14px}
 }
 @container (max-width:415px) {
   .appearance-fields .outfit-heading {flex-grow:1}
@@ -92,8 +92,8 @@
 .form-carousel > button {
   display:grid;
   place-items:center;
-  height:42px;
-  border-radius:10px;
+  height:var(--touch);
+  border-radius:var(--radius-control);
   background:#ffffff0d;
   border:1px solid #ffffff24;
 }
@@ -115,11 +115,11 @@
 .form-track button {
   position:relative;
   flex:0 0 min(82px,calc((100% + 6px) / var(--slots) - 6px));
-  min-width:44px;
-  min-height:44px;
+  min-width:var(--touch);
+  min-height:var(--touch);
   scroll-snap-align:center;
   border:2px solid transparent;
-  border-radius:10px;
+  border-radius:var(--radius-control);
   background:#ffffff0e;
   padding:1px;
 }
@@ -146,7 +146,7 @@
   padding:6px 12px;
   background:var(--gold);
   color:var(--night);
-  border-radius:9px;
+  border-radius:var(--radius-control);
   text-transform:none;
   font-size:13px;
   letter-spacing:0;
@@ -163,7 +163,7 @@
   .appearance-fields button:where(:not(.picker-value)) {font-size:9px}
 }
 @container (max-width:275px) {
-  .appearance-fields .open-preview {font-size:0;gap:0;min-width:36px}
+  .appearance-fields .open-preview {font-size:0;gap:0;min-width:var(--touch)}
   .appearance-fields .form-heading {flex-grow:1.15}
   .appearance-fields .picker-value {font-size:12px}
 }
@@ -172,25 +172,25 @@
 .appearance-fields .shape-heading {flex-grow:.94}
 @container (max-width:480px) {
   .appearance-fields:has(.shape-heading:not([hidden])) .outfit-heading {flex-grow:1}
-  .appearance-fields:has(.shape-heading:not([hidden])) .open-preview {font-size:0;gap:0;min-width:36px}
+  .appearance-fields:has(.shape-heading:not([hidden])) .open-preview {font-size:0;gap:0;min-width:var(--touch)}
   .appearance-fields:has(.shape-heading:not([hidden])) .form-heading > button:first-child {font-size:0}
   .appearance-fields:has(.shape-heading:not([hidden])) .form-heading > button:first-child::before {content:attr(data-short);font-size:10px}
 }
 @container (max-width:380px) {
   .appearance-fields:has(.shape-heading:not([hidden])) {
-    gap:4px;
+    gap:var(--space-1);
     & .form-heading {flex-grow:.74}
     & .shape-heading {flex-grow:1.13}
     & .picker-value {padding-inline:5px;font-size:12px;gap:2px}
     & .picker-value svg {width:12px}
-    & .picker-value span {white-space:nowrap;display:block;text-overflow:ellipsis}
+    & .picker-value span {text-wrap:balance}
   }
 }
 .shape-categories:not(:empty) {
   grid-column:1/-1;
   display:flex;
   flex-wrap:wrap;
-  gap:4px;
+  gap:var(--space-1);
 }
 .shape-categories:empty {display:none}
 .shape-categories button {

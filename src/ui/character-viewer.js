@@ -2,6 +2,7 @@ import {cascade,dismiss,enableDismiss,reveal} from './motion.js'
 import {islandCast} from '../data/island-cast.js'
 import {places} from '../data/places.js'
 import {cast} from '../catalog/index.js'
+import {modelField,modelMotion} from './model-field.js'
 import {formPicker} from './form-picker.js'
 import {characterFor,normalize} from '../data/lore-search.js'
 import {characterName,placeName,t} from '../i18n/index.js'
@@ -23,9 +24,11 @@ export function openCharacter(initial,search,place,initialForm){
     <div class="figure-bar">
       <div class="figure-search">
         <input type="search" autocomplete="off" placeholder="${t('Search characters')}" aria-label="${t('Search characters')}">
-        <div class="figure-results" hidden></div>
+        <div class="figure-matches" hidden>
+          <div class="am-head"><span role="status"></span><button></button></div>
+          <div class="figure-results am-list"></div>
+        </div>
       </div>
-      <select class="figure-groups" aria-label="${t('Character groups')}"></select>
       <span class="figure-number"></span>
       <button class="figure-close" aria-label="${t('Close')}" autofocus>×</button>
     </div>
@@ -44,7 +47,6 @@ export function openCharacter(initial,search,place,initialForm){
       <button class="figure-prev" aria-label="${t('Previous character')}">‹</button>
       <div aria-live="polite">
         <div id="figure-title"></div>
-        <select class="figure-visit" aria-label="${t('Key appearances')}"></select>
         <dl class="character-stats"></dl>
         <button class="figure-places"></button>
       </div>
@@ -65,12 +67,39 @@ export function openCharacter(initial,search,place,initialForm){
   canvas.addEventListener('webglcontextrestored',()=>available(true))
   canvas.title=t('Drag to rotate · Scroll or pinch to zoom')
   let index
-  const visits=$('.figure-visit')
+  const localAt=(name,visit)=>visit&&islandCast(visit).find(c=>c.name===name)
+  const visitField=modelField('Key appearances','visit',id=>{
+    const name=roster[index]
+    return [name,localAt(name,places[id])?.appearance]
+  })
+  const visits=visitField.select
+  visits.classList.add('figure-visit')
+  $('#figure-title').after(visitField.box)
+
+  const members=key=>subgroups.get(key)?.names??allCharacters
+  const groupField=modelField('Character groups','group',key=>{
+    const names=members(key)
+    const name=names.includes(roster[index])?roster[index]:names[0]
+    return [name,localAt(name,place)?.appearance]
+  })
+  const group=groupField.select
+  group.classList.add('figure-groups')
+  $('.figure-search').after(groupField.box)
+  groupOptions(group)
+  groupField.sync()
+  const matchesPanel=$('.figure-matches')
+  function hideResults(){
+    if(matchesPanel.hidden)return
+    if(modelMotion.overlay===results)modelMotion.clear()
+    matchesPanel.hidden=true
+    results.replaceChildren()
+  }
   function select(name){
-    results.hidden=true
+    hideResults()
     input.value=''
     index=roster.indexOf(name)
     const display=characterName(name)
+    reveal($('.figure-number'))
     $('#figure-title').textContent=display
     reveal($('.figure-info'))
     $('.figure-places').textContent=t('Find locations for {name}',{name:display})+' ↗'
@@ -78,11 +107,12 @@ export function openCharacter(initial,search,place,initialForm){
     canvas.setAttribute('aria-label',t('{name} 3D model',{name:display}))
     const {appearances:stops,stats}=cast.get(name)
     visits.replaceChildren(new Option(t('All appearances'),''),...stops.map(p=>new Option(placeName(p),p.id)))
-    visits.hidden=!stops.length
+    visitField.box.hidden=!stops.length
     visits.value=stops.includes(place)?String(place.id):''
     function displayVisit(requested){
       const visit=places[visits.value]
-      const local=visit&&islandCast(visit).find(c=>c.name===name)
+      visitField.sync()
+      const local=localAt(name,visit)
       const appearance=requested??local?.appearance??'base'
       function showForm(form){
         renderCharacterStats($('.character-stats'),local??stats,form)
@@ -94,11 +124,10 @@ export function openCharacter(initial,search,place,initialForm){
     visits.onchange=()=>displayVisit()
     displayVisit(name===initial&&visits.value?initialForm:undefined)
   }
-  const group=$('.figure-groups')
-  groupOptions(group)
   group.onchange=()=>{
+    groupField.sync()
     const current=roster[index]
-    roster=subgroups.get(group.value)?.names??allCharacters
+    roster=members(group.value)
     select(roster.includes(current)?current:roster[0])
   }
   const step=dir=>select(roster[(index+dir+roster.length)%roster.length])
@@ -108,30 +137,33 @@ export function openCharacter(initial,search,place,initialForm){
     if(exact&&matches.includes(exact))matches.unshift(...matches.splice(matches.indexOf(exact),1))
     results.replaceChildren(...matches.map(name=>{
       const button=document.createElement('button')
-      button.textContent=characterName(name)
+      const form=localAt(name,place)?.appearance
+      button.append(modelMotion.picture(cast.get(name).id,name,form,'lazy'),characterName(name))
       button.onclick=()=>{select(name);canvas.focus({preventScroll:true})}
       return button
     }))
-    if(!matches.length)results.textContent=t('No characters found')
-    results.hidden=false
+    $('.am-head span').textContent=matches.length?t('Characters')+' · '+matches.length:t('No characters found')
+    matchesPanel.hidden=false
+    if(modelMotion.overlay===results)modelMotion.refresh()
+    else modelMotion.attach(results,$('.am-head button'))
     cascade(results)
     results.scrollTop=0
   }
   input.onfocus=input.oninput=filter
-  input.onclick=()=>{if(results.hidden)filter()}
-  dialog.onfocusin=e=>{if(e.target!==dialog&&!e.target.closest('.figure-search'))results.hidden=true}
+  input.onclick=()=>{if(matchesPanel.hidden)filter()}
+  dialog.onfocusin=e=>{if(e.target!==dialog&&!e.target.closest('.figure-search'))hideResults()}
   dialog.onclick=e=>{
     if(e.target===dialog){
       const r=dialog.getBoundingClientRect()
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss(dialog)
     }
-    if(!e.target.closest('.figure-search'))results.hidden=true
+    if(!e.target.closest('.figure-search'))hideResults()
     if(e.target.dataset.angle)stage?.view(e.target.dataset.angle)
     if(e.target.dataset.zoom)stage?.zoom(Number(e.target.dataset.zoom))
   }
   dialog.onkeydown=e=>{
     e.stopPropagation()
-    if(e.key==='Escape'&&!results.hidden){e.preventDefault();results.hidden=true;return}
+    if(e.key==='Escape'&&!matchesPanel.hidden){e.preventDefault();hideResults();return}
     if(e.target===input){
       if(e.key==='Enter'&&!e.isComposing){e.preventDefault();results.querySelector('button')?.click()}
       if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('button')?.focus()}
@@ -149,11 +181,12 @@ export function openCharacter(initial,search,place,initialForm){
   $('.figure-prev').onclick=()=>step(-1)
   $('.figure-next').onclick=()=>step(1)
   $('.figure-close').onclick=()=>dismiss(dialog)
-  $('.figure-places').onclick=()=>{
+  $('.figure-places').onclick=()=>dismiss(dialog,()=>{
     dialog.close()
     search(characterName(roster[index]))
-  }
+  })
   dialog.onclose=()=>{
+    hideResults()
     stage?.dispose()
     dialog.remove()
   }

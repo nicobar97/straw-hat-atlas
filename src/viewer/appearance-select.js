@@ -1,5 +1,6 @@
-import {cascade,dismiss,enableDismiss} from '../ui/motion.js'
-import {createElement,Check,ChevronDown,X} from 'lucide'
+import {cascade,dismiss,enableDismiss,reveal} from '../ui/motion.js'
+import {createElement,Check,ChevronDown,Search,X} from 'lucide'
+import {normalize} from '../data/lore-search.js'
 import {t} from '../i18n/index.js'
 import './appearance-select.css'
 
@@ -25,7 +26,9 @@ export function appearanceSelect(title,kind,motion){
   box.append(tab,trigger,select)
 
   function sync(picker){
-    value.textContent=select.selectedOptions[0].text
+    const label=select.selectedOptions[0].text
+    if(value.textContent!==label)reveal(value)
+    value.textContent=label
     trigger.title=value.textContent
     trigger.setAttribute('aria-label',t(title)+' · '+value.textContent)
     count.textContent=(select.selectedIndex+1)+' / '+select.length
@@ -53,7 +56,8 @@ export function appearanceSelect(title,kind,motion){
     const buttons=[]
     for(const option of select.options){
       const group=option.parentElement
-      if(group!==select&&option===group.firstElementChild){
+      if(group===select)container=list
+      else if(option===group.firstElementChild){
         container=document.createElement('div')
         container.setAttribute('role','group')
         container.setAttribute('aria-label',group.label)
@@ -77,35 +81,75 @@ export function appearanceSelect(title,kind,motion){
         label.append(subtitle)
       }
       button.append(picture(option),label,createElement(Check))
-      button.onclick=()=>{
+      button.onclick=()=>dismiss(dialog,()=>{
         dialog.close()
         if(option.selected)return
         select.selectedIndex=option.index
         select.dispatchEvent(new Event('change',{bubbles:true}))
-      }
+      })
       buttons.push(button)
       container.append(button)
     }
-    dialog.append(header,list)
+    dialog.append(header)
+    let choices=buttons
+    let search
+    if(field.search&&buttons.length>8){
+      const label=document.createElement('label')
+      label.className='ui-field am-search'
+      search=document.createElement('input')
+      search.type='search'
+      search.placeholder=t(field.search)
+      search.setAttribute('aria-label',search.placeholder)
+      label.append(createElement(Search),search)
+      const empty=document.createElement('p')
+      empty.className='am-empty'
+      empty.setAttribute('role','status')
+      empty.textContent=t('No characters found')
+      empty.hidden=true
+      dialog.append(label,empty)
+      search.oninput=()=>{
+        const query=normalize(search.value)
+        choices=buttons.filter((button,i)=>{
+          const option=select.options[i]
+          button.hidden=!normalize(option.text+' '+option.value.split('|')[0]).includes(query)
+          button.tabIndex=-1
+          return !button.hidden
+        })
+        if(choices.length)choices[0].tabIndex=0
+        empty.hidden=!!choices.length
+        list.scrollTop=0
+        cascade(list,4)
+      }
+    }
+    dialog.append(list)
     document.body.append(dialog)
     trigger.setAttribute('aria-expanded','true')
     let prefix='',last=0
     dialog.onkeydown=event=>{
       event.stopPropagation()
       if(event.metaKey||event.ctrlKey||event.altKey)return
-      const index=buttons.indexOf(event.target)
+      if(event.isComposing)return
+      if(event.target===search){
+        if(event.key==='ArrowDown'||event.key==='Enter'){
+          event.preventDefault()
+          if(event.key==='Enter')choices[0]?.click()
+          else choices[0]?.focus()
+        }
+        return
+      }
+      const index=choices.indexOf(event.target)
       if(index<0)return
-      let target={ArrowDown:index+1,ArrowUp:index-1,Home:0,End:buttons.length-1}[event.key]
+      let target={ArrowDown:index+1,ArrowUp:index-1,Home:0,End:choices.length-1}[event.key]
       if(event.key.length===1&&event.key!==' '){
         prefix=(event.timeStamp-last>700?'':prefix)+event.key.toLowerCase()
         last=event.timeStamp
-        target=Array.from(select.options).findIndex(option=>option.text.toLowerCase().startsWith(prefix))
+        target=choices.findIndex(button=>button.getAttribute('aria-label').toLowerCase().startsWith(prefix))
         if(target<0)return
       }
       if(target==null)return
       event.preventDefault()
-      const next=buttons[(target+buttons.length)%buttons.length]
-      buttons[index].tabIndex=-1
+      const next=choices[(target+choices.length)%choices.length]
+      choices[index].tabIndex=-1
       next.tabIndex=0
       next.focus({preventScroll:true})
       next.scrollIntoView({block:'nearest'})
@@ -116,7 +160,9 @@ export function appearanceSelect(title,kind,motion){
       const above=rect.top-16,below=innerHeight-rect.bottom-16
       const side=above>below?'bottom':'top'
       const room=Math.max(above,below)
-      dialog.style.maxHeight=Math.min(482,Math.max(room,Math.min(innerHeight-24,260)))+'px'
+      const height=Math.min(482,Math.max(room,Math.min(innerHeight-24,search?380:260)))
+      dialog.style.maxHeight=height+'px'
+      if(search)dialog.style.height=height+'px'
       const left=Math.max(10,Math.min(rect.left,innerWidth-dialog.offsetWidth-10))
       dialog.style.left=left+'px'
       dialog.style.top='auto'

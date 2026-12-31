@@ -148,10 +148,10 @@ export function previewAppearances({id,character,rows,powers,outfit,power,shape,
   }
   close.onclick=()=>exitDialog(dialog)
   dialog.onclick=event=>{if(event.target===dialog)exitDialog(dialog)}
-  confirm.onclick=()=>{
+  confirm.onclick=()=>exitDialog(dialog,()=>{
     dialog.close()
     apply(outfit,power,dressing,shape)
-  }
+  })
   function dismiss(){dialog.close()}
   window.addEventListener('hashchange',dismiss)
   dialog.onclose=()=>{

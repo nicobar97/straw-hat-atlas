@@ -1,7 +1,7 @@
 
 :root {
   color-scheme: dark;
-  --primary: var(--turquoise);
+  --primary: var(--accent);
   color: var(--cream);
   --bottom: max(24px, env(safe-area-inset-bottom));
   --tools-top: calc(var(--bar) + 22px);
@@ -35,13 +35,12 @@ body > .masthead .pages > a { color: var(--cream) }
 body > .masthead .pages > [aria-current] { color: var(--gold) }
 body > .masthead svg { filter: drop-shadow(0 1px 2px #071622) }
 body > .masthead .lookup {
-  background: #09192366;
-  border-color: #e3c99155;
+  background: #091923b3;
   color: var(--cream);
 }
 body > .masthead .locale { color: var(--cream) }
 
-button { display: flex; align-items: center; justify-content: center; gap: 9px }
+button { display: flex; align-items: center; justify-content: center; gap: var(--space-2) }
 button:enabled:hover { color: white; background-color: #9acbea18 }
 #brand { background: none }
 #search { justify-content: flex-start }
@@ -53,29 +52,29 @@ small {
   letter-spacing: .14em;
 }
 .surface, aside {
-  background: #142C38ed;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   border: 1px solid var(--border);
   box-shadow: 0 4px 16px #01081133;
   backdrop-filter: blur(16px);
-  border-radius: 12px;
+  border-radius:var(--radius-control);
 }
-button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
+button.surface:hover { background-color: var(--soft); border-color: #d3ebff77 }
 #modes, #layers, #local, #compass, #zoom, #dock { position: absolute; z-index: 1 }
 #modes, #layers, #local { top: var(--tools-top) }
 #modes, #compass { left: var(--gutter) }
 #layers, #zoom { right: var(--gutter) }
-#modes { display: flex; padding: 4px; gap: 3px }
+#modes { display:flex; padding:var(--space-1); gap:var(--space-1); border-radius:var(--radius-card); max-width:calc(100% - 2 * var(--gutter) - var(--touch) - var(--space-2)) }
 #modes button, #layers, #local button {
   font-size: 14px;
   font-weight: 600;
   padding: 0 16px;
-  height: 36px;
-  border-radius: 8px;
+  min-height: var(--touch);
+  border-radius: var(--radius-control);
   color: var(--muted);
 }
-#modes button[aria-pressed=true] { background: #56C9C12b; color: var(--primary) }
-#layers, #local button { height: 46px; color: var(--cream); border-radius: 12px }
-#local { left: var(--gutter); display: flex; gap: 8px }
+#modes button[aria-pressed=true] { background:var(--selected); color:var(--selected-text) }
+#layers, #local button { min-height:var(--touch); color: var(--cream); border-radius:var(--radius-control) }
+#local { left: var(--gutter); display: flex; gap:var(--space-2) }
 #local #placeName { font: 600 19px var(--serif); color: var(--gold); padding-top: 4px }
 #local #placeName::after {
   content: "";
@@ -120,10 +119,10 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
 @media (hover: hover) and (pointer: fine) {
   #compass:hover img { transform: rotate(12deg) }
 }
-#zoom { display: grid; gap: 10px }
-#zoom button { width: 44px; height: 44px; border-radius: 10px }
+#zoom { display:grid; justify-items:center; gap:var(--space-2) }
+#zoom button { width:var(--touch); height:var(--touch); border-radius:var(--radius-control) }
 #zoom div { overflow: hidden }
-#zoom div button { width: 42px; border-radius: 0 }
+#zoom div button { border-radius: 0 }
 #minus { border-top: 1px solid var(--border) }
 #dock {
   left: 50%;
@@ -132,18 +131,15 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
   align-items: center;
   padding: 11px 17px;
   gap: 18px;
-  border-radius: 18px;
+  border-radius:var(--radius-card);
   background: #142C38f5;
   border-color: #F4C36D63;
   box-shadow: 0 10px 24px #0004;
 }
-#dock button { border-radius: 50% }
 #dock #log {
   text-align: left;
   justify-content: start;
   gap: 14px;
-  min-width: 208px;
-  border-radius: 8px;
   background: none;
 }
 :is(#mapShip,.harbor-ship) {
@@ -168,14 +164,13 @@ button.surface:hover { background-color: #203D48; border-color: #d3ebff77 }
 #progress { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: .03em; font-variant-numeric: tabular-nums }
 #stop { display: block; font: 600 24px/1 var(--serif); letter-spacing: -.025em; margin-top: 7px; white-space: nowrap }
 #log:hover #stop { color: var(--gold) }
-.player { display: flex; align-items: center; gap: 4px }
+.player { display: flex; align-items: center; gap:var(--space-1) }
 .player button { width: 38px; height: 42px }
 .player svg { width: 17px; fill: currentColor }
-#play { width: 44px; height: 44px }
+#play { width:var(--touch); height:var(--touch) }
 #play svg { width: 19px }
 .gold { background: var(--gold); color: var(--night); font-weight: 650 }
 .gold:enabled:hover { color: var(--night); background: #ffdd98 }
-#dock #list { border-radius: 0; border-left: 1px solid var(--border); padding-left: 16px; height: 32px; width: 42px }
 #list svg { width: 23px; height: 23px }
 aside {
   position: absolute;
@@ -187,24 +182,24 @@ aside {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius:var(--radius-card);
   box-shadow: 0 14px 60px #01081155;
-  background: #142C38fa;
+  background: var(--surface);
 }
 aside h2{margin:4px 0 0;font:600 27px/1.12 Newsreader}
-aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
-#close{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#c9e6ff10}
+aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);border-bottom:1px solid var(--border)}
+#close{width:var(--touch);height:var(--touch);flex-shrink:0;border-radius:50%;background:#c9e6ff10}
 #close:hover{background:#c9e6ff26}
 .scroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:#45617b transparent;scrollbar-width:thin;padding:8px}
-.scroll>button{width:100%;padding:11px 12px;gap:14px;border-radius:10px;justify-content:flex-start;text-align:left}
+.scroll>button{width:100%;padding:11px 12px;gap:14px;border-radius:var(--radius-control);justify-content:flex-start;text-align:left}
 .scroll>button[aria-current=true]{background:#56C9C12b;color:var(--gold)}
 .scroll img,.scroll .symbol{width:39px;height:39px;object-fit:contain;flex-shrink:0}
 .scroll .symbol{display:grid;place-items:center}
 .scroll .no{font-size:13px;font-variant-numeric:tabular-nums;color:#aac0d4}
 .scroll p,.scroll small,.detail p{font-size:15px;line-height:1.48;color:#c5d6e5}
 .scroll small{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-top:2px}
-#query{min-width:0;width:100%;padding:5px 0;outline:none}
-#query::placeholder{color:#a7bbcd}
+#query{min-width:0;width:100%;min-height:var(--touch);padding:0 var(--space-3);border:1px solid var(--edge);border-radius:var(--radius-control);background:var(--sidebar);font-size:1rem}
+#query::placeholder{color:var(--subtle);opacity:1}
 .detail{overflow:auto;padding:21px 23px}
 .detail p{margin:12px 0 16px;font-size:16px}
 .detail img{display:block;width:148px;margin:0 auto 15px}
@@ -216,16 +211,16 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 .layers .detail label { min-height: var(--touch); padding: 6px 0 }
 .layers .detail input { flex: none }
 #accelerationTip { margin: -3px 28px 5px 0; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: normal; text-transform: none }
-.detail button{width:100%;height:43px;border-radius:13px;margin:10px 0}
+.detail button{width:100%;min-height:var(--touch);border-radius:var(--radius-control);margin:10px 0}
 .detail .sep{border-top:1px solid var(--border);padding-top:18px}
 .detail .meta{font-size:14px;color:#a6c0d8}
-#viewer{position:relative;width:100%;height:218px;background:radial-gradient(ellipse at 50% 63%,#15516d,#0c283f 58%,#081c30);border-radius:16px;margin-bottom:17px;border:1px solid #649bbc45;overflow:hidden}
+#viewer{position:relative;width:100%;height:218px;background:radial-gradient(ellipse at 50% 63%,#15516d,#0c283f 58%,#081c30);border-radius:var(--radius-card);margin-bottom:17px;border:1px solid #649bbc45;overflow:hidden}
 #viewer canvas{pointer-events:auto;cursor:grab;outline:none}
 #viewer canvas:active{cursor:grabbing}
 #viewer .view-tools{position:absolute;display:flex;gap:6px;right:9px;bottom:9px}
-#viewer button{background:#071625e6;color:#ffdd95;border:1px solid #7092ac80;border-radius:10px;font-size:13px;width:34px;height:34px;margin:0}
-#viewer button:hover{background:#1b3d56}
-#viewer button svg{width:17px}
+#viewer .view-tools button{background:var(--night);color:var(--cream);border:1px solid #7092ac80;border-radius:var(--radius-control);font-size:13px;min-width:var(--touch);height:var(--touch);margin:0}
+#viewer .view-tools button:hover{background:#1b3d56}
+#viewer .view-tools button svg{width:17px}
 #viewer #expand{width:auto;padding:0 12px}
 #viewer .hint{display:none}
 #panel.expanded{z-index:4;width:min(1040px,calc(100% - 40px));max-height:none;bottom:auto;top:50%;right:50%;transform:translate(50%,-50%);box-shadow:0 0 0 120vmax #020c19d6}
@@ -241,7 +236,7 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 #panel.story:not(.expanded) .detail #all{margin-bottom:0}
 
 #panel #land { margin: 0 0 15px }
-.story-tabs{display:flex;padding:5px 16px 0;gap:12px;border-bottom:1px solid var(--border)}
+.story-tabs{display:flex;padding:5px 16px 0;gap:var(--space-3);border-bottom:1px solid var(--border)}
 .story-tabs button{font-size:14px;font-weight:600;color:#b5c9d9;padding:9px 3px;border-bottom:2px solid transparent}
 .story-tabs button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
 .story-tabs svg{width:16px}
@@ -260,7 +255,6 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 @media (max-width: 920px) {
   #compass img { width: 72px }
   #dock { padding: 10px 14px; gap: 10px }
-  #dock #log { min-width: 195px; gap: 10px }
   #ship > img { width: 118px; margin: -60px -8px -5px -12px }
   #stop { font-size: 21px }
 }
@@ -268,17 +262,14 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   :root { --bottom: max(14px, env(safe-area-inset-bottom)); --tools-top: calc(var(--bar) + 14px) }
   #search { justify-content: center }
   #layers span { display: none }
-  #layers { width: 42px; height: 42px }
-  #modes button { font-size: 13px; padding: 0 12px; height: 32px }
+  #layers { width:var(--touch); height:var(--touch) }
+  #modes button { font-size: 13px; padding: 0 var(--space-3) }
   #local { max-width: calc(100% - 78px) }
-  #local button { font-size: 13px; height: 42px; padding: 0 11px; gap: 6px; white-space: nowrap }
+  #local button { font-size: 13px; padding: 0 var(--space-2); gap: 6px; white-space: nowrap }
   #local #placeName { white-space: normal; font-size: 16px; line-height: 1 }
   #compass, #zoom { bottom: calc(var(--bottom) + 90px) }
   #compass img { width: 66px }
   #zoom { gap: 6px }
-  #zoom button { width: 40px; height: 40px }
-  #zoom div button { width: 38px }
-  #dock { width: min(485px, 100% - 24px); gap: 6px; padding: 10px 9px; border-radius: 14px }
   #log > span { min-width: 0; overflow-wrap: anywhere }
   #dock #log { flex: 1; min-width: 0; gap: 7px }
   #ship > img { width: 92px; margin: -42px -7px -3px -10px }
@@ -288,8 +279,6 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
   .player { gap: 0 }
   .player button { width: 32px }
   .player svg { width: 15px }
-  #play { width: 38px; height: 38px }
-  #dock #list { padding-left: 6px; width: 32px }
   #panel.expanded .hint { bottom: auto; top: 16px }
   #panel.expanded #viewer:has(.island-picker) .hint { top: 52px; right: 16px; left: 12px }
   #panel.expanded { width: calc(100% - 20px) }
@@ -310,14 +299,12 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 }
 @media (max-width: 374px) {
   #ship > img { width: 66px; margin: -25px -5px -3px -7px }
-  #modes button { padding: 0 8px; gap: 6px }
 }
 @media (max-height: 590px) and (orientation: landscape) {
   :root { --bar: 50px; --tools-top: 60px; --bottom: 8px }
   #compass, #zoom { bottom: 10px }
   #compass img { width: 54px }
   #dock { padding: 5px 10px; width: auto }
-  #dock #log { min-width: 135px }
   #ship > img { width: 66px; margin: -25px -5px -3px -7px }
   #stop { font-size: 17px }
   #panel.story:not(.expanded) .top { padding: 6px 16px }
@@ -326,26 +313,27 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 }
 
 /* Grand Line: turquoise for navigation, gold for voyage highlights. */
-body > .masthead .pages > [aria-current] { color: var(--primary); }
 #atlas .story-tabs button[aria-pressed=true], #atlas .scroll>button[aria-current=true] { color: var(--primary); }
 #atlas button:focus-visible, #atlas a:focus-visible, #atlas select:focus-visible { outline-color: var(--primary); }
 
 /* Voyage controls and reading sheet */
-body > .masthead { background:linear-gradient(#041525d9,transparent) }
+body > .masthead { background:linear-gradient(#041525f2,#041525aa 70%,transparent) }
 #dock {
-  display:grid; grid-template-columns:64px minmax(166px,1fr) auto 84px;
-  width:min(796px,100% - 32px); padding:9px 14px; gap:12px;
+  display:grid; grid-template-columns:80px minmax(0,1fr) auto 100px;
+  width:min(796px,100% - 32px); padding:9px 14px; gap:var(--space-3);
 }
 #dock::after {
   content:'';position:absolute;inset:auto 18px 0;height:2px;
   background:linear-gradient(to right,var(--gold) var(--progress),#ffffff16 var(--progress));
 }
-#dock button,#dock #list { min-width:44px;min-height:44px;border-radius:11px;width:auto;height:auto;gap:6px }
-#dock #ship,#dock #list,#dock #play { flex-direction:column; font-size:11px;line-height:1.15;padding:3px;gap:3px }
+#dock button,#dock #list { min-width:var(--touch);min-height:var(--touch);border-radius:var(--radius-control);width:auto;height:auto;gap:6px }
+#dock #ship,#dock #list,#dock #play { flex-direction:column; font-size:13px;line-height:1.15;padding:3px;gap:3px }
 #dock #ship img { width:48px;height:40px;margin:-7px auto 0;object-fit:contain }
 #dock #list { border:0 }
+#dock button span { min-width:0; max-width:100%; overflow-wrap:anywhere; hyphens:auto }
+#dock #log > span { width:100% }
 #dock #log { min-width:0;padding:4px }
-#log small { white-space:normal;gap:8px }
+#log small { white-space:normal;flex-wrap:wrap;gap:2px var(--space-2) }
 #log small #action { display:inline }
 #progress { white-space:nowrap }
 #stop { white-space:normal;font-size:21px;line-height:1.03;margin-top:4px }
@@ -355,12 +343,11 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
 #dock.watching #play { background:#56c9c120 }
 #dock #prev { color:var(--muted) }
 #dock #log:hover { background:#ffffff0b }
-#close { width:44px;height:44px }
 #sheet { display:none }
 #panel #commit { color:var(--gold);padding:10px 16px;justify-content:start }
 #panel #tripSummary { color:var(--primary);justify-content:flex-start;text-align:left;height:auto;min-height:44px;margin:0 0 8px }
-#panel .view-choice { display:flex;gap:2px;padding:3px;background:#081d2b88;border-radius:12px;margin:8px 0 }
-#panel .view-choice button { font-size:13px;margin:0;width:auto;flex:auto;border-radius:9px;height:auto;min-height:44px;padding:4px 8px }
+#panel .view-choice { display:flex;gap:2px;padding:3px;background:#081d2b88;border-radius:var(--radius-control);margin:8px 0 }
+#panel .view-choice button { font-size:13px;margin:0;width:auto;flex:auto;border-radius:var(--radius-control);height:auto;min-height:44px;padding:4px 8px }
 #panel .view-choice [aria-pressed=true] { color:var(--primary);background:#56c9c122 }
 #panel.story.watch .detail>:not(.lead,small),#panel.watch .story-tabs { display:none }
 #panel.story.watch .top { padding-bottom:0 }
@@ -377,14 +364,13 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
 .route [aria-current=true] .no { background:var(--primary);color:var(--night) }
 #panel:not(.expanded) { max-height:calc(100% - var(--tools-top) - var(--bottom) - var(--dock-height,90px) - 10px) }
 @media(max-width:820px) {
-  #dock { gap:5px;grid-template-columns:48px 1fr auto 60px;padding:7px }
+  #dock { gap:5px;grid-template-columns:72px minmax(0,1fr) auto 92px;padding:7px }
   #dock #next {width:125px;font-size:13px}
-  #dock #play {width:68px}
+  #dock #play {width:76px}
   #stop {font-size:18px}
-  #compass,#zoom {bottom:calc(var(--bottom) + var(--dock-height,90px) + 10px)}
 }
 @media(max-width:650px) {
-  #dock { width:min(450px,100% - 20px);grid-template-columns:52px 1fr 68px;gap:3px 6px;padding:6px 9px }
+  #dock { width:min(450px,100% - 20px);grid-template-columns:72px minmax(0,1fr) 92px;gap:3px 6px;padding:6px 9px }
   #dock #list {grid-column:3;grid-row:1}
   #dock .player {grid-column:1/-1;gap:6px}
   #dock #next { flex:1 }
@@ -402,18 +388,29 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
   #panel.story:not(.expanded) .detail {padding:12px 15px}
   #panel.story h2 {font-size:23px}
   .story-tabs {gap:6px;padding:0 10px}
-  .story-tabs button {font-size:12px;min-height:44px;gap:4px}
+  .story-tabs button {font-size:12px;min-height:44px;gap:var(--space-1)}
   .story-tabs svg {display:none}
   #sheet {display:flex;margin-left:auto;color:var(--primary)}
   #atlas:has(.story:not([hidden])) :is(#zoom,#compass) {visibility:hidden}
 }
 #dock.start #log { background:#ffc96818;box-shadow:inset 0 0 0 1px #ffc96866;padding:6px 10px }
-#dock.start #next { background:#56c9c120;color:var(--primary) }
+#dock #next:enabled { background:var(--selected);color:var(--selected-text) }
+#dock #next:enabled:hover { background:var(--cream) }
 #dock.start #log:hover { background:#ffc96830 }
 #dock button { min-height:var(--touch) }
 #panel .chapters { letter-spacing:.05em }
 #panel.expanded #commit {display:none}
 #panel.route button {scroll-margin-top:38px}
+@media (max-width: 374px) {
+  #dock { grid-template-columns:var(--touch) minmax(0,1fr) var(--touch) }
+  #dock :is(#ship,#list) span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #dock #ship img { width:44px; height:38px }
+  #modes button { gap:var(--space-1); padding-inline:var(--space-2) }
+  #modes svg { display:none }
+}
+@media (max-width:1020px) {
+  #compass,#zoom { bottom:calc(var(--bottom) + var(--dock-height,90px) + 10px) }
+}
 @media(max-width:650px) {
   #dock.start #log {padding:4px 7px}
   #dock small {white-space:normal}
@@ -424,7 +421,6 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
 #panel.search #query:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 #directory-results > button:focus-visible {
   outline: 2px solid var(--primary);
@@ -450,11 +446,11 @@ body > .masthead { background:linear-gradient(#041525d9,transparent) }
   color:var(--primary);
   background:#132f3d;
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:var(--radius-control);
 }
 #panel.story.watch .detail>.scene-picker {margin-bottom:0}
 #panel:not(.watch) .scene-picker button {display:none}
-#panel .scene-picker button {width:44px;height:44px;margin:0;flex:none;border-radius:10px}
+#panel .scene-picker button {width:44px;height:44px;margin:0;flex:none;border-radius:var(--radius-control)}
 .scene-picker button:disabled {opacity:.36}
 .scene-picker svg {width:17px}
 .scene-picker label {

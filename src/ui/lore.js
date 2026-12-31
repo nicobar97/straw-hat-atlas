@@ -1,5 +1,5 @@
 import {islandShips} from './island-ships.js'
-import {reveal} from './motion.js'
+import {cascade,reveal} from './motion.js'
 import {lore} from '../data/lore.js'
 import {places} from '../data/places.js'
 import {characterName,formName,placeCopy,placeName,t} from '../i18n/index.js'
@@ -56,6 +56,8 @@ function localCast(container,place){
       if(!row.hidden)count++
     }
     empty.hidden=count>0
+    cascade(grid)
+    reveal(list.querySelector('h4'))
     list.querySelector('h4').textContent=t('Key appearances')+' · '+count
   }
   input.oninput=filterCast
@@ -72,7 +74,6 @@ function localCast(container,place){
       const active=list.classList.toggle('changes-only')
       filter.setAttribute('aria-pressed',String(active))
       filterCast()
-      reveal(grid)
     }
   }
   for(const member of members){

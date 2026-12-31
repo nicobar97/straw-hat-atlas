@@ -4,7 +4,7 @@
 .lore .reading,.lore h4{font:700 12px/1.45 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
 .lore .cast+.cast{margin-top:20px}
 .cast>div,.citations{display:flex;flex-wrap:wrap;gap:6px}
-.lore .cast button{background:var(--tint);border:1px solid var(--line);border-radius:18px;padding:6px 11px;font-size:13px;font-weight:550;width:auto;height:auto;margin:0;line-height:1.35}
+.lore .cast button{background:var(--tint);border:1px solid var(--line);border-radius:var(--radius-card);padding:6px 11px;font-size:13px;font-weight:550;width:auto;height:auto;margin:0;line-height:1.35}
 .lore .cast button:hover,.lore .cast button:focus-visible{color:var(--ink);border-color:currentColor}
 .lore .guide{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5}
 .lore .citations{border-top:1px solid var(--line);padding-top:16px;gap:8px 18px;align-items:baseline}
@@ -20,19 +20,19 @@
 main .lore:has(.local-cast) .people { grid-column:1/-1 }
 main .lore:has(.local-cast):not(:has(.miniature)) .account { grid-column:1/-1 }
 .local-cast { --accent:var(--ink); --subtle:var(--muted); --brass:var(--ink) }
-#panel .local-cast { --accent:#7adecf; --brass:#f8cb7c }
+#panel .local-cast { --accent:var(--turquoise); --brass:var(--gold) }
 .lore .cast-header { align-items:center; justify-content:space-between; margin-bottom:13px }
 .lore .cast-header h4 { margin:0 }
 .lore .cast-header .cast-changes[aria-pressed=true] { color:var(--surface,#0b2538); background:var(--ink) }
-.lore .cast-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr)); gap:12px }
+.lore .cast-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr)); gap:var(--space-3) }
 
 .island-person {
   min-width:0; border:1px solid var(--line); border-radius:var(--radius-card); padding:12px;
-  display:grid; grid-template-columns:78px minmax(0,1fr); grid-template-rows:1fr auto; gap:12px;
+  display:grid; grid-template-columns:78px minmax(0,1fr); grid-template-rows:1fr auto; gap:var(--space-3);
 }
 .lore .local-cast .cast-portrait {
   position:relative; border:none; display:grid; place-items:center;
-  padding:0; border-radius:10px; height:94px; min-height:94px; align-self:start; overflow:hidden;
+  padding:0; border-radius:var(--radius-control); height:94px; min-height:94px; align-self:start; overflow:hidden;
 }
 .cast-portrait .tile { display:block;position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:7/6;overflow:hidden;transform:scale(1.17) }
 .cast-portrait .tile img { position:absolute;width:400%;height:400%;max-width:none;margin:0 }
@@ -50,15 +50,15 @@ main .lore:has(.local-cast):not(:has(.miniature)) .account { grid-column:1/-1 }
 .island-person .character-stats dd { gap:3px 8px }
 .island-person .character-stats svg { width:13px; height:13px }
 .cast-search {
-  display:flex; align-items:center; gap:8px; padding:0 12px; margin-bottom:12px;
-  color:var(--muted); border:1px solid var(--line); border-radius:var(--radius-control);
+  display:flex; align-items:center; gap:var(--space-2); padding:0 12px; margin-bottom:12px;
+  color:var(--muted); border:1px solid var(--edge); border-radius:var(--radius-control);
 }
-.cast-search:focus-within { border-color:var(--accent); outline:1px solid var(--accent) }
+.cast-search:focus-within { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:3px }
 .lore .cast-search input { min-width:0; width:100%; min-height:var(--touch); color:inherit; font-size:16px; outline:none }
 .cast-search input::placeholder { color:inherit }
 .cast-empty { font-size:14px; color:var(--muted) }
 .lore .local-cast .cast-preview {
-  grid-column:1/-1; display:flex; align-items:center; gap:8px; min-height:var(--touch);
+  grid-column:1/-1; display:flex; align-items:center; gap:var(--space-2); min-height:var(--touch);
   padding:8px 12px; border-radius:var(--radius-control); font-weight:700; color:var(--accent);
 }
 .cast-preview > span {

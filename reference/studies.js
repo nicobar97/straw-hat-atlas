@@ -1,5 +1,5 @@
 import {renderCharacterStats} from '../src/ui/character-stats.js'
-import {dismiss,enableDismiss,refreshView} from '../src/ui/motion.js'
+import {dismiss,enableDismiss,refreshView,reveal} from '../src/ui/motion.js'
 import {formsFor,pendingFor} from '../src/data/transformations.js'
 import {thumbnail} from '../models/thumbnail.js'
 import {createFormCarousel} from './form-carousel.js'
@@ -50,6 +50,7 @@ function createStudies(){
       preview.src=savedPreviews[path]??path
       preview.alt=(site.label??placeName(site))+' · '+document.querySelector(`[data-view=${angle}]`).textContent
     }
+    if(!live)refreshView(saved?portraitPreview:preview)
     setText('#controls',t(live?'Drag to rotate · Scroll or pinch to zoom':'Saved preview · WebGL 2 unavailable'))
     for(const button of document.querySelectorAll('[data-view]'))
       button.setAttribute('aria-pressed',String(button.dataset.view===angle))
@@ -60,6 +61,8 @@ function createStudies(){
     $('#missing').hidden=!!r
     $('.plate').hidden=$('#caption').hidden=!r
     if(!r) return
+    reveal($('#refs'))
+    reveal($('#caption'))
     refreshView($('#source'))
     $('#source').src='/reference/images/'+r.file
     $('#source').alt=r.name
@@ -137,6 +140,7 @@ function createStudies(){
     $('dialog > img').hidden=true
     if($('dialog .stage')){
       $('.angles').before($('.stage'))
+      refreshView($('.stage'))
       $('#expand').focus({preventScroll:true})
     }
   }

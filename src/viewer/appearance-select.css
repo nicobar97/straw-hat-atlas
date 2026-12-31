@@ -7,11 +7,11 @@ dialog.appearance-menu {
   max-width:none;
   padding:0;
   overflow:hidden;
-  color:#e8f1f4;
-  background:#102a3a;
-  border:1px solid #85b4c459;
+  color:var(--sea);
+  background:var(--surface);
+  border:1px solid var(--hairline);
   box-shadow:0 12px 48px #02122080;
-  border-radius:15px;
+  border-radius:var(--radius-card);
 }
 .appearance-menu[open] {display:flex;flex-direction:column}
 .appearance-menu::backdrop {background:#02132159}
@@ -26,23 +26,23 @@ dialog.appearance-menu {
 .am-head button {
   display:grid;
   place-items:center;
-  width:36px;
-  height:36px;
-  border-radius:9px;
+  width:var(--touch);
+  height:var(--touch);
+  border-radius:var(--radius-control);
   border:1px solid #ffffff24;
 }
 .am-head button:first-child,.am-head button:only-of-type {margin-left:auto}
 .am-head button[hidden] + button {margin-left:auto}
 .am-head button:hover {background:#ffffff1a}
 .am-list {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#abd0dc66 transparent;padding:6px}
-.am-era {font:700 11px/1.3 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a6c5d6;padding:14px 10px 7px}
+.am-era {font:700 11px/1.3 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);padding:14px 10px 7px}
 .am-list button {
   display:grid;
   grid-template-columns:68px minmax(0,1fr) 22px;
   align-items:center;
-  gap:12px;
+  gap:var(--space-3);
   width:100%;
-  border-radius:10px;
+  border-radius:var(--radius-control);
   border:1px solid transparent;
   text-align:left;
   padding:5px 10px 5px 5px;
@@ -50,11 +50,33 @@ dialog.appearance-menu {
   overflow-wrap:anywhere;
 }
 .am-list button:hover {background:#ffffff10}
-.am-list button[aria-selected=true] {border-color:var(--gold);background:#f4c36d18;color:#ffda90}
+.am-list button[aria-selected=true] {border-color:var(--accent);background:var(--soft);color:var(--accent)}
 .am-list button[aria-selected=false] > svg {visibility:hidden}
-.am-list button:focus-visible {outline:2px solid #65ddd4;outline-offset:-2px}
-.am-list span span {display:block;font-size:13px;font-weight:500;margin-top:3px;color:#c3d9e3}
+.am-list button:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+.am-list span span {display:block;font-size:13px;font-weight:500;margin-top:3px;color:var(--subtle)}
 .am-list .tile {display:block;position:relative;overflow:hidden;aspect-ratio:7/6;border-radius:7px;background:radial-gradient(ellipse,#36667a,#1d4154)}
 .am-list .tile img {position:absolute;width:400%;height:400%}
 :is(.am-list,.appearance-preview) .tile canvas {position:absolute;inset:0;width:100%;height:100%}
 :is(.am-list,.appearance-preview) .tile:has(canvas) img {visibility:hidden}
+
+/* Compact single fields share the carousel menu without its rail tabs. */
+.model-field {position:relative}
+.model-field select {position:absolute;inset:0 auto auto 0;width:1px;height:1px;opacity:0;pointer-events:none}
+.picker-value.ui-field {
+  justify-content:space-between;
+  width:100%;
+  margin:0;
+  color:var(--sea);
+  background:var(--sidebar);
+  font:var(--label);
+  text-align:left;
+}
+.picker-value.ui-field span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.picker-value.ui-field svg {flex:none;width:18px;height:18px;color:var(--accent)}
+.picker-value.ui-field[aria-expanded=true] {border-color:var(--accent)}
+.picker-value.ui-field[aria-expanded=true] svg {transform:rotate(180deg)}
+.picker-value.ui-field:disabled {opacity:1}
+.picker-value.ui-field:disabled svg {display:none}
+.am-search {margin:var(--space-2) var(--space-3) var(--space-2);background:var(--sidebar)}
+.am-search svg {width:17px}
+.am-empty {margin:var(--space-4);font:var(--label);color:var(--subtle)}

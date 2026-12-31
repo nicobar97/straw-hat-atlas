@@ -13,13 +13,11 @@
   color:var(--subtle);
 }
 #sections a {
-  display:flex; align-items:center; justify-content:center; min-height:38px; border:1px solid var(--hairline); border-radius:8px;
   flex:auto;
   padding:var(--space-1) var(--space-2);
   font-size:13px;
   overflow-wrap:anywhere;
 }
-#sections a[aria-current] {background:var(--selected);color:var(--selected-text)}
 #sections svg {width:16px; height:16px}
 #connections {display: grid; gap: var(--space-6); min-width: 0; align-content: start}
 #connections:empty {display: none}
@@ -62,7 +60,7 @@ main > #connections:not(:empty) {
   background: var(--surface);
   color: var(--sea);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-control,8px); min-height:var(--touch,44px);
+  border-radius: var(--radius-control); min-height:var(--touch);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -127,7 +125,7 @@ main > #connections:not(:empty) {
   padding:6px 9px;
   background:var(--surface);
   border:1px solid var(--hairline);
-  border-radius:var(--radius-control,8px); min-height:var(--touch,44px);
+  border-radius:var(--radius-control); min-height:var(--touch);
   font-weight:600;
   font-size:12px;
 }
@@ -148,7 +146,7 @@ main > #connections:not(:empty) {
 #browse { display:none }
 #other-results { max-height:34vh; overflow:auto; flex:none; margin-bottom:12px; font-size:14px }
 #other-results :is(a,button), #reading-mode a,.visit-links a,#browse,.article-index summary {
-  color:var(--accent); font-weight:600; padding:8px 0; cursor:pointer; min-height:var(--touch,44px); overflow-wrap:anywhere
+  color:var(--accent); font-weight:600; padding:8px 0; cursor:pointer; min-height:var(--touch); overflow-wrap:anywhere
 }
 #other-results a { display:flex; align-items:center; border-bottom:1px solid var(--hairline) }
 #reading-mode { font-size:13px }

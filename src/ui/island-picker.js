@@ -1,3 +1,4 @@
+import {modelField,modelMotion} from './model-field.js'
 import {shapePicker} from './shape-picker.js'
 import {refreshView} from './motion.js'
 import {islandCast} from '../data/island-cast.js'
@@ -6,35 +7,30 @@ import {createElement,ScanSearch} from 'lucide'
 import {Vector3} from 'three'
 import './island-picker.css'
 
-// A native select keeps every local model reachable by keyboard and touch,
-// even when the island has more characters than will fit on its terrain.
 export function islandPicker(canvas,model,place,controls,draw){
   const actors=model.getObjectByName('Island cast')
   if(!actors?.children.length)return
   const bar=document.createElement('div')
   bar.className='island-picker'
-  const picker=document.createElement('select')
-  picker.setAttribute('aria-label',t('Show on island'))
-  picker.title=t('Show on island')
+  bar.dataset.tone='dark'
+  const field=modelField('Show on island','cast',value=>value.split('|'))
+  const picker=field.select
+  field.search='Search characters'
   const lead=actors.children[0].children[0]
   const cast=islandCast(place)
   for(const member of cast){
     const name=characterName(member.name)
-    const group=member.powers.length?document.createElement('optgroup'):picker
-    if(group!==picker){
-      group.label=name
-      picker.append(group)
-    }
     function option(key,label){
       const item=new Option(label,member.name+'|'+key)
       item.selected=lead.name===member.name&&lead.userData.appearance===key
-      group.append(item)
+      picker.append(item)
     }
     option(member.base,name)
     for(const power of member.powers)option(power.appearance,name+' · '+formName(power.label))
   }
   const focus=document.createElement('button')
   focus.type='button'
+  focus.className='ui-icon island-focus'
   focus.append(createElement(ScanSearch))
   focus.title=t('Character close-up')
   focus.setAttribute('aria-label',focus.title)
@@ -80,8 +76,11 @@ export function islandPicker(canvas,model,place,controls,draw){
     draw()
   }
   focus.onclick=()=>previous?reset():closeUp()
-  const shapes=shapePicker()
-  function updateShapes(){
+  const shapes=shapePicker(modelMotion)
+  shapes.tab.remove()
+  shapes.trigger.classList.add('ui-field')
+  function sync(){
+    field.sync()
     const [name,key]=picker.value.split('|')
     const power=cast.find(c=>c.name===name)?.powers.find(p=>p.appearance===key)
     shapes.update(name,key,value=>{
@@ -89,16 +88,24 @@ export function islandPicker(canvas,model,place,controls,draw){
       closeUp()
     },place.id,power?.shapes)
     if(shapes.box.hidden)shapes.box.remove()
-    else picker.after(shapes.box)
+    else {
+      field.box.after(shapes.box)
+      const [person,form]=picker.selectedOptions[0].text.split(' · ')
+      if(form){
+        const subtitle=document.createElement('small')
+        subtitle.textContent=form
+        field.trigger.querySelector('span').replaceChildren(person,subtitle)
+      }
+    }
   }
   picker.onchange=()=>{
-    updateShapes()
+    sync()
     const [name,appearance]=picker.value.split('|')
     actors.userData.select(name,appearance)
     closeUp()
   }
-  bar.append(picker,focus)
-  updateShapes()
+  bar.append(field.box,focus)
+  sync()
   canvas.after(bar)
   return {remove:()=>bar.remove(),reset}
 }

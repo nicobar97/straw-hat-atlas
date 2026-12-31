@@ -1,4 +1,4 @@
-import {reveal} from '../src/ui/motion.js'
+import {captureLayout,cascade,reveal} from '../src/ui/motion.js'
 import {creatorLinks} from '../src/ui/creator.js'
 import {renderCharacterStats} from '../src/ui/character-stats.js'
 import {globalSearch,sectionLinks,selectSection,referenceEntry,listEntries,describe,fieldNotes} from './sections.js'
@@ -94,7 +94,10 @@ export function mount(){
   sectionLinks()
   const browse=$('#browse')
   function toggle(open){
+    if(browse.getAttribute('aria-expanded')===String(open))return
+    const settle=captureLayout([$('.filters'),$('#people-filters'),$('.list-summary'),entries,$('main > .heading')])
     browse.setAttribute('aria-expanded',String(open))
+    settle()
   }
   browse.onclick=()=>toggle(browse.getAttribute('aria-expanded')!=='true')
   $('#sections').onkeydown=e=>{
@@ -110,6 +113,8 @@ export function mount(){
     if(site.section)listEntries(site)
     else listLocations(site,sites,studies)
     matches($('#query').value)
+    reveal($('#count'))
+    cascade($('#other-results'),4)
     save()
   }
 
@@ -186,6 +191,7 @@ export function mount(){
       }
       $('.account').append(row)
     }
+    if(key!==previous)reveal($('.filters'))
     reveal($('main > .heading'))
     reveal(entry?$('#connections'):$('.lore'),45)
     document.title=[$('h1').textContent,t('References'),'Straw Hat Atlas'].join(' · ')

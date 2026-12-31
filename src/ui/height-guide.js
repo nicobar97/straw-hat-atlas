@@ -1,3 +1,4 @@
+import {refreshView} from './motion.js'
 import {Vector3} from 'three'
 import {createElement,PersonStanding} from 'lucide'
 import {characterScale} from '../scene/characters/scale.js'
@@ -30,6 +31,7 @@ export function heightGuide(canvas,camera,redraw){
     button.setAttribute('aria-pressed',String(enabled))
     camera.zoom=1
     redraw()
+    refreshView(canvas)
   }
   function show(model,name,form,stop){
     reference=0
@@ -51,7 +53,7 @@ export function heightGuide(canvas,camera,redraw){
   }
   function fit(){
     if(!reference)return
-    button.style.top=Math.max(0,canvas.offsetTop+canvas.clientHeight-44)+'px'
+    button.style.top=Math.max(0,canvas.offsetTop+canvas.clientHeight-button.offsetHeight-10)+'px'
     person.hidden=!enabled
     if(!enabled)return
     // Reserve a lane on the left and extra headroom for short characters.
