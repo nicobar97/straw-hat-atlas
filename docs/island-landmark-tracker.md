@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**32 of 44 models edited · 12 remaining · 0 fully verified**
+**33 of 44 models edited · 11 remaining · 0 fully verified**
 
-Next model is row 33, Flevance (ID 37). Run `npm run catalog -- show 37` to resume.
+Next model is row 34, Spider Miles (ID 39). Run `npm run catalog -- show 39` to resume.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -56,7 +56,7 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 30 | Checking | [Wano Country](http://localhost:4187/reference/#32) | Replaced the Kuri furnaces with a broken castle foundation behind the torii and moved industrial stacks to Udon’s quarry edge. |
 | 31 | Checking | [Ohara](http://localhost:4187/reference/#35) | Cleared the approach to the library, framed its doors with columns and opened a lakeside clearing to the east. Kept the intact tree. |
 | 32 | Checking | [Germa Kingdom](http://localhost:4187/reference/#36) | Split the rear castle decks away from the forward hulls. Added stepped gangways, rails and a projecting tiled court at the main gate. |
-| 33 | Planned | [Flevance](http://localhost:4187/reference/#37) | Distinguish Law’s family hospital among the pale houses. Use the intact city before the fire. The location of the hospital within the town needs a reference. |
+| 33 | Checking | [Flevance](http://localhost:4187/reference/#37) | Gave the intact family hospital twin iron gates, stone piers and arched windows from chapter 762. Its position east of the fountain is inferred. |
 | 34 | Planned | [Spider Miles](http://localhost:4187/reference/#39) | Give the Donquixote hideout a distinctive upper window and a visible drop into a larger scrap heap. The existing industrial buildings look interchangeable. |
 | 35 | Planned | [Minion Island](http://localhost:4187/reference/#40) | Establish the abandoned settlement around the hideout and a route to the shore. Keep the fire tied to the chosen flashback. |
 | 36 | Planned | [God Valley](http://localhost:4187/reference/#46) | Widen the rocky base into irregular inland slopes and carry the town into the valley mouth. Verify event-specific sites separately before placing them. |

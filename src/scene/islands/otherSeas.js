@@ -118,7 +118,7 @@ export const otherSeas={
     }
   },
   // Flevance
-  37({detail,box,ball,drum,isle,tree,tower,gable,house}){
+  37({detail,box,ball,drum,isle,tree,tower,gable,house,arch}){
     isle(0,0,1,.17,snow,0xd9e4f0)
     for(const i of [-1,1])for(let j=0;j<4;j++){
       const x=i*(.33+.068*j),z=-.38+j*.232,y=.391+.034*(j%3)
@@ -130,7 +130,7 @@ export const otherSeas={
       }
     }
     for(const i of [-1,1]){
-      for(let j=0;j<3;j++){
+      for(let j=0;i<0&&j<3;j++){
         const x=i*(.203+.145*j),z=.502-.034*j
         box(x,.274,z,.125,.209,.149,snow)
         gable(x,.379,z,.138,.119,.162,snow,j%2?0xb7bedb:0x90a7d7)
@@ -150,7 +150,7 @@ export const otherSeas={
       ball(.089*Math.cos(a),.377,.24+.089*Math.sin(a),.027,.023,.027,snow)
     }
     ball(0,.382,.24,.097,.023,.091,blue)
-    tree(.298,.546,.746);tree(-.278,.577,.669)
+    tree(-.278,.577,.669)
     // The white city continues behind the spires and around the fountain.
     for(let j=-3;j<=3;j++){
       const x=j*.141,z=-.694+.015*j*j
@@ -162,6 +162,25 @@ export const otherSeas={
         const z=-.182+j*.141
         tower(side*.331,z,.174,.198+.064*(j%2),.052,0x96a8c9,snow)
       }
+    }
+    // The hospital faces a small fenced forecourt.
+    box(.328,.326,.494,.348,.312,.149,snow)
+    gable(.328,.482,.494,.366,.113,.17,chalk,0x829cc4)
+    for(let i=-2;i<=2;i++){
+      const x=.328+i*.063
+      for(const y of [.229,.365]){
+        box(x,y+.031,.57,.036,.062,.009,i||y>.3?blue:ink)
+        ball(x,y+.062,.57,.018,.021,.006,i||y>.3?blue:ink)
+        if(detail)box(x,y+.027,.576,.005,.066,.005,chalk)
+      }
+    }
+    for(const side of [-1,1]){
+      const x=.328+.048*side
+      box(.328+.103*side,.242,.663,.03,.146,.039,stone)
+      box(.328+.144*side,.204,.663,.075,.07,.029,snow)
+      arch(x,.17,.663,.087,.141,.009,ink)
+      box(x,.259,.663,.085,.009,.012,ink)
+      if(detail)for(let k=-1;k<=1;k++)box(x+k*.019,.221,.663,.005,.102,.008,ink)
     }
   },
   // Lvneel
