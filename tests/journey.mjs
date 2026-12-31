@@ -14,8 +14,15 @@ for(const engine of [chromium,webkit]){
     const text=id=>page.textContent('#'+id)
     const route=id=>page.tap(`#panel [data-id="${id}"]`)
     await page.goto(new URL('?place=17',base).href)
+    await page.waitForSelector('#atlas:not([inert]) #panel.story')
+    await page.setViewportSize({width:440,height:796})
+    await page.tap('#scrub i')
+    const card=await page.locator('#peek.open').boundingBox()
+    assert(card.x>=0 && card.x+card.width<=440 && Math.abs(card.x+card.width/2-220)<1,
+      'The entire island carousel stays centered on mobile')
+    await page.keyboard.press('Escape')
+    await page.setViewportSize({width:390,height:844})
     if(fallback){
-      await page.waitForSelector('#atlas:not([inert]) #panel.story')
       const rail=page.locator('#scrub')
       const {x,y,width,height}=await rail.boundingBox()
       await page.mouse.move(x+width/2,y+height/2)

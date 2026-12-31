@@ -217,11 +217,15 @@ aside .top{padding:18px 20px;display:flex;align-items:center;justify-content:spa
 #viewer{position:relative;width:100%;height:218px;background:radial-gradient(ellipse at 50% 63%,#15516d,#0c283f 58%,#081c30);border-radius:var(--radius-card);margin-bottom:17px;border:1px solid #649bbc45;overflow:hidden}
 #viewer canvas{pointer-events:auto;cursor:grab;outline:none}
 #viewer canvas:active{cursor:grabbing}
-#viewer .view-tools{position:absolute;display:flex;gap:6px;right:9px;bottom:9px}
+#viewer .view-tools {
+  position:absolute; right:9px; bottom:9px; max-width:calc(100% - 18px);
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px;
+}
+#viewer .view-tools button.big { flex:none; width:var(--touch); padding:0 }
 #viewer .view-tools button{background:var(--night);color:var(--cream);border:1px solid #7092ac80;border-radius:var(--radius-control);font-size:13px;min-width:var(--touch);height:var(--touch);margin:0}
 #viewer .view-tools button:hover{background:#1b3d56}
 #viewer .view-tools button svg{width:17px}
-#viewer #expand{width:auto;padding:0 12px}
+#viewer #expand { flex:none; width:auto; padding:0 10px; white-space:nowrap }
 #viewer .hint{display:none}
 #panel.expanded{z-index:4;width:min(1040px,calc(100% - 40px));max-height:none;bottom:auto;top:50%;right:50%;transform:translate(50%,-50%);box-shadow:0 0 0 120vmax #020c19d6}
 #panel.expanded .detail{padding:0}
@@ -336,7 +340,7 @@ body > .masthead { background:linear-gradient(#041525f2,#041525aa 70%,transparen
 #scrub:focus-visible {outline-offset:-3px;border-radius:10px}
 #scrub.moving i { box-shadow:0 0 0 4px #ffcf8233,0 2px 6px #0006 }
 #peek {
-  position:absolute; bottom:calc(100% + 12px); left:50%; translate:-50% 0;
+  position:absolute; bottom:calc(100% + 12px); left:0; right:0; margin-inline:auto;
   width:min(490px,100%); text-align:center; padding:4px 0 14px;
   background:radial-gradient(ellipse at 50% 34%,#215d70,#102936 72%);
   border:1px solid #edc47887; border-radius:22px; box-shadow:0 12px 32px #0006;
@@ -346,7 +350,7 @@ body > .masthead { background:linear-gradient(#041525f2,#041525aa 70%,transparen
 }
 #peek.open { opacity:1; transform:none; pointer-events:auto; cursor:grab }
 #peek.open:active { cursor:grabbing }
-#peek.arriving { transform:translateY(-12px) scale(1.05); transition-duration:.2s }
+#peek.arriving { transform:translateY(-12px) scale(1.03); transition-duration:.2s }
 #peek .islands { position:relative; overflow:hidden; width:100%; aspect-ratio:3/1 }
 #peek .islands::before {
   content:''; position:absolute; inset:6% 35%; border:1px solid #fbd48a42;
@@ -366,7 +370,7 @@ body > .masthead { background:linear-gradient(#041525f2,#041525aa 70%,transparen
 #peek.live canvas { opacity:1 }
 #peek.live .focus { opacity:0 }
 #peek small {display:block;color:var(--gold);font:600 10px var(--sans);letter-spacing:1.4px;text-transform:uppercase;margin:5px 0 6px}
-#peek strong {display:block;font:600 clamp(17px,5vw,22px)/1.08 var(--serif);color:var(--cream);padding:0 10px}
+#peek strong {display:block;font:600 clamp(17px,5vw,22px)/1.08 var(--serif);color:var(--cream);padding:0 10px;overflow-wrap:anywhere}
 #atlas:has(#peek.open) #panel { opacity:0; pointer-events:none }
 @media(max-width:650px),(pointer:coarse){
   #atlas { --bottom:calc(24px + env(safe-area-inset-bottom)) }

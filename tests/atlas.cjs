@@ -21,6 +21,10 @@ async function verify(engine,mobile) {
  assert.ok(Number(await p.getAttribute('#viewer','data-triangles'))>2000)
  await click('#expand')
  await p.waitForSelector('#panel.expanded #viewer canvas')
+ const back=await p.locator('#expand').boundingBox()
+ const label=await p.locator('#expand span.big').boundingBox()
+ assert.ok(label.x>=back.x && label.x+label.width<=back.x+back.width &&
+   label.y>=back.y && label.y+label.height<=back.y+back.height,'Back label fits inside its button')
  const canvas=p.locator('#viewer canvas')
  const bounds=await canvas.boundingBox()
  const before=await canvas.screenshot()
