@@ -532,8 +532,15 @@ export const outposts={
       beam([side*.162,.586,.744],[0,.734,.744],.027,stone)
       box(side*.158,.491,.742,.051,.212,.077,stone)
       const x=side*.121
+      // Seat both ends of each bracket in the cliff pier and the deck beam.
+      box(x,.183,.846,.074,.322,.127,stone)
+      box(x,.073,.846,.096,.112,.156,0x89725e)
+      box(x,.319,.944,.067,.042,.237,stone)
+      beam([x,.101,.878],[x,.32,1.037],.027,stone)
+      if(detail)box(x,.273,.855,.085,.023,.146,chalk)
       drum(x,.406,1.015,.018,.218,ink)
-      beam([x,.608,1.015],[x,.114,1.332],.008,ink)
+      beam([x,.608,1.015],[x,.349,1.18],.008,ink)
+      ball(x,.349,1.18,.016,.016,.016,ink)
       if(detail)ball(x,.621,1.015,.024,.024,.024,gold)
     }
     box(0,.609,1.015,.293,.034,.039,gold)
