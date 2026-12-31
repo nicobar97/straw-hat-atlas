@@ -29,6 +29,8 @@ for(const [stop,rows] of Object.entries(fights)){
   }
 }
 // The island renderer swaps these meshes by stop even with the same outfit.
+add('Chinjao','base',29,'flattened','Dressrosa · Flattened crown')
+add('Chinjao','base',29,'bent','Dressrosa · Bent drill')
 add('Laboon','base',9,'unpainted','Twin Cape · Before the promise')
 add('Roronoa Zoro','look-east',5,'wado','Baratie · Wado Ichimonji alone')
 add('Roronoa Zoro','look-east',7,'loguetown','Loguetown · Sandai Kitetsu and Yubashiri')

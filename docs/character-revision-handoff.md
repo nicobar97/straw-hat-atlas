@@ -9,3 +9,7 @@ The latest comparisons cover Gecko Moria, Pica, Inuarashi and Nekomamushi. Next 
 Compare each reference with four views of the face and body. Check clothing across story eras and expose every modeled outfit, shape, transformation and scene variant in the gallery. Follow the [review criteria](base-character-likeness.md) and record unresolved differences.
 
 From the project root, add notes to `docs/character-review-notes.json` and run `sh reference/tools/review-batch.sh 'Mr. 9' Wapol` with the revised names. The page checks for updates every ten seconds. Renders use the local studies under `reference/.work/`. Regenerate the tracker and portable archive with `python3 reference/tools/revision-tracker.py --archive`.
+
+## Paused after Mr. 9
+
+58 comparisons rendered. Mr. 9 needs visual review and tracker sync. Wapol, Charlos, Chinjao and Raizo have partial setup only. Finish portraits, clothing and variants before exporting models, regenerating previews, syncing trackers and testing this batch. No approval inferred.

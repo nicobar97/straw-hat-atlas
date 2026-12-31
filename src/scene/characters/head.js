@@ -1,3 +1,4 @@
+import {portrait} from './crew/portraits.js'
 import {wardenPortrait} from './crew/wardens.js'
 import {bluenoHair} from './crew/blueno.js'
 import {makinoHead} from './crew/makino.js'
@@ -165,6 +166,7 @@ export function head(parent,d){
   signature(p,d)
   portraitDetails(p,d)
   wardenPortrait(p,d)
+  portrait(p,d)
 }
 
 function eyes({ball,line,ring,box,rod},d,skull,sculpted){

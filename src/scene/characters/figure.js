@@ -1,3 +1,4 @@
+import {clothing} from './crew/portraits.js'
 import {duke} from './crew/dukes.js'
 import {moria,pica} from './crew/grand-line.js'
 import {bepoFace,bepoSuit} from './crew/heart-pirates.js'
@@ -307,6 +308,7 @@ export function figure(root,d){
   }
   if(has('robe')&&!open)for(const s of sides)line(has('council')?'silver':accent,.038,[s*.223,.939,.148],[s*.127,.738,.341],[-s*.178,.231,.291])
   tailoredUniform(p,d,radius)
+  clothing(p,d,radius)
   if(!queen&&has('stripes checks')){
     for(let i=0;i<5;i++){
       const y=.32+i*.118,[,rw,depth]=radius(y),r=rw+.012
@@ -631,6 +633,8 @@ export function figure(root,d){
     face.position.y-=.058
     face.rotation.x=.279
   }
+  if(name==='Raizo'){face.scale.multiplyScalar(1.61);face.position.y+=.286;face.position.z+=.119}
+  if(name==='Wapol'){face.scale.multiplyScalar(1.17);face.position.y+=.117}
   if(loki)face.position.y+=.171
   if(name==='Hyogoro')face.position.z+=.128
   if(dorry){

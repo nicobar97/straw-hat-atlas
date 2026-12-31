@@ -9,6 +9,15 @@ export function equipment(parent,s,fist,d,grip=parent){
   const hand=parts(prop)
   const {ball,ring,box,rod,drum,line,star}=hand
   prop.rotation.z=-s*.193
+  if(d.name==='Mr. 9'){
+    if(has('bat')){
+      rod('black',[0,-.18,0],[0,.184,0],.039)
+      rod('silver',[0,.18,0],[0,.768,0],.039,.089)
+      ball('silver',0,.768,0,.089,.061,.089)
+      ball('silver',0,-.184,0,.058,.027,.058)
+    }
+    return
+  }
   if(s===-1){
     if(has('bat mic candy')){
       rod('brown',[0,-.183,0],[0,.881,0],.035,has('bat')?.114:.048)

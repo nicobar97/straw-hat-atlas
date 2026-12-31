@@ -316,7 +316,11 @@ for(const duke of ['Inuarashi','Nekomamushi'])register(duke,[
   ['voyage',17,'Before Zou · Uninjured',duke==='Inuarashi'?'navy white wine':'white pink red'],
   ['raid',32,duke==='Inuarashi'?'Onigashima · Sword leg':'Onigashima · Double-barreled gun',duke==='Inuarashi'?'navy white wine':'white pink red']
 ])
+register('Mr. 9',[['later',null,'After the timeskip · Family portrait','pine black pink']])
+register('Wapol',[['king',62,'Mary Geoise · Black Drum king','wine wine black']])
+register('Charlos',[['home',62,'Mary Geoise · Without air bubble','white white green']])
 const repeatStops={
+  'Mr. 9':{},Wapol:{},Charlos:{},
   Inuarashi:{},Nekomamushi:{},
   'Gecko Moria':{},Pica:{40:39},
   'Trafalgar Law':{22:21,24:21,39:37,40:37,41:37},Bepo:{},'Gol D. Roger':{},

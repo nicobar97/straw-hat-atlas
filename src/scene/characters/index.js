@@ -173,6 +173,10 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
   if(costume==='map-room')design=design.replace(' cap','')
   if(costume==='prisoner'||costume==='freed')design=design.replace(' cowboy','').replace(' grin','')
   if(costume==='pacifista')design=design.replace(' book paws','')
+  const outfit=look??castLook(name,stop)
+  if(name==='Mr. 9'&&outfit?.id==='later')design='regular orange part pine black pink scarf'
+  if(name==='Wapol'&&outfit?.id==='king')design='round purple bob wine wine black fur coat cape'
+  if(name==='Charlos'&&outfit?.id==='home')design=design.replace(' bubble gun','')
   const [build,baseHair,style,top,bottom,accent,...details]=design.split(' ')
   const hair=form==='sulong'?'white':baseHair
   const humanoid=Object.hasOwn(builds,build)
@@ -203,7 +207,6 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
     }
     return root
   }
-  const outfit=look??castLook(name,stop)
   if(name==='Crocodile'){
     crocodile(parts(root),parts,outfit)
     return root
@@ -243,7 +246,7 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
   if(form==='sulong')traits.delete('shades')
   const animalBase=animalBases.has(form)
   if(animalBase)traits.delete('spider')
-  model(root,{form,basePose,look:outfit,stop,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
+  model(root,{form,basePose,costume,look:outfit,stop,kick,animalBase,name,build,hair,style,top,bottom,accent,has,slim:build==='slim',parts})
   return form==='sulong'?transform(root,name,form):root
 }
 

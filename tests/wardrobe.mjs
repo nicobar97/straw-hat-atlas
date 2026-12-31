@@ -98,6 +98,7 @@ for(const [name,stops] of Object.entries({
   Koby:{1:'shells',19:'cadet',24:'cadet'},
   'Trafalgar Law':{21:'east',22:'east',24:'east',28:'punk',29:'rosa',32:'wano',37:'child',39:'child',40:'child',41:'child'},
   'Gol D. Roger':{7:'execution',46:'young'},Bepo:{32:'wano'},
+  'Mr. 9':{},Wapol:{62:'king'},Charlos:{62:'home'},
   Inuarashi:{17:'voyage',32:'raid'},Nekomamushi:{17:'voyage',32:'raid'},
   'Gecko Moria':{24:'ford'},Pica:{39:'family',40:'family'},
   Hannyabal:{},Jabra:{},Blueno:{17:'bar'},Sakazuki:{24:'admiral',28:'admiral',35:'ohara'},'Jaygarcia Saturn':{62:'council'},
