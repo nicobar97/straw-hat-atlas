@@ -212,6 +212,7 @@ export const otherSeas={
   // Spider Miles
   39({detail,rand,box,drum,rim,circle,isle,house,dock,arch,beam,gable}){
     isle(0,0,1,.17,0x8c785a);circle(9,.492,(x,z,a,i)=>{
+      if(!i){rand();return}
       box(x,.363,z,.24,.371,.244,i%2?wood:0x797979,a)
       for(const y of [.629,.731])rim(x,y,z,.056,.011,0xb85b37)
       drum(x,.541,z,.055,.239+rand()*.566,ink)
@@ -247,7 +248,20 @@ export const otherSeas={
       box(side*.071,.366,.741,.017,.024,.319,ink)
     }
     box(0,.356,-.061,.269,.499,.311,0x60534d)
-    gable(0,.603,-.061,.3,.144,.335,0xb9806d,ink)
+    // The upper room looks down into the scrap yard.
+    box(0,.762,-.06,.312,.335,.317,0xa15946)
+    gable(0,.929,-.061,.347,.134,.345,wood,ink)
+    box(0,.786,.103,.188,.192,.017,ink)
+    box(0,.686,.124,.232,.023,.067,stone)
+    for(const side of [-1,1]){
+      box(side*.122,.787,.124,.056,.197,.018,0x557174,-side*.61)
+      if(detail)for(let j=0;j<4;j++)box(side*.122,.726+j*.04,.136,.049,.008,.013,wood,-side*.61)
+    }
+    for(let j=0;j<12;j++){
+      const x=.072*(j%4-1.5),z=.178+.054*Math.floor(j/4)
+      box(x,.211+.038*(j%3),z,.119,.084,.085,j%2?stone:wood,j*.73,.43*Math.sin(j))
+      if(detail&&j%3===2)rim(x,.347,z,.046,.013,ink,true)
+    }
   },
   // Minion Island
   40({detail,box,ball,drum,circle,isle,tree,house,gable}){
