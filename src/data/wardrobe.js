@@ -306,7 +306,19 @@ register('Gol D. Roger',[
   ['young',46,'God Valley · Young captain','red black gold'],
   ['execution',7,'Loguetown · Execution','red brown white','civilian']
 ])
+register('Gecko Moria',[
+  ['ford',24,'Marineford · Fur mantle','black orange purple','','asgard']
+])
+register('Pica',[
+  ['family',39,'Donquixote family · Vest','wine purple gold']
+])
+for(const duke of ['Inuarashi','Nekomamushi'])register(duke,[
+  ['voyage',17,'Before Zou · Uninjured',duke==='Inuarashi'?'navy white wine':'white pink red'],
+  ['raid',32,duke==='Inuarashi'?'Onigashima · Sword leg':'Onigashima · Double-barreled gun',duke==='Inuarashi'?'navy white wine':'white pink red']
+])
 const repeatStops={
+  Inuarashi:{},Nekomamushi:{},
+  'Gecko Moria':{},Pica:{40:39},
   'Trafalgar Law':{22:21,24:21,39:37,40:37,41:37},Bepo:{},'Gol D. Roger':{},
   Hannyabal:{},
   Blueno:{},Jabra:{},

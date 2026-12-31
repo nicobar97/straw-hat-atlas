@@ -1,3 +1,5 @@
+import {duke} from './crew/dukes.js'
+import {moria,pica} from './crew/grand-line.js'
 import {bepoFace,bepoSuit} from './crew/heart-pirates.js'
 import {tailoredUniform,uniformArm} from './crew/wardens.js'
 import {bluenoSuit} from './crew/blueno.js'
@@ -63,6 +65,9 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  if(d.name==='Inuarashi'||d.name==='Nekomamushi')return duke(root,d)
+  if(d.name==='Gecko Moria')return moria(root,d)
+  if(d.name==='Pica')return pica(root,d)
   if((d.basePose||d.look)&&d.name==='Tashigi')return tashigi(d.parts(root),d)
   if(d.basePose&&d.name==='Emporio Ivankov')return ivankov(d.parts(root),d)
   if(d.basePose&&d.name==='Magellan')return magellan(d.parts(root),d)
@@ -105,7 +110,7 @@ export function figure(root,d){
   const base=parts(root)
   const upper=base.group('Jacket and arms',0,leg)
   const torso=base.group('Tailoring',0,leg)
-  const height=queen?1.671:chief?1.494:merry?1.38:name==='Gecko Moria'?1.553:name==='Hyogoro'?.919:build==='kid'||build==='tiny'?1:build==='giant'?1.381:1.199
+  const height=queen?1.671:chief?1.494:merry?1.38:name==='Hyogoro'?.919:build==='kid'||build==='tiny'?1:build==='giant'?1.381:1.199
   upper.scale.y=torso.scale.y=height
   torso.scale.x=width
   const waistR=.334*waist/width
@@ -167,11 +172,11 @@ export function figure(root,d){
     base.box('gold',0,1,.536,.243,.319,.055)
   }else if(!d.animalBase){
     for(const s of sides){
-      const x=s*waist*(name==='Gecko Moria'?.138:.194)
+      const x=s*waist*.194
       const legParts=d.kick&&s===1?joint(base,parts,'Kicking hip',x,leg,0):base
       const step=combat||beast?.232:has('grin open armor')?.181:feminine?.036:.121
       const end=merry?s*.593:(has('robe dress')?x*.76:x+s*step)+s*spread/100
-      const r=waist*(name==='Gecko Moria'?.118:broad?.167:.158)
+      const r=waist*(broad?.167:.158)
       const short=has('shorts skirt sandals cyborg reindeer')
       const peg=has('peg')&&s===1
       const pantEnd=name==='Kalifa'?leg*.79:short||peg?leg*.434:.178
@@ -229,10 +234,6 @@ export function figure(root,d){
     }
     form(p,shade(top,.764),[[.912,.331,.24],[.948,.273,.197],[.974,.198,.17],[.994,.178,.152]])
   }
-  if(name==='Gecko Moria'){
-    form(p,'black',[[-.416,.707,.598],[-.399,.711,.603],[.147,.559,.449]],{folds:18,ripple:.062})
-    form(p,'lilac',[[.771,.272,.261],[.924,.216,.224],[1.24,.146,.204]])
-  }
   if(name==='Caesar Clown'||name==='Trebol'){
     const gas=name==='Caesar Clown'
     const clearance=d.basePose&&!gas?.159:.079
@@ -244,7 +245,7 @@ export function figure(root,d){
     }
   }
   drum(skin,0,1,0,.125,.153,.283)
-  if(!d.animalBase&&name!=='Gecko Moria'&&has('dress robe skirt coat')){
+  if(!d.animalBase&&has('dress robe skirt coat')){
     const h=leg/height*(has('skirt')?.286:has('coat')?.516:.768)
     const c=has('skirt')?bottom:top
     form(p,c,[[-h,.589,.477],[-h+.071,.61,.489],[-h*.53,.512,.383],[-.046,hips+.012,hips*.794],[.146,waistR+.031,waistR*.85]],{folds:16,ripple:.038})
@@ -631,7 +632,6 @@ export function figure(root,d){
     face.rotation.x=.279
   }
   if(loki)face.position.y+=.171
-  if(name==='Gecko Moria')face.position.y+=.326
   if(name==='Hyogoro')face.position.z+=.128
   if(dorry){
     face.position.y+=.109
