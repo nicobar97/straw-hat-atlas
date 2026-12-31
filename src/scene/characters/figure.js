@@ -1,3 +1,4 @@
+import {magellan} from './crew/magellan.js'
 import {monday} from './crew/monday.js'
 import {igaram} from './crew/igaram.js'
 import {kaku} from './crew/kaku.js'
@@ -57,6 +58,7 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  if(d.basePose&&d.name==='Magellan')return magellan(d.parts(root),d)
   if(d.basePose&&d.name==='Miss Monday')return monday(d.parts(root),d)
   if(d.basePose&&d.name==='Igaram')return igaram(root,d)
   if(d.basePose&&d.name==='Kaku'&&d.stop!==17)return kaku(root,d)

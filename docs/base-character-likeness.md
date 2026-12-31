@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 20 needs correction · 445 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 21 needs correction · 444 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -508,7 +508,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 215 | Inazuma | `person-inazuma` | [study](https://one-piecewiki.com/wiki/inazuma/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 216 | Magellan | `person-magellan` | [study](https://one-piecewiki.com/wiki/magellan/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 216 | Magellan | `person-magellan` | [study](https://one-piecewiki.com/wiki/magellan/) | needs correction | Scar, clenched teeth, hooked nose and jaw beard | Peaked cap, armbands and long dark coat | Ankles 48/325 vs 68/484, coat clearance 47/325 vs 78/484 | Banded horns and left wing brace | Crossed forearms, both soles at zero | Glove exposure, beard texture, wing joints and insignia differ | [record](likeness-magellan.md) |
 | pending |  |  |  |  |  |  |  |
 | 217 | Hannyabal | `person-hannyabal` | [study](https://one-piecewiki.com/wiki/hannyabal/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
