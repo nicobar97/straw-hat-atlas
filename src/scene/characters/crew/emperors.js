@@ -125,6 +125,9 @@ export function emperorPortrait(p,d){
         const x=s*(.018+i*.02)
         pen(ink,.003,[[x,mouth+.027],[x+s*.004,mouth+.043]])
       }
+    }else if(kaido&&d.basePose){
+      pen(ink,.011,[[-.181,mouth-.053],[-.051,mouth-.012],[.051,mouth-.012],[.181,mouth-.053]])
+      for(const s of sides)pen(ink,.007,[[s*.064,-.096],[s*.188,-.142],[s*.24,-.211]])
     }else if(agent){
       pen(ink,.008,[[-.108,mouth-.017],[0,mouth],[.108,mouth-.017]])
       for(const s of sides)pen(ink,.012,[[s*.094,mouth-.045],[s*.074,-.414],[0,-.463]])

@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 17 needs correction · 448 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 18 needs correction · 447 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -790,7 +790,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 356 | Izo | `person-izo` | [study](https://one-piecewiki.com/wiki/izou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 357 | Kaido | `person-kaido` | [study](https://one-piecewiki.com/wiki/kaidou/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 357 | Kaido | `person-kaido` | [study](https://one-piecewiki.com/wiki/kaidou/) | needs correction | Long moustache, visible beard and frown | Feather mantle, white rope, shide and chains | Horn span 62/207, ankles 72/207 | Branching scar, scale and skull tattoo | Lowered club in right hand, soles at zero | Mane, brow, tattoo gaps, stance and cape hem still differ | [record](likeness-kaido.md) |
 | pending |  |  |  |  |  |  |  |
 | 358 | Kurozumi Orochi | `person-kurozumiorochi` | [study](https://one-piecewiki.com/wiki/kurozumi-orochi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
