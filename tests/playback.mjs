@@ -76,7 +76,10 @@ for(const [i,from] of journey.slice(0,-1).entries()){
     for(let j=0;j<=100;j++){
       const point=leg.at(j/100),dx=point.x-p.x
       const x=(dx-W*Math.round(dx/W))*Math.cos(p.y*Math.PI/H)
-      assert(Math.hypot(x,point.y-p.y)>siteWidth(p)+5,from.name)
+      // The Sunny enters the bubble and moors between the front leg and
+      // trunk at Zou. The model-space clearances are in passages.mjs.
+      const r=siteWidth(p),limit=p.id===27?.95*r:p.id===30?.85*r:r+5
+      assert(Math.hypot(x,point.y-p.y)>limit,from.name+' near '+p.name)
     }
   }
 }

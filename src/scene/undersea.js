@@ -8,6 +8,35 @@ import {scenery,projectTerrain} from './scenery.js'
 // this layer. Nothing at the summit of the Red Line can occlude the ship.
 export const below=1
 
+// Use the existing shell's normals so the rim follows the curved entrance
+// in perspective and the foreshortened waterline in chart view.
+const membrane=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  vertexShader:`
+    varying vec3 eye,normalView;
+    void main(){
+      vec4 view=modelViewMatrix*vec4(position,1.);
+      normalView=normalMatrix*normal;
+      eye=isOrthographic?vec3(0.,0.,1.):-view.xyz;
+      gl_Position=projectionMatrix*view;
+    }`,
+  fragmentShader:`
+    varying vec3 eye,normalView;
+    void main(){
+      vec3 n=normalize(normalView);
+      float facing=clamp(dot(n,normalize(eye)),0.,1.);
+      float rim=pow(1.-facing,3.);
+      float light=pow(max(0.,dot(n,normalize(vec3(-.69,.55,.49)))),55.);
+      vec3 film=mix(vec3(.09,.76,.98),vec3(.78,.97,1.),rim+light*.56);
+      gl_FragColor=vec4(film,.035+.87*rim+.42*light);
+      #include <colorspace_fragment>
+    }`
+})
+export function submergeIsland(model){
+  model.traverse(node=>node.layers.enable(below))
+  model.getObjectByName('Ryugu bubble').material=membrane
+}
+
 function reef(){
   const s=scenery(27163),p=journey[27]
   const stone=0x20345e,rim=0x365881

@@ -1,4 +1,4 @@
-import {chartPoint,W,H,reverseMountain} from './chart.js'
+import {chartPoint,chartTilt,W,H,reverseMountain} from './chart.js'
 import {journey} from './places.js'
 
 // Intermediate dots from XADS181, indexed by arrival. Keep the two
@@ -114,10 +114,17 @@ function joined(a,b){
 
 // Chart bends were drawn to island centers. At deck scale, join the open
 // water part to each berth along the short arc around its coastline.
-export function anchorage(port,width){
+export function anchorage(port,width,globe=true){
   if(sunnyBerths[port.id]){
     const [east,south]=sunnyBerths[port.id],r=width(port)
-    return {x:port.x+east*r/Math.cos(port.y*Math.PI/H),y:port.y+south*r,id:port.id}
+    if(!globe)return {x:port.x+east*r,y:port.y+south*r*Math.sin(chartTilt),id:port.id}
+    // Invert the island's tangent frame at the waterline. The atlas
+    // measures model widths on a sphere of radius 536, not in degrees.
+    const lat=port.y*Math.PI/H,u=east*r/536,v=south*r/536
+    const normal=Math.sqrt(1-u*u-v*v)
+    const x=port.x+Math.atan2(u,normal*Math.cos(lat)-v*Math.sin(lat))*W/(2*Math.PI)
+    const y=Math.asin(normal*Math.sin(lat)+v*Math.cos(lat))*H/Math.PI
+    return {x,y,id:port.id}
   }
   if(port.id===17||port.id===18){
     const train=legs[18]
@@ -132,22 +139,23 @@ export function anchorage(port,width){
   return {x:port.x+distance*Math.cos(angle)/Math.cos(port.y*Math.PI/H),
     y:port.y+distance*Math.sin(angle),id:port.id}
 }
-export function sailingCourse(from,to,width,river=null){
-  const start=anchorage(from,width),end=anchorage(to,width)
+export function sailingCourse(from,to,width,river=null,globe=true){
+  const start=anchorage(from,width,globe),end=anchorage(to,width,globe)
   if(from.id===26&&to.id===27){
     // Drop beneath the surface before the western cliff. Stay clear of
     // the roots at Sabaody and follow the southern lip of the reef.
     const mouth={x:from.x+34,y:from.y+34}
     return joined(through(roundBends([start,{x:from.x-17,y:from.y+48},
       {x:from.x+12,y:from.y+47},mouth])),through(roundBends([mouth,
-      {x:to.x-58,y:to.y+20},{x:to.x-38,y:to.y+22},{x:to.x-24,y:to.y+32},end])))
+      {x:to.x-58,y:to.y+20},{x:to.x-38,y:end.y-8},{x:to.x-23,y:end.y},end])))
   }
   if(from.id===27&&to.id===28){
     // The New World side of the tunnel lies beyond the chart seam.
     // Keep x continuous until the ship is safely east of the cliffs.
-    const mouth=chartPoint(4096+159,1044)
+    const mouth=chartPoint(4096+178,1056)
     const tunnel=through(roundBends([start,{x:from.x+26,y:start.y},
-      {x:from.x+59,y:from.y+2},chartPoint(4096,1057),chartPoint(4096+112,1040),mouth]))
+      {x:from.x+59,y:from.y+2},chartPoint(4096,1057),chartPoint(4096+143,1040),
+      {x:mouth.x-7,y:mouth.y-11},mouth]))
     const x=to.x+W
     const sea=through(roundBends([mouth,{x:x-63,y:to.y-55},{x:x-53,y:to.y-13},
       {x:x-48,y:to.y+33},{x:x-27,y:end.y},{x:end.x+W,y:end.y}]))

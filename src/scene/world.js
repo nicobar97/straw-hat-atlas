@@ -18,7 +18,7 @@ import {buildModel,modelId} from './models.js'
 import {addHarbor,fitHarbor,behindIsland,pickVessel} from './ships/harbor.js'
 import {voyage,usesBurst} from './voyage.js'
 import {ocean} from './ocean.js'
-import {below,undersea} from './undersea.js'
+import {below,submergeIsland,undersea} from './undersea.js'
 export {W,H}
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
@@ -52,7 +52,7 @@ export function makeWorld(canvas,shipButton,createButton){
   orbit.add(world);scene.add(orbit,flat)
   const berth=new T.Group(),deck=new T.Group()
   berth.add(deck)
-  let trip,port,origin,departure,track
+  let trip,port,origin,departure,track,chartTrack
   let stage
   let playing
   // Keep the two coasts in full detail throughout the crossing. Harbor
@@ -72,7 +72,7 @@ export function makeWorld(canvas,shipButton,createButton){
       if(!model)continue
       const site=view.globe?model.globeSite:model.chartSite
       const mesh=buildModel(model.p,true)
-      if(id===27)mesh.traverse(node=>node.layers.enable(below))
+      if(id===27)submergeIsland(mesh)
       if(view.globe)mesh.rotation.x=pi/2
       else{
         mesh.matrixAutoUpdate=false
@@ -110,6 +110,8 @@ export function makeWorld(canvas,shipButton,createButton){
     origin=port||destination
     port=destination
     track=course(origin,port)
+    const onChart=p=>sunnyBerths[p.id]?anchorage(places[p.id],siteWidth,false):p
+    chartTrack=sunnyBerths[origin.id]||sunnyBerths[port.id]?course(onChart(origin),onChart(port)):track
     trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id),undefined,true)
     departure=performance.now()
     deck.add(trip.root)
@@ -125,7 +127,7 @@ export function makeWorld(canvas,shipButton,createButton){
     berth.visible=!focused&&!playing
     if(focused||playing)return
     const progress=sailingProgress()
-    const {x,y}=track.at(progress)
+    const {x,y}=(view.globe?track:chartTrack).at(progress)
     if(view.globe){
       if(berth.parent!==world)world.add(berth)
       berth.rotation.set(y*pi/H,x*pi/1800,0,'YXZ')
@@ -139,7 +141,7 @@ export function makeWorld(canvas,shipButton,createButton){
     }
     // Fade out the overview tilt so the mast follows the sea normal up close.
     const tilt=view.globe?T.MathUtils.lerp(.76,pi/2,view.closeBlend):chartTilt
-    deck.rotation.set(tilt,-.32,0)
+    deck.rotation.set(tilt,sunnyBerths[port.id]?.[2]??-.32,0)
     trip.tick(view.motion,progress)
   }
   const traffic=passages(world,flat)

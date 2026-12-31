@@ -291,6 +291,15 @@ export function routeStage(){
     const bubble=kind==='dive'||kind==='surface'||stop===26&&kind==='sail'||stop===27&&kind==='visit'
     const shell=bubble?shape(carrier,new T.SphereGeometry(1.62,28,18),foam,.23):null
     if(shell)shell.position.y=.56
+    // Keep the coating around the hull through the descent and passage.
+    // Rising bubbles take the place of a surface wake below the waves.
+    const veil=bubble?shape(group(),new T.PlaneGeometry(80,60),0x075078,.001):null
+    if(veil)veil.position.z=-6
+    const bubbles=bubble?Array.from({length:28},(_,i)=>{
+      const bead=ring(group(),i%3?0x98f1ff:0xffffff,.112)
+      bead.name='Rising air'
+      return bead
+    }):[]
     const moving=kind==='sail'||kind==='current'||kind==='escape'
     const wake=Array.from({length:moving?12:4},(_,i)=>{
       if(!moving)return ring(carrier,foam,.023)
@@ -323,6 +332,24 @@ export function routeStage(){
         carrier.position.y=0
         carrier.rotation.set(heading.tilt,heading.yaw,heading.pitch)
       }
+      if(shell){
+        const depth=heading?.depth??0
+        const waterline=Math.sin(pi*depth)
+        const seal=kind==='surface'?smoothstep(depth,0,.24):1
+        shell.scale.setScalar(seal)
+        shell.material.opacity=.165*seal
+        veil.material.opacity=waterline**6
+        veil.visible=waterline>.21
+        carrier.position.y+=(kind==='dive'?-.45:kind==='surface'?.45:0)*waterline
+        for(const [i,bead] of bubbles.entries()){
+          const age=(i*.382+t*beat.duration*.00047)%1
+          const radius=.019+.046*(.5+.5*Math.sin(i*17))
+          bead.position.set((i%2?1:-1)*(.77+.24*(i%9))+.088*Math.sin(i+age*7),
+            -1.86+4.074*age,.721)
+          bead.scale.setScalar(radius*(.57+age))
+          bead.material.opacity=depth*.82*Math.sin(pi*age)
+        }
+      }
       for(const [i,fire] of flames.entries()){
         const heat=smoothstep(t+.09,i*.006,.34+i*.006)
         const height=heat*(.79+.31*Math.sin(t*19+i))*(1+i%4*.19)
@@ -349,6 +376,7 @@ export function routeStage(){
         drop.material.opacity=(1-age)*(sail?1-smoothstep(t,.22,.52):1)
       })
       wake.forEach((wave,i)=>{
+        wave.visible=!(heading?.depth>.1)
         if(moving){
           const age=(t*beat.duration/1100+i*.418)%1
           wave.position.set(.66-3.23*age,.024,(i%2?1:-1)*(.34+age*(rapids?.59:1.04)))

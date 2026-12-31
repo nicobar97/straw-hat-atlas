@@ -21,11 +21,20 @@ export function sceneKey(beat){
 export function routeFraming(beats,index,progress){
   const wide=beat=>beat&&!['visit','sail','launch','reunion'].includes(beat.kind)
   const beat=beats[index]
-  if(!wide(beat))return 0
   const ease=ms=>{
     const f=Math.min(1,ms/680)
     return f*f*(3-2*f)
   }
+  // Keep the Whale Tree in frame while the ship is beside Zunesha.
+  const berth=.36
+  if(beat.stop===29&&beat.kind==='sail')return berth*(1-ease((1-progress)*beat.duration*.48))
+  if(beat.stop===30){
+    if(beat.kind==='visit')return berth
+    if(beat.kind==='shower')return berth+(1-berth)*ease(progress*beat.duration)
+    if(beat.kind==='jack')return berth+(1-berth)*ease((1-progress)*beat.duration)
+    if(beat.kind==='sail')return berth*(1-ease(progress*beat.duration*.48))
+  }
+  if(!wide(beat))return 0
   return Math.min(wide(beats[index-1])?1:ease(progress*beat.duration),
     wide(beats[index+1])?1:ease((1-progress)*beat.duration))
 }

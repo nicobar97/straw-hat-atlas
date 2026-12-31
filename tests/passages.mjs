@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {Group,Vector3,Euler} from 'three'
-import {chartPoint,reverseMountain,belt} from '../src/data/chart.js'
+import {chartPoint,reverseMountain,belt,H,W,chartTilt} from '../src/data/chart.js'
 import {journey} from '../src/data/places.js'
 import {railway,sailingCourse,sailingHeading,anchorage} from '../src/data/course.js'
 import {ridgeGeometry,mountainRun} from '../src/scene/ridge.js'
@@ -8,6 +8,11 @@ import {seaTrain} from '../src/scene/sea-train.js'
 import {routeTrack,streamHeight} from '../src/scene/route-track.js'
 import {knockUpStream} from '../src/scene/knock-up.js'
 import {siteWidth} from '../src/scene/tide.js'
+import {redLineGrid} from '../src/scene/red-line.js'
+import {buildModel} from '../src/scene/models.js'
+import {addHarbor} from '../src/scene/ships/harbor.js'
+import {disposeModel} from '../src/scene/island-life.js'
+import {below,submergeIsland,undersea} from '../src/scene/undersea.js'
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 const sample=(path,count=400)=>Array.from({length:count+1},(_,i)=>path.at(i/count))
@@ -97,4 +102,67 @@ for(const globe of [true,false]){
   }
   assert.equal(height,streamHeight)
 }
-console.log('Verified both channel crossings, ship attitude, route joins, Rocketman and the Knock Up Stream')
+// Project the tracked sea position back into the real island frame. This
+// catches chart foreshortening, globe curvature and mismatched harbor slots.
+function localPoint(p,port,globe){
+  const width=siteWidth(port)
+  if(!globe)return {x:(p.x-port.x)/width,z:(p.y-port.y)/width/Math.sin(chartTilt)}
+  const normal=new Vector3(0,0,1).applyEuler(new Euler(p.y*Math.PI/H,p.x*2*Math.PI/W,0,'YXZ'))
+  normal.applyEuler(new Euler(-port.y*Math.PI/H,-port.x*2*Math.PI/W,0,'XYZ'))
+  return {x:normal.x*536/width,z:-normal.y*536/width}
+}
+const bank=redLineGrid(1),trench=undersea(world,flat)
+for(const globe of [true,false]){
+  const beat=(stop,kind)=>routeTrack({kind,stop},globe)
+  const dive=beat(26,'dive'),enter=beat(26,'sail'),fish=beat(27,'visit')
+  const surface=beat(27,'surface'),exit=beat(27,'sail')
+  const arrive=beat(29,'sail'),zou=beat(30,'visit'),leave=beat(30,'sail')
+  for(const [a,b] of [[dive,enter],[enter,fish],[fish,surface],[surface,exit],[arrive,zou],[zou,leave]]){
+    assert(distance(a.at(1),b.at(0))<1e-6,'Continuous approach at '+b.beat.stop)
+    assert.equal(a.depth??0,b.depth??0)
+    assert(Math.cos(a.heading.yaw-b.heading.yaw)>.99,'Heading at '+b.beat.kind)
+  }
+  for(const visit of [fish,zou]){
+    const port=journey[visit.beat.stop],model=buildModel(port,true)
+    const dock=addHarbor(model,port.id).getObjectByName('ship-thousand-sunny')
+    const {x,z}=localPoint(visit.at(.5),port,globe)
+    assert(Math.hypot(x-dock.position.x,z-dock.position.z)<1e-6)
+    if(visit===fish){
+      submergeIsland(model)
+      const shell=model.getObjectByName('Ryugu bubble')
+      assert(shell.layers.isEnabled(below))
+      const inside=p=>Math.hypot(p.x,p.z,shell.position.y)<shell.geometry.parameters.radius
+      assert(inside({x,z})&&Math.abs(x)<.01&&z>.93)
+      for(const path of [enter,surface]){
+        const points=sample(path).map(p=>localPoint(p,port,globe))
+        assert(points.every(p=>Math.hypot(p.x,p.z)>.94),'Clear of the sand')
+        assert.equal(points.filter((p,i)=>i&&inside(p)!==inside(points[i-1])).length,1)
+      }
+    }else{
+      assert(x<-.36&&Math.hypot(x+.266,z-.338)<.46,'Close beside the western foreleg')
+      for(const point of [...sample(arrive),...sample(leave)]){
+        const p=localPoint(point,port,globe)
+        for(const u of [-.266,.266])for(const v of [-.338,.338])
+          assert(Math.hypot(p.x-u,p.z-v)>.156+.2,'Clear of all four legs')
+        assert(Math.hypot(p.x,p.z-.94)>.093+.2,'Clear of the trunk')
+      }
+    }
+    disposeModel(model)
+  }
+  let prevX=-Infinity
+  for(const path of [dive,enter,surface,exit])for(let i=0;i<=400;i++){
+    const p=path.at(i/400)
+    assert(p.x>=prevX-1e-6,'Sail east through the chart seam')
+    prevX=p.x
+    const col=Math.round(((p.x-W/2)*4096/W-bank.xs[0])/bank.step)
+    const row=1+Math.round((p.y*4096/W+1042.5-bank.ys[1])/bank.step)
+    if(bank.shore[row*bank.xs.length+col]>-12)assert.equal(path.depth,1,'Submerged under the Red Line')
+    if(path.depth>=.5){
+      trench({...p,globe,x:p.x>W/2?p.x-W:p.x})
+      const reef=(globe?world:flat).getObjectByName('Red Line submarine passage')
+      assert(reef.layers.isEnabled(below)&&!reef.layers.isEnabled(0))
+      if(!globe)assert(Math.abs(reef.position.x+p.x)<1e-6)
+    }
+  }
+}
+console.log('Verified channel crossings, Rocketman, Knock Up Stream, Fish-Man Island and Zou in both projections')

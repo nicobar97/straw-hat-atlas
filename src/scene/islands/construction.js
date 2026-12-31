@@ -52,6 +52,7 @@ export function construction(id,detail,group,parts){
     const m=new T.Mesh(new T.SphereGeometry(r,36,22),glass)
     m.position.set(x,y,z);group.add(m)
     ball(x-r*.5,y+r*.54,z+r*.67,r*.15,.039*r,.025*r,snow,.73)
+    return m
   }
   function circle(n,r,fn,offset=0){
     for(let i=0;i<n;i++){const a=i*tau/n+offset;fn(Math.sin(a)*r,Math.cos(a)*r,a,i)}
