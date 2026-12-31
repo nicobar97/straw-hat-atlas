@@ -129,7 +129,6 @@ function localHaki(name,id,stop,crew,latest){
 }
 
 // Earlier amounts from the wanted posters and Vivre Cards.
-// https://listfist.com/list-of-one-piece-bounties
 const earlier={
   Buggy:[[26,15e6]],Crocodile:[[32,81e6]],'Boa Hancock':[[32,80e6]],
   'Dracule Mihawk':[[32,null]],Shanks:[[1,1040e6],[24,null]],

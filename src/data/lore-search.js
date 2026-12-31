@@ -1,3 +1,4 @@
+import profiles from '../../reference/tools/form-sources.json' with {type:'json'}
 import {lore} from './lore.js'
 import {characterName,placeCopy,placeName,t} from '../i18n/index.js'
 
@@ -25,6 +26,8 @@ export const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/(?<=\p{Scri
 const names=new Map()
 for(const entry of Object.values(lore)){
   for(const name of [...(entry.characters??[]),...(entry.connections??[])]){
+    const profile=profiles[name]
+    if(profile&&profile!=='Mozu and Kiwi'&&!names.has(normalize(profile)))names.set(normalize(profile),name)
     for(const variant of [name,characterName(name),...(aliases[name]??[])]) names.set(normalize(variant),name)
   }
 }

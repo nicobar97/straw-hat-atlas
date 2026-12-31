@@ -3,7 +3,6 @@ import {outfitAt} from './wardrobe.js'
 import {formsFor} from './transformations.js'
 
 // Join stops, post-timeskip ages, heights before/after training, and birthdays.
-// https://one-piece.com/strawhatpirates/index.html
 const roster=[
   [0,'Monkey D. Luffy','Captain',19,172,174,'05-05'],
   [1,'Roronoa Zoro','Swordsman',21,178,181,'11-11'],
@@ -27,7 +26,6 @@ export const vesselName=stop=>stop<merryStart?'Small boat':stop>=sunnyStart?'Tho
 
 // Each stop includes its arc's rewards. The post-Enies Lobby posters arrive
 // on the separate return to Water 7 stop. Robin and Brook join with posters.
-// https://onepiecewanted.com/en/organizations/crews/straw-hat-pirates/bounties/timeline
 const posters={
   'Monkey D. Luffy':[[6,30e6],[13,100e6],[19,300e6],[24,400e6],[29,500e6],[31,1500e6],[32,3000e6]],
   'Roronoa Zoro':[[13,60e6],[19,120e6],[29,320e6],[32,1111e6]],

@@ -1,9 +1,10 @@
+import {wiki} from '../../src/data/fandom.js'
 import pages from './form-sources.json' with {type:'json'}
 
 export const profileFor=name=>{
   const page=pages[name]
   if(!page)return null
-  return page.startsWith('https://')?page:'https://onepiecewiki.org/characters/'+page
+  return wiki(page)
 }
 
 export const notes={

@@ -10,7 +10,9 @@ import {lookFor} from '../data/wardrobe.js'
 import {moveFor} from '../data/shapes.js'
 import {t} from '../i18n/index.js'
 import notes from './wiki-notes.json' with {type:'json'}
-import pages from '../../reference/tools/form-sources.json' with {type:'json'}
+import {wiki} from '../data/fandom.js'
+import hakiSources from './haki-sources.json' with {type:'json'}
+import fandom from './fandom.json' with {type:'json'}
 
 export const topics={
   groups:{title:'Groups',items:[]},
@@ -39,9 +41,10 @@ for(const {base,entries} of collections){
     const gear=owner.name==='Monkey D. Luffy'&&gearByKey.get(form)
     const detail=detailsFor(owner.name,form)
     const section=scene?'scenes':move||gear?.category==='Techniques'?'techniques':look?'outfits':'forms'
-    const stop=places[look?.stop??move?.stop]??places.find(p=>p.name===detail?.arc)
+    const stop=places[look?.stop??move?.stop??gear?.start]??places.find(p=>p.name===detail?.arc||detail?.arc==='Wano'&&p.name==='Wano Country')
     const parent=move?.base??gear?.parent
-    const note=detail?.description??notes.moves[owner.name]?.[move?.label]
+    const note=detail?.description??notes.moves[owner.name]?.[move?.label]??
+      (look&&!stop?'This outfit has no assigned visit on the atlas route.':undefined)
     const label=scene||!move?title:t(move.label)
     topics[section].items.push({
       id:section+'-'+owner.id+'-'+form,name:originalTitle,label,owner,form,note,stop,parent,
@@ -51,10 +54,20 @@ for(const {base,entries} of collections){
 }
 for(const topic of Object.values(topics))topic.start=topic.items[0]
 
+export const wikiRecord=entry=>fandom[entry.id]
+
+export function hakiCitations(entry){
+  return (entry.stats?.haki?.types??[]).map(type=>{
+    const {title,revision}=hakiSources[type]
+    return [wiki(title)+'?oldid='+revision,t('Haki')+' · '+t(type)]
+  })
+}
+
 export function citations(entry){
-  const links=new Map(Object.entries(notes.pages[entry.id]??{}))
-  const page=pages[entry.character]
-  if(page)links.set(page.startsWith('https://')?page:'https://onepiecewiki.org/characters/'+page,entry.label)
+  const record=wikiRecord(entry)
+  if(!record)return new Map()
+  const links=new Map([[wiki(record.title)+'?oldid='+record.revision,record.title]])
+  if(record.infobox)links.set(wiki(record.infobox)+'?oldid='+record.boxRevision,t('Infobox'))
   return links
 }
 

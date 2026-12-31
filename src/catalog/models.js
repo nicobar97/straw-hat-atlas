@@ -50,5 +50,5 @@ for(const animal of groups.animals.items){
 for(const place of places){
   if(place.id===modelId(place.id))add({...place,label:placeName(place)},'places')
 }
-for(const type of ['fruits','swords'])for(const item of groups[type].items)add(item,type)
+for(const type of ['fruits','swords'])for(const item of groups[type].items)if(!item.textOnly)add(item,type)
 export const models=collections.flatMap(group=>group.entries)

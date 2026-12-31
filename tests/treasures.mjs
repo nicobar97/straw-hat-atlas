@@ -25,7 +25,7 @@ for(const [stop,extra] of [[5,[]],[7,['Sandai Kitetsu','Yubashiri']],[18,['Sanda
   disposeCharacter(actor)
 }
 for(const item of [...devilFruits,...swords]){
-  assert.equal(models.filter(model=>model.key===item.id).length,1)
+  assert.equal(models.filter(model=>model.key===item.id).length,item.textOnly?0:1)
   assert.ok(item.history.every(h=>h.owner&&h.start<h.end))
 }
 console.log(devilFruits.length,'fruits and',swords.length,'swords passed')

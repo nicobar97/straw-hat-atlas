@@ -5,18 +5,21 @@ import {moveFor} from './shapes.js'
 import {lookFor} from './wardrobe.js'
 
 // Heights in cm, keyed by atlas name. The Straw Hats use the visit's crew data.
-// https://listfist.com/list-of-one-piece-characters-by-height
+// Fandom infobox corrections and revisions are indexed in src/catalog/fandom.json.
 const heights={
   "Absalom": 195,
   "Aisa": 140,
   "Alvida": 198,
+  "Aramaki": 308,
   "Arlong": 263,
   "Ashura Doji": 544,
+  "Atlas": 729,
   "Avalo Pizarro": 505,
   "Baby 5": 181,
   "Bartholomew Kuma": 689,
   "Bartolomeo": 220,
   "Basil Hawkins": 210,
+  "Baskerville": 512,
   "Bell-mère": 186,
   "Bellamy": 240,
   "Belo Betty": 196,
@@ -32,6 +35,7 @@ const heights={
   "Boodle": 172,
   "Borsalino": 302,
   "Brogy": 2130,
+  "Brownbeard": 691,
   "Buchi": 216,
   "Buffalo": 696,
   "Buggy": 192,
@@ -67,6 +71,7 @@ const heights={
   "Cindry": 188,
   "Clover": 172,
   "Conis": 176,
+  "Conney": 73,
   "Coribou": 250,
   "Crocodile": 253,
   "Crocus": 203,
@@ -83,8 +88,10 @@ const heights={
   "Donquixote Rosinante": 293,
   "Dorry": 2260,
   "Dosun": 418,
+  "Dr. Vegapunk": 314,
   "Dracule Mihawk": 198,
   "Duval": 470,
+  "Edison": 100,
   "Edward Newgate": 666,
   "Emporio Ivankov": 449,
   "Enel": 266,
@@ -101,15 +108,18 @@ const heights={
   "Genzo": 173,
   "Gerd": 1700,
   "Gin": 186,
+  "Ginny": 174,
   "Giolla": 221,
   "Gladius": 260,
   "Gol D. Roger": 274,
+  "Goldberg": 2100,
   "Gotti": 375,
   "Hack": 280,
   "Hajrudin": 2200,
   "Hannyabal": 309,
   "Haredas": 253,
   "Hatchan": 220,
+  "Hattori": 25,
   "Helmeppo": 179,
   "Heracles": 214,
   "Hibari": 165,
@@ -161,12 +171,13 @@ const heights={
   "Koushirou": 184,
   "Koza": 177,
   "Kozuki Hiyori": 170,
+  "Kozuki Momonosuke": 110,
   "Kozuki Oden": 382,
   "Kozuki Sukiyaki": 214,
   "Kozuki Toki": 190,
   "Kuina": 150,
   "Kujaku": 180,
-  "Kumadori": 318,
+  "Kumadori": 338,
   "Kureha": 188,
   "Kuro": 207,
   "Kuromarimo": 186,
@@ -178,6 +189,7 @@ const heights={
   "Laffitte": 340,
   "Lao G": 157,
   "Leo": 23,
+  "Lilith": 204,
   "Lindbergh": 149,
   "Little Oars Jr.": 6000,
   "Lola": 215,
@@ -191,7 +203,6 @@ const heights={
   "Marguerite": 178,
   "Marshall D. Teach": 344,
   "Masira": 345,
-  "Megalo": 2500,
   "Miss Doublefinger": 187,
   "Miss Goldenweek": 145,
   "Miss Merry Christmas": 156,
@@ -222,7 +233,6 @@ const heights={
   "Nico Olvia": 186,
   "Ninjin": 127,
   "Nojiko": 170,
-  "Nola": 20000,
   "Oars": 6700,
   "Ohm": 189,
   "Oimo": 1600,
@@ -246,16 +256,22 @@ const heights={
   "Pound": 731,
   "Prince Grus": 205,
   "Prometheus": 239,
+  "Pythagoras": 341,
   "Queen": 612,
   "Raizo": 311,
   "Raki": 179,
   "Rebecca": 171,
-  "Richie": 200,
   "Riku Doldo III": 261,
+  "Road": 2600,
   "Rob Lucci": 212,
+  "Rocks D. Xebec": 435,
   "Rosward": 215,
   "Ryuboshi": 544,
   "Ryuma": 179,
+  "S-Bear": 660,
+  "S-Hawk": 212,
+  "S-Shark": 320,
+  "S-Snake": 208,
   "Sabo": 187,
   "Sadi": 183,
   "Sai": 242,
@@ -269,6 +285,7 @@ const heights={
   "Sengoku": 278,
   "Senor Pink": 244,
   "Sentomaru": 279,
+  "Shaka": 220,
   "Shakuyaku": 186,
   "Shalria": 178,
   "Sham": 201,
@@ -284,11 +301,11 @@ const heights={
   "Shyarly": 520,
   "Sicilian": 196,
   "Silvers Rayleigh": 188,
-  "Smiley": 15000,
   "Smoker": 209,
   "Spandam": 192,
   "Spandine": 275,
   "Squard": 228,
+  "Stansen": 1950,
   "Stelly": 180,
   "Stussy": 179,
   "Sugar": 110,
@@ -325,19 +342,19 @@ const heights={
   "X Drake": 233,
   "Yamato": 263,
   "Yasopp": 183,
+  "York": 482,
   "Yosaku": 185,
   "Zambai": 227,
   "Zeff": 189,
   "Zeo": 325,
-  "Zeus": 232,
-  "Zunesha": 1000000
+  "Zeus": 232
 }
 // Visual estimates only, for miniatures without measurements and changed bodies.
 const estimates={
   Loki:6000,Harald:2000,Ripley:1700,Colon:650,Emet:2500,'Big Pan':800,
-  'Kozuki Momonosuke':110,'Jean Bart':500,'Capone Pez':50,Aramaki:305,
-  'Dr. Vegapunk':150,'Rocks D. Xebec':350,Shiki:300,'Scopper Gaban':190,
-  'S-Bear':350,'S-Hawk':230,'S-Shark':270,'S-Snake':220,'Figarland Shamrock':200
+  'Jean Bart':500,'Capone Pez':50,Shiki:300,'Scopper Gaban':190,'Figarland Shamrock':200,
+  // Fandom gives a lower bound (>5 km). Preserve the scene scale as an estimate.
+  Zunesha:1000000,Richie:200,Megalo:2500,Nola:20000,Smiley:15000
 }
 const builds={
   tiny:55,kid:120,elder:168,slim:172,regular:180,tall:205,strong:220,round:230,giant:1700,
@@ -347,7 +364,7 @@ const builds={
 const forms={
   Pierre:{horse:210},Funkfreed:{sword:115},'X Drake':{beast:600,hybrid:330},
   'Tony Tony Chopper':{heavy:215,walk:135,monster:1200,baby:42,kungfu:140,arm:195,jump:220,horn:175,guard:180},
-  'Kozuki Momonosuke':{adult:322,dragon:1200},
+  'Kozuki Momonosuke':{dragon:1200},
   'Jewelry Bonney':{child:110,distorted:320,nika:300},
   'Nico Robin':{gigante:650,demonio:650},
   'Rob Lucci':{hybrid:300,awakened:320},
@@ -355,15 +372,23 @@ const forms={
   'Capone Bege':{fortress:1500},Hyogoro:{restored:250},Enel:{amaru:900}
 }
 
-function modelHeight(name,appearance,stop){
+function documentedHeight(name,appearance,stop){
+  if(name==='Kozuki Momonosuke'&&appearance==='adult')return 322
+  if(name==='Monkey D. Luffy'&&appearance==='look-child')return 91
+  if(stop===0&&name==='Portgas D. Ace')return 103
+  if(stop===0&&name==='Sabo')return 100
+  return crewHeight(name,stop)??heights[name]
+}
+
+function modelHeight(name,appearance,stop,documented){
   if(name==='Koby'&&(appearance==='look-shells'||appearance==='base'&&stop===1))return 140
-  if(stop===0&&(name==='Portgas D. Ace'||name==='Sabo'))return 135
+  if(name==='Monkey D. Luffy'&&appearance==='look-child')return documented
   const look=lookFor(name,appearance)
   const key=look?.power??appearance
   if(look?.has('child'))return 115
   const form=forms[name]?.[key]
   if(form)return form
-  const cm=crewHeight(name,stop)??heights[name]??estimates[name]??builds[designs[name]?.split(' ')[0]]??180
+  const cm=documented??estimates[name]??builds[designs[name]?.split(' ')[0]]??180
   if(name==='Monkey D. Luffy'){
     if(key==='small')return 45
     if(key==='giant')return 2000
@@ -378,8 +403,8 @@ export function characterHeight(name,appearance='base',stop){
   appearance=moveFor(name,appearance)?.source??appearance
   const look=lookFor(name,appearance)
   const era=stop??look?.stop??26
-  const cm=modelHeight(name,appearance,era)
-  const documented=crewHeight(name,era)??heights[name]
+  const documented=documentedHeight(name,appearance,era)
+  const cm=modelHeight(name,appearance,era,documented)
   const key=look?.power??appearance
   const crouched=name==='Monkey D. Luffy'&&(key==='g2'||key==='spent')
   return {cm,estimated:cm!==documented,posedCm:crouched?cm*.78:cm}

@@ -4,58 +4,51 @@ import {crewAt} from './crew.js'
 import {journey} from './places.js'
 
 // Latest documented records, independent of the selected voyage stop.
-// https://listfist.com/list-of-one-piece-haki-users
-// https://onepiecewiki.org/fighting-styles/observation-haki
-// https://onepiecewiki.org/fighting-styles/armament-haki
-// https://onepiecewiki.org/fighting-styles/supreme-king-haki
 // An empty group of types means the user is confirmed but the type isn't.
 const observation='Observation', armament='Armament', conquerors='Conqueror’s'
 const hakiGroups=[
   [[observation,armament,conquerors],[
     'Boa Hancock','Charlotte Katakuri','Charlotte Linlin','Chinjao','Donquixote Doflamingo',
     'Edward Newgate','Ethanbaron V. Nusjuro','Eustass Kid','Gol D. Roger','Kaido','Kozuki Oden',
-    'Monkey D. Garp','Portgas D. Ace','Scopper Gaban','Sengoku','Shanks','Silvers Rayleigh','Yamato'
+    'Monkey D. Garp','Scopper Gaban','Sengoku','Shanks','Silvers Rayleigh','Yamato'
   ]],
   [[observation,armament],[
-    'Aramaki','Ashura Doji','Bartholomew Kuma','Basil Hawkins','Bellamy','Belo Betty','Benn Beckman',
+    'Aramaki','Ashura Doji','Bartholomew Kuma','Basil Hawkins','Bellamy','Belo Betty',
     'Black Maria','Blueno','Boa Marigold','Boa Sandersonia','Borsalino','Cavendish',
     'Charlotte Cracker','Charlotte Daifuku','Charlotte Oven','Charlotte Perospero',
-    'Charlotte Smoothie','Crocodile','Denjiro','Diamante','Dracule Mihawk','Fukurou','Helmeppo',
+    'Charlotte Smoothie','Crocodile','Denjiro','Diamante','Dracule Mihawk','Fukurou','Hyogoro',
     'Hibari','Inuarashi','Issho','Izo','Jabra','Jack','Jesus Burgess','Jozu','Kaku','Kalifa',
     'Kanjuro','Karasu','Kawamatsu','Kiku','Killer','King','Kin’emon','Koby','Kujaku','Kumadori',
-    'Kuzan','Lindbergh','Lucky Roux','Marco','Marshall D. Teach','Morley','Nekomamushi','Page One',
+    'Kuzan','Lindbergh','Marco','Marshall D. Teach','Morley','Nekomamushi','Page One',
     'Pedro','Pekoms','Pica','Prince Grus','Queen','Raizo','Rob Lucci','S-Bear','S-Hawk','S-Shark',
     'S-Snake','Sabo','Sai','Sakazuki','Sasaki','Scratchmen Apoo','Sentomaru','Smoker','Stussy',
-    'Tamago','Tashigi','Trafalgar Law','Trebol','Tsuru','Ulti','Vergo','Vista','Who’s-Who','X Drake',
-    'Yasopp'
+    'Tamago','Tashigi','Trafalgar Law','Trebol','Tsuru','Ulti','Vergo','Vista','Who’s-Who','X Drake'
   ]],
   [[observation,conquerors],[
-    'Imu','Jaygarcia Saturn','Loki','Marcus Mars'
+    'Imu','Jaygarcia Saturn','Loki','Marcus Mars','Topman Warcury'
   ]],
   [[armament,conquerors],[
-    'Rocks D. Xebec'
+    // Fandom marks Ace’s Observation listing as non-canon.
+    'Portgas D. Ace','Rocks D. Xebec'
   ]],
   [[conquerors],[
-    'Harald','Topman Warcury'
+    'Harald'
   ]],
   [[armament],[
-    'Aphelandra','Boo','Doll','Hyogoro','Jaguar D. Saul','Jewelry Bonney','Marguerite','Ryuma',
-    'Shiryu','Sweet Pea','Vice Admiral Tosa'
+    'Benn Beckman','Boo','Doll','Lucky Roux','Helmeppo','Jaguar D. Saul','Jewelry Bonney','Marguerite',
+    'Shiryu','Sommers','Sweet Pea','Vice Admiral Tosa'
   ]],
   [[observation],[
     'Aisa','Crocus','Enel','Gedatsu','Kalgara','Killingham','Kozuki Momonosuke','Ohm','Otohime',
-    'Rebecca','Satori','Shepherd Ju Peter','Shirahoshi','Shura'
+    'Rebecca','Satori','Shepherd Ju Peter','Shirahoshi','Shura','Yasopp'
   ]],
   [[],[
-    'Bluegrass','Hototogisu','Sommers'
+    'Bluegrass','Hototogisu'
   ]],
 ]
 
 // Last published World Government amounts, including former and shared posters.
 // null means the poster exists but its amount has not been disclosed.
-// https://www.logpose.space/bounties
-// https://listfist.com/list-of-one-piece-bounties
-// https://onepiecewanted.com/en/trivia/unknown-bounty-amounts
 const posters=[
   ['Alvida',5_000_000], // One Piece Red: Grand Characters
   ['Arlong',20_000_000], // Chapter 69
@@ -99,13 +92,11 @@ const posters=[
   ['Dellinger',15_000_000], // Vivre Card 0902
   ['Demalo Black',26_000_000], // Chapter 601
   ['Diamante',99_000_000], // Vivre Card 0908
-  ['Doc Q',72_000_000], // Vivre Card 0275
   ['Don Krieg',17_000_000], // Chapter 96
   ['Donquixote Doflamingo',340_000_000], // Chapter 234
   ['Dorry',1_800_000_000], // Chapter 1130
   ['Dracule Mihawk',3_590_000_000], // Chapter 1058
   ['Edward Newgate',5_046_000_000], // Chapter 957
-  ['Emporio Ivankov',null], // ListFist
   ['Eustass Kid',3_000_000_000], // Chapter 1053
   ['Fisher Tiger',230_000_000], // Chapter 622
   ['Foxy',24_000_000], // Chapter 305
@@ -117,11 +108,9 @@ const posters=[
   ['Gotti',90_000_000], // Vivre Card 0984
   ['Hatchan',8_000_000], // Vivre Card 0095
   ['Higuma',8_000_000], // Chapter 1
-  ['Inazuma',null], // ListFist
   ['Izo',510_000_000], // Vivre Card 0614
   ['Jack',1_000_000_000], // Chapter 809
   ['Jango',9_000_000], // Cover of chapter 136
-  ['Jesus Burgess',20_000_000], // Vivre Card 0272
   ['Jewelry Bonney',320_000_000], // Chapter 1060
   ['Jozu',null], // Vivre Card 0447
   ['Kaido',4_611_100_000], // Chapter 957
@@ -132,7 +121,6 @@ const posters=[
   ['Kozuki Oden',null], // Chapter 965
   ['Kuro',16_000_000], // One Piece Red: Grand Characters
   ['Kuroobi',9_000_000], // Vivre Card 0103
-  ['Laffitte',42_200_000], // Vivre Card 0268
   ['Lao G',61_000_000], // Vivre Card 0907
   ['Lindbergh',316_000_000], // Vivre Card 1188
   ['Little Oars Jr.',550_000_000], // Vivre Card 0627
@@ -169,12 +157,11 @@ const posters=[
   ['Sanjuan Wolf',null], // Vivre Card 0648
   ['Sarquiss',38_000_000], // Chapter 223
   ['Sasaki',472_000_000], // Vivre Card 1554
-  ['Scopper Gaban',null], // Roger Pirates
+  ['Kyros',null], // As Thunder Soldier
   ['Scratchmen Apoo',350_000_000], // Chapter 677
   ['Senor Pink',58_000_000], // Vivre Card 0904
   ['Sham',7_000_000], // Vivre Card 0067
   ['Shanks',4_048_900_000], // Chapter 957
-  ['Shiki',null], // ListFist
   ['Shiryu',null], // Vivre Card 0591
   ['Shoujou',36_000_000], // Chapter 226
   ['Silvers Rayleigh',null], // Chapter 512
@@ -184,7 +171,7 @@ const posters=[
   ['Trebol',99_000_000], // Vivre Card 0909
   ['Ulti',400_000_000], // Vivre Card 1551
   ['Urouge',108_000_000], // Chapter 498
-  ['Van Augur',64_000_000], // Vivre Card 0273
+  ['Vander Decken IX',null], // One Piece Wiki · Vivre Card
   ['Vasco Shot',null], // Vivre Card 0649
   ['Vista',null], // Vivre Card 0606
   ['Vito',95_000_000], // Vivre Card 0976
@@ -197,11 +184,11 @@ const posters=[
 
 // Marine rewards use a separate issuer. Distinguish individual awards from
 // the standard rank schedule in SBS 108. A former pirate can have both.
-// https://onepiecewiki.org/organizations/cross-guild
 const guildAwards=[
   [3_000_000_000,['Monkey D. Garp']],
-  [500_000_000,['Koby','Kujaku','Prince Grus']],
-  [200_000_000,['Hibari']]
+  [500_000_000,['Koby','Kujaku','Prince Grus','Sentomaru']],
+  [200_000_000,['Hibari']],
+  [100_000_000,['Helmeppo']]
 ]
 const guildRanks=[
   [5_000_000_000,['Sakazuki']],
@@ -209,7 +196,7 @@ const guildRanks=[
   [500_000_000,['Bluegrass','Doll','Hototogisu','Smoker','Tsuru','Vice Admiral Tosa']],
   [200_000_000,['Hina']],
   [100_000_000,['Nezumi','Shu','Tashigi','Very Good']],
-  [1_000_000,['Fullbody','Helmeppo','Jango']]
+  [1_000_000,['Fullbody','Jango']]
 ]
 
 export const characterStats=new Map(Object.keys(designs).map(name=>[name,{
@@ -224,6 +211,12 @@ for(const [types,names] of hakiGroups){
 }
 for(const [name,amount] of posters){
   characterStats.get(name).bounty={status:amount===null?'unknown':'known',amount}
+}
+// The exact current amount is not known when the source gives a lower bound.
+for(const [name,minimum] of Object.entries({
+  'Emporio Ivankov':100e6,Inazuma:100e6,'Jesus Burgess':20e6,'Van Augur':64e6,'Doc Q':72e6,Laffitte:42.2e6
+})){
+  characterStats.get(name).bounty={status:'unknown',amount:null,minimum}
 }
 characterStats.get('Sham').bounty.sharedWith='Buchi'
 characterStats.get('Buchi').bounty.sharedWith='Sham'

@@ -1,16 +1,16 @@
-// Canon names and forms cross-checked against Manga Horizon's fruit list.
 // Ranges include the acquisition stop and exclude the loss stop.
 // Keyed studies follow the manga and ONE PIECE magazine, vols. 6–21.
-// Illustration index by chapter/volume:
-// https://hebochans.com/one-piece-devil-fruits-picture-book/2/
-// https://one-piecewiki.com/wiki/devil-fruit/
 // Unkeyed fruits keep the separate interpretation label and seeded model.
 const entries=[]
 function add(kind,name,study,holders,style){
   const id=kind+'-'+name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')
   const history=holders.split('|').map(row=>{
     const [owner,start=0,end=Infinity]=row.split('@')
-    return {owner,start:+start,end:+end}
+    // The voyage stop marks story context, not a calendar date.
+    const relation=name==='Nidai Kitetsu'&&owner==='Monkey D. Luffy'?'Temporary use':
+      name.endsWith('· Seiryu')&&owner==='Kaido'?'Last known user':
+      Number.isFinite(+end)?'Past holders':'Current holders'
+    return {owner,start:+start,end:+end,relation}
   })
   entries.push({id,name,label:name,kind,study,history,style,refs:[],appearances:[],related:[]})
 }
@@ -104,12 +104,11 @@ Maki:Raizo
 Shiku:Doc Q@33
 Wapu:Van Augur@33
 Riki:Jesus Burgess@33
-Nomi:Dr. Vegapunk
+Nomi:Dr. Vegapunk@0@34
 Shima:Avalo Pizarro@33
 Gabu:Vasco Shot@33
 Deka:Sanjuan Wolf
 Muchi:Kujaku
-Gunyo:Prince Grus
 Nori:Bluegrass
 Tsutsu:Urban
 Iku:Biblo
@@ -117,6 +116,7 @@ Aro:Gunko
 Iba:Sommers
 Unnamed-(damage-conversion):Urouge
 `)
+fruits('Unknown type', 'Gunyo:Prince Grus')
 fruits('Logia',`
 Moku:Smoker:moku
 Suna:Crocodile:suna
@@ -172,7 +172,7 @@ fruits('Mythical Zoan',`
 Hito Nika:Monkey D. Luffy:gomu
 Tori Phoenix:Marco:phoenix
 Hito Daibutsu:Sengoku
-Uo Seiryu:Kaido@0@33:uo
+Uo Seiryu:Kaido:uo
 Inu Kyubi no Kitsune:Catarina Devon@32
 Hebi Yamata no Orochi:Kurozumi Orochi@0@33:hebi
 Hito Onyudo:Onimaru
@@ -203,8 +203,13 @@ add('sword','Soul Solid','Cane sword','Brook@26','497a9b cane')
 add('sword','Funkfreed','Elephant sword','Spandam','cf8047 saber')
 add('sword','Napoleon','Homie','Charlotte Linlin','ee9dba saber')
 add('sword','Raiu','Nodachi','Shiryu','8f2936 nodachi')
-add('sword','Gram','Greatsword','Imu@34','351d4c great')
+add('sword','Gram','Saber','Imu@34','351d4c great')
 add('sword','Flower Room saber','Unnamed saber','Imu@31','38334a saber')
+// No published design or class. A wiki record does not imply a rendered fruit.
+entries.push({id:'fruit-akuma-no-mi',name:'Akuma no Mi',label:'Akuma no Mi',kind:'fruit',
+  textOnly:true,study:'Unknown type',refs:[],appearances:[],related:[],
+  history:[{owner:'Imu',start:33,end:Infinity,relation:'Current holders'}]})
+export const holderRelations=['Current holders','Last known user','Temporary use','Past holders']
 export const devilFruits=entries.filter(item=>item.kind==='fruit')
 devilFruits.find(item=>item.name.endsWith('· Nika')).alias='Gomu Gomu no Mi'
 export const swords=entries.filter(item=>item.kind==='sword')
@@ -217,7 +222,7 @@ export function possessions(name,stop,id){
   // retain that equipment during retrospective appearances.
   const finalStop={'Portgas D. Ace':24,'Edward Newgate':24,'Kozuki Oden':0,'Gol D. Roger':0,
     'Kozuki Toki':0,'Mother Carmel':0,'Donquixote Rosinante':0,Kuina:0,Ryuma:20,
-    Absalom:20,Monet:28,Smiley:28,Kanjuro:32,'Kurozumi Orochi':32}
+    Absalom:20,Monet:28,Smiley:28,'Dr. Vegapunk':33,Kanjuro:32,'Kurozumi Orochi':32}
   stop=Math.min(stop??34,finalStop[name]??Infinity)
   function has(item){
     if(id===53&&name==='Roronoa Zoro')return item.name==='Wado Ichimonji'
