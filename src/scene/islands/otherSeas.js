@@ -51,7 +51,7 @@ export const otherSeas={
     if(detail)for(let j=0;j<5;j++)ball(.362+j*.051,.182,.014-.013*Math.sin(j),.031,.02,.025,stone)
   },
   // Germa Kingdom
-  36({detail,box,ball,drum,rim,tower,castle,flag,arch}){
+  36({detail,box,ball,drum,rim,tower,castle,flag,arch,beam}){
     for(const i of [-1,1]){
       ball(i*.507,.149,0,.382,.39,.39,0xd0985d)
       for(const side of [-1,1]){
@@ -88,15 +88,33 @@ export const otherSeas={
     // Smaller castle ships lock into the rear of the floating kingdom.
     for(const side of [-1,1]){
       const x=side*.382
-      ball(x,.155,-.713,.302,.287,.292,0xb5804c)
-      ball(x,.146,-1.052,.133,.137,.161,0x94a972)
+      ball(x,.155,-.813,.302,.287,.292,0xb5804c)
+      ball(x,.146,-1.152,.133,.137,.161,0x94a972)
       for(const d of [-1,1]){
-        drum(x+d*.054,.201,-1.135,.013,.157,leaf)
-        ball(x+d*.054,.361,-1.135,.033,.026,.031,ink)
+        drum(x+d*.054,.201,-1.235,.013,.157,leaf)
+        ball(x+d*.054,.361,-1.235,.033,.026,.031,ink)
       }
-      box(x,.424,-.704,.54,.093,.554,ink)
-      box(x,.481,-.704,.534,.029,.546,chalk)
-      castle(x,-.711,.491,.492,side<0?0x365648:0x743838,snow)
+      box(x,.424,-.804,.54,.093,.554,ink)
+      box(x,.481,-.804,.534,.029,.546,chalk)
+      castle(x,-.811,.491,.492,side<0?0x365648:0x743838,snow)
+    }
+    // Three narrow connections across otherwise open water.
+    for(const side of [-1,1]){
+      const x=side*.51
+      for(let j=0;j<5;j++)box(x,.49+.012*j,-.574+j*.041,.152,.025,.044,wood)
+      for(const d of [-1,1]){
+        const u=x+d*.073
+        beam([u,.551,-.58],[u,.61,-.397],.008,gold)
+        for(let j=0;j<3;j++)drum(u,.49+j*.024,-.574+j*.082,.009,.069,ink)
+      }
+    }
+    box(0,.466,.498,.456,.088,.364,ink)
+    box(0,.519,.498,.454,.022,.361,chalk)
+    drum(0,.53,.527,.116,.008,0x829abb,.116,8)
+    rim(0,.54,.527,.099,.009,gold)
+    for(const d of [-1,1]){
+      box(.205*d,.559,.526,.026,.065,.285,stone)
+      if(detail)for(let j=0;j<5;j++)box(.205*d,.603,.41+j*.059,.031,.035,.031,snow)
     }
   },
   // Flevance
