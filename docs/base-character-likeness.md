@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 18 needs correction · 447 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 19 needs correction · 446 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -92,7 +92,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 7 | Yasopp | `person-yasopp` | [study](https://one-piecewiki.com/wiki/yasopp/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 8 | Lord of the Coast | `animal-lordofthecoast` | [study](https://one-piecewiki.com/wiki/lord-of-the-coast/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 8 | Lord of the Coast | `animal-lordofthecoast` | [study](https://one-piecewiki.com/wiki/lord-of-the-coast/) | needs correction | Slanted red eyes, dark brow and projecting muzzle | Brown hide, blue and ivory stripe | Head width 85/222 of render height | Paired lateral fangs and striped fan | Arched neck, raised tail, grounded coil | Grin, creases, water streaks and tip differ. Lower coil unseen | [record](likeness-lord-of-the-coast.md) |
 | pending |  |  |  |  |  |  |  |
 | 9 | Roronoa Zoro | `person-roronoazoro` | [study](https://one-piecewiki.com/wiki/roronoa-zoro/) | accepted by user |  |  |  |  |  |  |  |
 | pending |  |  |  |  |  |  |  |

@@ -20,7 +20,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 62 | [Laboon](base-character-likeness.html#62) | 2 | 0 | 2 | needs correction |
 | 69 | [Igaram](base-character-likeness.html#69) | 2 | 0 | 2 | needs correction |
 | 357 | [Kaido](base-character-likeness.html#357) | 0 | 2 | 2 | needs correction |
-| 8 | [Lord of the Coast](base-character-likeness.html#8) | 1 | 1 | 1 | pending |
+| 8 | [Lord of the Coast](base-character-likeness.html#8) | 1 | 1 | 1 | needs correction |
 | 70 | [Miss Monday](base-character-likeness.html#70) | 1 | 1 | 1 | pending |
 | 216 | [Magellan](base-character-likeness.html#216) | 2 | 0 | 1 | pending |
 | 320 | [Charlotte Katakuri](base-character-likeness.html#320) | 1 | 1 | 1 | pending |
