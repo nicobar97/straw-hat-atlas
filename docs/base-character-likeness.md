@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 26 needs correction · 439 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 27 needs correction · 438 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -468,7 +468,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 195 | Killer | `person-killer` | [study](https://one-piecewiki.com/wiki/killer/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 196 | Jewelry Bonney | `person-jewelrybonney` | [study](https://one-piecewiki.com/wiki/jewelry-bonney/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 196 | Jewelry Bonney | `person-jewelrybonney` | [study](https://one-piecewiki.com/wiki/jewelry-bonney/) | needs correction | Angry brows, cheek stud, pink strands and green cap | Brown jacket, full trousers and high-neck white shirt | Seated cap to chin 79/258 vs 105/470 | Cap stripes, gold rosettes, ruffled boot tops | Seated with hand behind head, feet at zero | Adapted clothing, wide knees, head size, raised hand and fur differ | [record](likeness-jewelry-bonney.md) |
 | pending |  |  |  |  |  |  |  |
 | 197 | Capone Bege | `person-caponebege` | [study](https://one-piecewiki.com/wiki/capone-bege/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

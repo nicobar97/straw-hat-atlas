@@ -1,3 +1,4 @@
+import {seatedBonney} from './seated-bonney.js'
 import {sides,around} from '../shapes.js'
 import {joint,form,sweep,fist,shoe,ink,brass,mix} from './sculpt.js'
 import {face} from './faces.js'
@@ -99,6 +100,7 @@ function arms(p,parts,key,s,floor){
 }
 
 export function bonney(p,parts,key){
+  if(key==='base')return seatedBonney(p,parts)
   const child=key==='child',old=key==='elder',buff=key==='distorted',nika=key==='nika'
   const lower=p.group('Legs'),legs=parts(lower)
   const ratio=child?.66:old?.711:.911
