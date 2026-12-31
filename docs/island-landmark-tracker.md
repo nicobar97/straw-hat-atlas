@@ -2,9 +2,9 @@
 
 Pass `landmarks-v3` covers the 44 red and orange models from the [landmark audit](island-landmark-audit.md). Skypiea and the other 19 models are outside this pass. Shared return visits use the same model.
 
-**29 of 44 models edited · 15 remaining · 0 fully verified**
+**30 of 44 models edited · 14 remaining · 0 fully verified**
 
-Next model is row 30, Wano Country (ID 32). Run `npm run catalog -- show 32` to resume.
+Next model is row 31, Ohara (ID 35). Run `npm run catalog -- show 35` to resume.
 
 Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own commit. The audit lists references and the previous appearance. Distances, hidden facades and small structures are interpreted at miniature scale. District camera additions are separate. Open the model links with `npm run dev` running.
 
@@ -53,7 +53,7 @@ Initial checkpoint `4771b52` covers rows 1–27. Each later model has its own co
 | 27 | Checking | [Rusukaina](http://localhost:4187/reference/#25) | Exposed the safe tree’s branching trunk and roots above an open sandy training hollow. |
 | 28 | Checking | [Punk Hazard](http://localhost:4187/reference/#28) | Connected the Third Research Institute halls to an armored double gate and cut a service path toward the lake. |
 | 29 | Checking | [Dressrosa](http://localhost:4187/reference/#29) | Raised a street over a cutaway trading port with a blue glass SMILE factory dome. The harbor section is interpretive and leaves the arena moat clear. |
-| 30 | Planned | [Wano Country](http://localhost:4187/reference/#32) | The national layout works. Add recognizable local stops such as the Oden Castle ruins in Kuri and the industrial works by Udon’s quarry. Keep submerged Old Wano separate from present-day streets. |
+| 30 | Checking | [Wano Country](http://localhost:4187/reference/#32) | Replaced the Kuri furnaces with a broken castle foundation behind the torii and moved industrial stacks to Udon’s quarry edge. |
 | 31 | Planned | [Ohara](http://localhost:4187/reference/#35) | Show the library entrance and a lake beside the tree. Leave the book salvage and destruction to a separate period. The current canopy hides most of the ground. |
 | 32 | Planned | [Germa Kingdom](http://localhost:4187/reference/#36) | Make the joining decks, gangways and central court readable so the kingdom looks assembled from ships. Keep open seams between the outer hulls. |
 | 33 | Planned | [Flevance](http://localhost:4187/reference/#37) | Distinguish Law’s family hospital among the pale houses. Use the intact city before the fire. The location of the hospital within the town needs a reference. |

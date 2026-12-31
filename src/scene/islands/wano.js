@@ -100,18 +100,17 @@ export function wanoProvinces({detail,drum,box,ball,bend,beam,tree,house}){
     drum(kx+.133*Math.sin(a),floor,kz+.12*Math.cos(a),.018,.012+i%3*.006,stone,.01,6)
   }
 
-  // Kuri. A torii on the green edge looks out toward the furnaces.
+  // Kuri. A torii on the green edge frames the remains of Oden Castle.
   const [cx,cz]=provinces.Kuri
   for(const side of [-1,1]){
-    const x=cx+.055*side,z=cz-.039
-    drum(x,floor,z,.058,.069,0x65555a,.046,8)
-    for(let i=-1;i<=1;i++){
-      const u=x+i*.028,h=.094+side*.021+i*.011
-      drum(u,.71,z,.013,h,0x433846,.009,7)
-      if(detail)drum(u,.706+h,z,.014,.013,stone,.014,7)
-    }
+    const x=cx+.063*side,z=cz-.039
+    box(x,.685,z,.032,.089,.128,stone)
+    box(x,.751,z-.043,.018,side>0?.061:.106,.019,ink)
+    if(detail)box(x,.74,z+.038,.041,.018,.069,ink,0,side*.35)
     box(cx+side*.041,.69,cz+.067,.012,.104,.013,tile)
   }
+  box(cx,.659,cz-.039,.12,.038,.128,0x796568)
+  box(cx,.701,cz-.093,.114,.054,.024,stone)
   box(cx,.727,cz+.067,.126,.012,.013,tile)
   box(cx,.751,cz+.067,.142,.016,.018,ink)
   tree(cx-.088,cz+.033,.27,floor)
@@ -154,6 +153,13 @@ export function wanoProvinces({detail,drum,box,ball,bend,beam,tree,house}){
 
   // Udon. A terraced quarry, cut blocks and a walled work yard.
   const [ux,uz]=provinces.Udon
+  box(ux,.686,uz+.117,.184,.094,.069,0x614d43)
+  for(let j=-1;j<=1;j++){
+    const x=ux+j*.061,h=.112+j*.028
+    drum(x,.732,uz+.117,.023,h,0x433846,.016,8)
+    if(detail)drum(x,.724+h,uz+.117,.019,.012,tile)
+    box(x,.683,uz+.153,.037,.04,.008,gold)
+  }
   for(let row=0;row<3;row++)for(let j=0;j<6;j++){
     const a=(j-2.5)*.49,r=.107+row*.026
     box(ux+Math.sin(a)*r,.646+row*.018,uz-Math.cos(a)*r,.064+row*.012,.029+row*.036,.037,
