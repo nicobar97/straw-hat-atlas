@@ -1,3 +1,4 @@
+import {rayleigh} from './rayleigh.js'
 import {bonClay} from './bon-clay.js'
 import {standingVivi} from './vivi.js'
 import {standingKuma} from './kuma.js'
@@ -519,6 +520,7 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Silvers Rayleigh')return rayleigh(parent,d)
   if(d.basePose&&d.name==='Bon Clay')return bonClay(parent,d)
   if(d.basePose&&d.name==='Nefertari Vivi')return standingVivi(parent,d)
   if(d.basePose&&d.name==='Bartholomew Kuma')return standingKuma(parent,d)

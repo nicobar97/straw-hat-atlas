@@ -13,7 +13,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 75 | [Brogy](base-character-likeness.html#75) | 3 | 0 | 3 | needs correction |
 | 98 | [Bon Clay](base-character-likeness.html#98) | 2 | 1 | 2 | needs correction |
 | 131 | [Foxy](base-character-likeness.html#131) | 2 | 1 | 1 | needs correction |
-| 181 | [Silvers Rayleigh](base-character-likeness.html#181) | 2 | 0 | 6 | pending |
+| 181 | [Silvers Rayleigh](base-character-likeness.html#181) | 2 | 0 | 6 | needs correction |
 | 16 | [Buggy](base-character-likeness.html#16) | 1 | 1 | 5 | pending |
 | 143 | [Kaku](base-character-likeness.html#143) | 1 | 1 | 4 | pending |
 | 202 | [Borsalino](base-character-likeness.html#202) | 1 | 1 | 3 | pending |

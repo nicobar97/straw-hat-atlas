@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 11 needs correction · 454 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 12 needs correction · 453 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -438,7 +438,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 180 | Bartholomew Kuma | `person-bartholomewkuma` | [study](https://one-piecewiki.com/wiki/bartholomew-kuma/) | needs correction | Curls and lenses need refinement | Spotted trousers and zip coat | Reduced head and stance | Cap and emblem rebuilt | Lowered hands | Rear missing | [record](likeness-kuma.md) |
 | pending |  |  |  |  |  |  |  |
-| 181 | Silvers Rayleigh | `person-silversrayleigh` | [study](https://one-piecewiki.com/wiki/silvers-rayleigh/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 181 | Silvers Rayleigh | `person-silversrayleigh` | [study](https://one-piecewiki.com/wiki/silvers-rayleigh/) | needs correction | White beard and scar revised | Hooded cloak rebuilt | Head reduced | Rims need refinement | Crossed forearms | Feet cropped | [record](likeness-rayleigh.md) |
 | pending |  |  |  |  |  |  |  |
 | 182 | Shakuyaku | `person-shakuyaku` | [study](https://one-piecewiki.com/wiki/shakuyaku/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
