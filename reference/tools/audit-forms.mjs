@@ -9,7 +9,7 @@ async function read(path){
   try{return JSON.parse(await readFile(dir+path,'utf8'))}
   catch(err){if(err.code!=='ENOENT')throw err;return {}}
 }
-const sources=await read('sources.json'),previous=await read('transformation-review.json')
+const previous=await read('transformation-review.json')
 for(const name of transformationNames)assert(Object.hasOwn(designs,name),name)
 const report={}
 let ready=0,pending=0
@@ -19,7 +19,7 @@ for(const name of Object.keys(designs)){
   assert.equal(new Set(forms.map(x=>x.label)).size,forms.length,name)
   for(const row of forms)assert(row.description&&/^[a-z0-9]+$/.test(row.key),name)
   const prior=previous[name]??{}
-  report[name]={...prior,sources:[...new Set([...(prior.sources??[]),sources[name]?.page,profileFor(name),...(official[name]??[])].filter(Boolean))],
+  report[name]={...prior,sources:[...new Set([profileFor(name),...(official[name]??[])].filter(Boolean))],
     era:prior.era??'Through Elbaph (screening)',forms,registered:keys,pending:queue,
     verified:(prior.verified??[]).filter(key=>keys.includes(key)),renders:prior.renders??[],
     note:notes[name]??null,question:research.has(name)?notes[name]:null,

@@ -21,8 +21,9 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     p.on('response',res=>{if(res.status()>=400)errors.push(res.url())})
     const section=async key=>{
       const selector='[data-section="'+key+'"]'
+      if(await p.isVisible('#browse'))await p.click('#browse')
       await p.click(selector)
-      await p.waitForSelector(selector+'[aria-current]')
+      await p.waitForSelector(selector+'[aria-current]',{state:'attached'})
     }
     const entry=id=>p.click('nav [href="#'+id+'"]')
     const model=id=>p.waitForSelector('.stage canvas[data-model="'+id+'"]')

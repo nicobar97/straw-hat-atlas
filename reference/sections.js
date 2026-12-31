@@ -1,6 +1,7 @@
+import {holderRelations} from '../src/data/treasures.js'
 import {thumbnail} from '../src/viewer/thumbnail.js'
 import {shipNotes} from '../src/catalog/ship-notes.js'
-import {topics,connections,deckFor,citations,islandNotes} from '../src/catalog/wiki.js'
+import {topics,connections,deckFor,citations,hakiCitations,wikiRecord,islandNotes} from '../src/catalog/wiki.js'
 import {shipsAt} from '../src/catalog/island-ships.js'
 import {cascade} from '../src/ui/motion.js'
 import {createIcons,MapPin,Users,PawPrint,Compass,Apple,Swords,Ship,Flag,Sparkles,Zap,Shirt,Clapperboard} from 'lucide'
@@ -9,9 +10,10 @@ import {places} from '../src/data/places.js'
 import {categories,subgroups,groupOptions} from '../src/ui/character-groups.js'
 import {lore} from '../src/data/lore.js'
 import {characterFor,normalize} from '../src/data/lore-search.js'
-import {placeCopy,placeName,t} from '../src/i18n/index.js'
+import {locale,placeCopy,placeName,t} from '../src/i18n/index.js'
 
 const groups={...originalGroups,...topics}
+const birthday=new Intl.DateTimeFormat(locale,{month:'short',day:'numeric',timeZone:'UTC'})
 const $=selector=>document.querySelector(selector)
 function showMemberships(entry){
   for(const {category,label} of memberships.get(entry.name)){
@@ -25,7 +27,7 @@ function showMemberships(entry){
       groupOptions($('#subgroup'),$('#category').value,active?'':label)
       $('#filter').value=''
       $('#query').value=''
-      listEntries(entry)
+      $('#memberships').dispatchEvent(new Event('filter-change'))
       $('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'})
     }
     $('#memberships').append(button)
@@ -56,22 +58,37 @@ export function sectionLinks(){
   }
   locationFilters=Array.from($('#filter').options)
   const icons={places:'map-pin',people:'users',animals:'paw-print',regions:'compass',ships:'ship',fruits:'apple',swords:'swords',groups:'flag',forms:'sparkles',techniques:'zap',outfits:'shirt',scenes:'clapperboard'}
-  for(const key of Object.keys(icons)){
-    const title=key==='places'?'Places':groups[key].title
-    const a=document.createElement('a')
-    a.href='#'+key
-    a.textContent=t(title)
-    const icon=document.createElement('i')
-    icon.dataset.lucide=icons[key]
-    a.prepend(icon)
-    a.dataset.section=key
-    $('#sections').append(a)
+  const families={
+    World:['places','regions','animals'],
+    Characters:['people','groups'],
+    Powers:['fruits','forms','techniques'],
+    Equipment:['ships','swords','outfits'],
+    Story:['scenes']
+  }
+  for(const [family,keys] of Object.entries(families)){
+    const row=document.createElement('div')
+    const heading=document.createElement('strong')
+    heading.textContent=t(family)
+    row.append(heading)
+    $('#sections').append(row)
+    for(const key of keys){
+      const title=key==='places'?'Places':groups[key].title
+      const a=document.createElement('a')
+      a.className='ui-filter'
+      a.href='#'+key
+      a.textContent=t(title)
+      const icon=document.createElement('i')
+      icon.dataset.lucide=icons[key]
+      a.prepend(icon)
+      a.dataset.section=key
+      row.append(a)
+    }
   }
   createIcons({icons:{MapPin,Users,PawPrint,Compass,Apple,Swords,Ship,Flag,Sparkles,Zap,Shirt,Clapperboard}})
 }
 export function selectSection(key){
   const isPlace=key==='places'
-  for(const a of $('#sections').children){
+  for(const a of document.querySelectorAll('#sections a')){
     if(a.dataset.section===key)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   }
@@ -80,8 +97,8 @@ export function selectSection(key){
   $('.filters h2 svg').replaceWith($('#sections [aria-current] svg').cloneNode(true))
   $('nav').ariaLabel=t(isPlace?'Locations':groups[key].title)
   $('#query').value=''
-  $('#query').placeholder=t(isPlace?'Islands or characters':groups[key].title)
-  $('#query').ariaLabel=t(isPlace?'Search locations, characters and subjects':groups[key].title)
+  $('#query').placeholder=t('Search all sections')
+  $('#query').ariaLabel=t('Search all sections')
   const filter=$('#filter')
   $('#people-filters').hidden=key!=='people'
   if(key==='people'){
@@ -122,8 +139,8 @@ export function listEntries(entry){
       if(entry.section==='people'&&![...item.appearances,...item.related].some(p=>p.region===filter))continue
       if(filter==='sea'&&!item.model||filter==='named'&&!item.animal||filter==='kings'&&!item.seaKing)continue
     }
-    const names=[...item.keywords??[],item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
-    if(item.history)names.push(item.study,...item.history.map(h=>h.owner),item.alias)
+    const names=[...item.keywords??[],wikiRecord(item)?.title,item.name,item.label,item.waters,item.region,item.waters&&t(item.waters),item.region&&t(item.region)]
+    if(item.history)names.push(item.study,...item.relations.map(h=>h.owner),item.alias)
     if(deckFor(item))names.push(item.alias,...deckFor(item))
     if(term&&affiliations){
       for(const {label,category} of affiliations)names.push(label,t(label),category,t(category))
@@ -198,13 +215,19 @@ export function describe(entry){
     return '/?place='+(stop??owner.appearances[0]??owner.related[0]).id
   }
   if(entry.history){
-    for(const [label,past] of [['Current holders',false],['Past holders',true]]){
-      const rows=entry.history.filter(h=>(h.end!==Infinity)===past)
-      groupLinks(label,rows.map(h=>({...h,id:cast.get(h.owner)?.id})),
-        h=>cast.get(h.owner)?.label??h.owner,h=>h.start?placeName(places[h.start]):'')
+    for(const label of holderRelations){
+      const rows=entry.relations.filter(h=>h.relation===label)
+      groupLinks(label,rows.map(h=>({...h,id:cast.get(h.owner)?.id??places.find(p=>p.name===h.owner)?.id})),
+        h=>h.owner==='Ryuma'?wikiRecord(cast.get(h.owner)).title:cast.get(h.owner)?.label??t(h.owner),h=>{
+          const start=h.start?placeName(places[h.start]):''
+          const end=h.end>1&&Number.isFinite(h.end)?placeName(places[h.end]):''
+          return start&&end?start+' → '+end:start
+        })
     }
-    const person=entry.history.map(h=>cast.get(h.owner)).find(Boolean)
-    return '/?place='+(person?.appearances[0]?.id??0)
+    const holder=entry.history.find(h=>h.relation==='Current holders')??entry.history.at(-1)
+    const person=cast.get(holder.owner)
+    const stop=holder.start||person?.appearances[0]?.id
+    return stop==null?'/':'/?place='+stop
   }
   if(deckFor(entry)){
     groupLinks('Deck crew',deckFor(entry).map(name=>cast.get(name)).filter(Boolean),p=>p.label,()=>entry.name)
@@ -227,13 +250,14 @@ export function describe(entry){
     groupLinks('Related places',entry.related,placeName,storyTitle)
   }
   if(entry.character)for(const [title,rows] of connections(entry)){
-    groupLinks(title,rows,e=>e.label,e=>e.stop?placeName(e.stop):t(e.category??''))
+    groupLinks(title,rows,e=>e.label,e=>e.stop?placeName(e.stop):t(e.relations?.find(h=>h.owner===entry.name)?.relation??e.category??''))
   }
   return '/?place='+destination.id
 }
 
 export function fieldNotes(entry,visit){
   const box=$('#field-notes')
+  $('.article-index')?.remove()
   box.replaceChildren()
   const subject=entry.owner??entry
   const note=entry.note??islandNotes[entry.id]??shipNotes[entry.key]
@@ -241,7 +265,10 @@ export function fieldNotes(entry,visit){
     const text=document.createElement('p')
     const heading=document.createElement('strong')
     heading.textContent=t('Model notes')
-    text.append(heading,note)
+    const body=document.createElement('span')
+    body.lang='en'
+    body.textContent=note
+    text.append(heading,body)
     box.append(text)
   }
   if(entry.stop&&!note){
@@ -252,18 +279,39 @@ export function fieldNotes(entry,visit){
     text.append(link,' · ',placeCopy(entry.stop).story??entry.stop.story)
     box.append(text)
   }
+  if(entry.owner||entry.textOnly){
+    const status=document.createElement('strong')
+    status.textContent=t(entry.textOnly?'Article only':'Current 3D model')
+    box.prepend(status)
+  }
   const links=citations(subject)
+  if(!entry.owner)for(const [url,label] of hakiCitations(entry))links.set(url,label)
   if(links.size){
     const row=document.createElement('div')
     const heading=document.createElement('strong')
-    heading.textContent=t('Sources')
+    heading.textContent=t(entry.owner||wikiRecord(subject).context?'Related':'Sources')
+    const record=wikiRecord(subject)
+    if(!entry.owner){
+      if(record.chapter!=null){
+        const chapter=document.createElement('span')
+        chapter.textContent=t('First listed chapter')+' · '+record.chapter
+        chapter.textContent+=' ('+t('Includes covers and early appearances')+')'
+        row.append(chapter)
+      }
+      if(record.birthday){
+        const born=document.createElement('span')
+        born.textContent=t('Birthday')+' · '+birthday.format(new Date('2000-'+record.birthday))
+        row.append(born)
+      }
+    }
     row.append(heading)
     for(const [url,name] of links){
       const a=document.createElement('a')
       a.href=url
       a.target='_blank'
       a.rel='noopener noreferrer'
-      a.textContent=name+' · '+new URL(url).hostname+' ↗'
+      a.textContent=name+' · Fandom ↗'
+      a.title=t('Revision')+' '+new URL(url).searchParams.get('oldid')
       row.append(a)
     }
     box.append(row)
@@ -271,19 +319,23 @@ export function fieldNotes(entry,visit){
   if(entry.character){
     const blocks=[...$('#connections').children]
     if(blocks.length>2){
-      const index=document.createElement('div')
+      const index=document.createElement('details')
       index.className='article-index'
+      const summary=document.createElement('summary')
+      summary.textContent=t('Contents')
+      index.append(summary)
       for(const block of blocks){
         const button=document.createElement('button')
         button.textContent=block.firstChild.textContent
         button.onclick=()=>{
+          index.open=false
           block.firstChild.tabIndex=-1
           block.firstChild.focus({preventScroll:true})
           block.scrollIntoView({block:'start'})
         }
         index.append(button)
       }
-      box.append(index)
+      box.before(index)
     }
   }
   if(visit){
@@ -294,5 +346,44 @@ export function fieldNotes(entry,visit){
       groupLinks(topic.title,topic.items.filter(e=>e.stop===visit),e=>e.label,e=>e.owner.label)
     }
     $('.lore').after($('#connections'))
+  }
+}
+
+// Search canonical titles and aliases across the directory. The regular list
+// below remains scoped to the current section and its filters.
+export function globalSearch(sites,clear){
+  const index=[]
+  function add(item,label,section){
+    const names=[label,item.name,item.alias,wikiRecord(item)?.title].filter(Boolean).map(normalize)
+    index.push({item,label,section,names})
+  }
+  for(const p of sites)add(p,placeName(p),'Places')
+  for(const {items,title} of Object.values(groups))for(const item of items)add(item,item.label,title)
+  const panel=$('#other-results')
+  const reset=document.createElement('button')
+  reset.textContent=t('Clear filters')
+  reset.onclick=clear
+  return query=>{
+    const term=normalize(query)
+    panel.hidden=!query.trim()
+    panel.replaceChildren()
+    if(panel.hidden)return
+    const person=characterFor(query)
+    const matches=[]
+    for(const row of index){
+      const {names,item}=row
+      if(!term||!names.some(n=>n.includes(term))&&item.name!==person)continue
+      const rank=names.includes(term)||item.name===person?0:names.some(n=>n.startsWith(term))?1:2
+      matches.push({...row,rank})
+    }
+    panel.append(reset)
+    for(const {item,label,section,rank} of matches.sort((a,b)=>a.rank-b.rank).slice(0,8)){
+      const a=document.createElement('a')
+      a.href='#'+item.id
+      a.textContent=label+' · '+t(section)+(item.owner?' · '+item.owner.label:'')
+      if(!rank)a.dataset.exact=''
+      panel.append(a)
+    }
+    if(!matches.length&&!$('#entries a'))panel.append(t('No results'))
   }
 }

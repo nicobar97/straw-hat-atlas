@@ -15,12 +15,13 @@ import {escapeText} from './escape.js'
 export {escapeText}
 
 function sourceLabel(url){
-  const [,kind,slug]=new URL(url).pathname.split('/')
-  if(kind==='chapters')return t('Chapter {number}',{number:slug.replace('one-piece-','')})
-  const title=slug.replaceAll('-',' ').replace(/\b[a-z]/g,s=>s.toUpperCase()).replace('Sbs','SBS')
-  const place=places.find(p=>p.name.toLowerCase()===title.toLowerCase())
-  const name=place?placeName(place):title
-  return kind==='arcs'?t('{name} Arc',{name}):name
+  const title=decodeURIComponent(new URL(url).pathname.slice('/wiki/'.length)).replaceAll('_',' ')
+  if(title.startsWith('Chapter '))return t('Chapter {number}',{number:title.slice(8)})
+  const arc=title.endsWith(' Arc')
+  const base=arc?title.slice(0,-4):title
+  const place=places.find(p=>p.name===base)
+  const name=place?placeName(place):base
+  return arc?t('{name} Arc',{name}):name
 }
 
 export function readingLabel(reading){

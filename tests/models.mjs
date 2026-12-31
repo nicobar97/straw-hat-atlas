@@ -51,8 +51,10 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await p.waitForSelector('.stage canvas[data-model]')
     await p.click('#models-link')
     await p.waitForSelector('.card')
+    assert.equal(await count(),collections.length)
+    await p.uncheck('#subjects')
     assert.equal(await count(),models.length)
-    assert.equal(await p.innerText('#result-count'),'Groups '+collections.length+' · Appearances '+models.length)
+    assert.equal(await p.innerText('#result-count'),'Subjects '+collections.length+' · Appearances '+models.length)
     await p.check('#compact')
     const compactCount=await count()
     const size=async()=>Number(await p.innerText('#grid-reset'))
@@ -266,7 +268,8 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     }
     await p.click('[data-type=animals]')
     const animals=collections.filter(group=>group.base.type==='animals')
-    assert.deepEqual(await p.locator('.character h2').allTextContents(),animals.map(group=>group.base.label))
+    // A fresh deep link uses one card per subject. Expansion actions live alongside the name.
+    assert.deepEqual(await p.locator('.character h2 > span').allTextContents(),animals.map(group=>group.base.label))
     assert.ok(await fits())
     assert.ok(await p.evaluate(()=>{
       const rows=new Map()

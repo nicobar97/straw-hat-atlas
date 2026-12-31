@@ -25,7 +25,7 @@ function resolveSite(value) {
 }
 function checkSource(s) {
   requireValue(sites.some(p=>p.id===s.id) && kinds.includes(s.kind) && s.name.trim() &&
-    https(s.url) && https(s.page) && s.width>0 && s.height>0 &&
+    (s.localOnly?s.url===null&&s.page===null:https(s.url)&&https(s.page)) && s.width>0 && s.height>0 &&
     /^[a-f0-9]{16}\.(png|webp|jpeg)$/.test(s.file) && s.file.startsWith(s.sha256.slice(0,16)),
     'Invalid reference '+s.file)
 }

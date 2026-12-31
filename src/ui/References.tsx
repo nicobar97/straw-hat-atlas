@@ -2,6 +2,8 @@ function ReferenceDirectory() {
   return (
     <>
       <aside>
+        <div id="other-results" hidden></div>
+        <button id="browse" aria-controls="sections" aria-expanded="false" data-i18n="">Browse sections</button>
         <div id="sections" role="group" aria-label="Reference sections" data-i18n-attrs="aria-label"></div>
         <div className="filters">
           <h2>
@@ -24,6 +26,7 @@ function ReferenceDirectory() {
             Full list
           </button>
         </div>
+        <button id="reset-directory" data-i18n="">Clear filters</button>
         <nav id="entries" aria-label="Locations" data-i18n-attrs="aria-label"></nav>
       </aside>
     </>
@@ -127,6 +130,7 @@ export default function References() {
           </a>
         </div>
         <div id="visits" aria-label="Story visits" data-i18n-attrs="aria-label"></div>
+        <div id="reading-mode"></div>
         <div id="memberships" role="group" aria-label="Character groups" data-i18n-attrs="aria-label"></div>
         <section id="field-notes"></section>
         <ModelStudies />

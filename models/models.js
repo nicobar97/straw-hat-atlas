@@ -50,15 +50,25 @@ export function mount(){
   createIcons({icons:{Map:MapIcon,BookOpen,Box,Languages,Search,ChevronLeft,ChevronRight,X,Users,Apple,Swords,Ship,PawPrint,MapPin,LayoutGrid,Plus,Minus,Play,Pause,Crown}})
 
   connectGridZoom(grid,$('#grid-zoom'))
-  const compact=$('#compact')
+  const compact=$('#compact'),subjects=$('#subjects')
+  function viewMode(){
+    const view=new URLSearchParams(location.search).get('view')
+    subjects.checked=view!=='all'&&view!=='compact'
+    compact.checked=view==='compact'
+  }
+  viewMode()
   const {cards,render,reveal:revealItem}=createGrid(grid,()=>filter(false))
   let results=[],gridURL
   function filter(reset=true){
     const q=query.value.trim(),mode=wardrobe.value
     const filtersState={q,type,wardrobe:mode}
-    saveFilters(filtersState)
+    saveFilters({...filtersState,view:subjects.checked?'':compact.checked?'compact':'all'})
     gridURL=location.href.split('#')[0]
     const data=filterModels(filtersState)
+    if(data.hits.size){
+      data.groups=data.groups.map(({base,entries})=>({base,entries:entries.filter(item=>data.hits.has(item))}))
+      data.total=data.groups.reduce((n,g)=>n+g.entries.length,0)
+    }
     for(const button of filters){
       const key=button.dataset.type
       button.setAttribute('aria-pressed',String(key===type))
@@ -66,8 +76,9 @@ export function mount(){
     }
     const canCollapse=!q&&!mode&&data.groups.some(group=>group.entries.length>1)
     compact.closest('label').hidden=!canCollapse
-    results=render(data,compact.checked&&canCollapse)
-    const label=type==='people'?'Characters':'Groups'
+    subjects.closest('label').hidden=!canCollapse
+    results=render(data,canCollapse&&(subjects.checked?'subjects':compact.checked))
+    const label=type==='people'?'Characters':'Subjects'
     const summary=t(label)+' '+data.groups.length
     $('#result-count').textContent=summary+' · '+t('Appearances')+' '+data.total
     reveal($('#result-count'))
@@ -75,7 +86,8 @@ export function mount(){
     $('#empty').hidden=!!results.length
     if(reset)window.scrollTo(0,0)
   }
-  compact.onchange=()=>filter()
+  compact.onchange=()=>{subjects.checked=false;filter()}
+  subjects.onchange=()=>{compact.checked=false;filter()}
   $('#clear-outfits').onclick=()=>{
     wardrobe.value=''
     filter()
@@ -89,7 +101,7 @@ export function mount(){
   }
 
   filter(false)
-  const showDialog=connectDialog({grid,query,dialog,getResults:()=>results,reveal:item=>{if(compact.checked)revealItem(item)}})
+  const showDialog=connectDialog({grid,query,dialog,getResults:()=>results,reveal:item=>{if(compact.checked||subjects.checked)revealItem(item)}})
 
   const animate=$('#animate')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -124,6 +136,7 @@ export function mount(){
     resume(changed){
       if(changed){
         const filters=readFilters(new URL(location.href))
+        viewMode()
         type=filters.type
         query.value=filters.q
         wardrobe.value=filters.wardrobe

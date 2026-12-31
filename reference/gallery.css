@@ -231,3 +231,14 @@ main .lore .cast-person button[data-figure] { border-radius: 0 8px 8px 0 }
   #entries.expanded a { white-space:normal; overflow-wrap:anywhere }
   #entries a { min-height:44px }
 }
+
+#reset-directory {
+  display:none;
+  align-self:flex-start;
+  min-height:var(--touch);
+  color:var(--accent);
+  font:var(--label);
+  padding-inline:var(--space-2);
+}
+aside:has(#entries:empty):has(#other-results[hidden]) #reset-directory { display:block }
+aside:has(#entries:empty) :is(#full-list,#entries) { display:none }

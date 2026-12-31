@@ -1,6 +1,7 @@
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {creatorLinks} from '../src/ui/creator.js'
-import {places,journey} from '../src/data/places.js'
+import {citations} from '../src/catalog/wiki.js'
+import {places,journey,modelId} from '../src/data/places.js'
 import {lore} from '../src/data/lore.js'
 import {cast,memberships} from '../src/catalog/index.js'
 import {models} from '../src/catalog/models.js'
@@ -46,18 +47,25 @@ ${canonical(path)}${description(summary)}
 
 const people=[...cast.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'))
 const forms=c=>Object.entries(formsFor(c.name))
+const sources=item=>[...citations(item)].map(([url,title])=>link(url,title+' · Fandom ↗')).join(' · ')
+const visitName=p=>p.name+([17,21].includes(p.id)?' · First visit':modelId(p.id)!==p.id?' · Return':'')
+const regions=[...new Set(journey.map(p=>p.region))]
 page('/guide/','Atlas guide','Follow the Straw Hats’ route and explore One Piece islands, characters and transformations.',`
 <p>Follow the crew from the East Blue to the New World. This guide contains story spoilers.</p>
-<h2>The voyage</h2><ol>${journey.map(p=>'<li>'+link(island(p),p.name)+'</li>').join('')}</ol>
+<h2>The voyage</h2>
+<nav>${regions.map(region=>link('#'+slug(region),region)).join(' ')}</nav>
+${regions.map(region=>'<h3 id="'+slug(region)+'">'+escape(region)+'</h3><ol>'+journey.filter(p=>p.region===region).map(p=>'<li value="'+(p.id+1)+'">'+link(island(p),visitName(p))+'</li>').join('')+'</ol>').join('')}
 <h2>Beyond the route</h2>${list(places.filter(p=>p.extra).map(p=>link(island(p),p.name)))}
 <h2>Transformations</h2>${list(people.filter(c=>forms(c).length).map(c=>link(person(c.name)+'#forms',c.name)))}
 <h2>Characters and companions</h2>${list(people.map(c=>link(person(c.name),c.name)))}`)
 
 for(const p of places){
   const story=lore[p.name]
-  page(island(p),p.name,p.story,`
+  page(island(p),visitName(p),p.story,`
   <small>${escape(p.region)} · ${escape(story.reading||'Story guide')}</small>
   <p>${escape(p.story)}</p><nav>${link('/?place='+p.id,'Show on map')} ${link('/reference/#'+p.id,'Open references')}</nav>
+  ${p.extra?'':'<nav>'+[journey[p.id-1],journey[p.id+1]].filter(Boolean).map(next=>link(island(next),(next.id<p.id?'← ':'')+visitName(next)+(next.id>p.id?' →':''))).join(' ')+'</nav>'}
+  <p>${sources(places[modelId(p.id)])}</p>
   <h2>${escape(story.title)}</h2>${story.events.map(e=>'<p>'+escape(e)+'</p>').join('')}
   ${story.characters?.length?'<h2>Characters</h2>'+list(story.characters.map(n=>link(person(n),n))):''}`)
 }
@@ -80,7 +88,9 @@ for(const c of people){
   page(person(c.name),c.name,summary,`
   <small>${escape(groups.join(' · ')||'One Piece')}</small>
   ${modelKeys.has(c.id)?'<p>'+link('/models/#'+c.id,'View 3D model')+'</p>':''}
+  ${c.stats?.bounty?.minimum?'<p>Bounty · At least '+c.stats.bounty.minimum.toLocaleString('en-US')+' berries</p>':''}
   ${c.stats?.bounty?.amount?'<p>Bounty · '+c.stats.bounty.amount.toLocaleString('en-US')+' berries</p>':''}
+  <p>${sources(c)}</p>
   ${variants.length?'<h2 id="forms">Transformations and techniques</h2>'+variants.join(''):''}
   ${section('Appearances',c.appearances)}${section('Related stories',c.related)}`)
 }

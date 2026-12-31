@@ -139,6 +139,54 @@ for key, height, bounty, types, guild, visits, local_amounts in stats:
     for cm, age, birth, reward in set(map(tuple, visits)):
         if cm not in measures or age not in ages or birth != row.get('birthday') or reward and reward not in amounts:
             errors.append(f'{key}: check crew record {cm}, {age}, {birth}, {reward}')
+
+# Current, former and artificial users are separate facts. Compare canonical
+# page titles so a localized alias cannot accidentally identify a namesake.
+equipment = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', """
+import {cast,groups} from './src/catalog/index.js'
+import {wikiRecord} from './src/catalog/wiki.js'
+console.log(JSON.stringify([...groups.fruits.items,...groups.swords.items].map(({id,kind,relations,study})=>[
+  id,kind,study.split(' · ')[0],relations.map(({owner,relation})=>[
+    cast.has(owner)?wikiRecord(cast.get(owner)).title:owner,relation
+  ])
+])))
+"""]))
+
+
+def linked_titles(raw):
+    return re.findall(r'\[\[([^\]|]+)', raw)
+
+
+for key, kind, classification, relations in equipment:
+    row = records[key]
+    if row.get('context'):
+        continue
+    text = pages.get(row['revision'], ['', ''])[1]
+    if kind == 'sword':
+        grade = field(text, 'grade')
+        if 'Grade' in grade and classification not in grade:
+            errors.append(f'{key}: check grade')
+        owners = field(text, 'owner')
+        if owners:
+            for owner, role in relations:
+                if role != 'Temporary use' and owner not in linked_titles(owners):
+                    errors.append(f'{key}: check {owner} against {owners[:95]}')
+        continue
+    raw_type = field(text, 'type')
+    fruit_type = next((name for name in ['Mythical Zoan', 'Ancient Zoan', 'Zoan', 'Logia', 'Paramecia']
+                       if name in raw_type), 'Unknown type')
+    if fruit_type != classification:
+        errors.append(f'{key}: check type {classification} against {raw_type[:60]}')
+    previous = field(text, 'previous')
+    former = [] if 'noncanon' in previous else linked_titles(previous)
+    users = {(name if name != 'doctor' else 'Unnamed doctor', 'Past holders') for name in former}
+    for line in re.split(r'<br\s*/?>', field(text, 'user')):
+        role = 'Artificial copy' if 'Artificial' in line else 'Current holders'
+        users.update((name, role) for name in linked_titles(line))
+    actual = {(name, 'Current holders' if role == 'Last known user' else role) for name, role in relations}
+    if users != actual:
+        errors.append(f'{key}: check users {users ^ actual}')
+
 print(f'{len(records)} records, {len(expected)} pinned revisions, {len(errors)} issues')
 if errors:
     raise SystemExit('\n'.join(errors))

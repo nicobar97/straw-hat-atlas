@@ -73,9 +73,10 @@ export function createGrid(grid,onChange){
         results.push(base)
         return node
       }
-      const collapsible=compact&&entries.length>primary.length
+      const collapsed=compact==='subjects'?[base]:primary
+      const collapsible=compact&&entries.length>collapsed.length
       const open=expanded.has(base)
-      const visible=collapsible&&!open?primary:entries
+      const visible=collapsible&&!open?collapsed:entries
       results.push(...visible)
       variants.replaceChildren(...visible.map(item=>{
         const {card}=cards.get(item)

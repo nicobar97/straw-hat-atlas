@@ -84,9 +84,11 @@ function createStudies(){
     }else carousel.show(current,form=>{
       site={...current,form}
       const url=new URL(location.href)
+      url.searchParams.delete('visit')
       if(form==='base')url.searchParams.delete('form')
       else url.searchParams.set('form',form)
       history.replaceState(history.state,'',url)
+      canvas.dispatchEvent(new CustomEvent('atlas-form',{bubbles:true,detail:form}))
       view()
     },initial)
     if(canvas.dataset.form)site={...current,form:canvas.dataset.form}

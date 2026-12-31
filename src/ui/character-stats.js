@@ -1,3 +1,4 @@
+import {moveFor} from '../data/shapes.js'
 import {lookFor} from '../data/wardrobe.js'
 import {possessions} from '../data/treasures.js'
 import {thumbnail} from '../viewer/thumbnail.js'
@@ -33,37 +34,38 @@ export function renderCharacterStats(list,stats,appearance=stats?.base){
     if(stats.newBounty)value.classList.add('new-stat')
     if(bounty.sharedWith)value.append(' · '+t('Shared with {name}',{name:characterName(bounty.sharedWith)}))
   }else if(bounty.status==='unknown'){
-    field('Bounty').textContent=t('Amount unknown')
+    field('Bounty').textContent=bounty.minimum?'≥ '+berries(bounty.minimum):t('Amount unknown')
     if(bounty.previousAmount)field('Last known bounty').textContent=berries(bounty.previousAmount)
   }else if(!crossGuild){
     field('Bounty').textContent=t('None on record')
   }
   if(crossGuild){
     const value=field('Cross Guild bounty')
-    value.textContent=berries(crossGuild.amount)
+    value.textContent=(crossGuild.rankBased&&crossGuild.amount<=500e6?'≥ ':'')+berries(crossGuild.amount)
     if(crossGuild.rankBased)value.append(' · '+t('By rank'))
   }
 
   const {cm,estimated}=characterHeight(stats.name,appearance,stats.stop)
-  const height=field(estimated?'Estimated height':'Height')
+  const qualifier={'Baskerville':'Combined height','Sanjuan Wolf':'Maximum height'}
+  const height=field(estimated?'Estimated height':qualifier[stats.name]??'Height')
   height.className='character-height'
   height.textContent=number.format(cm)+' cm'
 
-  const stop=stats.stop??lookFor(stats.name,appearance)?.stop
+  const move=moveFor(stats.name,appearance)
+  const stop=stats.stop??move?.stop??lookFor(stats.name,move?.base??appearance)?.stop
   const equipment=stats.stop==null&&stop!=null?possessions(stats.name,stop):stats
   for(const [items,label] of [[equipment.fruits,'Devil Fruits'],[equipment.swords,'Swords']]){
     if(!items?.length)continue
     const row=field(label)
     for(const item of items){
       const fruit=item.kind==='fruit'
-      const badge=document.createElement(fruit?'a':'span')
-      if(fruit){
-        badge.className='fruit-link'
-        badge.href=location.pathname==='/models/'||location.pathname==='/reference/'?
-          '#'+item.id:localizedHref('/models/?type=fruits#'+item.id)
-      }
+      const badge=document.createElement('a')
+      badge.className=fruit&&!item.textOnly?'fruit-link':'equipment-link'
+      badge.href=location.pathname==='/reference/'||location.pathname==='/models/'&&!item.textOnly?
+        '#'+item.id:localizedHref('/reference/#'+item.id)
       const name=item.alias&&stop<32?item.alias:item.name
-      badge.append(fruit?thumbnail({key:item.id}):createElement(Swords),name)
+      if(!item.textOnly)badge.append(fruit?thumbnail({key:item.id}):createElement(Swords))
+      badge.append(name)
       if(item.history.some(h=>h.owner===stats.name&&h.start&&h.start===stats.stop))badge.classList.add('new-stat')
       row.append(badge)
     }

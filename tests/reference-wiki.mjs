@@ -21,6 +21,10 @@ for(const [name,rows] of moves)for(const {key,parent} of rows)
   assert.ok(ids.has('techniques-'+cast.get(name).id+'-'+parent+'~'+key),name+' '+key)
 for(const p of places)assert.ok(islandNotes[modelId(p.id)],p.name)
 
+if(process.argv.includes('--data')){
+  console.log(ids.size,'wiki entries and model links OK')
+  process.exit(0)
+}
 const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
 for(const [engine,width] of [[chromium,1340],[webkit,390]]){
   const browser=await engine.launch()
@@ -44,6 +48,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await p.goBack()
     await p.waitForSelector('canvas[data-form="g4"]')
     for(const section of ['scenes','outfits']){
+      if(await p.isVisible('#browse'))await p.click('#browse')
       await p.click('[data-section="'+section+'"]')
       await p.waitForSelector('canvas[data-form="'+topics[section].start.form+'"]')
       await fits()
@@ -51,7 +56,7 @@ for(const [engine,width] of [[chromium,1340],[webkit,390]]){
     await p.goto(new URL('/reference/#19',base).href)
     await p.waitForSelector('#field-notes p')
     assert.match(await p.innerText('#field-notes'),/Dock 1/)
-    assert.equal(await p.locator('#connections a[href^="#outfits-"]').count(),topics.outfits.items.filter(x=>x.stop.id===19).length)
+    assert.equal(await p.locator('#connections a[href^="#outfits-"]').count(),topics.outfits.items.filter(x=>x.stop?.id===19).length)
     await fits()
     assert.deepEqual(errors,[])
     console.log(engine.name(),ids.size,'wiki entries and model links OK')

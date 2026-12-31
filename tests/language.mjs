@@ -79,7 +79,8 @@ for(const [engine,width] of [[chromium,1440],[webkit,390]]){
     await $('.stage > canvas[data-form=base]').waitFor()
     await $('#models-link').click()
     const card=$('[href="#person-monkeydluffy-tankman"]')
-    await card.waitFor()
+    // Variants appear when the query matches in the default subject view.
+    await $('#grid .card').first().waitFor()
     for(const query of ['pancia piena','Stuffed']){
       await $('#query').fill(query)
       await page.waitForSelector('[href="#person-monkeydluffy-tankman"].match')

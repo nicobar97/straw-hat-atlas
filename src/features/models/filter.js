@@ -7,7 +7,7 @@ import {collections,models} from '../../catalog/models.js'
 const index=new Map(models.map(item=>{
   const terms=[item.category,item.name,item.label,item.subtitle,!item.form&&['people','animals'].includes(item.type)?t('Standard'):item.title,item.originalTitle,item.form,item.region,item.waters,
     ...item.affiliations.flatMap(g=>[g.label,t(g.label),g.category,t(g.category)])]
-  if(item.history)terms.push(item.alias,...item.history.map(h=>h.owner))
+  if(item.history)terms.push(item.alias,...item.relations.map(h=>h.owner))
   if(item.deck)terms.push(item.alias,...item.deck)
   const look=lookFor(item.character,item.form)
   if(look){

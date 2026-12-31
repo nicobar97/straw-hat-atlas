@@ -243,6 +243,12 @@ tabs.addEventListener('click', (event) => {
   event.preventDefault()
   const url = new URL(link.href)
   const target = routes[url.pathname]
+  // The limited reader has a deliberately separate DOM and search index.
+  if (url.searchParams.has('through') || new URL(location.href).searchParams.has('through') ||
+      (target.url && new URL(target.url).searchParams.has('through'))) {
+    location.assign(url)
+    return
+  }
   // Tab switches return to the last view. Contextual links in articles still
   // open the exact visit or model named by the link.
   navigate(new URL(target.url ?? url), true)

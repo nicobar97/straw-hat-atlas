@@ -5,6 +5,33 @@ import {landmarkNames} from './landmarks.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Artificial copy|Copia artificiale|Copie artificielle|Copia artificial|Künstliche Kopie|人工複製
+Granted access|Accesso concesso|Accès accordé|Acceso concedido|Nutzung gestattet|使用許可
+Returned to|Restituito a|Restitué à|Devuelto a|Zurückgegeben an|返還先
+Unnamed doctor|Medico senza nome|Médecin anonyme|Médico sin nombre|Unbenannter Arzt|名前不明の医師
+World|Mondo|Monde|Mundo|Welt|世界
+Powers|Poteri|Pouvoirs|Poderes|Kräfte|能力
+Equipment|Equipaggiamento|Équipement|Equipo|Ausrüstung|装備
+Story|Storia|Histoire|Historia|Geschichte|物語
+Search all sections|Cerca in tutte le sezioni|Rechercher partout|Buscar en todas las secciones|Alle Bereiche durchsuchen|全項目を検索
+Browse sections|Sfoglia le sezioni|Parcourir les rubriques|Explorar secciones|Bereiche öffnen|項目一覧
+Subjects|Soggetti|Sujets|Temas|Motive|対象
+One per subject|Uno per soggetto|Un par sujet|Uno por tema|Eins pro Motiv|各対象を1点表示
+Compare previews|Confronta anteprime|Comparer les aperçus|Comparar vistas previas|Vorschauen vergleichen|プレビューを比較
+End comparison|Chiudi confronto|Terminer la comparaison|Cerrar comparación|Vergleich beenden|比較を終了
+Select another model|Seleziona un altro modello|Choisissez un autre modèle|Elige otro modelo|Weiteres Modell wählen|別のモデルを選択
+Unavailable with this outfit. Base form selected.|Non disponibile con questo abito. Selezionata la forma base.|Indisponible avec cette tenue. Forme de base sélectionnée.|No disponible con este atuendo. Forma básica seleccionada.|Für dieses Outfit nicht verfügbar. Grundform ausgewählt.|この衣装では使えないため、基本形に戻しました。
+Through this stop|Fino a questa tappa|Jusqu’à cette escale|Hasta esta parada|Bis zu dieser Station|ここまでの物語
+Full story|Storia completa|Histoire complète|Historia completa|Ganze Geschichte|全編
+Contents|Indice|Sommaire|Índice|Inhalt|目次
+Includes covers and early appearances|Include copertine e apparizioni iniziali|Couvertures et premières apparitions incluses|Incluye portadas y apariciones iniciales|Inkl. Titelbilder und frühe Auftritte|扉絵・初期の登場を含む
+Revision|Revisione|Révision|Revisión|Version|版
+Infobox|Scheda|Fiche|Ficha|Infobox|基本情報
+Article only|Solo articolo|Article seul|Solo artículo|Nur Artikel|記事のみ
+Temporary use|Uso temporaneo|Utilisation temporaire|Uso temporal|Vorübergehende Nutzung|一時使用
+Last known user|Ultimo utilizzatore noto|Dernier utilisateur connu|Último usuario conocido|Letzter bekannter Nutzer|最後に確認された使用者
+Controls|Comandi|Commandes|Controles|Steuerung|操作方法
+First listed chapter|Primo capitolo indicato|Premier chapitre indiqué|Primer capítulo indicado|Erstes aufgeführtes Kapitel|初出として記載された話
 Model notes|Note sul modello|Notes sur le modèle|Notas del modelo|Modellnotizen|モデル解説
 Devil Fruits|Frutti del diavolo|Fruits du démon|Frutas del diablo|Teufelsfrüchte|悪魔の実
 Swords|Spade|Sabres|Espadas|Schwerter|刀剣
@@ -126,6 +153,8 @@ Total bounty|Taglia totale|Prime totale|Recompensa total|Gesamtkopfgeld|懸賞�
 Next stop|Prossima tappa|Prochaine escale|Próxima parada|Nächste Station|次の寄港地
 Final stop|Ultima tappa|Dernière escale|Última parada|Letzte Station|最後の寄港地
 Age|Età|Âge|Edad|Alter|年齢
+Combined height|Altezza complessiva|Taille combinée|Altura conjunta|Gesamthöhe|合計身長
+Maximum height|Altezza massima|Taille maximale|Altura máxima|Maximale Größe|最大身長
 Estimated height|Altezza stimata|Taille estimée|Altura estimada|Geschätzte Größe|推定身長
 Compare with a 180 cm person|Confronta con una persona di 180 cm|Comparer avec une personne de 180 cm|Comparar con una persona de 180 cm|Mit einer 180 cm großen Person vergleichen|身長180cmの人と比較
 Height|Altezza|Taille|Altura|Größe|身長

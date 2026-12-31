@@ -7,7 +7,7 @@ function add(kind,name,study,holders,style){
   const history=holders.split('|').map(row=>{
     const [owner,start=0,end=Infinity]=row.split('@')
     // The voyage stop marks story context, not a calendar date.
-    const relation=name==='Nidai Kitetsu'&&owner==='Monkey D. Luffy'?'Temporary use':
+    const relation=(name==='Nidai Kitetsu'&&owner==='Monkey D. Luffy'||name==='Shusui'&&owner==='Ryuma')?'Temporary use':
       name.endsWith('· Seiryu')&&owner==='Kaido'?'Last known user':
       Number.isFinite(+end)?'Past holders':'Current holders'
     return {owner,start:+start,end:+end,relation}
@@ -209,7 +209,41 @@ add('sword','Flower Room saber','Unnamed saber','Imu@31','38334a saber')
 entries.push({id:'fruit-akuma-no-mi',name:'Akuma no Mi',label:'Akuma no Mi',kind:'fruit',
   textOnly:true,study:'Unknown type',refs:[],appearances:[],related:[],
   history:[{owner:'Imu',start:33,end:Infinity,relation:'Current holders'}]})
-export const holderRelations=['Current holders','Last known user','Temporary use','Past holders']
+// Historical and indirect links have no acquisition stop. These rows belong
+// in the directory and viewer, never in the voyage inventory.
+const earlierHolders={
+  'Bomu Bomu no Mi':['Ganzui'],
+  'Horo Horo no Mi':['Gill Bastar'],
+  'Jiki Jiki no Mi':['John'],
+  'Ope Ope no Mi':['Unnamed doctor'],
+  'Hito Hito no Mi · Nika':['Joy Boy'],
+  'Ryu Ryu no Mi · Nidhöggr':['Warrior God'],
+  'Wado Ichimonji':['Shimotsuki Kozaburo','Koushirou'],
+  Shusui:['Shimotsuki Ryuma'],
+  'Sandai Kitetsu':['Kozuki Sukiyaki'],
+  Enma:['Shimotsuki Kozaburo'],
+  'Ame no Habakiri':['Kozuki Sukiyaki'],
+  'Nidai Kitetsu':['Kotetsu']
+}
+const copies={
+  'Supa Supa no Mi':'S-Hawk',
+  'Nikyu Nikyu no Mi':'S-Bear',
+  'Mero Mero no Mi':'S-Snake',
+  'Doku Doku no Mi':'S-Wani',
+  'Ito Ito no Mi':'S-Flamingo',
+  'Sui Sui no Mi':'S-Shark',
+  'Uo Uo no Mi · Seiryu':'Kozuki Momonosuke'
+}
+for(const item of entries){
+  item.relations=[
+    ...(earlierHolders[item.name]??[]).map(owner=>({owner,relation:'Past holders'})),
+    ...item.history
+  ]
+  if(copies[item.name])item.relations.push({owner:copies[item.name],relation:'Artificial copy'})
+  if(item.name==='Gram')item.relations.push({owner:'Sommers',relation:'Granted access'})
+  if(item.name==='Shusui')item.relations.push({owner:'Wano Country',relation:'Returned to'})
+}
+export const holderRelations=['Current holders','Last known user','Granted access','Temporary use','Past holders','Artificial copy','Returned to']
 export const devilFruits=entries.filter(item=>item.kind==='fruit')
 devilFruits.find(item=>item.name.endsWith('· Nika')).alias='Gomu Gomu no Mi'
 export const swords=entries.filter(item=>item.kind==='sword')

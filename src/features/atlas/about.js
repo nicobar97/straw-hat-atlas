@@ -1,3 +1,4 @@
+import {storySource} from '../../data/fandom.js'
 import {creatorLinks} from '../../ui/creator.js'
 import {localizedHref,t} from '../../i18n/index.js'
 
@@ -13,9 +14,7 @@ export function showAbout(show){
   <small class="sep">${t('References')}</small>
   <a href="${localizedHref('/reference/')}">${t('Island wiki · Stories and characters')}</a>
   <a href="/guide/" lang="en">Atlas guide · Islands, characters and transformations</a>
-  <a href="https://one-piece.com/story/index.html" target="_blank" rel="noopener">${t('Official story archive')}</a>
-  <a href="https://one-piece.com/comics/73357/index.html" target="_blank" rel="noopener">${t('One Piece, volume 111')}</a>
-  <a href="https://one-piecewiki.com/wiki/list-of-locations/" target="_blank" rel="noopener">${t('Location index')}</a>
-  <a href="https://www.grandlinearchives.com/world/four-blues-and-the-red-line" target="_blank" rel="noopener">${t('Four Blues and Red Line geography')}</a>
+  <a href="${storySource('List of Locations')}" target="_blank" rel="noopener">${t('Location index')}</a>
+  <a href="${storySource('Blue Planet')}" target="_blank" rel="noopener">${t('Four Blues and Red Line geography')}</a>
   <p class="meta">${t('An unofficial tribute to Eiichiro Oda’s One Piece. Illustrations created for this atlas.')}</p></div>`)
 }

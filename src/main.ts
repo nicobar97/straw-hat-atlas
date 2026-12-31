@@ -315,7 +315,7 @@ export function mount(initialLoad=false){
     }
     const name=placeName(journey[bookmark])
     if($('#stop').textContent!==name)reveal($('#log > span'))
-    $<HTMLAnchorElement>('#references').href=localizedHref('/reference/#'+selected)
+    $<HTMLAnchorElement>('#references').href=localizedHref('/reference/'+(options.safe?'?through='+bookmark:'')+'#'+selected)
     const end=current===last
     const detour=current!==bookmark||!!places[selected].extra
     $('#action').textContent=t(detour?'Resume':end?'Latest mapped stop':started?'Continue':'Start here')
@@ -550,6 +550,14 @@ export function mount(initialLoad=false){
       }
       update();draw();syncClock()
     },about:()=>$('#brand').click()})
+  }
+  $('#shortcuts').onclick=()=>{
+    if(panel.classList.contains('shortcuts'))return closePanel()
+    pause()
+    show('shortcuts','<h2>'+t('Controls')+'</h2>',
+      '<div class="detail"><p><kbd>/</kbd> '+t('Islands & people')+'</p><p><kbd>←</kbd> '+t('Previous stop')+
+      ' · <kbd>→</kbd> '+t('Next stop')+'</p><p>'+t('Reset view')+' · '+t('Center on selected island')+
+      '</p><p>'+t('Select an island on the globe or scroll over it to fly in. Drag to orbit, pinch or scroll to zoom, and Shift-drag to pan. Select its name to read the story. World view returns to the globe. The compass resets the view. Use / to search and the left and right keys to step through the voyage.')+'</p></div>')
   }
   $('#brand').onclick=()=>{
     if(panel.classList.contains('about'))return closePanel()

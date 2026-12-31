@@ -14,6 +14,9 @@ export function createFormCarousel(canvas){
   const root=document.createElement('div')
   root.className='form-carousel'
   root.setAttribute('role','group')
+  const announcement=document.createElement('span')
+  announcement.setAttribute('role','status')
+  announcement.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'
   const track=document.createElement('div')
   track.className='form-track'
   const motion=createAppearanceMotion(track)
@@ -182,9 +185,13 @@ export function createFormCarousel(canvas){
     outfits.tab.onclick=()=>browse(outfits)
     forms.tab.onclick=()=>browse(forms)
     shapes.tab.onclick=()=>browse(shapes)
+    announcement.textContent=''
+    root.append(announcement)
     outfits.select.onchange=()=>{
+      const previous=forms.select.selectedOptions[0]?.textContent
       outfit=byOutfit.get(outfits.select.value)
       const reset=!outfit.forms.has(power)
+      announcement.textContent=reset?previous+' · '+t('Unavailable with this outfit. Base form selected.'):''
       if(reset)shape=power='base'
       updateForms()
       if(reset||picker!==outfits.select)browse(outfits)

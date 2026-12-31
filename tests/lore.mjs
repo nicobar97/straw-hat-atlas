@@ -18,7 +18,7 @@ for(const place of places){
   }
   assert.ok(entry.sources.length,place.name)
   for(const url of entry.sources){
-    assert.match(url,/^https:\/\/one-?piecewiki\.(org|com)\/(locations|arcs|chapters|wiki)\//)
+    assert.match(url,/^https:\/\/onepiece\.fandom\.com\/wiki\//)
     sources.add(url)
   }
 }

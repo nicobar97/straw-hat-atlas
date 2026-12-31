@@ -9,6 +9,7 @@ import {characterHeight} from '../data/character-heights.js'
 import {crewAt,merryStart,vesselName} from '../data/crew.js'
 import {cast} from '../catalog/index.js'
 import {journey} from '../data/places.js'
+import {storySource} from '../data/fandom.js'
 import {chapter,lore} from '../data/lore.js'
 import {characterName,formName,locale,localizedHref,placeName,t} from '../i18n/index.js'
 import {escapeText,readingLabel} from './lore.js'
@@ -46,7 +47,7 @@ function travelReferences(stop,member,key,total,appearance){
   }
   const ship=vesselName(stop.id)
   const form=member?.forms.find(([id])=>id===key)
-  const formQuery=appearance&&appearance!=='base'?'?form='+encodeURIComponent(appearance):''
+  const formQuery='?visit='+stop.id+(appearance&&appearance!=='base'?'&form='+encodeURIComponent(appearance):'')
   const entries=[link(localizedHref('/reference/#'+stop.id),placeName(stop),readingLabel(reading))]
   if(member){
     entries.push(link(localizedHref('/reference/'+formQuery+'#'+personKey(member.name)),
@@ -66,13 +67,12 @@ function travelReferences(stop,member,key,total,appearance){
   }
   const references=[
     link(sources[0],placeName(stop),new URL(sources[0]).hostname),
-    link('https://one-piece.com/strawhatpirates/index.html',t('Straw Hats'),'ONE PIECE.com'),
-    link('https://furansujapon.com/en/one-piece-characters-age-height/',['Age','Height','Birthday'].map(label=>t(label)).join(' · '),'Furansu Japon')
+    link(storySource('Straw Hat Pirates'),t('Crew'),'One Piece Wiki')
   ]
   for(const {chapter:n,types} of member?.hakiSources??[]){
     references.push(link(chapter(n),t('Haki')+' · '+types.map(type=>t(type)).join(' / '),t('Chapter {number}',{number:n})))
   }
-  if(member?.bounty??total)references.push(link('https://onepiecewanted.com/en/organizations/crews/straw-hat-pirates/bounties/timeline',t('Bounty history'),'One Piece Wanted'))
+  if(member?.bounty??total)references.push(link(storySource('Bounty'),t('Bounty history'),'One Piece Wiki'))
   return `<p>${t('Linked pages may reveal later events.')}</p>
     <small>Straw Hat Atlas</small>${entries.join('')}
     <small>${t('Sources')}</small>${references.join('')}`
@@ -194,7 +194,7 @@ export function openTravel(dialog,current,viewer,options,arrival=false){
       ['Age',age],['Height',height+' cm'],['Birthday',date.format(new Date('2000-'+birthday))],
       ['Joined',placeName(journey[join])],
       ...member.fruits.map(item=>['Devil Fruits',`<a class="fruit-link" href="${localizedHref('/models/?type=fruits#'+item.id)}">${escapeText(current<32&&item.alias||item.name)}</a>`]),
-      ...(member.swords.length?[['Swords',member.swords.map(item=>item.name).join(' · ')]]:[])
+      ...(member.swords.length?[['Swords',member.swords.map(item=>`<a class="equipment-link" href="${localizedHref('/reference/#'+item.id)}">${escapeText(item.name)}</a>`).join(' · ')]]:[])
     ]
     preview.innerHTML=`
       <button class="back-ship"><i data-lucide="arrow-left"></i>${t(vesselName(current))}</button>

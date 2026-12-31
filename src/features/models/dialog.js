@@ -1,3 +1,4 @@
+import {holderRelations} from '../../data/treasures.js'
 import {ownerLink} from './owners.js'
 import {dismiss,reveal} from '../../ui/motion.js'
 import {models} from '../../catalog/models.js'
@@ -10,6 +11,23 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
   const byKey=new Map(models.map(item=>[item.key,item]))
   const canvas=$('.stage > canvas')
   let viewer,current,carousel,navigation
+  let pinned
+  const compare=$('#compare'),pair=$('#pair')
+  function comparison(){
+    compare.setAttribute('aria-pressed',String(!!pinned))
+    compare.textContent=t(pinned?'End comparison':'Compare previews')
+    pair.replaceChildren()
+    if(!pinned)return
+    for(const item of new Set([pinned,current])){
+      const figure=document.createElement('figure')
+      const caption=document.createElement('figcaption')
+      caption.textContent=item.label
+      figure.append(thumbnail(item,'eager'),caption)
+      pair.append(figure)
+    }
+    if(current===pinned)pair.append(t('Select another model'))
+  }
+  compare.onclick=()=>{pinned=pinned?null:current;comparison()}
   async function show(keepPicker=false){
     const key=location.hash.slice(1)
     const item=byKey.get(key)
@@ -26,6 +44,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     revealItem(item)
     const results=getResults()
     navigation=results.includes(item)?results:[item,...results]
+    comparison()
     $('#name').textContent=item.title
     $('#subtitle').textContent=item.subtitle
     const stats=$('dialog .character-stats')
@@ -42,12 +61,12 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
     }
     if(item.history){
       stats.hidden=false
-      for(const [label,past] of [['Current holders',false],['Past holders',true]]){
+      for(const label of holderRelations){
         const row=document.createElement('div')
         const term=document.createElement('dt'),names=document.createElement('dd')
         term.textContent=t(label)
-        for(const {owner,end} of item.history){
-          if(Number.isFinite(end)!==past)continue
+        for(const {owner,relation} of item.relations){
+          if(relation!==label)continue
           names.append(ownerLink(owner,true))
         }
         if(names.hasChildNodes()){
@@ -56,6 +75,7 @@ export function connectDialog({grid,query,dialog,getResults,reveal:revealItem}){
         }
       }
     }
+    $('#position').title=t('Appearances')
     $('#position').textContent=(navigation.indexOf(item)+1)+' / '+navigation.length
     $('#prev').disabled=$('#next').disabled=navigation.length<2
     const form=item.form?'?form='+encodeURIComponent(item.form):''

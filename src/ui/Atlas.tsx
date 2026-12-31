@@ -43,6 +43,7 @@ function MapControls() {
         <img src="/icons/compass.svg" alt="" />
       </button>
       <div id="zoom">
+        <button id="shortcuts" className="surface" aria-label="Controls" title="Controls" data-i18n-attrs="aria-label title">?</button>
         <button
           className="surface"
           id="home"

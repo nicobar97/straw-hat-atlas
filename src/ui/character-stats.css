@@ -45,3 +45,5 @@
 .character-stats .fruit-link .tile img {
   position:absolute; width:400%; height:400%; max-width:none;
 }
+
+.character-stats .equipment-link { display:inline-flex; align-items:center; gap:4px; color:inherit; text-decoration:underline; text-underline-offset:3px }

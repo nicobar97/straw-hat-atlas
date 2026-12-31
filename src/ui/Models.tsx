@@ -64,6 +64,10 @@ function ModelDialog() {
           </button>
         </div>
         <p id="controls"></p>
+        <div className="comparison">
+          <button id="compare" data-i18n="">Compare previews</button>
+          <div id="pair" aria-live="polite"></div>
+        </div>
         <div className="steps">
           <button id="prev" aria-label="Previous model" data-i18n-attrs="aria-label">
             <i data-lucide="chevron-left"></i>
@@ -91,6 +95,10 @@ export default function Models() {
           <button id="clear-outfits" data-i18n="" hidden>
             All appearances
           </button>
+          <label>
+            <input id="subjects" type="checkbox" defaultChecked />
+            <span data-i18n="">One per subject</span>
+          </label>
           <label>
             <input id="compact" type="checkbox" />
             <span data-i18n="">Compact view</span>

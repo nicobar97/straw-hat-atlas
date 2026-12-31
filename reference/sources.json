@@ -2,1633 +2,1778 @@
   {
     "id": 0,
     "name": "Foosha Village",
-    "page": "https://one-piecewiki.com/wiki/foosha-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/07cf5ec2f75434662dc0eaef86698f84.webp",
+    "page": null,
+    "url": null,
     "file": "07cf5ec2f7543466.webp",
     "sha256": "07cf5ec2f75434662dc0eaef86698f845203569adc2109ac98462b039b838ebf",
     "width": 1280,
     "height": 720,
     "kind": "landscape",
-    "note": "Space the windmills on rolling pasture. Follow the bend of the fenced road toward the village."
+    "note": "Space the windmills on rolling pasture. Follow the bend of the fenced road toward the village.",
+    "localOnly": true
   },
   {
     "id": 0,
     "name": "Party’s Bar",
-    "page": "https://one-piecewiki.com/wiki/foosha-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b4d7020ce2daaf5f309cb26f89534d1b.webp",
+    "page": null,
+    "url": null,
     "file": "b4d7020ce2daaf5f.webp",
     "sha256": "b4d7020ce2daaf5f309cb26f89534d1b31ab71f5e84c64e81c2350c30ad1181c",
     "width": 952,
     "height": 840,
     "kind": "detail",
-    "note": "Study the peaked gable, white arched sign and timber framing."
+    "note": "Study the peaked gable, white arched sign and timber framing.",
+    "localOnly": true
   },
   {
     "id": 1,
     "name": "Shells Town",
-    "page": "https://one-piecewiki.com/wiki/shells-town/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d8c08b39b67b6147226d6097bec62d92.webp",
+    "page": null,
+    "url": null,
     "file": "d8c08b39b67b6147.webp",
     "sha256": "d8c08b39b67b6147226d6097bec62d92f30245cd07bc4b6e6b869ace1ecedef6",
     "width": 965,
     "height": 480,
     "kind": "landscape",
-    "note": "Stack the town on ascending terraces below the fortified Marine base."
+    "note": "Stack the town on ascending terraces below the fortified Marine base.",
+    "localOnly": true
   },
   {
     "id": 2,
     "name": "Orange Town",
-    "page": "https://one-piecewiki.com/wiki/orange-town/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/138e756c70bede69acce0f6c91648041.webp",
+    "page": null,
+    "url": null,
     "file": "138e756c70bede69.webp",
     "sha256": "138e756c70bede69acce0f6c916480414372ea93985cb69675c6a7ca1910c9d5",
     "width": 1280,
     "height": 720,
     "kind": "landscape",
-    "note": "Use the street widths, rectangular blocks and varied roof colors."
+    "note": "Use the street widths, rectangular blocks and varied roof colors.",
+    "localOnly": true
   },
   {
     "id": 3,
     "name": "Island of Rare Animals",
-    "page": "https://one-piecewiki.com/wiki/island-of-rare-animals/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d240e66669dc3ecaa34a7e2c909338ad.webp",
+    "page": null,
+    "url": null,
     "file": "d240e66669dc3eca.webp",
     "sha256": "d240e66669dc3ecaa34a7e2c909338adc2d5d55e35ea0335a30ba4d07eee6765",
     "width": 704,
     "height": 528,
     "kind": "landscape",
-    "note": "Only a cliff edge and tree line are visible. The coast is unknown."
+    "note": "Only a cliff edge and tree line are visible. The coast is unknown.",
+    "localOnly": true
   },
   {
     "id": 4,
     "name": "Syrup Village",
-    "page": "https://one-piecewiki.com/wiki/syrup-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/962116ebefc24ea3ca34bc32ca2c067c.webp",
+    "page": null,
+    "url": null,
     "file": "962116ebefc24ea3.webp",
     "sha256": "962116ebefc24ea3ca34bc32ca2c067cc445699a154d705a7283699546b32833",
     "width": 704,
     "height": 528,
     "kind": "landscape",
-    "note": "Follow the curving paths across the open slopes. Keep space between cottages."
+    "note": "Follow the curving paths across the open slopes. Keep space between cottages.",
+    "localOnly": true
   },
   {
     "id": 4,
     "name": "Kaya's Mansion",
-    "page": "https://one-piecewiki.com/wiki/syrup-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/046cf54ec16c0c5acadca544c55eea94.webp",
+    "page": null,
+    "url": null,
     "file": "046cf54ec16c0c5a.webp",
     "sha256": "046cf54ec16c0c5acadca544c55eea94bea4aa6b6f9994120a5c9c264197f733",
     "width": 640,
     "height": 480,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 4,
     "name": "Mansion gates and approach",
-    "page": "https://one-piecewiki.com/wiki/syrup-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b18ace048223908d57a0fd3686e8c7f4.webp",
+    "page": null,
+    "url": null,
     "file": "b18ace048223908d.webp",
     "sha256": "b18ace048223908d57a0fd3686e8c7f4e3c9fdb0264ee875b09db00112e4b83d",
     "width": 1600,
     "height": 900,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 5,
     "name": "Baratie",
-    "page": "https://one-piecewiki.com/wiki/baratie/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/77450b69d0d93cdd9280f9693eb115fc.webp",
+    "page": null,
+    "url": null,
     "file": "77450b69d0d93cdd.webp",
     "sha256": "77450b69d0d93cdd9280f9693eb115fccbe51d8b32f1ac6b35d2547c8eada053",
     "width": 607,
     "height": 585,
     "kind": "landscape",
-    "note": "Compare the restaurant extension with the earlier form before choosing the era."
+    "note": "Compare the restaurant extension with the earlier form before choosing the era.",
+    "localOnly": true
   },
   {
     "id": 5,
     "name": "Baratie Before Timeskip",
-    "page": "https://one-piecewiki.com/wiki/baratie/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7d3560378922c0585b3d5eb9abd142b0.webp",
+    "page": null,
+    "url": null,
     "file": "7d3560378922c058.webp",
     "sha256": "7d3560378922c0585b3d5eb9abd142b0ae7d27696739022ad9da2f7a07623458",
     "width": 1084,
     "height": 919,
     "kind": "landscape",
-    "note": "Earlier hull, fish head, roof and rigging. Prioritize this version for the voyage."
+    "note": "Earlier hull, fish head, roof and rigging. Prioritize this version for the voyage.",
+    "localOnly": true
   },
   {
     "id": 5,
     "name": "Baratie renovations",
-    "page": "https://one-piecewiki.com/wiki/baratie/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/52b0ae343ebafbdba5a102c4c70e9252.webp",
+    "page": null,
+    "url": null,
     "file": "52b0ae343ebafbdb.webp",
     "sha256": "52b0ae343ebafbdba5a102c4c70e925254249f5e5208612e0818d74b59e9c886",
     "width": 1147,
     "height": 1276,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 6,
     "name": "Arlong Park",
-    "page": "https://one-piecewiki.com/wiki/arlong-park/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c1b077caece330259072718dfba2bcfa.webp",
+    "page": null,
+    "url": null,
     "file": "c1b077caece33025.webp",
     "sha256": "c1b077caece330259072718dfba2bcfa69daead0bf095320b2fa1ce6b08a7c2b",
     "width": 1920,
     "height": 716,
     "kind": "landscape",
-    "note": "Center the tiered roof above the arched water entrance. Keep both flanking walls visible."
+    "note": "Center the tiered roof above the arched water entrance. Keep both flanking walls visible.",
+    "localOnly": true
   },
   {
     "id": 6,
     "name": "Cocoyasi Village",
-    "page": "https://one-piecewiki.com/wiki/cocoyasi-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/11f0c2d4bf7c5c52900fee6f666a2e0d.webp",
+    "page": null,
+    "url": null,
     "file": "11f0c2d4bf7c5c52.webp",
     "sha256": "11f0c2d4bf7c5c52900fee6f666a2e0da18941b2101f9df617cff863525aaca0",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Polestar Islands",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/908ae5c918878deb4a635b614fae6181.webp",
+    "page": null,
+    "url": null,
     "file": "908ae5c918878deb.webp",
     "sha256": "908ae5c918878deb4a635b614fae618178112c4ab4d4dd80a7bdb9ed71b9ff21",
     "width": 1650,
     "height": 326,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Loguetown",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f8803cb7bd1287914ecca0219442bd80.webp",
+    "page": null,
+    "url": null,
     "file": "f8803cb7bd128791.webp",
     "sha256": "f8803cb7bd1287914ecca0219442bd80fe12fe4a2d45897f9735f342f85a6ee0",
     "width": 1913,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Loguetown square",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f901ecb656afdbb403c703bd5e6c79eb.webp",
+    "page": null,
+    "url": null,
     "file": "f901ecb656afdbb4.webp",
     "sha256": "f901ecb656afdbb403c703bd5e6c79eb40419c3330713b96beb950e7afea560c",
     "width": 704,
     "height": 528,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Loguetown Marine Base",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4a2a54414dcf5b89720b304630156af1.webp",
+    "page": null,
+    "url": null,
     "file": "4a2a54414dcf5b89.webp",
     "sha256": "4a2a54414dcf5b89720b304630156af153398db83e109692aed82a00cb5d6730",
     "width": 704,
     "height": 528,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Arms Shop",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b474b4f8a0eba3a9e98c387ef013741e.webp",
+    "page": null,
+    "url": null,
     "file": "b474b4f8a0eba3a9.webp",
     "sha256": "b474b4f8a0eba3a9e98c387ef013741e318e5c3a08115c76f3a6903221ab0f85",
     "width": 704,
     "height": 528,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 7,
     "name": "Bar Gold Roger",
-    "page": "https://one-piecewiki.com/wiki/loguetown/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/3cbff19baa8aa442cbc5562e5de7eb7c.webp",
+    "page": null,
+    "url": null,
     "file": "3cbff19baa8aa442.webp",
     "sha256": "3cbff19baa8aa442cbc5562e5de7eb7c4c8c10e172e66bc9a15dd18656cf4e05",
     "width": 704,
     "height": 528,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 8,
     "name": "Red Line",
-    "page": "https://one-piecewiki.com/wiki/red-line/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f2356045aec67c94e1afbcf094c10592.webp",
+    "page": null,
+    "url": null,
     "file": "f2356045aec67c94.webp",
     "sha256": "f2356045aec67c94e1afbcf094c1059207f1d32a503224fc4a3288f9cc0a2193",
     "width": 1912,
     "height": 1080,
     "kind": "landscape",
-    "note": "Compare the ship with the height of the vertical, striated cliff face."
+    "note": "Compare the ship with the height of the vertical, striated cliff face.",
+    "localOnly": true
   },
   {
     "id": 8,
     "name": "Reverse Mountain",
-    "page": "https://one-piecewiki.com/wiki/reverse-mountain/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9e6e8d4492e2f498c53f7c51d9c6bd2b.webp",
+    "page": null,
+    "url": null,
     "file": "9e6e8d4492e2f498.webp",
     "sha256": "9e6e8d4492e2f498c53f7c51d9c6bd2babd5c63897fa5d56bf18784d3f081bfe",
     "width": 1914,
     "height": 1182,
     "kind": "landscape",
-    "note": "Trace the steep converging channels, pink ridges and whitewater margins."
+    "note": "Trace the steep converging channels, pink ridges and whitewater margins.",
+    "localOnly": true
   },
   {
     "id": 8,
     "name": "Reverse Mountain channel diagram",
-    "page": "https://one-piecewiki.com/wiki/reverse-mountain/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/91237a1213a2e793fa759a6ad82286c0.webp",
+    "page": null,
+    "url": null,
     "file": "91237a1213a2e793.webp",
     "sha256": "91237a1213a2e793fa759a6ad82286c0b870aab3a3437416f730562c094f5a22",
     "width": 759,
     "height": 445,
     "kind": "plan",
-    "note": "Check the number and direction of the currents against the terrain."
+    "note": "Check the number and direction of the currents against the terrain.",
+    "localOnly": true
   },
   {
     "id": 8,
     "name": "Reverse Mountain chart",
-    "page": "https://one-piecewiki.com/wiki/reverse-mountain/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/3a98c94e2c4d0e96aba56ac5895f2f61.webp",
+    "page": null,
+    "url": null,
     "file": "3a98c94e2c4d0e96.webp",
     "sha256": "3a98c94e2c4d0e96aba56ac5895f2f618a423c2149258ab1451549ee8ede5bbd",
     "width": 704,
     "height": 528,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 8,
     "name": "Red Port",
-    "page": "https://one-piecewiki.com/wiki/red-line/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/002718f85cf124dbb43e70aff6ff97ca.webp",
+    "page": null,
+    "url": null,
     "file": "002718f85cf124db.webp",
     "sha256": "002718f85cf124dbb43e70aff6ff97cadce2a5fd0141b80f4263db614601e2d5",
     "width": 1142,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 9,
     "name": "Twin Cape",
-    "page": "https://one-piecewiki.com/wiki/twin-cape/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/5231e0e3c8dc5f606b7bd59a0f1f381b.webp",
+    "page": null,
+    "url": null,
     "file": "5231e0e3c8dc5f60.webp",
     "sha256": "5231e0e3c8dc5f606b7bd59a0f1f381b1277a5cf591ccf1a797c9ca6c621cca9",
     "width": 475,
     "height": 475,
     "kind": "landscape",
-    "note": "Check the lighthouse scale at the base of the cliff."
+    "note": "Check the lighthouse scale at the base of the cliff.",
+    "localOnly": true
   },
   {
     "id": 10,
     "name": "Whisky Peak",
-    "page": "https://one-piecewiki.com/wiki/whisky-peak/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4fc7148d0b519d0a7c7726bb5e23d206.webp",
+    "page": null,
+    "url": null,
     "file": "4fc7148d0b519d0a.webp",
     "sha256": "4fc7148d0b519d0a7c7726bb5e23d2067e5500df59f0c7a3bb0c6bd175acb21e",
     "width": 704,
     "height": 528,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 10,
     "name": "Cactus Island",
-    "page": "https://one-piecewiki.com/wiki/whisky-peak/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f82446254d5fbce1c79ea03644a99642.webp",
+    "page": null,
+    "url": null,
     "file": "f82446254d5fbce1.webp",
     "sha256": "f82446254d5fbce1c79ea03644a996420061df4da0b35d1292e0b4cefba8152d",
     "width": 1750,
     "height": 634,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 11,
     "name": "Little Garden",
-    "page": "https://one-piecewiki.com/wiki/little-garden/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/46d3243c1fa4b5fd9da6d5281a6940f1.webp",
+    "page": null,
+    "url": null,
     "file": "46d3243c1fa4b5fd.webp",
     "sha256": "46d3243c1fa4b5fd9da6d5281a6940f185282e5cd4a9d3f38e5cb3324ffb411b",
     "width": 1253,
     "height": 513,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 12,
     "name": "Drum Island",
-    "page": "https://one-piecewiki.com/wiki/drum-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/e5100cfbb08be497d3397a496b51814c.webp",
+    "page": null,
+    "url": null,
     "file": "e5100cfbb08be497.webp",
     "sha256": "e5100cfbb08be497d3397a496b51814c12b4efb59ce9df02c07cdb26029d55ae",
     "width": 1280,
     "height": 720,
     "kind": "landscape",
-    "note": "Match the spacing of the tall, flat-topped peaks against the snowy foreground."
+    "note": "Match the spacing of the tall, flat-topped peaks against the snowy foreground.",
+    "localOnly": true
   },
   {
     "id": 12,
     "name": "Sakura Blossoms",
-    "page": "https://one-piecewiki.com/wiki/drum-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c0d97fce65c182b0f8102458805c3e9b.webp",
+    "page": null,
+    "url": null,
     "file": "c0d97fce65c182b0.webp",
     "sha256": "c0d97fce65c182b0f8102458805c3e9b2c1c673efc70846984f71cbcccbae629",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 12,
     "name": "Drum Castle",
-    "page": "https://one-piecewiki.com/wiki/drum-castle/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/aa67b012fee4c0c22de858bae1fff23a.webp",
+    "page": null,
+    "url": null,
     "file": "aa67b012fee4c0c2.webp",
     "sha256": "aa67b012fee4c0c22de858bae1fff23a36a1aa2f5451c059c0a4865e5499cf6f",
     "width": 911,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Alubarna",
-    "page": "https://one-piecewiki.com/wiki/alubarna/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d623ca94f503a5ae01949bccafc271a3.webp",
+    "page": null,
+    "url": null,
     "file": "d623ca94f503a5ae.webp",
     "sha256": "d623ca94f503a5ae01949bccafc271a380e4f45c991eb0da023220a91cdf7a26",
     "width": 1674,
     "height": 884,
     "kind": "landscape",
-    "note": "Trace the radial streets and ramp up the sheer edge of the plateau."
+    "note": "Trace the radial streets and ramp up the sheer edge of the plateau.",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Nanohana",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0089bd01d7933ee400bea49350ff3aca.webp",
+    "page": null,
+    "url": null,
     "file": "0089bd01d7933ee4.webp",
     "sha256": "0089bd01d7933ee400bea49350ff3aca625c965cf5be1ab28673f7f12a0750a0",
     "width": 704,
     "height": 579,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Arabasta Kingdom",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/5cde2e22e8a2c6bf1a6276cdd6833b16.webp",
+    "page": null,
+    "url": null,
     "file": "5cde2e22e8a2c6bf.webp",
     "sha256": "5cde2e22e8a2c6bf1a6276cdd6833b167a18bc786c76941372affe231626c7de",
     "width": 500,
     "height": 396,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Arabasta Map",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/53c6a4394f81844fcc2bea0533543c3e.webp",
+    "page": null,
+    "url": null,
     "file": "53c6a4394f81844f.webp",
     "sha256": "53c6a4394f81844fcc2bea0533543c3e19d237279e99cabe6d38cf250dbb754f",
     "width": 1493,
     "height": 1200,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Alubarna Clocktower",
-    "page": "https://one-piecewiki.com/wiki/alubarna/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8c45911181ca56e308d85c20658f5d2d.webp",
+    "page": null,
+    "url": null,
     "file": "8c45911181ca56e3.webp",
     "sha256": "8c45911181ca56e308d85c20658f5d2ddc89aa2718ca7a361339b1e5390b9f6a",
     "width": 600,
     "height": 719,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Yuba",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/faedd97f3bf67b305193b9f84aa7290c.webp",
+    "page": null,
+    "url": null,
     "file": "faedd97f3bf67b30.webp",
     "sha256": "faedd97f3bf67b305193b9f84aa7290cf5735bc6b48e47a7b0d070fa423892ec",
     "width": 1912,
     "height": 1078,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Rainbase",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/58b4c301934ff805b6a0566c5b710ee1.webp",
+    "page": null,
+    "url": null,
     "file": "58b4c301934ff805.webp",
     "sha256": "58b4c301934ff805b6a0566c5b710ee193950f7ad72b838d5c086068ee0bc8ca",
     "width": 704,
     "height": 528,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 13,
     "name": "Tomb of the Kings",
-    "page": "https://one-piecewiki.com/wiki/arabasta-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9036b795b07f8538ece6370109295ad9.webp",
+    "page": null,
+    "url": null,
     "file": "9036b795b07f8538.webp",
     "sha256": "9036b795b07f8538ece6370109295ad911588a497b656b3deb2553de0b0a7ba1",
     "width": 1912,
     "height": 1078,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 14,
     "name": "Jaya After Knock-Up Stream",
-    "page": "https://one-piecewiki.com/wiki/jaya/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/40bd96227bb2172b5e7af963c6450763.webp",
+    "page": null,
+    "url": null,
     "file": "40bd96227bb2172b.webp",
     "sha256": "40bd96227bb2172b5e7af963c6450763dac1f5b248431917bf5545780c13a16a",
     "width": 658,
     "height": 378,
     "kind": "landscape",
-    "note": "Use the broken coastline for the crew’s visit."
+    "note": "Use the broken coastline for the crew’s visit.",
+    "localOnly": true
   },
   {
     "id": 14,
     "name": "Jaya Before Knock-Up Stream",
-    "page": "https://one-piecewiki.com/wiki/jaya/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6055beab2323794403b3a616e491b01a.webp",
+    "page": null,
+    "url": null,
     "file": "6055beab23237944.webp",
     "sha256": "6055beab2323794403b3a616e491b01a89a747724dda90f843ae1de40b48ae0c",
     "width": 1055,
     "height": 795,
     "kind": "landscape",
-    "note": "Historical coastline before the split. Compare with the later outline."
+    "note": "Historical coastline before the split. Compare with the later outline.",
+    "localOnly": true
   },
   {
     "id": 14,
     "name": "Mock Town",
-    "page": "https://one-piecewiki.com/wiki/jaya/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/88a0507302285e87b05b72ee324b612b.webp",
+    "page": null,
+    "url": null,
     "file": "88a0507302285e87.webp",
     "sha256": "88a0507302285e87b05b72ee324b612b137751943abca3cccbff4ea481c0aaba",
     "width": 704,
     "height": 528,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 14,
     "name": "JayaSkullMap",
-    "page": "https://one-piecewiki.com/wiki/jaya/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9541ad6b17eb2352eef0e2882ca1937a.webp",
+    "page": null,
+    "url": null,
     "file": "9541ad6b17eb2352.webp",
     "sha256": "9541ad6b17eb2352eef0e2882ca1937a56c162f7097107e828fbcb9b96fd4442",
     "width": 640,
     "height": 480,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Arrival at Angel Island",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/855ba3c84f8ab6a84738d3808c0186f3.webp",
+    "page": null,
+    "url": null,
     "file": "855ba3c84f8ab6a8.webp",
     "sha256": "855ba3c84f8ab6a84738d3808c0186f3ba6768cd22ef73fa48ccf0cd1a679d8c",
     "width": 638,
     "height": 480,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Skypiea",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9aad12515e4c6e899ccbf42950d17708.webp",
+    "page": null,
+    "url": null,
     "file": "9aad12515e4c6e89.webp",
     "sha256": "9aad12515e4c6e899ccbf42950d17708f25311d233490f38926ce10097ed947f",
     "width": 704,
     "height": 528,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Skypiea islands",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7d3011a6c510153449cb02b30aaef81b.webp",
+    "page": null,
+    "url": null,
     "file": "7d3011a6c5101534.webp",
     "sha256": "7d3011a6c510153449cb02b30aaef81ba52c82e87a727b436cd3779596fc4b98",
     "width": 637,
     "height": 449,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Heaven's Gate",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6073ffdb14a8d481a53bbcc156bcd511.webp",
+    "page": null,
+    "url": null,
     "file": "6073ffdb14a8d481.webp",
     "sha256": "6073ffdb14a8d481a53bbcc156bcd5115b978a69ceb2c5714117019d77a83ba5",
     "width": 624,
     "height": 402,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Lovely Street",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/66da501651bdf07caa89eed98ac7abb6.webp",
+    "page": null,
+    "url": null,
     "file": "66da501651bdf07c.webp",
     "sha256": "66da501651bdf07caa89eed98ac7abb6d744e829ea92561ad1206832b981b60d",
     "width": 640,
     "height": 480,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Gan Fall's Home",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/2b711ee2e8219d653bd06ac0901a56f4.webp",
+    "page": null,
+    "url": null,
     "file": "2b711ee2e8219d65.webp",
     "sha256": "2b711ee2e8219d653bd06ac0901a56f482ebc8c59d88673fb435aaeaaf0de421",
     "width": 638,
     "height": 480,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Hidden Cloud Village",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/e65f56331ed0e3f700e6b4f7eb5f3b01.webp",
+    "page": null,
+    "url": null,
     "file": "e65f56331ed0e3f7.webp",
     "sha256": "e65f56331ed0e3f700e6b4f7eb5f3b01060a6f23bf941e25ce128faccf1a8537",
     "width": 1366,
     "height": 768,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 15,
     "name": "Pumpkin Café",
-    "page": "https://one-piecewiki.com/wiki/skypiea/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c20d0cb9fd7eaab532b1735e81ab2c9c.webp",
+    "page": null,
+    "url": null,
     "file": "c20d0cb9fd7eaab5.webp",
     "sha256": "c20d0cb9fd7eaab532b1735e81ab2c9cca1c15c5fcc7daf4e2cdb210fb55813f",
     "width": 1256,
     "height": 1404,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 16,
     "name": "Long Ring Long Land",
-    "page": "https://one-piecewiki.com/wiki/long-ring-long-land/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/be3d0beba80d2b43ca3652b5b6b5f1c2.webp",
+    "page": null,
+    "url": null,
     "file": "be3d0beba80d2b43.webp",
     "sha256": "be3d0beba80d2b43ca3652b5b6b5f1c280c14c3abc6da8cf349dcb03af7d302a",
     "width": 737,
     "height": 630,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Water 7",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/998777c6488fcfecc36a7f2754235494.webp",
+    "page": null,
+    "url": null,
     "file": "998777c6488fcfec.webp",
     "sha256": "998777c6488fcfecc36a7f2754235494402aecd10a65401e9b7721f8a5a1e69f",
     "width": 1280,
     "height": 708,
     "kind": "landscape",
-    "note": "Align the central fountain, cascading tiers, canal openings and dense tiled roofs."
+    "note": "Align the central fountain, cascading tiers, canal openings and dense tiled roofs.",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Water 7 on dry land",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9daa1bda0576897a7977f44bb33937e8.webp",
+    "page": null,
+    "url": null,
     "file": "9daa1bda0576897a.webp",
     "sha256": "9daa1bda0576897a7977f44bb33937e8e6034200eff99a19089ad7fccc353e34",
     "width": 1920,
     "height": 947,
     "kind": "landscape",
-    "note": "Historical view. Separate the exposed rock base from the flooded version."
+    "note": "Historical view. Separate the exposed rock base from the flooded version.",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Rocky Cape ",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b752fb9e2dd4a313218b24279a38cc79.webp",
+    "page": null,
+    "url": null,
     "file": "b752fb9e2dd4a313.webp",
     "sha256": "b752fb9e2dd4a313218b24279a38cc79ef5b2f32da398e8641b303f0b742fe91",
     "width": 1600,
     "height": 900,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Rocky Cape Compared To Water 7",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/affc5a804ba587b9404d629601831298.webp",
+    "page": null,
+    "url": null,
     "file": "affc5a804ba587b9.webp",
     "sha256": "affc5a804ba587b9404d629601831298c74f8651245e17b0c2296512455fe2f1",
     "width": 1600,
     "height": 900,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "First Galley-La Headquarters",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d882cd6dc4904db0662fb994ff9e1d84.webp",
+    "page": null,
+    "url": null,
     "file": "d882cd6dc4904db0.webp",
     "sha256": "d882cd6dc4904db0662fb994ff9e1d846cca5d4dfcb2b83b7fb74a24fb9c911c",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Second Galley-La Headquarters",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/e98c24f86147f63025fe2557d3c05986.webp",
+    "page": null,
+    "url": null,
     "file": "e98c24f86147f630.webp",
     "sha256": "e98c24f86147f63025fe2557d3c0598623b7d8e2952c5baad4aef7f327fb532e",
     "width": 1248,
     "height": 675,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Dock 1",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7666e55e8ab83d9a324cd1ef9f25cfcd.webp",
+    "page": null,
+    "url": null,
     "file": "7666e55e8ab83d9a.webp",
     "sha256": "7666e55e8ab83d9a324cd1ef9f25cfcda2b9731a77b42cc06302828254565997",
     "width": 1280,
     "height": 720,
     "kind": "detail",
-    "note": "Look for the dry docks, central crane tower, tracks and timber scaffolds."
+    "note": "Look for the dry docks, central crane tower, tracks and timber scaffolds.",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Blue Station",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/fb6df6663d1974db51db1fb44935b026.webp",
+    "page": null,
+    "url": null,
     "file": "fb6df6663d1974db.webp",
     "sha256": "fb6df6663d1974db51db1fb44935b026609a7480fe564a99bb05ec5a9f39358c",
     "width": 1278,
     "height": 622,
     "kind": "detail",
-    "note": "Check the arched roof profile and projecting station canopy."
+    "note": "Check the arched roof profile and projecting station canopy.",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Blueno's Bar",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f1f5007c6f0bd51348361a5e45e4669b.webp",
+    "page": null,
+    "url": null,
     "file": "f1f5007c6f0bd513.webp",
     "sha256": "f1f5007c6f0bd51348361a5e45e4669b10c440961462ece0aa6809fc710641a8",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Franky House",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/639b287e6edfec4a6b130964ddd3fbb7.webp",
+    "page": null,
+    "url": null,
     "file": "639b287e6edfec4a.webp",
     "sha256": "639b287e6edfec4a6b130964ddd3fbb75b5a51f926df7cb1709ed4403bfe34e3",
     "width": 1115,
     "height": 627,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 17,
     "name": "Rental Bull Shop",
-    "page": "https://one-piecewiki.com/wiki/water-7/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6a721940f7aab4f00e113f6964559c63.webp",
+    "page": null,
+    "url": null,
     "file": "6a721940f7aab4f0.webp",
     "sha256": "6a721940f7aab4f00e113f6964559c63a0d176fc6c75fc6727f2b7e475a4c9e3",
     "width": 890,
     "height": 553,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 18,
     "name": "Enies Lobby",
-    "page": "https://one-piecewiki.com/wiki/enies-lobby/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/5d5a8a5d2183b215b25de14f96c1d273.webp",
+    "page": null,
+    "url": null,
     "file": "5d5a8a5d2183b215.webp",
     "sha256": "5d5a8a5d2183b215b25de14f96c1d273cd2fcdb389b6161012d1058427a95786",
     "width": 1920,
     "height": 1080,
     "kind": "landscape",
-    "note": "Trace the void, aligned entrance bridge, island and distant gate."
+    "note": "Trace the void, aligned entrance bridge, island and distant gate.",
+    "localOnly": true
   },
   {
     "id": 18,
     "name": "Enies Lobby Underview",
-    "page": "https://one-piecewiki.com/wiki/enies-lobby/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/01ee8fcd30bdce1d34692119ff43cc34.webp",
+    "page": null,
+    "url": null,
     "file": "01ee8fcd30bdce1d.webp",
     "sha256": "01ee8fcd30bdce1d34692119ff43cc34637ed9deb8dc68ad7f6735081dc4376c",
     "width": 2014,
     "height": 575,
     "kind": "landscape",
-    "note": "Shape the underside of the overhanging land and its bridge supports."
+    "note": "Shape the underside of the overhanging land and its bridge supports.",
+    "localOnly": true
   },
   {
     "id": 20,
     "name": "Thriller Bark",
-    "page": "https://one-piecewiki.com/wiki/thriller-bark/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/af9da92a8f32dee8f78e4a1b8ee6f960.webp",
+    "page": null,
+    "url": null,
     "file": "af9da92a8f32dee8.webp",
     "sha256": "af9da92a8f32dee8f78e4a1b8ee6f9601d350f3512b71b96b13fecbf4fa9f98e",
     "width": 1241,
     "height": 1028,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 20,
     "name": "Thriller Bark Mansion Arena",
-    "page": "https://one-piecewiki.com/wiki/thriller-bark/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/dda11bb90a26f0e36665d023bec9f881.webp",
+    "page": null,
+    "url": null,
     "file": "dda11bb90a26f0e3.webp",
     "sha256": "dda11bb90a26f0e36665d023bec9f881558ec8017aa969fbe4d7304c5a852eee",
     "width": 1916,
     "height": 1076,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Sabaody Archipelago",
-    "page": "https://one-piecewiki.com/wiki/sabaody-archipelago/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b35017fc2a65d77da247090a083dcca5.webp",
+    "page": null,
+    "url": null,
     "file": "b35017fc2a65d77d.webp",
     "sha256": "b35017fc2a65d77da247090a083dcca59f14136692687de0c167f712ad0f746c",
     "width": 1154,
     "height": 904,
     "kind": "landscape",
-    "note": "Separate the green canopy clusters, surface channels and bubbles."
+    "note": "Separate the green canopy clusters, surface channels and bubbles.",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Map of Sabaody Archipelago",
-    "page": "https://one-piecewiki.com/wiki/sabaody-archipelago/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7dde55d585b916ce88788bedacb4394a.webp",
+    "page": null,
+    "url": null,
     "file": "7dde55d585b916ce.webp",
     "sha256": "7dde55d585b916ce88788bedacb4394a6ac7a94b22c8315fe5740c3b141e5327",
     "width": 704,
     "height": 400,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Sabaody Marine Base",
-    "page": "https://one-piecewiki.com/wiki/sabaody-archipelago/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b6e211959b2ab7cca464ed267f5ab1d0.webp",
+    "page": null,
+    "url": null,
     "file": "b6e211959b2ab7cc.webp",
     "sha256": "b6e211959b2ab7cca464ed267f5ab1d057b007e4003ebded9c883c4f7f59b3cc",
     "width": 764,
     "height": 768,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Sabaody Park",
-    "page": "https://one-piecewiki.com/wiki/sabaody-park/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/93c7c191624a6462a96a9967dd2f1938.webp",
+    "page": null,
+    "url": null,
     "file": "93c7c191624a6462.webp",
     "sha256": "93c7c191624a6462a96a9967dd2f1938bf5705245d99714577ba6b2931a6b553",
     "width": 1263,
     "height": 712,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Sabaody Fall",
-    "page": "https://one-piecewiki.com/wiki/sabaody-park/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c9c7a606269e7be79b809ada866ef097.webp",
+    "page": null,
+    "url": null,
     "file": "c9c7a606269e7be7.webp",
     "sha256": "c9c7a606269e7be79b809ada866ef0973c2dd1622146924e11d3211d5ee8cd52",
     "width": 639,
     "height": 351,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 21,
     "name": "Sabaody ferris wheel",
-    "page": "https://one-piecewiki.com/wiki/sabaody-park/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f8e5849c46b9eca274a15e49f0be0a6c.webp",
+    "page": null,
+    "url": null,
     "file": "f8e5849c46b9eca2.webp",
     "sha256": "f8e5849c46b9eca274a15e49f0be0a6c930c3f6c011054d5cbf847765991dc6a",
     "width": 639,
     "height": 350,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/20bcf854651e4799461e4302d39d79b5.webp",
+    "page": null,
+    "url": null,
     "file": "20bcf854651e4799.webp",
     "sha256": "20bcf854651e4799461e4302d39d79b542cac57fddb56be5dfd038f929da4529",
     "width": 1148,
     "height": 603,
     "kind": "landscape",
-    "note": "Preserve the jagged peaks and the paired stone details on the main mass."
+    "note": "Preserve the jagged peaks and the paired stone details on the main mass.",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily in Calm Belt",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/10bbff5c84666e48c662d675f9c44933.webp",
+    "page": null,
+    "url": null,
     "file": "10bbff5c84666e48.webp",
     "sha256": "10bbff5c84666e48c662d675f9c44933409b5bf9f47529c82b2d1506a8dd567e",
     "width": 1920,
     "height": 1080,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily Palace",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/621f7ec3993781df366911fbfe59c397.webp",
+    "page": null,
+    "url": null,
     "file": "621f7ec3993781df.webp",
     "sha256": "621f7ec3993781df366911fbfe59c397edb76df8e16af2bcbf78f20b2a7245e6",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily Battle Ring",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d8b2cb714f9e2d308cc443bd03cc4a12.webp",
+    "page": null,
+    "url": null,
     "file": "d8b2cb714f9e2d30.webp",
     "sha256": "d8b2cb714f9e2d308cc443bd03cc4a12664a487fcc38f07f72195dc370491170",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily Fort",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/438a2db83776a72b2e039a42eecb54d7.webp",
+    "page": null,
+    "url": null,
     "file": "438a2db83776a72b.webp",
     "sha256": "438a2db83776a72b2e039a42eecb54d766516eed7f40740b90a96b516dad0b3c",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 22,
     "name": "Amazon Lily City",
-    "page": "https://one-piecewiki.com/wiki/amazon-lily/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/499707b43067cba4f7137231f5f8109d.webp",
+    "page": null,
+    "url": null,
     "file": "499707b43067cba4.webp",
     "sha256": "499707b43067cba4f7137231f5f8109d4e54dd16c2e5b177002c462a179de30f",
     "width": 2952,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 23,
     "name": "Impel Down Underwater",
-    "page": "https://one-piecewiki.com/wiki/impel-down/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/e0819e1ee782f9651e8e7cdf72a09e6b.webp",
+    "page": null,
+    "url": null,
     "file": "e0819e1ee782f965.webp",
     "sha256": "e0819e1ee782f9651e8e7cdf72a09e6bdce031665c9054a3ed6e92363a41b7b7",
     "width": 1516,
     "height": 851,
     "kind": "landscape",
-    "note": "Widen the prison tiers with depth. The section shows levels three and four sharing a common exterior wall."
+    "note": "Widen the prison tiers with depth. The section shows levels three and four sharing a common exterior wall.",
+    "localOnly": true
   },
   {
     "id": 23,
     "name": "Impel Down Levels",
-    "page": "https://one-piecewiki.com/wiki/impel-down/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/58a58c23128e73ccc72cc46a2a5d64ba.webp",
+    "page": null,
+    "url": null,
     "file": "58a58c23128e73cc.webp",
     "sha256": "58a58c23128e73ccc72cc46a2a5d64ba07c00919809bee4fdfad8139307ce73a",
     "width": 1280,
     "height": 975,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 23,
     "name": "Impel Down Building",
-    "page": "https://one-piecewiki.com/wiki/impel-down/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b8748dd0d7a82b2c197cff9baebb2e15.webp",
+    "page": null,
+    "url": null,
     "file": "b8748dd0d7a82b2c.webp",
     "sha256": "b8748dd0d7a82b2c197cff9baebb2e154b13c9470fdd168c0d7945cbe51321ef",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 24,
     "name": "Marineford",
-    "page": "https://one-piecewiki.com/wiki/marineford/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b72e319d107e602eb579ea246458c793.webp",
+    "page": null,
+    "url": null,
     "file": "b72e319d107e602e.webp",
     "sha256": "b72e319d107e602eb579ea246458c793deb404bc618e1b2db78332c6febaf50b",
     "width": 1320,
     "height": 540,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 24,
     "name": "Marineford Island",
-    "page": "https://one-piecewiki.com/wiki/marineford/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/42506106aa5fa6720c900ddf0565e0bb.webp",
+    "page": null,
+    "url": null,
     "file": "42506106aa5fa672.webp",
     "sha256": "42506106aa5fa6720c900ddf0565e0bbb15df93ef8553728676cc3c92cf1d1df",
     "width": 1920,
     "height": 1080,
     "kind": "landscape",
-    "note": "Use the crescent harbor and fortifications for the overall plan."
+    "note": "Use the crescent harbor and fortifications for the overall plan.",
+    "localOnly": true
   },
   {
     "id": 24,
     "name": "Marineford's Encircling Walls",
-    "page": "https://one-piecewiki.com/wiki/marineford/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/bdf2441634ea3ea56ce7dff08cd0b243.webp",
+    "page": null,
+    "url": null,
     "file": "bdf2441634ea3ea5.webp",
     "sha256": "bdf2441634ea3ea56ce7dff08cd0b243396c7184a79c5661824c7fc84a422efa",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 24,
     "name": "Marineford's Town",
-    "page": "https://one-piecewiki.com/wiki/marineford/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1580799acf2444dbfbf49342a9ef83a4.webp",
+    "page": null,
+    "url": null,
     "file": "1580799acf2444db.webp",
     "sha256": "1580799acf2444dbfbf49342a9ef83a45ed0c09a5f390f497b87ddad951359d3",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 25,
     "name": "Rusukaina",
-    "page": "https://one-piecewiki.com/wiki/rusukaina/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/781c7f371472c4d97b5e08f6f93480f7.webp",
+    "page": null,
+    "url": null,
     "file": "781c7f371472c4d9.webp",
     "sha256": "781c7f371472c4d97b5e08f6f93480f7fb91cb7d6652fced24f3ac5ef599a6a8",
     "width": 1678,
     "height": 994,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 25,
     "name": "Rusukaina In Winter",
-    "page": "https://one-piecewiki.com/wiki/rusukaina/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/076481e1653756a91d4a8733f4f6a6b1.webp",
+    "page": null,
+    "url": null,
     "file": "076481e1653756a9.webp",
     "sha256": "076481e1653756a91d4a8733f4f6a6b1416c2385a5a304cef386fac736cf2e33",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 25,
     "name": "Rusukaina Safe Tree",
-    "page": "https://one-piecewiki.com/wiki/rusukaina/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/56b10e3e2c2eee2ab43e93b7bbe5aa20.webp",
+    "page": null,
+    "url": null,
     "file": "56b10e3e2c2eee2a.webp",
     "sha256": "56b10e3e2c2eee2ab43e93b7bbe5aa204c771625ae1c8fac9816b7562ba9e046",
     "width": 1440,
     "height": 810,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 27,
     "name": "Fish-Man Island's Location",
-    "page": "https://one-piecewiki.com/wiki/red-line/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8bc4995500f7eadf3afc5f59b4d0a3e6.webp",
+    "page": null,
+    "url": null,
     "file": "8bc4995500f7eadf.webp",
     "sha256": "8bc4995500f7eadf3afc5f59b4d0a3e62050d1216c15dfec4e0fa7142f9e11dc",
     "width": 636,
     "height": 971,
     "kind": "landscape",
-    "note": "Use the section for the undersea crossing, separate from the Reverse Mountain summit."
+    "note": "Use the section for the undersea crossing, separate from the Reverse Mountain summit.",
+    "localOnly": true
   },
   {
     "id": 27,
     "name": "Fish-Man Island",
-    "page": "https://one-piecewiki.com/wiki/fish-man-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4dbb6f8250e78f23d567835b0240639b.webp",
+    "page": null,
+    "url": null,
     "file": "4dbb6f8250e78f23.webp",
     "sha256": "4dbb6f8250e78f23d567835b0240639bdf6da7128d2f7d214091d4bb52fd5945",
     "width": 1920,
     "height": 1079,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 27,
     "name": "Fish-Man Island Map",
-    "page": "https://one-piecewiki.com/wiki/fish-man-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b2e553ded322477beb4c04a602f879f9.webp",
+    "page": null,
+    "url": null,
     "file": "b2e553ded322477b.webp",
     "sha256": "b2e553ded322477beb4c04a602f879f97523337560b90baf350baf5feb8c89e0",
     "width": 565,
     "height": 320,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 27,
     "name": "Mermaid Café",
-    "page": "https://one-piecewiki.com/wiki/fish-man-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/bac28edd2468e3cf8316bdd4381c22ce.webp",
+    "page": null,
+    "url": null,
     "file": "bac28edd2468e3cf.webp",
     "sha256": "bac28edd2468e3cf8316bdd4381c22ce56a15b1bde2ff28e707edda1b73fd44e",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 27,
     "name": "Water Coral Mansion",
-    "page": "https://one-piecewiki.com/wiki/fish-man-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/56ec2492f1b078d9e84ba015906d6151.webp",
+    "page": null,
+    "url": null,
     "file": "56ec2492f1b078d9.webp",
     "sha256": "56ec2492f1b078d9e84ba015906d6151169f47c42f521b332b85f71dd860b0b4",
     "width": 1016,
     "height": 1706,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Punk Hazard",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f92c55058e73d167228c04c709d7b7bd.webp",
+    "page": null,
+    "url": null,
     "file": "f92c55058e73d167.webp",
     "sha256": "f92c55058e73d167228c04c709d7b7bd371e35001a7dd97687ab3fea8c47437e",
     "width": 504,
     "height": 319,
     "kind": "landscape",
-    "note": "Trace the boundary between the two climates and the central lake."
+    "note": "Trace the boundary between the two climates and the central lake.",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Punk Hazard After Admiral Battle",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/679f994665a43ee75f26c124a535fe70.webp",
+    "page": null,
+    "url": null,
     "file": "679f994665a43ee7.webp",
     "sha256": "679f994665a43ee75f26c124a535fe70e4780a8962f95d530adef88df1760cda",
     "width": 1280,
     "height": 1872,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Center Lake",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/659634cec6b62ad855f108ba3679ff43.webp",
+    "page": null,
+    "url": null,
     "file": "659634cec6b62ad8.webp",
     "sha256": "659634cec6b62ad855f108ba3679ff43b59ac98a42687b9611c84e671aec9e5d",
     "width": 1600,
     "height": 900,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Inside Punk Hazard",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0e4dca730e3a41965484f2f6ed5202ac.webp",
+    "page": null,
+    "url": null,
     "file": "0e4dca730e3a4196.webp",
     "sha256": "0e4dca730e3a41965484f2f6ed5202ac1cc2d3d9767d4f59e281b6b8647b29b7",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Punk Hazard Keep Out Sign",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6533ea58c75a1038bfcd4e6d2bd94354.webp",
+    "page": null,
+    "url": null,
     "file": "6533ea58c75a1038.webp",
     "sha256": "6533ea58c75a1038bfcd4e6d2bd94354b6bddc34ed6f88705bdb4198ad78cc64",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 28,
     "name": "Punk Hazard Entrance",
-    "page": "https://one-piecewiki.com/wiki/punk-hazard/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b29ee1d6b03fc8ac7d2a7f06682e9170.webp",
+    "page": null,
+    "url": null,
     "file": "b29ee1d6b03fc8ac.webp",
     "sha256": "b29ee1d6b03fc8ac7d2a7f06682e9170b403d8687016818469589bbd903be766",
     "width": 1276,
     "height": 1340,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Dressrosa",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/ee166c824f073d3c5deb11402b282fd2.webp",
+    "page": null,
+    "url": null,
     "file": "ee166c824f073d3c.webp",
     "sha256": "ee166c824f073d3c5deb11402b282fd287ad73773b5b084d792a41e4259da80b",
     "width": 888,
     "height": 754,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Map of Dressrosa in the Anime",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c47c3ddf7978530a6ee5ea426d30b342.webp",
+    "page": null,
+    "url": null,
     "file": "c47c3ddf7978530a.webp",
     "sha256": "c47c3ddf7978530a6ee5ea426d30b3427bb5bc121448a089b165d603fa64931b",
     "width": 860,
     "height": 589,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Acacia",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/71a4954e2c62e8852c71ec7198f11f4e.webp",
+    "page": null,
+    "url": null,
     "file": "71a4954e2c62e885.webp",
     "sha256": "71a4954e2c62e8852c71ec7198f11f4eadef93ff69f41caa57dc84d6c87b4c4b",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Primula",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9895eff41c4a93f69f6e9de6601bc6b1.webp",
+    "page": null,
+    "url": null,
     "file": "9895eff41c4a93f6.webp",
     "sha256": "9895eff41c4a93f69f6e9de6601bc6b11a3196198ae41827167aba1cc6d192bf",
     "width": 1920,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Corrida Colosseum",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7ae20b4b05a6533facf64673f0eba7af.webp",
+    "page": null,
+    "url": null,
     "file": "7ae20b4b05a6533f.webp",
     "sha256": "7ae20b4b05a6533facf64673f0eba7affaec402b1bd628588d5e06b2d55a4ea8",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Flower Hill",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/68fab1539ac094b6940b743ba9530b52.webp",
+    "page": null,
+    "url": null,
     "file": "68fab1539ac094b6.webp",
     "sha256": "68fab1539ac094b6940b743ba9530b5249d0808b4ecaab71d7291b5c6efcf3f2",
     "width": 571,
     "height": 626,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "Officer's Tower",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/30e78f5bf7da59e25c95ec71f487b011.webp",
+    "page": null,
+    "url": null,
     "file": "30e78f5bf7da59e2.webp",
     "sha256": "30e78f5bf7da59e25c95ec71f487b011e855c473e8b0fe8c1ea198aeaeb360af",
     "width": 870,
     "height": 675,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 29,
     "name": "SMILE Factory",
-    "page": "https://one-piecewiki.com/wiki/dressrosa/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8957cd47c9aeea4b4e46aa319605b424.webp",
+    "page": null,
+    "url": null,
     "file": "8957cd47c9aeea4b.webp",
     "sha256": "8957cd47c9aeea4b4e46aa319605b424fa2dcf0187137dbd38433b7c17afa78f",
     "width": 776,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 30,
     "name": "Mokomo Dukedom",
-    "page": "https://one-piecewiki.com/wiki/mokomo-dukedom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/fcbba75a7c3c2ebc7f84dcbfdfe467da.webp",
+    "page": null,
+    "url": null,
     "file": "fcbba75a7c3c2ebc.webp",
     "sha256": "fcbba75a7c3c2ebc7f84dcbfdfe467da93a0f77f2c19bc934b1ef8d1e10a7fa0",
     "width": 1920,
     "height": 1078,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 30,
     "name": "Zou",
-    "page": "https://one-piecewiki.com/wiki/zou/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/a4bb910ae9b6aeb0d195e8a476a46716.webp",
+    "page": null,
+    "url": null,
     "file": "a4bb910ae9b6aeb0.webp",
     "sha256": "a4bb910ae9b6aeb0d195e8a476a4671629c89e25bea4808e5cbcfc3d477f97e0",
     "width": 1174,
     "height": 720,
     "kind": "landscape",
-    "note": "Compare the spreading legs, back plateau, forest and city footprint."
+    "note": "Compare the spreading legs, back plateau, forest and city footprint.",
+    "localOnly": true
   },
   {
     "id": 30,
     "name": "Eruption Rain",
-    "page": "https://one-piecewiki.com/wiki/zou/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/cb4f3238e51cbba9002fe71eddcb6484.webp",
+    "page": null,
+    "url": null,
     "file": "cb4f3238e51cbba9.webp",
     "sha256": "cb4f3238e51cbba9002fe71eddcb648449a0045b0b0498f2574b4c2a9abb4b09",
     "width": 1217,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 30,
     "name": "Arrival at the Whale Forest",
-    "page": "https://one-piecewiki.com/wiki/zou/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/dd5187a769e097035f75fc90125c0407.webp",
+    "page": null,
+    "url": null,
     "file": "dd5187a769e09703.webp",
     "sha256": "dd5187a769e097035f75fc90125c04073c95e606d1dd62048287512eccde12af",
     "width": 1170,
     "height": 1200,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Whole Cake Island",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4262133a7dc40566ae5c2af694153010.webp",
+    "page": null,
+    "url": null,
     "file": "4262133a7dc40566.webp",
     "sha256": "4262133a7dc40566ae5c2af694153010df0a268ead65aa8409ead2932b25bf34",
     "width": 455,
     "height": 255,
     "kind": "landscape",
-    "note": "Vary the cake-shaped hills and preserve the central château silhouette."
+    "note": "Vary the cake-shaped hills and preserve the central château silhouette.",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Whole Cake Island",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/478d3aac2a2c74d4c15610e9c6eeef7c.webp",
+    "page": null,
+    "url": null,
     "file": "478d3aac2a2c74d4.webp",
     "sha256": "478d3aac2a2c74d4c15610e9c6eeef7ca566d2a20e579b4afe64c8b1a3375351",
     "width": 1329,
     "height": 685,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Whole Cake Island's Initial Appearance",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/54951237356b25f9609981249ffee2a4.webp",
+    "page": null,
+    "url": null,
     "file": "54951237356b25f9.webp",
     "sha256": "54951237356b25f9609981249ffee2a47cfd629d5c49c04996ade472014fd4d3",
     "width": 890,
     "height": 345,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Sweet City",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/27abe9fbdda7a6858be6535d64d94715.webp",
+    "page": null,
+    "url": null,
     "file": "27abe9fbdda7a685.webp",
     "sha256": "27abe9fbdda7a6858be6535d64d9471505bc8d25758bd17c2573c223f9f22540",
     "width": 1574,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Whole Cake Chateau",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1190861d1fbdff5f8c6115c38964c19d.webp",
+    "page": null,
+    "url": null,
     "file": "1190861d1fbdff5f.webp",
     "sha256": "1190861d1fbdff5f8c6115c38964c19d9b57cbf5d0f6f4a735d34d6e18c0c5f8",
     "width": 578,
     "height": 986,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Seducing Woods",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4dbf69a11a055889d178b6a71ded7477.webp",
+    "page": null,
+    "url": null,
     "file": "4dbf69a11a055889.webp",
     "sha256": "4dbf69a11a055889d178b6a71ded7477306b39aa4d233ce9b9758258ce30ad0f",
     "width": 1920,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 31,
     "name": "Brûlée's House Seducing Woods",
-    "page": "https://one-piecewiki.com/wiki/whole-cake-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8c2660dc5997732877c385b0792ddcc7.webp",
+    "page": null,
+    "url": null,
     "file": "8c2660dc59977328.webp",
     "sha256": "8c2660dc5997732877c385b0792ddcc7a89ebba36341c375b5cdaaad36f8e1d8",
     "width": 405,
     "height": 565,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Wano Mountain Walls",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/2ecbd81845c2c28d2b84fda2c150e717.webp",
+    "page": null,
+    "url": null,
     "file": "2ecbd81845c2c28d.webp",
     "sha256": "2ecbd81845c2c28d2b84fda2c150e71758567961d642152b4c6cac0bcf64e87f",
     "width": 1920,
     "height": 1078,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Wano Country Present",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/85047fb7eefc9cfadf5d443093d89c9e.webp",
+    "page": null,
+    "url": null,
     "file": "85047fb7eefc9cfa.webp",
     "sha256": "85047fb7eefc9cfadf5d443093d89c9e84ac759218fd462ba57221c1d4fda0af",
     "width": 1920,
     "height": 1080,
     "kind": "plan",
-    "note": "Read this as a section through the cliffs, inland water and summit."
+    "note": "Read this as a section through the cliffs, inland water and summit.",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Wano Country past",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7cd468602068a00ce91a54c7cf525913.webp",
+    "page": null,
+    "url": null,
     "file": "7cd468602068a00c.webp",
     "sha256": "7cd468602068a00ce91a54c7cf525913b610d10f2320a5136e2ba81b73a897a3",
     "width": 1920,
     "height": 1080,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Old Wano Underwater",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/e5fefbb3c995d3cb0b3326c408fba2d5.webp",
+    "page": null,
+    "url": null,
     "file": "e5fefbb3c995d3cb.webp",
     "sha256": "e5fefbb3c995d3cb0b3326c408fba2d51d355645d4051799178639c686cd0b26",
     "width": 1920,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Flower Capital",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/2cd3c3cb381d64024a63038d2e15f2f8.webp",
+    "page": null,
+    "url": null,
     "file": "2cd3c3cb381d6402.webp",
     "sha256": "2cd3c3cb381d64024a63038d2e15f2f89472c6d4e9d95bbc0fb4ac7bc221aaf0",
     "width": 1048,
     "height": 843,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Kuri",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/08a0db7b15bf2c6c85b784d4946a91fe.webp",
+    "page": null,
+    "url": null,
     "file": "08a0db7b15bf2c6c.webp",
     "sha256": "08a0db7b15bf2c6c85b784d4946a91feecdc54ce9e997627198e5ec47dffcc58",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Kibi",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/3299e720c4dfd65ee53dc395cc236890.webp",
+    "page": null,
+    "url": null,
     "file": "3299e720c4dfd65e.webp",
     "sha256": "3299e720c4dfd65ee53dc395cc23689002ecc0c87e2bf9af446387ef6722b701",
     "width": 2747,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Hakumai",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b93cc9827f01cc8f7ae50fe01b72846a.webp",
+    "page": null,
+    "url": null,
     "file": "b93cc9827f01cc8f.webp",
     "sha256": "b93cc9827f01cc8f7ae50fe01b72846adb27f430b38b3054950d870c9b96e177",
     "width": 2560,
     "height": 1440,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Ringo",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/a8007d1b2875f2d91fd0f1ce5f54250c.webp",
+    "page": null,
+    "url": null,
     "file": "a8007d1b2875f2d9.webp",
     "sha256": "a8007d1b2875f2d91fd0f1ce5f54250cac224197c20a1f690a38ef146adc5ccb",
     "width": 2560,
     "height": 1440,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 32,
     "name": "Onigashima",
-    "page": "https://one-piecewiki.com/wiki/wano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/83db401597363c60a86935be124b19d2.webp",
+    "page": null,
+    "url": null,
     "file": "83db401597363c60.webp",
     "sha256": "83db401597363c60a86935be124b19d284d0f7a8c1c25f3b601aa1faeff1fa40",
     "width": 1088,
     "height": 1168,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Egghead",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9352042c293d5b261fdfb36eb12b0c16.webp",
+    "page": null,
+    "url": null,
     "file": "9352042c293d5b26.webp",
     "sha256": "9352042c293d5b261fdfb36eb12b0c160ea5cb754a6baa1c34718ac57abe9921",
     "width": 763,
     "height": 837,
     "kind": "landscape",
-    "note": "Separate the lower island and the suspended cloud layer."
+    "note": "Separate the lower island and the suspended cloud layer.",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Egghead Before Punk Records",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/29433873e95d50b09386294c3d14adf4.webp",
+    "page": null,
+    "url": null,
     "file": "29433873e95d50b0.webp",
     "sha256": "29433873e95d50b09386294c3d14adf45183f823fad860c9a09509b1290a4560",
     "width": 1070,
     "height": 443,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Egghead Original Appearance",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f6669bb4f661bc01e77f8f17a304e88e.webp",
+    "page": null,
+    "url": null,
     "file": "f6669bb4f661bc01.webp",
     "sha256": "f6669bb4f661bc01e77f8f17a304e88e616bd20032dd8543fbacd2eea8030f99",
     "width": 1260,
     "height": 1023,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Egghead Levels",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/dc4d4d90f4a86a32c638456b788b401f.webp",
+    "page": null,
+    "url": null,
     "file": "dc4d4d90f4a86a32.webp",
     "sha256": "dc4d4d90f4a86a32c638456b788b401ff1301a7370cd1609999dabbbeb9a4ce9",
     "width": 1920,
     "height": 3305,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Punk Records",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/20ab64eb0c84ca56a7e72d2a35b01dd1.webp",
+    "page": null,
+    "url": null,
     "file": "20ab64eb0c84ca56.webp",
     "sha256": "20ab64eb0c84ca56a7e72d2a35b01dd1a0819185f0df2bb98414247a503f1183",
     "width": 1478,
     "height": 995,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 33,
     "name": "Vacuum Rocket",
-    "page": "https://one-piecewiki.com/wiki/egghead/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d429b5901435a27e64a8e88977eb0e9e.webp",
+    "page": null,
+    "url": null,
     "file": "d429b5901435a27e.webp",
     "sha256": "d429b5901435a27e64a8e88977eb0e9eb68360ef2b3c5eb7e1f49e7407be2788",
     "width": 1154,
     "height": 357,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 34,
     "name": "Elbaph",
-    "page": "https://one-piecewiki.com/wiki/elbaph/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b45b31da060d33a2711a728f8d4d28f1.webp",
+    "page": null,
+    "url": null,
     "file": "b45b31da060d33a2.webp",
     "sha256": "b45b31da060d33a2711a728f8d4d28f100bc812f334623f52cc77cc5c3aa5f59",
     "width": 1648,
     "height": 1004,
     "kind": "landscape",
-    "note": "Check the central tree’s proportions against the suspended ledges and waterfalls."
+    "note": "Check the central tree’s proportions against the suspended ledges and waterfalls.",
+    "localOnly": true
   },
   {
     "id": 34,
     "name": "Ida's Bar",
-    "page": "https://one-piecewiki.com/wiki/elbaph/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/42ff74f59e7b423ab7e0eed7ab71ca39.webp",
+    "page": null,
+    "url": null,
     "file": "42ff74f59e7b423a.webp",
     "sha256": "42ff74f59e7b423ab7e0eed7ab71ca39c374e612eb9f83e047192b0f56935733",
     "width": 855,
     "height": 787,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 34,
     "name": "Road Castle",
-    "page": "https://one-piecewiki.com/wiki/elbaph/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/61a015de299b963da125d1a170c0706b.webp",
+    "page": null,
+    "url": null,
     "file": "61a015de299b963d.webp",
     "sha256": "61a015de299b963da125d1a170c0706bf17065fd2995f82de3b2e35e33a2de14",
     "width": 646,
     "height": 901,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 35,
     "name": "Ohara",
-    "page": "https://one-piecewiki.com/wiki/ohara/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/713bbf8b92e6da7daa8a6b210b1f01be.webp",
+    "page": null,
+    "url": null,
     "file": "713bbf8b92e6da7d.webp",
     "sha256": "713bbf8b92e6da7daa8a6b210b1f01bec15d0e85418a32f07f531e89f43f77bb",
     "width": 736,
     "height": 510,
     "kind": "landscape",
-    "note": "Use the undamaged canopy and the shoreline before destruction."
+    "note": "Use the undamaged canopy and the shoreline before destruction.",
+    "localOnly": true
   },
   {
     "id": 35,
     "name": "Ohara After the Buster Call",
-    "page": "https://one-piecewiki.com/wiki/ohara/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/ca02801a67722874832557b9fa47cdc7.webp",
+    "page": null,
+    "url": null,
     "file": "ca02801a67722874.webp",
     "sha256": "ca02801a67722874832557b9fa47cdc77fdfdf50f92589f91aa9e088c05877bd",
     "width": 1432,
     "height": 450,
     "kind": "landscape",
-    "note": "Later state. Keep distinct from the intact Tree of Knowledge."
+    "note": "Later state. Keep distinct from the intact Tree of Knowledge.",
+    "localOnly": true
   },
   {
     "id": 36,
     "name": "Germa Kingdom",
-    "page": "https://one-piecewiki.com/wiki/germa-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/465d37868435c228974e13e35937ed62.webp",
+    "page": null,
+    "url": null,
     "file": "465d37868435c228.webp",
     "sha256": "465d37868435c228974e13e35937ed62a3d15892c8b28c5f4195ad63577e0dcc",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 36,
     "name": "Germa Kingdom Crosses Red Line",
-    "page": "https://one-piecewiki.com/wiki/germa-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/d47825d9e6c15a4499df0af9a6e9177e.webp",
+    "page": null,
+    "url": null,
     "file": "d47825d9e6c15a44.webp",
     "sha256": "d47825d9e6c15a4499df0af9a6e9177e094fe60f74910d89a570e4fa1c130c8b",
     "width": 1920,
     "height": 1080,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 36,
     "name": "Germa Kingdom Throne Room",
-    "page": "https://one-piecewiki.com/wiki/germa-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6ae4190961a07d33dc33641ff0d50166.webp",
+    "page": null,
+    "url": null,
     "file": "6ae4190961a07d33.webp",
     "sha256": "6ae4190961a07d33dc33641ff0d50166e1dbcf12f09ae4eb70d3f961c6f0c86a",
     "width": 905,
     "height": 540,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 36,
     "name": "Yonji Castle",
-    "page": "https://one-piecewiki.com/wiki/germa-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/332f3961c6322be31f247d7af699b104.webp",
+    "page": null,
+    "url": null,
     "file": "332f3961c6322be3.webp",
     "sha256": "332f3961c6322be31f247d7af699b1048d80a06efda1db798e8d325bc8c3ffea",
     "width": 1202,
     "height": 873,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 37,
     "name": "Flevance",
-    "page": "https://one-piecewiki.com/wiki/flevance/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/448a3cb79f1b2faef112770090143117.webp",
+    "page": null,
+    "url": null,
     "file": "448a3cb79f1b2fae.webp",
     "sha256": "448a3cb79f1b2faef1127700901431172f97a615f962295d297e7a6d706d3100",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 37,
@@ -1645,24 +1790,26 @@
   {
     "id": 38,
     "name": "Lvneel Kingdom",
-    "page": "https://one-piecewiki.com/wiki/lvneel-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8d71d66cc5376b49ab9a295d23231f1e.webp",
+    "page": null,
+    "url": null,
     "file": "8d71d66cc5376b49.webp",
     "sha256": "8d71d66cc5376b49ab9a295d23231f1e961ed709612856400aa81edc886c405b",
     "width": 640,
     "height": 360,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 39,
     "name": "Spider Miles",
-    "page": "https://one-piecewiki.com/wiki/spider-miles/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/67327c75df186db2a7d1a0d3a7b30520.webp",
+    "page": null,
+    "url": null,
     "file": "67327c75df186db2.webp",
     "sha256": "67327c75df186db2a7d1a0d3a7b305204641f354437b34077b70dad3bd5d20a3",
     "width": 1663,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 40,
@@ -1679,94 +1826,102 @@
   {
     "id": 41,
     "name": "Swallow Island",
-    "page": "https://one-piecewiki.com/wiki/swallow-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4ccece780c8543d27e5d653e57c4a889.webp",
+    "page": null,
+    "url": null,
     "file": "4ccece780c8543d2.webp",
     "sha256": "4ccece780c8543d27e5d653e57c4a8899c8eab67aea68185d9f357320e14793a",
     "width": 849,
     "height": 462,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 42,
     "name": "Rubeck, Minion and Swallow chart",
-    "page": "https://one-piecewiki.com/wiki/rubeck-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0aef3caefa21bfdd13f38ace5f8144f3.webp",
+    "page": null,
+    "url": null,
     "file": "0aef3caefa21bfdd.webp",
     "sha256": "0aef3caefa21bfdd13f38ace5f8144f32593975b7fc02398824d9e55c5d61c94",
     "width": 1280,
     "height": 720,
     "kind": "context",
-    "note": "Regional positions only. The chart gives no reliable local topography."
+    "note": "Regional positions only. The chart gives no reliable local topography.",
+    "localOnly": true
   },
   {
     "id": 42,
     "name": "Op-Op Fruit, planned exchange only",
-    "page": "https://one-piecewiki.com/wiki/ope-ope-no-mi/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1ccc31279f88ac8ac57de2769b17b653.webp",
+    "page": null,
+    "url": null,
     "file": "1ccc31279f88ac8a.webp",
     "sha256": "1ccc31279f88ac8ac57de2769b17b6534508acc3b37ab16bf3c4a721bf2dc17a",
     "width": 877,
     "height": 935,
     "kind": "context",
-    "note": "Heart-shaped red outline for a symbolic cancelled shipment motif. The fruit never reached Rubeck."
+    "note": "Heart-shaped red outline for a symbolic cancelled shipment motif. The fruit never reached Rubeck.",
+    "localOnly": true
   },
   {
     "id": 43,
     "name": "Ilisia delegation ship",
-    "page": "https://one-piecewiki.com/wiki/ilisia-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/ef98242cba233ecb2f87114a7dc94355.webp",
+    "page": null,
+    "url": null,
     "file": "ef98242cba233ecb.webp",
     "sha256": "ef98242cba233ecb2f87114a7dc9435521deafc1fd986953b31104adf5fdbd42",
     "width": 313,
     "height": 524,
     "kind": "detail",
-    "note": "Blue upper deck, stacked white sails and golden prow. No local topography shown."
+    "note": "Blue upper deck, stacked white sails and golden prow. No local topography shown.",
+    "localOnly": true
   },
   {
     "id": 44,
     "name": "Kano Country",
-    "page": "https://one-piecewiki.com/wiki/kano-country/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/b26e4a1b926360b76243bb9a8437f2d8.webp",
+    "page": null,
+    "url": null,
     "file": "b26e4a1b926360b7.webp",
     "sha256": "b26e4a1b926360b76243bb9a8437f2d809854d6099bd88bbac6dc0dd960f011d",
     "width": 1919,
     "height": 1080,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 46,
     "name": "God Valley",
-    "page": "https://one-piecewiki.com/wiki/god-valley/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1ffbaa6451c6ffe70a7acebdf1562a22.webp",
+    "page": null,
+    "url": null,
     "file": "1ffbaa6451c6ffe7.webp",
     "sha256": "1ffbaa6451c6ffe70a7acebdf1562a22861ea7e31ca4519524436ab9097c6bc0",
     "width": 1518,
     "height": 982,
     "kind": "landscape",
-    "note": "Check the vertical cleft and twin rock masses above the town."
+    "note": "Check the vertical cleft and twin rock masses above the town.",
+    "localOnly": true
   },
   {
     "id": 47,
     "name": "Baterilla",
-    "page": "https://one-piecewiki.com/wiki/baterilla/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/06515306aa7dff71afb29cd6eb4f3126.webp",
+    "page": null,
+    "url": null,
     "file": "06515306aa7dff71.webp",
     "sha256": "06515306aa7dff71afb29cd6eb4f3126c69e5cab7fc9626d79903fd3f154a14c",
     "width": 1005,
     "height": 572,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 48,
     "name": "Torino Kingdom",
-    "page": "https://one-piecewiki.com/wiki/torino-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7f001b848eab71b1bbf3fb8dd88567b2.webp",
+    "page": null,
+    "url": null,
     "file": "7f001b848eab71b1.webp",
     "sha256": "7f001b848eab71b1bbf3fb8dd88567b23d36f264a5bc0b11197e6ac7d548726a",
     "width": 731,
     "height": 561,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 48,
@@ -1783,71 +1938,77 @@
   {
     "id": 49,
     "name": "Sorbet Kingdom",
-    "page": "https://one-piecewiki.com/wiki/sorbet-kingdom/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0f3d8bb08de2f0b066e01d3794a81907.webp",
+    "page": null,
+    "url": null,
     "file": "0f3d8bb08de2f0b0.webp",
     "sha256": "0f3d8bb08de2f0b066e01d3794a8190777ba0e67bd879cac53cfe41f63559c1b",
     "width": 838,
     "height": 1003,
-    "kind": "plan"
+    "kind": "plan",
+    "localOnly": true
   },
   {
     "id": 50,
     "name": "Revolutionary Army pennants",
-    "page": "https://one-piecewiki.com/wiki/revolutionary-army/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/883d65f0761b523b6a8abaf4b433ba41.webp",
+    "page": null,
+    "url": null,
     "file": "883d65f0761b523b.webp",
     "sha256": "883d65f0761b523b6a8abaf4b433ba41bb86af95591a5081131c0cd1cdbc736e",
     "width": 1920,
     "height": 984,
     "kind": "context",
-    "note": "Narrow forked red standards identify the victory motif. No local architecture shown."
+    "note": "Narrow forked red standards identify the victory motif. No local architecture shown.",
+    "localOnly": true
   },
   {
     "id": 51,
     "name": "Boxing equipment, aboard the train",
-    "page": "https://one-piecewiki.com/wiki/jerry/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/04c94487bb495b003f5320ecee983b15.webp",
+    "page": null,
+    "url": null,
     "file": "04c94487bb495b00.webp",
     "sha256": "04c94487bb495b003f5320ecee983b15f6fe3c6a9b787eb7fa8079795afe29c3",
     "width": 968,
     "height": 720,
     "kind": "context",
-    "note": "Dark red gloves with cream cuffs for the training yard motif. No local buildings shown."
+    "note": "Dark red gloves with cream cuffs for the training yard motif. No local buildings shown.",
+    "localOnly": true
   },
   {
     "id": 52,
     "name": "St. Briss before the wreck",
-    "page": "https://one-piecewiki.com/wiki/st-briss/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/5d1287d7fbc7e42b8f8662f34b5819e1.webp",
+    "page": null,
+    "url": null,
     "file": "5d1287d7fbc7e42b.webp",
     "sha256": "5d1287d7fbc7e42b8f8662f34b5819e165912068c5370bae5d082d1320f115a5",
     "width": 350,
     "height": 393,
     "kind": "detail",
-    "note": "Layered gun decks, broad canvas and long scaled prow. Only use for the vessel."
+    "note": "Layered gun decks, broad canvas and long scaled prow. Only use for the vessel.",
+    "localOnly": true
   },
   {
     "id": 53,
     "name": "Shimotsuki Village",
-    "page": "https://one-piecewiki.com/wiki/shimotsuki-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/8579490a4244b40d159c055f02c89737.webp",
+    "page": null,
+    "url": null,
     "file": "8579490a4244b40d.webp",
     "sha256": "8579490a4244b40d159c055f02c89737eb9bb8937671f079aa253d67f9c13a01",
     "width": 974,
     "height": 906,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 53,
     "name": "Isshin Dojo",
-    "page": "https://one-piecewiki.com/wiki/shimotsuki-village/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/6dae604460da87e331948b7c8bd563a1.webp",
+    "page": null,
+    "url": null,
     "file": "6dae604460da87e3.webp",
     "sha256": "6dae604460da87e331948b7c8bd563a12a356e18e919b31da4c4ae3b2283a2a2",
     "width": 720,
     "height": 544,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 53,
@@ -1864,124 +2025,135 @@
   {
     "id": 54,
     "name": "Tequila Wolf",
-    "page": "https://one-piecewiki.com/wiki/tequila-wolf/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/fd94b562ae8b271c24251ce0ef2049b3.webp",
+    "page": null,
+    "url": null,
     "file": "fd94b562ae8b271c.webp",
     "sha256": "fd94b562ae8b271c24251ce0ef2049b3762912afa8d6c5008f8c0bb55671fdc6",
     "width": 1634,
     "height": 746,
     "kind": "landscape",
-    "note": "Count arch spacing and study the narrowing silhouette in perspective."
+    "note": "Count arch spacing and study the narrowing silhouette in perspective.",
+    "localOnly": true
   },
   {
     "id": 54,
     "name": "Tequila Wolf Ruins",
-    "page": "https://one-piecewiki.com/wiki/tequila-wolf/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/20e4ff225fe9b5c66d93e7af23bdc2e2.webp",
+    "page": null,
+    "url": null,
     "file": "20e4ff225fe9b5c6.webp",
     "sha256": "20e4ff225fe9b5c66d93e7af23bdc2e2290b6edb7666809af19468af15c32b29",
     "width": 1366,
     "height": 768,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 55,
     "name": "Dawn Island",
-    "page": "https://one-piecewiki.com/wiki/dawn-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/2baadb9b7478a06f9ac31ca1f873e722.webp",
+    "page": null,
+    "url": null,
     "file": "2baadb9b7478a06f.webp",
     "sha256": "2baadb9b7478a06f9ac31ca1f873e722b39a5fd0b39a88d1865be953e1cfddfc",
     "width": 1920,
     "height": 726,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 56,
     "name": "Kuraigana Island",
-    "page": "https://one-piecewiki.com/wiki/kuraigana-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/f36924df3fa59be32c9d5b6641e077fe.webp",
+    "page": null,
+    "url": null,
     "file": "f36924df3fa59be3.webp",
     "sha256": "f36924df3fa59be32c9d5b6641e077fecdc069b647e74250559f491631ca0fb5",
     "width": 1280,
     "height": 720,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 56,
     "name": "Shikkearu Kingdom Ruins",
-    "page": "https://one-piecewiki.com/wiki/kuraigana-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/9d6d86536f32cda701f110962e8e4850.webp",
+    "page": null,
+    "url": null,
     "file": "9d6d86536f32cda7.webp",
     "sha256": "9d6d86536f32cda701f110962e8e48501ceb711fe7bfe280cd07757ba5ff363e",
     "width": 1280,
     "height": 720,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 56,
     "name": "Mihawk's Castle",
-    "page": "https://one-piecewiki.com/wiki/kuraigana-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0910a154cb35eb51df8b842d713e7b50.webp",
+    "page": null,
+    "url": null,
     "file": "0910a154cb35eb51.webp",
     "sha256": "0910a154cb35eb51df8b842d713e7b506ca02fff9d5f98ba95b36669da5feac1",
     "width": 884,
     "height": 712,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 57,
     "name": "Boin Archipelago",
-    "page": "https://one-piecewiki.com/wiki/boin-archipelago/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/15039457856bfd2f437f61a1ac191bf3.webp",
+    "page": null,
+    "url": null,
     "file": "15039457856bfd2f.webp",
     "sha256": "15039457856bfd2f437f61a1ac191bf3fe118e75ca5323bfca05ed08da192f8e",
     "width": 1200,
     "height": 428,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 57,
     "name": "Forest of Gluttony",
-    "page": "https://one-piecewiki.com/wiki/boin-archipelago/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/69cee925814af3dd676b7acd6f0a7a70.webp",
+    "page": null,
+    "url": null,
     "file": "69cee925814af3dd.webp",
     "sha256": "69cee925814af3dd676b7acd6f0a7a70593cffa5ce80f8131896053166ebebb4",
     "width": 1920,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 58,
     "name": "Karakuri Island After The Nightmare of Baldimore",
-    "page": "https://one-piecewiki.com/wiki/karakuri-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/c2b2e2c2631005c782ad9a5787765175.webp",
+    "page": null,
+    "url": null,
     "file": "c2b2e2c2631005c7.webp",
     "sha256": "c2b2e2c2631005c782ad9a5787765175cdc90659391fa6a07f196f56e5b6bc22",
     "width": 1920,
     "height": 1080,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 58,
     "name": "Karakuri Island Before the Nightmare of Baldimore",
-    "page": "https://one-piecewiki.com/wiki/karakuri-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/21f52498db39b5c7a95b5da26ea250f6.webp",
+    "page": null,
+    "url": null,
     "file": "21f52498db39b5c7.webp",
     "sha256": "21f52498db39b5c7a95b5da26ea250f61dcb28a2d2be15a91f9e7c69bc66d915",
     "width": 838,
     "height": 563,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 59,
     "name": "Momoiro Island",
-    "page": "https://one-piecewiki.com/wiki/momoiro-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/800c6b9afadc383fb8e365b42ad3f9f3.webp",
+    "page": null,
+    "url": null,
     "file": "800c6b9afadc383f.webp",
     "sha256": "800c6b9afadc383fb8e365b42ad3f9f3009092f26e3d6e51c5e4e9177f29b737",
     "width": 854,
     "height": 591,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 59,
@@ -1998,148 +2170,161 @@
   {
     "id": 60,
     "name": "Namakura Island",
-    "page": "https://one-piecewiki.com/wiki/namakura-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1b5c07c847341f11b64e5c85f252e538.webp",
+    "page": null,
+    "url": null,
     "file": "1b5c07c847341f11.webp",
     "sha256": "1b5c07c847341f11b64e5c85f252e538dc2ac5b4347653e92c95f3d578ef59e9",
     "width": 1920,
     "height": 1080,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 61,
     "name": "Weatheria",
-    "page": "https://one-piecewiki.com/wiki/weatheria/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/24370c10a37a384458d781f04455185d.webp",
+    "page": null,
+    "url": null,
     "file": "24370c10a37a3844.webp",
     "sha256": "24370c10a37a384458d781f04455185d92bddfc93144ba17761a4a49011d0922",
     "width": 791,
     "height": 623,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 62,
     "name": "Mary Geoise",
-    "page": "https://one-piecewiki.com/wiki/mary-geoise/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/4c460c0008209c43183c861f1e9b6647.webp",
+    "page": null,
+    "url": null,
     "file": "4c460c0008209c43.webp",
     "sha256": "4c460c0008209c43183c861f1e9b66473885c0b0ca5aea957b32d48a582d7996",
     "width": 2000,
     "height": 1601,
     "kind": "landscape",
-    "note": "Use the cloud line to judge elevation. See the palace close-up for façade details."
+    "note": "Use the cloud line to judge elevation. See the palace close-up for façade details.",
+    "localOnly": true
   },
   {
     "id": 62,
     "name": "Bondola",
-    "page": "https://one-piecewiki.com/wiki/mary-geoise/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/0ae64d86ec8e56b889e3d107e319cfcb.webp",
+    "page": null,
+    "url": null,
     "file": "0ae64d86ec8e56b8.webp",
     "sha256": "0ae64d86ec8e56b889e3d107e319cfcb324e9ac1a3554160148375d651a43ac8",
     "width": 810,
     "height": 555,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 62,
     "name": "Pangaea Castle",
-    "page": "https://one-piecewiki.com/wiki/mary-geoise/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/bd3f902a7c142f2391c04dd47c164e28.webp",
+    "page": null,
+    "url": null,
     "file": "bd3f902a7c142f23.webp",
     "sha256": "bd3f902a7c142f2391c04dd47c164e288a7015f3130b952b18cf973593693eca",
     "width": 1914,
     "height": 1319,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 62,
     "name": "Domain of the Gods",
-    "page": "https://one-piecewiki.com/wiki/mary-geoise/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/520cb9deed73a6330714c474d5e4a402.webp",
+    "page": null,
+    "url": null,
     "file": "520cb9deed73a633.webp",
     "sha256": "520cb9deed73a6330714c474d5e4a40228dfbd71e93d582d4ba250ad50c435b7",
     "width": 1920,
     "height": 1080,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 62,
     "name": "Celestial Dragon Gate",
-    "page": "https://one-piecewiki.com/wiki/mary-geoise/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/36371e91d54d98307150f93aabf9a3c0.webp",
+    "page": null,
+    "url": null,
     "file": "36371e91d54d9830.webp",
     "sha256": "36371e91d54d98307150f93aabf9a3c0c0210b7e0666e52b5c994d4a3b8003ba",
     "width": 2000,
     "height": 1418,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 63,
     "name": "Hachinosu Current Appearance",
-    "page": "https://one-piecewiki.com/wiki/hachinosu/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/69b757f36856ee40790fe518fdd96406.webp",
+    "page": null,
+    "url": null,
     "file": "69b757f36856ee40.webp",
     "sha256": "69b757f36856ee40790fe518fdd964064edddb6cf0e1850a308421f95ef9c313",
     "width": 1354,
     "height": 757,
     "kind": "landscape",
-    "note": "Align the skull eye sockets with the clustered roofs and shoreline."
+    "note": "Align the skull eye sockets with the clustered roofs and shoreline.",
+    "localOnly": true
   },
   {
     "id": 63,
     "name": "Hachinosu Original Appearance",
-    "page": "https://one-piecewiki.com/wiki/hachinosu/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/1fe4518f5996a41335f27ab4d4d7e0fd.webp",
+    "page": null,
+    "url": null,
     "file": "1fe4518f5996a413.webp",
     "sha256": "1fe4518f5996a41335f27ab4d4d7e0fd8efd00de324d5e19a722f42eb9d22e1e",
     "width": 540,
     "height": 428,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   },
   {
     "id": 63,
     "name": "Hachinosu Rock Eyes",
-    "page": "https://one-piecewiki.com/wiki/hachinosu/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/53e2d007e6951a61d5a4824546ceb34f.webp",
+    "page": null,
+    "url": null,
     "file": "53e2d007e6951a61.webp",
     "sha256": "53e2d007e6951a61d5a4824546ceb34fc85220d7342668d23cef2e5ac869c1d9",
     "width": 512,
     "height": 596,
-    "kind": "detail"
+    "kind": "detail",
+    "localOnly": true
   },
   {
     "id": 64,
     "name": "Lodestar route diagram",
-    "page": "https://one-piecewiki.com/wiki/lodestar-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/7a17dc77b74c6664160e9f1f5babe005.webp",
+    "page": null,
+    "url": null,
     "file": "7a17dc77b74c6664.webp",
     "sha256": "7a17dc77b74c6664160e9f1f5babe005991503585e82c605b84de0d0af16d918",
     "width": 1919,
     "height": 1077,
     "kind": "context",
-    "note": "Route context only. No visible coastline or buildings."
+    "note": "Route context only. No visible coastline or buildings.",
+    "localOnly": true
   },
   {
     "id": 64,
     "name": "New World Log Pose",
-    "page": "https://one-piecewiki.com/wiki/log-pose/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/58be3cf156ae2d1f7fd521620dd721e0.webp",
+    "page": null,
+    "url": null,
     "file": "58be3cf156ae2d1f.webp",
     "sha256": "58be3cf156ae2d1f7fd521620dd721e0569bc601d4579ec9cab70214ff768217",
     "width": 700,
     "height": 667,
     "kind": "context",
-    "note": "Three pale green globes with two-tone needles in a triangular layout. A navigation symbol only."
+    "note": "Three pale green globes with two-tone needles in a triangular layout. A navigation symbol only.",
+    "localOnly": true
   },
   {
     "id": 65,
     "name": "Winner Island",
-    "page": "https://one-piecewiki.com/wiki/winner-island/",
-    "url": "https://wikiassets.net/one-piece-9bbbf5/images/176aebe45ea6b35530e6b106c62c1e78.webp",
+    "page": null,
+    "url": null,
     "file": "176aebe45ea6b355.webp",
     "sha256": "176aebe45ea6b35530e6b106c62c1e78fc0b17c16be9f992a55bc7f4fb8525bb",
     "width": 577,
     "height": 219,
-    "kind": "landscape"
+    "kind": "landscape",
+    "localOnly": true
   }
 ]

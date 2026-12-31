@@ -84,7 +84,7 @@ export function connections(person){
   }
   for(const key of ['ships','fruits','swords']){
     const {title,items:rows}=groups[key]
-    items.push([title,rows.filter(e=>deckFor(e)?.includes(person.name)||e.history?.some(h=>h.owner===person.name))])
+    items.push([title,rows.filter(e=>deckFor(e)?.includes(person.name)||e.relations?.some(h=>h.owner===person.name))])
   }
   return items
 }
