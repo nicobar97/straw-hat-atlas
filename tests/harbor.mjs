@@ -50,10 +50,28 @@ for(const place of places){
       if(id===32)assert.deepEqual(names,['Monkey D. Luffy','Nami','Sanji','Tony Tony Chopper','Brook'])
     }
     if(record.deck)assert.equal(ship.children[1].children.length,localCrew(record,place).length)
-    if(id===21){
+    if(id===21||[27,30].includes(id)&&mount.name==='ship-thousand-sunny'){
       const origin=mount.getWorldPosition(new Vector3())
       origin.y+=2
       assert.equal(pickVessel(new Raycaster(origin,new Vector3(0,-1,0)),harbor),record)
+    }
+    if([27,30].includes(id)&&mount.name==='ship-thousand-sunny'){
+      const shell=scene.getObjectByName('Ryugu bubble'),hull=ship.children[0]
+      const vertices=hull.geometry.attributes.position,p=new Vector3()
+      assert.equal(mount.userData.draft,0)
+      for(const t of [0,1,2.4,4.1,5.7]){
+        time.value=t
+        harbor.userData.animate()
+        scene.updateMatrixWorld(true)
+        for(let i=0;i<vertices.count;i++){
+          p.fromBufferAttribute(vertices,i).applyMatrix4(hull.matrixWorld)
+          if(id===27)assert(p.distanceTo(shell.position)<shell.geometry.parameters.radius-.01,'Hull inside the bubble')
+          else{
+            assert(Math.hypot(p.x+.266,p.z-.338)>.156+.05,'Hull clears leg')
+            assert(Math.hypot(p.x,p.z-.94)>.093+.05,'Hull clears trunk')
+          }
+        }
+      }
     }
     for(const figure of ship.children[1].children){
       assert.ok(figure.geometry.attributes.position.count>0)

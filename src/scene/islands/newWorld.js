@@ -39,7 +39,9 @@ export const newWorld={
     drum(0,.11,-.071,.212,.403,0x579ba9,.158)
     drum(0,.49,-.071,.278,.047,0xb6dfcf,.327)
     castle(0,-.071,.537,.72,0x11afae,0xffc7ce)
-    bubble(0,.419,0,1.095).name='Ryugu bubble'
+    // At low tide the Sunny's outer rail reaches 1.195 from the center.
+    // Leave room for the whole vessel inside the southern edge.
+    bubble(0,.419,0,1.22).name='Ryugu bubble'
     bend(Array.from({length:16},(_,j)=>{
       const a=.83+j*.238
       return [.331*Math.sin(a),.163+j*.024,.331*Math.cos(a)-.071]

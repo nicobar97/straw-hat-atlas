@@ -262,6 +262,9 @@ export function makeWorld(canvas,shipButton,createButton){
       if(next)addLife(mesh,next.p.id,visit)
       harbor=addHarbor(mesh,visit,globeSite.scale.x)
     }
+    // Include the harbor, cast and weather when descending in free orbit.
+    // A cached island can already have all three attached.
+    if(visit===27)submergeIsland(mesh)
     if(next)overview.visible=false
     mesh.rotation.x=pi/2
     globeSite.add(mesh)
@@ -463,7 +466,7 @@ export function makeWorld(canvas,shipButton,createButton){
       orbit.position.set(0,0,-1-lift).applyQuaternion(orbit.quaternion)
       orbit.position.z+=1
       camera=t>.004?perspective:ortho
-      camera.layers.set(playing?.depth>=.5?below:0)
+      camera.layers.set(submerged>=.5?below:0)
       const size=globe?r:scale
       if(camera===perspective){
         camera.fov=Math.max(.45,36*t);camera.aspect=w/h

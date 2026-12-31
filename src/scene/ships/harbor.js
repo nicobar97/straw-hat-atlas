@@ -27,9 +27,9 @@ export function localVessel(ship,place,deck=false){
   return fleetModel(ship.id,localCrew(ship,place).map(member=>member.name),deck)
 }
 
-// Ignore weather, cast and other effects when testing the shoreline.
+// Transparent bubbles, weather and cast do not block access to a deck.
 export function behindIsland(ray,harbor,distance){
-  return harbor.parent.children.some(node=>!node.userData.life&&
+  return harbor.parent.children.some(node=>!node.userData.life&&node.material?.depthWrite!==false&&
     ray.intersectObject(node,true)[0]?.distance<distance)
 }
 
@@ -163,7 +163,9 @@ export function addHarbor(model,visit,globeScale=0){
     mount.scale.setScalar(scale)
     mount.add(vessel.root)
     const draft=ship.crewStop!=null?0:ship.key==='polar-tang'?.39:ship.key==='coffin-boat'?.18:.31
-    const altitude=ship.key==='maxim'?.72:visit===27?.38:0
+    // Keep the Sunny on the same waterline as the incoming route. Noah
+    // floats higher outside the dome.
+    const altitude=ship.key==='maxim'?.72:visit===27&&ship.key==='noah'?.38:0
     mount.position.set(x,draft*scale+altitude,z)
     if(note==='Wreck'){
       mount.rotation.z=-.49
