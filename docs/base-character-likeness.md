@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 10 needs correction · 455 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 11 needs correction · 454 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -338,7 +338,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 130 | Shelly | `animal-shelly` | [study](https://one-piecewiki.com/wiki/shelly/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 131 | Foxy | `person-foxy` | [study](https://one-piecewiki.com/wiki/foxy/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 131 | Foxy | `person-foxy` | [study](https://one-piecewiki.com/wiki/foxy/) | needs correction | Nose and grimace rebuilt | Lower fastenings need work | Trousers widened | Necklace and curled shoes | Hands raised | Rear missing | [record](likeness-foxy.md) |
 | pending |  |  |  |  |  |  |  |
 | 132 | Porche | `person-porche` | [study](https://one-piecewiki.com/wiki/porche/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
