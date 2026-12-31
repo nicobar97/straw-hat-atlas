@@ -4,7 +4,7 @@ import {pi,tau,chalk,tile,ink,gold,wood,grass,leaf,stone,pink,snow,cliff} from '
 
 export const outposts={
   // Shimotsuki Village
-  53({detail,box,isle,tree,gable}){
+  53({detail,box,isle,tree,gable,beam,drum,ball}){
     isle(0,0,1,.17,0xacc773)
     // The dojo faces a paved walk between two smaller tiled halls.
     for(const [x,z,w,d,h] of [[-.063,-.243,.647,.384,.235],[.453,-.086,.227,.486,.181],[-.424,.194,.296,.298,.165]]){
@@ -34,7 +34,7 @@ export const outposts={
       const x=-.048+side*.562
       box(x,.218,-.014,.027,.093,.805,chalk)
       box(x,.271,-.014,.047,.021,.822,ink)
-      for(let j=0;j<4;j++){
+      for(let j=2;j<4;j++){
         box(side*(.112+j*.071),.18,-.591,.061,.014,.181,j%2?0xa9a253:0x84a34c)
       }
     }
@@ -49,6 +49,16 @@ export const outposts={
       }
     }
     box(-.061,.178,.594,.09,.012,.379,0xc3ac87)
+    // Behind the fields, away from the training yard.
+    box(0,.201,-.696,.272,.066,.192,stone)
+    box(0,.251,-.704,.181,.045,.134,0x909497)
+    box(0,.383,-.715,.103,.224,.081,stone)
+    beam([-.086,.232,-.611],[-.033,.514,-.677],.009,ink)
+    box(-.042,.455,-.661,.055,.009,.021,gold)
+    drum(.174,.169,-.711,.021,.128,stone)
+    box(.174,.321,-.711,.065,.064,.061,chalk)
+    drum(.174,.353,-.711,.065,.046,stone,.01,4)
+    if(detail)for(let j=0;j<4;j++)ball(.048+.019*j,.283+.014*(j%2),-.632,.016,.019,.016,j%2?pink:chalk)
   },
   // Tequila Wolf
   54({detail,add,box,beam,arch}){
