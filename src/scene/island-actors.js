@@ -137,7 +137,8 @@ export function addIslandActors(model,place){
   const spots=landingSpots(terrain,place.id)
   // Use one scale for the entire visit, including alternate forms.
   const unit=units[place.id]??.17
-  const maxSpan=place.id===30?.06:unit*2.25
+  // Little Garden's separate shoreline clearings leave room for the giants' weapons.
+  const maxSpan=place.id===30?.06:place.id===11?.42:unit*2.25
   const group=new Group()
   group.name='Island cast'
   group.userData.life='cast'
