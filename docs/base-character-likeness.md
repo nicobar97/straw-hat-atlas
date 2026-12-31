@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 9 needs correction · 456 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 10 needs correction · 455 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -272,7 +272,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 97 | Miss Doublefinger | `person-missdoublefinger` | [study](https://one-piecewiki.com/wiki/zala/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 98 | Bon Clay | `person-bonclay` | [study](https://one-piecewiki.com/wiki/bentham/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 98 | Bon Clay | `person-bonclay` | [study](https://one-piecewiki.com/wiki/bentham/) | needs correction | Grin and makeup rebuilt | Striped shorts and coat added | Legs and stance revised | Swans and slippers rebuilt | Left hand needs work | Rear missing | [record](likeness-bon-clay.md) |
 | pending |  |  |  |  |  |  |  |
 | 99 | Mr. 4 | `person-mr4` | [study](https://one-piecewiki.com/wiki/babe/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

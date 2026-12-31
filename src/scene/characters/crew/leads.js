@@ -1,3 +1,4 @@
+import {bonClay} from './bon-clay.js'
 import {standingVivi} from './vivi.js'
 import {standingKuma} from './kuma.js'
 import {swordFinish} from '../../../data/treasures.js'
@@ -518,6 +519,7 @@ function printedTrousers(legs,parts,name,spread){
 }
 
 export function buildLead(parent,d){
+  if(d.basePose&&d.name==='Bon Clay')return bonClay(parent,d)
   if(d.basePose&&d.name==='Nefertari Vivi')return standingVivi(parent,d)
   if(d.basePose&&d.name==='Bartholomew Kuma')return standingKuma(parent,d)
   if(d.name==='Trafalgar Law'&&d.form==='disease')return winnerIslandLaw(parent,d)
