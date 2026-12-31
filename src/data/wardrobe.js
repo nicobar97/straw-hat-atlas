@@ -261,7 +261,14 @@ register('Kaku',[
   ['dock',17,'Water 7 · Galley-La foreman','orange blue white'],
   ['cp9',18,'Enies Lobby · CP9','black black white']
 ])
+register('Caesar Clown',[
+  ['gastino',31,'Whole Cake Island · Gangster Gastino','blue black teal','','gas']
+])
+register('Dracule Mihawk',[
+  ['farm',56,'Kuraigana Island · Farming','white navy brown','civilian']
+])
 const repeatStops={
+  'Caesar Clown':{},'Dracule Mihawk':{},
   Buggy:{3:2,7:2},Koby:{24:19},Smoker:{13:7,24:7},Tashigi:{13:7,24:7},
   Hatchan:{},'Rob Lucci':{},Kaku:{}
 }
@@ -325,7 +332,8 @@ const flashbacks={
 export function storyAppearance(name,place){
   const scene=flashbacks[name]?.[place?.name]
   if(scene)return 'look-'+scene
-  if(!wardrobes.has(name)||!place||place.id>34)return 'base'
+  if(!wardrobes.has(name)||!place)return 'base'
+  if(place.id>34)return castLook(name,place.id)?.key??'base'
   return outfitAt(name,place.id)
 }
 

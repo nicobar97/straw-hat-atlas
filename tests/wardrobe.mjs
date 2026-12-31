@@ -93,6 +93,7 @@ assert.equal(storyAppearance('Shanks',{name:'Foosha Village',id:0}),'base')
 
 // A stop may reuse another stop's outfit without duplicating a gallery entry.
 for(const [name,stops] of Object.entries({
+  'Caesar Clown':{31:'gastino'},'Dracule Mihawk':{56:'farm'},
   Buggy:{2:'east',3:'east',7:'east',23:'prison',24:'war'},
   Koby:{1:'shells',19:'cadet',24:'cadet'},
   Hatchan:{6:'arlong'},Smoker:{7:'east',13:'east',24:'east'},

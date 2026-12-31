@@ -41,7 +41,7 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 39,Pearl,person-pearl,https://one-piecewiki.com/wiki/pearl/,pending,,,,,,,
 40,Patty,person-patty,https://one-piecewiki.com/wiki/patty/,pending,,,,,,,
 41,Carne,person-carne,https://one-piecewiki.com/wiki/carne/,pending,,,,,,,
-42,Dracule Mihawk,person-draculemihawk,https://one-piecewiki.com/wiki/dracule-mihawk/,pending,,,,,,,
+42,Dracule Mihawk,person-draculemihawk,https://one-piecewiki.com/wiki/dracule-mihawk/,needs correction,"Ringed eyes, pointed beard and plumed hat","Patterned sleeves, long black coat and boots",Head with plume 106/400,Back-mounted Yoru and cross pendant,"Relaxed fists, soles at zero","Refine plume, sleeve embroidery and guard",likeness-mihawk.md
 43,Johnny,person-johnny,https://one-piecewiki.com/wiki/johnny/,pending,,,,,,,
 44,Yosaku,person-yosaku,https://one-piecewiki.com/wiki/yosaku/,pending,,,,,,,
 45,Fullbody,person-fullbody,https://one-piecewiki.com/wiki/fullbody/,pending,,,,,,,
@@ -257,11 +257,11 @@ ID,Character,Base key,Reference,Status,Face and hair,Colors and outfit,Body prop
 255,Pekoms,person-pekoms,https://one-piecewiki.com/wiki/pekoms/,pending,,,,,,,
 256,Tamago,person-tamago,https://one-piecewiki.com/wiki/tamago/,pending,,,,,,,
 257,Megalo,animal-megalo,https://one-piecewiki.com/wiki/megalo/,pending,,,,,,,
-258,Caesar Clown,person-caesarclown,https://one-piecewiki.com/wiki/caesar-clown/,pending,,,,,,,
+258,Caesar Clown,person-caesarclown,https://one-piecewiki.com/wiki/caesar-clown/,needs correction,"Pointed fringe, curled horns and yellow eyes","Open white coat, GAS lettering and striped shirt",Head including mane 162/400,"Gloves, grinning teeth and separate Gastino hair","Arms spread, feet grounded","Check smoke silhouette, lettering and suspenders",likeness-caesar.md
 259,Monet,person-monet,https://one-piecewiki.com/wiki/monet/,pending,,,,,,,
 260,Vergo,person-vergo,https://one-piecewiki.com/wiki/vergo/,pending,,,,,,,
 261,Kin’emon,person-kinemon,https://one-piecewiki.com/wiki/kinemon/,pending,,,,,,,
-262,Kozuki Momonosuke,person-kozukimomonosuke,https://one-piecewiki.com/wiki/kouzuki-momonosuke/,pending,,,,,,,
+262,Kozuki Momonosuke,person-kozukimomonosuke,https://one-piecewiki.com/wiki/kouzuki-momonosuke/,needs correction,"Shaved forehead and high knot, adult loose hair","Peach robe, purple obi, adult mantle and flame hem",Head 146/400 as child and 101/400 as adult,Red scarf and sandals,Lowered fists and separated feet,Adult crest and folds need matching,likeness-momonosuke.md
 263,Brownbeard,person-brownbeard,https://one-piecewiki.com/wiki/chadros-higelyges/,pending,,,,,,,
 264,Mocha,person-mocha,https://one-piecewiki.com/wiki/mocha/,pending,,,,,,,
 265,Sind,person-sind,https://one-piecewiki.com/wiki/sind/,pending,,,,,,,

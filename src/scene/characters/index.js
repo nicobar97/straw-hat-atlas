@@ -1,3 +1,6 @@
+import {mihawk} from './crew/mihawk.js'
+import {caesar} from './crew/caesar.js'
+import {momonosuke} from './crew/momonosuke.js'
 import {battleDress} from './battle-dress.js'
 import {hatchan} from './crew/hatchan.js'
 import {zeus} from './zeus.js'
@@ -200,6 +203,18 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
     return root
   }
   const outfit=look??castLook(name,stop)
+  if(name==='Dracule Mihawk'&&(basePose||outfit)){
+    mihawk(parts(root),parts,outfit?.id==='farm')
+    return root
+  }
+  if(name==='Caesar Clown'){
+    caesar(parts(root),parts,outfit?.id==='gastino')
+    return root
+  }
+  if(name==='Kozuki Momonosuke'&&(form==='base'||form==='adult')){
+    momonosuke(parts(root),parts,form==='adult')
+    return root
+  }
   if(name==='Hatchan'&&(basePose||look)){
     hatchan(parts(root),{parts,look:outfit})
     return root

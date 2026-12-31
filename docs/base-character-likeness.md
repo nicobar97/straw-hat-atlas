@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 33 needs correction · 432 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 36 needs correction · 429 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -160,7 +160,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 41 | Carne | `person-carne` | [study](https://one-piecewiki.com/wiki/carne/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 42 | Dracule Mihawk | `person-draculemihawk` | [study](https://one-piecewiki.com/wiki/dracule-mihawk/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 42 | Dracule Mihawk | `person-draculemihawk` | [study](https://one-piecewiki.com/wiki/dracule-mihawk/) | needs correction | Ringed eyes, pointed beard and plumed hat | Patterned sleeves, long black coat and boots | Head with plume 106/400 | Back-mounted Yoru and cross pendant | Relaxed fists, soles at zero | Refine plume, sleeve embroidery and guard | [record](likeness-mihawk.md) |
 | pending |  |  |  |  |  |  |  |
 | 43 | Johnny | `person-johnny` | [study](https://one-piecewiki.com/wiki/johnny/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -592,7 +592,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 257 | Megalo | `animal-megalo` | [study](https://one-piecewiki.com/wiki/megalo/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 258 | Caesar Clown | `person-caesarclown` | [study](https://one-piecewiki.com/wiki/caesar-clown/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 258 | Caesar Clown | `person-caesarclown` | [study](https://one-piecewiki.com/wiki/caesar-clown/) | needs correction | Pointed fringe, curled horns and yellow eyes | Open white coat, GAS lettering and striped shirt | Head including mane 162/400 | Gloves, grinning teeth and separate Gastino hair | Arms spread, feet grounded | Check smoke silhouette, lettering and suspenders | [record](likeness-caesar.md) |
 | pending |  |  |  |  |  |  |  |
 | 259 | Monet | `person-monet` | [study](https://one-piecewiki.com/wiki/monet/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
@@ -600,7 +600,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 261 | Kin’emon | `person-kinemon` | [study](https://one-piecewiki.com/wiki/kinemon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 262 | Kozuki Momonosuke | `person-kozukimomonosuke` | [study](https://one-piecewiki.com/wiki/kouzuki-momonosuke/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 262 | Kozuki Momonosuke | `person-kozukimomonosuke` | [study](https://one-piecewiki.com/wiki/kouzuki-momonosuke/) | needs correction | Shaved forehead and high knot, adult loose hair | Peach robe, purple obi, adult mantle and flame hem | Head 146/400 as child and 101/400 as adult | Red scarf and sandals | Lowered fists and separated feet | Adult crest and folds need matching | [record](likeness-momonosuke.md) |
 | pending |  |  |  |  |  |  |  |
 | 263 | Brownbeard | `person-brownbeard` | [study](https://one-piecewiki.com/wiki/chadros-higelyges/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

@@ -6,7 +6,7 @@ import {moves} from './moves.js'
 // The part before ~ is always an existing model, including its outfit.
 function available(name,base){
   const look=lookFor(name,base)
-  if(look?.has('child'))return []
+  if(look?.has('child')||look?.has('civilian'))return []
   const techniques=moves.get(name)?.filter(row=>row.parent===(look?.power??base)&&
     (!look||look.stop>=row.start&&!(row.sculpt==='depleted'&&!look.early)))??[]
   return techniques.concat(scenesFor(name,base))

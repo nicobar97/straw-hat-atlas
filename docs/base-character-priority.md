@@ -36,9 +36,9 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 10 | [Koby](base-character-likeness.html#10) | 1 | 0 | 4 | needs correction |
 | 51 | [Hatchan](base-character-likeness.html#51) | 0 | 1 | 4 | needs correction |
 | 58 | [Smoker](base-character-likeness.html#58) | 1 | 0 | 4 | needs correction |
-| 258 | [Caesar Clown](base-character-likeness.html#258) | 0 | 1 | 4 | pending |
-| 262 | [Kozuki Momonosuke](base-character-likeness.html#262) | 1 | 0 | 4 | pending |
-| 42 | [Dracule Mihawk](base-character-likeness.html#42) | 0 | 1 | 3 | pending |
+| 258 | [Caesar Clown](base-character-likeness.html#258) | 0 | 1 | 4 | needs correction |
+| 262 | [Kozuki Momonosuke](base-character-likeness.html#262) | 1 | 0 | 4 | needs correction |
+| 42 | [Dracule Mihawk](base-character-likeness.html#42) | 0 | 1 | 3 | needs correction |
 | 95 | [Crocodile](base-character-likeness.html#95) | 0 | 1 | 3 | pending |
 | 168 | [Gecko Moria](base-character-likeness.html#168) | 0 | 1 | 3 | pending |
 | 230 | [Sakazuki](base-character-likeness.html#230) | 1 | 0 | 3 | pending |

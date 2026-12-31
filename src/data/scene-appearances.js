@@ -28,6 +28,7 @@ for(const [stop,rows] of Object.entries(fights)){
     if(labels[costume])add(enemy,defender,+stop,costume,labels[costume])
   }
 }
+add('Dracule Mihawk','base',5,'baratie','Baratie · Drawn sword')
 add('Sabo','base',29,'finalist','Dressrosa · Colosseum finalist')
 add('Bartholomew Kuma','base',21,'warlord','Sabaody · Warlord')
 add('Bartholomew Kuma','base',33,'father','Egghead · Battle damage')
