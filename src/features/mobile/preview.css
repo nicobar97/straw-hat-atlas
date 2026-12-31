@@ -1,0 +1,135 @@
+.mobile-action,.dock-region { display:none }
+@media(max-width:650px){
+  body:has(.phone-atlas,.phone-index) { --bar:52px; --tools-top:64px }
+  body:has(.phone-atlas,.phone-index) .masthead {height:52px;padding-inline:10px}
+  body:has(.phone-atlas,.phone-index) .pages {gap:12px}
+  body:has(.phone-atlas,.phone-index) .pages a {gap:2px;font-size:11px}
+  body:has(.phone-atlas,.phone-index) .pages svg {height:18px}
+  .mobile-action {display:grid;place-items:center;min-height:44px;min-width:44px;color:var(--cream);background:var(--surface);border:1px solid var(--hairline);border-radius:14px}
+  .mobile-action svg {width:20px;height:20px}
+  .phone-tools {
+    position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;
+    max-height:80dvh;overflow:auto;overscroll-behavior:contain;
+    padding:18px 18px calc(22px + env(safe-area-inset-bottom));color:var(--sea);background:var(--surface);
+    border:1px solid var(--hairline);border-radius:24px 24px 0 0;
+  }
+  .phone-tools[open] {display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:phone-in var(--motion-enter) var(--ease-out)}
+  .phone-tools::backdrop {background:#031321aa;backdrop-filter:blur(4px)}
+  .phone-tools>h2 {display:flex;align-items:center;justify-content:space-between;font:600 25px var(--serif);margin:0}
+  .phone-tools>h2 button {color:var(--sea);border-radius:50%}
+  .phone-tools>* {grid-column:1/-1}
+  .phone-tools :is(#zoom,#layers,#modes,#compass) {position:static;width:100%;max-width:none;visibility:visible}
+  .phone-tools #modes button {flex:1}
+  .phone-tools #layers span {display:inline}
+  .phone-tools #zoom,.phone-tools #zoom div {display:flex;gap:8px;justify-content:center}
+  .phone-tools #zoom div {border:0;background:transparent;box-shadow:none}
+  .phone-tools #zoom button {background:var(--soft);border:1px solid var(--hairline);border-radius:12px;flex:1}
+  .phone-tools #zoom div {flex:2}
+  .phone-tools #compass,.phone-tools .locale {grid-column:auto;background:var(--soft);border:1px solid var(--hairline);border-radius:12px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cream)}
+  .phone-tools #compass img {width:32px}
+  .phone-tools #compass::after {content:attr(aria-label);font-size:13px}
+  .phone-tools .locale {position:relative}
+  .phone-tools .locale svg {display:block}
+  .phone-tools .locale span {font-size:14px}
+  .phone-tools .locale span::before {display:none}
+  body:has(.phone-atlas) .masthead .locale,
+  #atlas.phone-atlas>:is(#modes,#layers,#zoom,#compass) {display:none}
+  #mapSettings {position:absolute;z-index:1;right:12px;top:var(--tools-top);box-shadow:0 6px 16px #0003}
+  .phone-atlas #dock,.phone-atlas #mapSettings,.masthead:has(+ * .phone-atlas) {transition:opacity var(--motion-enter)}
+  #atlas.exploring #mapSettings,body:has(.phone-atlas.exploring) .masthead {opacity:.12;pointer-events:none}
+  #atlas.exploring #dock {opacity:.45}
+  #atlas.phone-atlas #dock {
+    width:calc(100% - 24px);grid-template-columns:44px minmax(0,1fr) auto 44px;
+    gap:6px;padding:8px 9px 22px;touch-action:pan-x;user-select:none;
+    border-radius:21px;background:linear-gradient(130deg,#193a48fa,#102836fa)
+  }
+  #atlas.phone-atlas #dock #ship {grid-column:1;grid-row:1}
+  #atlas.phone-atlas #dock #log {grid-column:2;grid-row:1;box-shadow:none;background:none;padding:0}
+  #atlas.phone-atlas #dock #stop {font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #atlas.phone-atlas #dock #log small {font-size:9px;gap:4px 8px}
+  #atlas.phone-atlas #dock #ship img {width:42px;height:38px;margin:0}
+  #atlas.phone-atlas #dock #dockToggle {grid-column:4;grid-row:1;background:none;color:var(--accent);border:0}
+  #atlas.phone-atlas #dock.unfolded .dock-region {display:block;font:500 11px var(--sans);color:var(--muted);margin-top:3px}
+  #atlas.phone-atlas #dock.watching:not(.unfolded) #prev {display:none}
+  #atlas.phone-atlas #dock.watching:not(.unfolded) .player #play {display:flex;max-width:none}
+  #atlas.phone-atlas #dock.watching:not(.unfolded) #play span {display:none}
+  #dockToggle svg {transition:transform var(--motion-enter)}
+  #dock.unfolded #dockToggle svg {transform:rotate(180deg)}
+  #atlas.phone-atlas #dock:not(.unfolded) :is(#list,#play,#ship span,#destination) {display:none}
+  #atlas.phone-atlas #dock:not(.unfolded) .player {grid-column:3;grid-row:1;gap:2px}
+  #atlas.phone-atlas #dock:not(.unfolded) .player button {width:44px;padding:0;border-radius:50%}
+  #atlas.phone-atlas #dock.unfolded {grid-template-columns:52px minmax(0,1fr) auto 44px}
+  #atlas.phone-atlas #dock.unfolded #list {grid-column:3;grid-row:1}
+  #atlas.phone-atlas #dock.unfolded #stop {white-space:normal;overflow-wrap:anywhere}
+  #atlas.phone-atlas #dock.unfolded .player {grid-column:1/-1;grid-row:2;animation:phone-in var(--motion-enter) var(--ease-out)}
+  #atlas.phone-atlas #dock.unfolded :is(#ship,#list) span {position:static;clip-path:none;width:auto;height:auto;font-size:11px}
+  #atlas.phone-atlas #dock.unfolded #list span {max-width:72px}
+  #atlas.phone-atlas #dock.unfolded #play {font-size:12px}
+  #atlas.phone-atlas #dock.unfolded #next {font-size:13px}
+  #atlas.phone-atlas #panel.story:not(.expanded,.watch) {
+    --sheet-base:calc(var(--bottom) + var(--dock-height,76px) + 10px);
+    bottom:var(--sheet-base);top:auto;right:12px;width:calc(100% - 24px);height:49dvh;
+    max-height:calc(100dvh - var(--sheet-base) - 62px);border-radius:22px;border:1px solid #6c98a455;
+    box-shadow:0 -8px 48px #00132455;
+  }
+  #atlas.phone-atlas #panel.story.full:not(.expanded,.watch) {
+    bottom:0;right:0;width:100%;height:90dvh;max-height:calc(100dvh - 54px);
+    border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)
+  }
+  #atlas.phone-atlas #panel.story.brief:not(.expanded) {height:max(152px,20dvh)}
+  #atlas.phone-atlas #panel.brief:not(.expanded) .story-tabs,
+  #atlas.phone-atlas #panel.brief:not(.expanded) .detail>:not(small,.lead) {display:none}
+  #atlas.phone-atlas #panel.brief .lead {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:5px 0}
+  #atlas.phone-atlas #panel.story:not(.expanded,.watch) .top {position:relative;touch-action:none;user-select:none;padding:16px 12px 0 16px;cursor:grab}
+  #atlas.phone-atlas #panel.story:not(.expanded) .top h2 {font-size:23px}
+  #storyGrip {position:absolute;top:0;left:calc(50% - 33px);width:66px;min-height:22px;background:none;border:0;padding:0}
+  #storyGrip svg {display:none}
+  #storyGrip::after {content:'';height:4px;width:38px;border-radius:4px;background:#a6c2ce80}
+  :is(.expanded,.watch) #storyGrip {display:none}
+  #atlas.phone-atlas #panel.story:not(.expanded) .detail {padding:8px 16px 14px}
+  #atlas.phone-atlas #panel.story:not(.expanded) .detail>.lead {font-size:14px;line-height:1.42}
+  #atlas.phone-atlas #panel.story:not(.expanded) #viewer {height:clamp(155px,26dvh,230px)}
+  #atlas.phone-atlas #panel.story:not(.expanded) .story-tabs {padding-inline:13px;gap:12px}
+  #atlas.phone-atlas #panel.story:not(.expanded) .story-tabs button {font-size:13px}
+  #atlas.phone-atlas:has(.story.full:not(.expanded)) #dock {visibility:hidden}
+  #atlas.phone-atlas:has(#panel:not([hidden])) #mapSettings {visibility:hidden}
+
+  /* Keep the article and current section visible while the filters are parked. */
+  body:has(.phone-index) .masthead {position:sticky;top:0;transition:transform var(--motion-enter) var(--ease-out)}
+  body:has(.phone-index) .masthead.reading-down:not(:focus-within) {transform:translateY(calc(-100% - var(--search-row)))}
+  body:has(.phone-index) .masthead .lookup {width:calc(100% - 2 * var(--gutter) - 54px)}
+  #refFilters {position:absolute;top:calc(100% + 12px);right:var(--gutter);color:var(--accent)}
+  body aside.phone-index {display:grid;grid-template-columns:minmax(0,1fr) auto;padding-top:6px}
+  body aside.phone-index :is(#sections,#browse,.filters,#people-filters) {display:none}
+  body aside.phone-index .list-summary {grid-column:2;grid-row:1}
+  body aside.phone-index #entries {min-width:0;grid-column:1/-1;padding-top:2px}
+  body aside.phone-index::before {content:attr(data-section);font:600 20px var(--serif);align-self:center;grid-column:1;grid-row:1}
+  .phone-tools #sections {grid-row:4;margin:0}
+  .phone-tools #sections a {min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;background:var(--soft)}
+  .phone-tools #sections [aria-current] {background:var(--selected);color:var(--selected-text)}
+  .phone-tools .filters {margin:0}
+  .phone-tools .filters h2 {font-size:17px}
+  .phone-tools #people-filters {margin:0}
+}
+@media(max-width:365px){
+  #atlas.phone-atlas #dock #action {display:none}
+  #atlas.phone-atlas #dock:not(.unfolded) {gap:2px;padding-inline:6px}
+  #atlas.phone-atlas #dock.unfolded #list span {display:none}
+}
+@keyframes phone-in {from {opacity:0;transform:translateY(14px)}}
+@media(max-width:650px){
+  #atlas.phone-atlas #panel.story:not(.expanded,.watch,.reading-story,.brief) .detail {
+    display:flex; flex-direction:column; overscroll-behavior:contain
+  }
+  #atlas.phone-atlas #panel.story:not(.expanded,.watch) .detail>* {flex-shrink:0}
+  #atlas.phone-atlas .story .detail>:is(small,.lead) {order:-3}
+  #atlas.phone-atlas .story .detail>#viewer {order:-2}
+  #atlas.phone-atlas .story .detail>.view-choice {order:-1}
+  #atlas.phone-atlas #panel.story:not(.full,.expanded) #viewer {height:clamp(150px,22dvh,215px)}
+  #atlas.phone-atlas #panel.story:not(.expanded) .detail {overscroll-behavior:contain}
+  #atlas.phone-atlas #panel.story:not(.expanded) #storyGrip {top:0;height:26px;touch-action:none}
+  #atlas.phone-atlas #panel.story:not(.expanded) .top h2 {max-width:calc(100% - 48px)}
+  body:has(.phone-index) .masthead.reading-down:not(:focus-within) {pointer-events:none}
+  body:has(.phone-index) .masthead:focus-within {transform:none}
+  .phone-tools #sections a {text-align:center}
+}

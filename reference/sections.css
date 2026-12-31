@@ -166,16 +166,16 @@ main > #connections:not(:empty) {
 @media(max-width:760px){
   .article-index {top:0}
   main:has(.lore:not([hidden])) {padding-top:12px}
-  main:has(.lore:not([hidden])) .heading {margin-bottom:6px}
+  main:has(.lore:not([hidden])) .heading {margin-bottom:var(--space-3)}
   main:has(.lore:not([hidden])) h1 {font-size:clamp(30px,8vw,40px)}
   main .lore .account h3 {margin-block:5px;font-size:21px}
   main .lore .account p {margin-block:6px;line-height:1.45;font-size:16px}
 }
 @media(max-width:600px){
-  main:has(.lore:not([hidden])) .heading {padding:var(--space-2) var(--space-3);gap:var(--space-1)}
+  main:has(.lore:not([hidden])) .heading {padding:var(--space-3);gap:var(--space-2)}
   main:has(.lore:not([hidden])) .heading h1 {margin:var(--space-1) 0}
   main:has(.lore:not([hidden])) #open {max-width:100%; padding:var(--space-2); font-size:13px}
-  main #visits:not(:empty) {margin-bottom:0;gap:var(--space-1)}
+  main #visits:not(:empty) {margin-bottom:0;gap:var(--space-2)}
   main #visits a {flex:1; font-size:13px; padding:6px; justify-content:center}
   aside:has(#browse) {padding-top:4px}
   main .lore > .account {padding:12px}
@@ -187,5 +187,5 @@ main > #connections:not(:empty) {
   aside:has(#browse) .list-summary {grid-column:2;grid-row:1}
   aside:has(#browse) #count {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   aside:has(#browse) #other-results {grid-row:2}
-  aside:has(#browse) #entries {min-width:0}
+  aside:has(#browse) #entries {min-width:0;padding-top:var(--space-3)}
 }

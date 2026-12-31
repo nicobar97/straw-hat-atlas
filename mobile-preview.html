@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straw Hat Atlas · Mobile preview</title>
+<style>
+@font-face{font-family:DM;src:url(/fonts/sans.woff2)}
+@font-face{font-family:News;src:url(/fonts/serif.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 65% 45%,#123b50,#081925 72%);color:#eaf3f7;display:flex;align-items:center;justify-content:center;gap:clamp(34px,8vw,130px);font:15px/1.5 DM}
+section{width:min(35%,330px)}
+small{display:flex;align-items:center;gap:12px;color:#ffcb78;letter-spacing:2px;text-transform:uppercase;font-weight:650}
+h1{font:600 clamp(36px,4vw,60px)/1 News;letter-spacing:-.03em;margin:28px 0}
+p{margin:16px 0;color:#b9cfd9}
+b{color:#f7f5eb}
+nav{display:flex;gap:6px;margin-top:30px}
+button{color:inherit;background:#153141;border:1px solid #335262;border-radius:12px;min-height:44px;padding:0 12px;font:600 14px DM;cursor:pointer}
+button[aria-pressed=true]{color:#091923;background:#76d1c7}
+iframe{border:0;box-shadow:0 0 0 7px #2c4756,0 24px 70px #0007;border-radius:28px;width:390px;height:min(844px,100dvh - 40px);background:#091923}
+@media(max-width:800px){section{display:none}iframe{width:min(100%,440px);height:100dvh;border-radius:0;box-shadow:none}}
+</style>
+<section>
+<small><img src="/icons/flag.svg" width="36" alt="">Mobile preview</small>
+<h1>Straw Hat Atlas</h1>
+<p><b>Swipe up on the dock</b> to see the crew, route player and Journey Log.</p>
+<p><b>Tap a stop name</b> and drag the sheet by its title. Swipe down to dismiss.</p>
+<p><b>Drag the globe</b> to clear the controls. Use the sliders button for map settings.</p>
+<p><b>Open References</b> to try the new filters and compact reading view.</p>
+<nav><button>320</button><button aria-pressed="true">390</button><button>440</button></nav>
+</section>
+<iframe title="Interactive mobile atlas" src="/"></iframe>
+<script>
+for(const button of document.querySelectorAll('button')){
+  button.onclick=()=>{
+    document.querySelector('iframe').style.width=button.textContent+'px'
+    for(const entry of document.querySelectorAll('button'))entry.setAttribute('aria-pressed',String(button===entry))
+  }
+}
+</script>
+</html>

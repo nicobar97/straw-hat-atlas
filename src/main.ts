@@ -1,3 +1,4 @@
+import * as mobile from './features/mobile/preview.js'
 import {reveal,refreshView,zoomSteps} from './ui/motion.js'
 import {showLocation} from './features/atlas/location.js'
 import {createPanel} from './features/atlas/panel'
@@ -30,6 +31,7 @@ type Place = typeof places[number]
 type Ship = { name: string; crewStop?: number }
 type Point = Pick<MouseEvent, 'clientX' | 'clientY'>
 type Hit = { x:number; y:number; w:number; h:number; id:number; pinY?:number }
+
 
 await loadContent()
 export function mount(initialLoad=false){
@@ -631,6 +633,11 @@ export function mount(initialLoad=false){
     x=wrap(x-(.978*dx+.208*dy)/scaleX)
     y=Math.min(H/2-5,Math.max(5-H/2,y-(.978*dy-.208*dx)/(r*Math.PI/H)))
   }
+  function openMapPlace(id:number){
+    // Off-route islands open their lore and model without advancing the voyage.
+    if(globe&&!places[id].extra&&!mobile.phoneLayout())enter(id)
+    else choose(id)
+  }
   // The deck button has a minimum touch size even when the ship is only
   // a few pixels wide. Split any overlap with the numbered pin by proximity.
   function tapPin(e:Point){
@@ -643,8 +650,7 @@ export function mount(initialLoad=false){
       const box=mapShip.getBoundingClientRect()
       if(Math.hypot(e.clientX-box.x-box.width/2,e.clientY-box.y-box.height/2)<=distance)return false
     }
-    if(globe)enter(pin.id)
-    else choose(pin.id)
+    openMapPlace(pin.id)
     return true
   }
   const bindShip=bindGestures(map,mapShip,{
@@ -708,8 +714,7 @@ export function mount(initialLoad=false){
       const id=pick(e)
       if(id<0)return hide()
       if(id>=places.length)return landmark?.id===id?landmarkDetails():locate(id)
-      if(globe)enter(id)
-      else choose(id)
+      openMapPlace(id)
     }
   })
   document.onkeydown=e=>{
@@ -769,6 +774,7 @@ export function mount(initialLoad=false){
     syncClock()
   })
   window.onresize=()=>{if(map.isConnected)resize()}
+  mobile.mobileAtlas(()=>{if(!timer&&z<=3.1)focusPlace(places[selected])})
   update(!initialLoad);mode(globe,true);resize();syncClock()
   // Dock height controls the panel's max-height. Avoid resizing another
   // observed element during WebKit's current delivery cycle.

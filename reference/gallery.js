@@ -1,3 +1,4 @@
+import * as mobile from '../src/features/mobile/preview.js'
 import {captureLayout,cascade,reveal} from '../src/ui/motion.js'
 import {creatorLinks} from '../src/ui/creator.js'
 import {renderCharacterStats} from '../src/ui/character-stats.js'
@@ -21,6 +22,7 @@ const [studies]=await Promise.all([
   import.meta.env.DEV ? import('./studies.js') : null,
   loadContent()
 ])
+
 
 export function mount(){
   let site,section
@@ -90,6 +92,7 @@ export function mount(){
   }
   for(const region of new Set(sites.map(p=>p.region))) $('#filter').add(new Option(t(region),region))
 
+  mobile.mobileReference()
   connectFullList()
   sectionLinks()
   const browse=$('#browse')
