@@ -28,7 +28,7 @@ Count each scripted story beat and fight once per named participant. Break ties 
 | 166 | [Monkey D. Garp](base-character-likeness.html#166) | 0 | 1 | 7 | needs correction |
 | 214 | [Emporio Ivankov](base-character-likeness.html#214) | 1 | 0 | 7 | needs correction |
 | 61 | [Monkey D. Dragon](base-character-likeness.html#61) | 1 | 0 | 6 | needs correction |
-| 59 | [Tashigi](base-character-likeness.html#59) | 1 | 0 | 5 | pending |
+| 59 | [Tashigi](base-character-likeness.html#59) | 1 | 0 | 5 | needs correction |
 | 196 | [Jewelry Bonney](base-character-likeness.html#196) | 1 | 0 | 5 | pending |
 | 204 | [Boa Hancock](base-character-likeness.html#204) | 1 | 0 | 5 | pending |
 | 231 | [Donquixote Doflamingo](base-character-likeness.html#231) | 0 | 1 | 5 | pending |

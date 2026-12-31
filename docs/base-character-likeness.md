@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 25 needs correction · 440 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 26 needs correction · 439 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -194,7 +194,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 58 | Smoker | `person-smoker` | [study](https://one-piecewiki.com/wiki/smoker/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 59 | Tashigi | `person-tashigi` | [study](https://one-piecewiki.com/wiki/tashigi/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 59 | Tashigi | `person-tashigi` | [study](https://one-piecewiki.com/wiki/tashigi/) | needs correction | Red rectangular glasses, dark tied hair and side locks | Flowered blouse, pink coat, cropped jeans and boots | Head 62/400 including tie vs about 33/243 | White patterned scabbard and green hilt | Right hand at glasses, left at hip, crossed ankles | Hands, flowers, sword guard, collar and heel details differ | [record](likeness-tashigi.md) |
 | pending |  |  |  |  |  |  |  |
 | 60 | Ipponmatsu | `person-ipponmatsu` | [study](https://one-piecewiki.com/wiki/ipponmatsu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |

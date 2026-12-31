@@ -1,3 +1,4 @@
+import {tashigi} from './crew/tashigi.js'
 import {ivankov} from './crew/ivankov.js'
 import {magellan} from './crew/magellan.js'
 import {monday} from './crew/monday.js'
@@ -59,6 +60,7 @@ function complexion({has,name,build,hair}){
 }
 
 export function figure(root,d){
+  if(d.basePose&&d.name==='Tashigi')return tashigi(d.parts(root),d)
   if(d.basePose&&d.name==='Emporio Ivankov')return ivankov(d.parts(root),d)
   if(d.basePose&&d.name==='Magellan')return magellan(d.parts(root),d)
   if(d.basePose&&d.name==='Miss Monday')return monday(d.parts(root),d)
