@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 19 needs correction · 446 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 20 needs correction · 445 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -216,7 +216,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 69 | Igaram | `person-igaram` | [study](https://one-piecewiki.com/wiki/igaram/) | needs correction | Narrow face and lips revised | Dark robe added | Hair span revised | Six spiral rolls | Arms lowered | Lower outfit provisional | [record](likeness-igaram.md) |
 | pending |  |  |  |  |  |  |  |
-| 70 | Miss Monday | `person-missmonday` | [study](https://one-piecewiki.com/wiki/miss-monday/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 70 | Miss Monday | `person-missmonday` | [study](https://one-piecewiki.com/wiki/miss-monday/) | needs correction | Angled lashes, pink lips, forehead bandage and parted curls | Yellow ribbing, bare arms, provisional olive skirt | Ankles 80/400 versus 62/308 in older drawing | Muscular arms and white boots | Separated feet, fists lowered, both soles at zero | Head size, neckline and curls differ. Lower costume unconfirmed | [record](likeness-miss-monday.md) |
 | pending |  |  |  |  |  |  |  |
 | 71 | Mr. 5 | `person-mr5` | [study](https://one-piecewiki.com/wiki/gem/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
