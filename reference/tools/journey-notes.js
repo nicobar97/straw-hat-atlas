@@ -1,0 +1,56 @@
+// Each entry corresponds to a numbered visit, including the two returns.
+// Order is deliberate. A request can cover several beats at the same stop.
+export const reviews=[
+  ['Set up the promise before the first punch.','Shanks rescues Luffy and leaves him the hat. The Pistol follows the promise.','promise'],
+  ['Show why Zoro joins.','The courtyard and sword return lead into Morgan’s defeat and a separate boarding scene.','courtyard'],
+  ['Give the town a stake in the fight.','Chouchou guards the pet shop. Buggy comes apart under the Bazooka.','chouchou'],
+  ['Give this crossing a story beat.','Gaimon waits in his chest below the empty treasure boxes.','treasure'],
+  ['Move the Merry’s launch after Kuro.','The crew reaches the village first. Kaya gives them the ship after the fight and Usopp boards.','merry'],
+  ['Include the duel and the farewell.','Mihawk faces Zoro before Krieg. Sanji thanks Zeff and the kitchen crew before sailing.','roronoa-zoro'],
+  ['Connect the straw hat and the map room.','Nami asks for help. The fight ends with the Axe breaking the map room.','help'],
+  ['Connect the storm to the execution platform.','The scaffold, lightning and Dragon’s intervention lead into the storm.','scaffold'],
+  ['Follow the water uphill and down the other side.','The Merry follows the northeastern inlet through the junction and pitches downhill toward Twin Cape. The three samples now have distinct camera coordinates.','current'],
+  ['Set up the promise to Laboon.','Luffy promises to come back. Brook’s scene at Thriller Bark recalls the promise.','laboon'],
+  ['Reveal the ambush and Vivi’s identity.','A welcome party becomes an ambush. Vivi reveals who she is after Miss Monday’s fight.','ambush'],
+  ['Include the duel, wax trap and escape.','The giants clash, Mr. 3 traps the crew in wax and Hakoku opens a passage through the Island Eater. The Stamp lands among decoys.','wax'],
+  ['Give the flag and Chopper’s departure separate moments.','Luffy protects the flag. Chopper leaves with the crew before the cherry blossoms fill the sky.','doctor'],
+  ['Make the desert route and farewell legible.','Nanohana, Rainbase and Alubarna form the crossing. Six raised X marks close the stop after the rain.','crosses'],
+  ['Show the giant shadows before the waterspout.','The silhouettes appear before Bellamy. The Knock Up Stream carries the Merry into the clouds.','sky'],
+  ['Identify Enel’s form and ring the bell.','Golden Rifle lands against Amaru. The bell rings for Cricket before the return to the Blue Sea.','goldenrifle'],
+  ['Explain the Davy Back stakes.','Foxy claims Chopper and the crew wins him back after the fight.','race'],
+  ['Put Rocketman on the railway.','A broken keel and Aqua Laguna precede the train. Its wheels follow the railway from Blue Station past Shift Station toward Enies Lobby.','sail'],
+  ['Show Robin’s decision and the CP9 forms.','The flag burns before Robin asks to return. The wolf, giraffe and leopard hybrids lead into the Buster Call and the Merry’s farewell.','robin'],
+  ['Tie the new ship to Franky and Usopp.','Franky chooses to sail, the Sunny launches and Usopp apologizes before Coup de Burst.','launch'],
+  ['Enter the fog and revisit Laboon.','The derelict ship appears in the Florian Triangle. Shadows Asgard, the return of the shadows, Zoro’s sacrifice and Brook’s promise follow.','florian'],
+  ['Explain the failed rescue.','PX-1 cuts off the retreat and Rayleigh blocks Borsalino before Kuma separates the crew.','rescue'],
+  ['Correct Marigold’s form and show the sisters’ secret.','Jet Bazooka lands against the king cobra hybrid. Luffy then shields Sandersonia’s back.','secret'],
+  ['Show the cost of the escape.','Venom, Ivankov’s refuge and Bon Clay’s disguise lead up to the opening of the gates.','sacrifice'],
+  ['Place Ace’s sacrifice between Garp and Whitebeard.','A wax key frees Ace. He shields Luffy from Sakazuki, the brothers say goodbye and Whitebeard responds.','ace'],
+  ['Bridge the loss and two-year training period.','The Ox Bell message crosses out three days. Eight destinations show the separated crew before training.','message'],
+  ['Distinguish PX-5 and prepare the dive.','PX-5 has cyborg details. Rayleigh coats the Sunny before it dives beneath the Red Line.','dive'],
+  ['Enter the bubble precisely and resolve the Noah crisis.','The ship enters from the south. The three defenders have distinct powered appearances. Shirahoshi summons the Sea Kings and Jinbe gives blood.','visit'],
+  ['Show Shinokuni and the evacuation.','Grizzly Magnum lands on Caesar in Shinokuni. Nami and Chopper bring the children out of the laboratory.','grizzly'],
+  ['Introduce the tournament before the Birdcage.','Lucy enters Corrida Colosseum. Sabo inherits the Flame-Flame Fruit before the cage closes. The map separates Green Bit and the city districts.','corrida'],
+  ['Moor close to Zunesha and show the Whale Tree.','The Sunny stops at the western foreleg. Raizo, the Road Poneglyph and the attack on Jack’s fleet follow the rain.','visit'],
+  ['Add the reunion, wedding and mirror crossing.','Sanji returns with lunch, the wedding collapses and Luffy takes Katakuri into the Mirro-World. All 35 surrounding labels on the source chart have separate models.','mirror'],
+  ['Open the raid with Red Roc and distinguish Kaido’s forms.','Red Roc hits human Kaido. The sky split uses his hybrid form. Robin, Sanji and Zoro fight before Bajrang Gun meets the flame-wreathed dragon.','redroc'],
+  ['Distinguish Lucci from his Enies Lobby appearance.','Both fights use the awakened leopard. The escape still precedes Emet’s Haki release.','rocket'],
+  ['Separate the three levels of the tree.','The final panorama rises from the Underworld through the Sun World to the canopy. Each level has its own searchable camera.','elbaf']
+]
+
+// Top-left coordinates in XADS181’s original 4096 × 2085 chart.
+export const regions=[
+  ['World',0,0,4096,2085,'Follow the two Red Line crossings, Calm Belts and dotted course. The chart and globe share the same 3D terrain. At wide zoom, short stretches of the route disappear behind the raised models.'],
+  ['Reverse Mountain',1665,716,801,527,'Four currents meet at the summit and one flows east. The broader channels leave room for the ship. The chart’s thin lines and terrain shading differ from the live model.'],
+  ['Water 7',3224,914,550,324,'The railway connects Water 7, Shift Station and Enies Lobby. Look for the branches to Pucci, San Faldo and St. Poplar.'],
+  ['Florian Triangle',3440,839,656,420,'Find the shadows and fog near Thriller Bark, then trace the Tarai Current between the government gates. The fog is a moving layer.'],
+  ['Fish-Man Island',3676,916,420,292,'The overview marks the island beside the chart seam. The playable cutaway passes under the ridge. Its reef and approach channel are inferred from the model.'],
+  ['Dressrosa',396,924,445,280,'The colosseum, Flower Hill, palace and Acacia share the raised city. Green Bit and the bridge have a separate camera.'],
+  ['Zou & Totto Land',710,828,411,315,'The central cake is surrounded by 35 named satellites on this chart. Tiny berth offsets keep Candy, Cutlery, Cacao and Nuts clear of the ship and beach. The confections interpret the names.'],
+  ['Wano & Elbaf',1082,805,495,313,'The five provinces are built into Wano around the Flower Capital. Onigashima lies to the south. Elbaf’s upper branches overlap lower levels when seen from above.'],
+  ['Alabasta & Jaya',2590,854,620,353,'The desert districts, giant shadows, Knock Up Stream and cloud settlements have individual models or cameras. The smallest names appear on zoom.'],
+  ['East Blue',2470,130,1420,741,'Dawn, the Conomi archipelago and the eastern outposts keep their chart outlines. The globe compensates for meridian convergence near the poles.'],
+  ['North Blue',351,122,1368,667,'Small kingdoms, Whiteland and the bridge have raised models. Some locations on the source chart are conjectural.'],
+  ['West Blue',268,1296,1422,669,'Compare the coastline around Ballywood and Kano. The globe leaves the adjoining straits open. The flat map retains the measured silhouettes.'],
+  ['South Blue',2160,1290,1686,717,'Briss, the Sorbet districts and the southern wall remain outside the numbered route. Port models occupy more space than the symbols on the source sheet.']
+]

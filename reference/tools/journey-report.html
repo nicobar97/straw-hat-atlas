@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journey Mode • The voyage in review</title>
+<style>
+:root{color-scheme:dark;--sea:#071e2b;--pane:#102e3e;--line:#305161;--gold:#ffcf79;--mint:#7fddce;--ink:#f7f3e8;--fog:#b1c8cf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--sea);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{width:min(1210px,93%);margin:auto}
+header,nav,.row,.controls,.toggles,.sides,.highlight,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-family:Georgia,serif;font-size:21px;display:flex;gap:10px;align-items:center}
+.brand svg{height:32px;width:32px;color:var(--gold)}
+nav{gap:22px;font-size:14px}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a,.button{text-decoration:none}
+a:hover{color:var(--gold)}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(43px,6.1vw,83px);letter-spacing:-.04em;margin:10px 0 16px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.027em;margin:7px 0 14px}
+h3{font-size:27px;line-height:1.18}
+p{color:var(--fog);max-width:84ch}
+small,.over,.tag,.num{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;line-height:1.34}
+small,.tag{color:var(--mint)}
+.over{color:var(--gold);text-wrap:balance}
+strong{color:var(--ink)}
+section{padding:43px 0 48px;border-bottom:1px solid var(--line)}
+.title{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding-top:51px}
+.title p{font-size:17px}
+.intro{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stat{background:var(--pane);padding:19px 24px;font-variant-numeric:tabular-nums}
+.stat b{display:block;color:var(--ink);font:42px Georgia,serif;letter-spacing:-.04em;line-height:1.2}
+.stat span{font-size:13px;color:var(--fog)}
+.highlight{margin-top:24px;gap:10px}
+button,input,select,.button{font:inherit;font-size:14px;color:var(--ink);background:#17394a;border:1px solid #416272;padding:9px 14px;min-height:40px;border-radius:9px;max-width:100%;min-width:0}
+button,.button,select{cursor:pointer}
+button:hover,.button:hover,select:hover{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],.button.primary{background:var(--gold);border-color:var(--gold);color:#082431}
+input::placeholder{color:#bfd1d6}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.controls{margin:20px 0 14px;justify-content:space-between}
+.toggles{gap:4px}.toggles button{padding:8px 13px}
+.row{gap:9px}.sides{justify-content:space-between;gap:5px}
+.compare{position:relative;overflow:hidden;isolation:isolate;border-radius:12px;touch-action:pan-y;cursor:ew-resize;background:#122e43;aspect-ratio:4096/2085;--pos:50%}
+.compare img,.compare .layer,.rule{position:absolute;inset:0;pointer-events:none;user-select:none;max-width:none}
+.layer{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.rule{left:var(--pos);width:2px;background:#ffe8b5;box-shadow:0 0 7px #040917bb}
+.rule:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:pre;color:#0f273c;font-size:22px;line-height:38px;text-align:center;width:39px;background:#ffe2a5;border-radius:50%;box-shadow:0 3px 13px #122334aa}
+.legend{position:absolute;top:12px;padding:7px 11px;background:#081926dd;border-radius:6px;color:white;font-size:12px;font-weight:600;pointer-events:none}
+#leftLabel{left:12px}#rightLabel{right:12px}
+#ratio{width:100%;padding:0;margin:6px 0;accent-color:var(--gold);min-height:28px;cursor:ew-resize}
+#diff{max-width:97ch;font-size:16px;color:var(--ink);margin:7px 0}
+.note{font-size:14px;line-height:1.55}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:22px}
+.tile,.photo{padding:0;display:block;text-align:left;background:var(--pane);overflow:hidden;border:1px solid var(--line);border-radius:12px}
+.tile img,.photo img,dialog img{display:block;width:100%;aspect-ratio:600/380;object-fit:cover}
+.tile b{display:block;font:19px Georgia,serif}
+.tile div{padding:12px 14px;line-height:1.4}
+.tile small{font-size:10px}
+.routebar{display:grid;grid-template-columns:44px minmax(160px,285px) 44px auto 1fr;gap:7px;margin:20px 0 14px;align-items:center}
+.routebar .toggles{justify-self:end}
+.routebar button{padding-inline:10px}
+#prev,#next{font-size:20px;padding:3px}
+#stop{width:100%}
+.review{display:grid;grid-template-columns:1fr 1.65fr;gap:24px;padding:20px 0;border-block:1px solid var(--line);margin:10px 0 20px}
+.review p{font-size:16px;margin-top:6px}
+#result{color:var(--ink)}
+#lookup{width:min(380px,100%)}
+.results{display:grid;gap:5px;max-height:254px;overflow:auto;margin-top:10px}
+.results:empty{display:none}
+.results button{display:flex;text-align:left;gap:10px}
+.results button span{font-weight:600;color:var(--mint);flex:0 0 28%}
+.scenes{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:20px}
+#stage,.rail{min-width:0}
+.rail{display:flex;flex-direction:column;gap:6px}
+.rail button{display:grid;grid-template-columns:72px 1fr;align-items:center;text-align:left;padding:5px;gap:12px;background:var(--pane);border:1px solid var(--line);font-size:13px;line-height:1.26}
+.rail button[aria-pressed=true]{color:var(--ink);border-color:var(--gold);background:#264550}
+.rail button img{width:72px;border-radius:5px}
+.rail button span{overflow-wrap:anywhere}
+.rail button small{display:block;color:var(--gold);font-size:10px;margin-bottom:3px;letter-spacing:.07em}
+.photo{position:relative;width:100%;background:#081924}
+.photo:after{content:"↗";position:absolute;right:9px;bottom:9px;padding:2px 8px;background:#051c2ccd;color:white;border-radius:6px;font-size:18px}
+.caption{margin:14px 0 12px}.caption h3{margin:7px 0}
+.framebar{display:flex;gap:7px;margin:10px 0}
+.framebar button{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:4px 11px 4px 4px;gap:10px;background:var(--pane);border-color:var(--line);font-variant-numeric:tabular-nums}
+.framebar button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.framebar img{width:100%;max-height:72px;border-radius:5px;object-fit:cover}
+#marker{font-size:13px;color:var(--fog);font-variant-numeric:tabular-nums}
+#openScene[hidden]{display:none}
+#noOriginal{margin:8px 0;font-size:14px;color:var(--gold)}
+.table{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;text-align:left}
+th,td{padding:13px 15px;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mint);font-weight:600;background:#163748}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#0d2838}
+td:first-child{width:19%}td:nth-child(2){width:29%}td:last-child{width:105px}
+td span{display:block;font-size:12px;color:var(--fog);margin-top:3px}
+td .tag{font-size:10px;color:var(--gold)}
+td button{font-size:13px;padding:6px 10px;min-height:33px;white-space:nowrap}
+#fightCount{font-size:14px}
+footer{padding:33px 0 56px}
+footer p{font-size:14px;margin:10px 0}
+dialog{background:var(--sea);padding:9px;border:1px solid var(--line);max-width:min(1000px,96vw);color:var(--ink);border-radius:12px}
+dialog::backdrop{background:#010a12e8}
+dialog img{max-height:76vh;object-fit:contain;aspect-ratio:auto}
+dialog .sides{padding:9px 6px 0}
+[hidden]{display:none!important}
+@media(max-width:890px){
+ .title{grid-template-columns:1fr;gap:22px}.intro{grid-template-columns:repeat(4,1fr)}
+ .stat{padding:12px}.stat b{font-size:32px}.tiles{grid-template-columns:repeat(2,1fr)}
+ .routebar{display:flex;flex-wrap:wrap}
+ .routebar>button{width:42px}.routebar #stop{flex:1 1 calc(100% - 103px)}
+ .routebar .toggles:last-child{margin-left:auto}
+ .scenes{grid-template-columns:1fr}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ main,header,footer{width:91%}header{padding:13px 0}nav{font-size:13px;gap:13px}
+ section,.title{padding:28px 0}.title p{font-size:16px}h1{margin-top:8px}
+ .intro{grid-template-columns:1fr 1fr}.highlight{margin-top:16px}
+ .stat{padding:11px 14px}.stat b{font-size:33px}.stat span{font-size:12px}
+ .controls{gap:9px}.row{width:100%}.row select,.row input{flex:1}
+ button,select,input,.button{font-size:14px;padding-inline:10px}
+ select,input{font-size:16px}
+ .tile div{padding:9px}.tile b{font-size:17px}.tile small{font-size:9px}.tiles{gap:9px}
+ .rule:after{width:31px;line-height:31px;font-size:18px}.legend{font-size:10px;padding:5px 7px;top:7px}
+ #leftLabel{left:7px}#rightLabel{right:7px}
+ .routebar .toggles{margin-top:5px}
+ .routebar .toggles button{font-size:13px;padding:7px 10px}
+ .review{grid-template-columns:1fr;gap:8px;padding:12px 0}.review p{font-size:15px}
+ .rail{grid-template-columns:1fr}.rail button{grid-template-columns:75px 1fr;font-size:14px}
+ .framebar button{padding:3px 6px 3px 3px;gap:4px;font-size:12px}
+ .caption h3{font-size:23px}
+ table,tbody,tr,td{display:block;width:100%!important}
+ thead{position:absolute;display:block;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ tbody tr{padding:14px;border-bottom:1px solid var(--line)}
+ td{border:none;padding:3px 0}td span{font-size:13px}td:nth-child(3),td:nth-child(4){color:var(--fog)}
+ td:nth-child(3):before,td:nth-child(4):before{content:attr(data-label) "  ";color:var(--mint);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ #forms .row>*{flex-basis:185px}
+ td button{margin-top:5px;width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M18 1V6M18 30V35M1 18H6M30 18H35"/><path d="M23 7L21 21L13 29L15 15Z"/><path d="M23 7L21 21L15 15Z" fill="currentColor"/></svg>Straw Hat Atlas</div>
+  <nav><a href="#chart">Map comparison</a><a href="#journey">All stops</a><a href="#forms">Fight forms</a><a href="#method">Sources</a></nav>
+</header>
+<main>
+<section class="title">
+  <div>
+    <div class="over">Journey Mode &nbsp; / &nbsp; Private review &nbsp; / &nbsp; 31 Dec 2026</div>
+    <h1>The voyage in review</h1>
+    <p>Follow the Merry up Reverse Mountain, take Rocketman to Enies Lobby and watch the Sunny enter the bubble. Compare the updated route with the original audit, one scene at a time.</p>
+    <div class="highlight"><a class="button primary" href="#journey">Explore all 35 stops ↓</a><a class="button" href="#chart">Compare maps</a></div>
+  </div>
+  <div class="intro" id="stats"></div>
+</section>
+<section>
+  <div class="over">01 &nbsp; / &nbsp; Selected changes</div>
+  <h2>Eight moments to revisit</h2>
+  <p>Select a frame to inspect the scene. The review contains story spoilers through the chart’s chapter 1150 cutoff.</p>
+  <div id="tiles" class="tiles"></div>
+</section>
+<section id="chart">
+  <div class="over">02 &nbsp; / &nbsp; Geography</div>
+  <h2>From the chart to the atlas</h2>
+  <p>Drag the divider or use the slider’s arrow keys. The capture on the right shows the atlas’s 3D models from above. Choose a region for a closer look.</p>
+  <div class="controls">
+    <div class="row"><label for="region">Region</label><select id="region"></select></div>
+    <div class="toggles" aria-label="Left side of map comparison"><button id="source">Source chart</button><button id="priorMap">Original atlas</button></div>
+  </div>
+  <div class="compare" id="compare">
+    <img id="atlas" alt="Updated atlas in the overhead projection">
+    <div class="layer"><img id="reference" alt="Source for comparison"></div>
+    <div class="rule"></div><span class="legend" id="leftLabel"></span><span class="legend" id="rightLabel">Updated atlas</span>
+  </div>
+  <input id="ratio" type="range" min="0" max="100" value="50" aria-label="Left map visibility">
+  <p id="diff"></p>
+  <p class="note">The original <a href="https://www.reddit.com/r/OnePiece/comments/1lr2aby/updated_one_piece_world_map_with_luffys_full_path/#lightbox">XADS181 chart</a> marks speculative placements with braces. The comparison uses the full 4096 × 2085 sheet. Enlarged ports, relief, labels and sailing clearances account for visible differences.</p>
+</section>
+<section id="journey">
+  <div class="over">03 &nbsp; / &nbsp; Playback</div>
+  <div class="sides"><h2>Every stop, both projections</h2><input id="lookup" type="search" placeholder="Find a scene, place or fighter" aria-label="Find a scene, place or fighter"></div>
+  <div id="results" class="results" aria-live="polite"></div>
+  <div class="routebar">
+    <button id="prev" aria-label="Previous stop">←</button><select id="stop" aria-label="Journey stop"></select><button id="next" aria-label="Next stop">→</button>
+    <div class="toggles"><button id="updated">Updated</button><button id="original">Original</button></div>
+    <div class="toggles"><button id="globe">Globe</button><button id="flat">Chart</button></div>
+  </div>
+  <div class="review">
+    <div><small>Audit recommendation</small><p id="request"></p></div>
+    <div><small>What changed</small><p id="result"></p></div>
+  </div>
+  <div class="scenes">
+    <div id="stage">
+      <button class="photo" id="large" aria-label="Enlarge the selected frame"><img id="frame" alt=""></button>
+      <div id="frames" class="framebar"></div>
+      <div class="caption" aria-live="polite">
+        <small id="meta"></small>
+        <h3 id="title"></h3>
+        <p id="actors"></p>
+        <p id="noOriginal" hidden></p>
+      </div>
+      <div class="sides"><span id="marker"></span><a class="button" id="openScene" target="_blank" rel="noopener">Open on localhost ↗</a></div>
+    </div>
+    <div><div class="sides" style="margin-bottom:10px"><small id="sceneCount"></small><span class="note">In playback order</span></div><div class="rail" id="rail"></div></div>
+  </div>
+</section>
+<section id="forms">
+  <div class="over">04 &nbsp; / &nbsp; Encounters</div>
+  <h2>Which form took the hit?</h2>
+  <p id="formNote"></p>
+  <div class="controls">
+    <div class="row"><input type="search" id="fightSearch" aria-label="Search fights" placeholder="Fighter, move or stop"><select id="group" aria-label="Filter defender appearances">
+      <option value="all">All fights</option><option value="alt">Alternate appearance</option><option value="standard">Standard body</option><option value="new">New fight</option>
+    </select></div><span id="fightCount" aria-live="polite"></span>
+  </div>
+  <div class="table"><table>
+    <thead><tr><th>Stop</th><th>Matchup and move</th><th>Original defender</th><th>Updated defender</th><th>Evidence</th></tr></thead>
+    <tbody id="matrix"></tbody>
+  </table></div>
+</section>
+</main>
+<footer id="method">
+  <div class="over">Scope and sources</div>
+  <p id="methodNote"></p>
+  <p>Each image is a WebKit capture at 600 × 380 with a controlled playback clock. Camera positions use source-chart pixels with the origin at top left. The ship can cross the chart seam, so horizontal coordinates wrap. Samples show pose, staging and position. Use the live atlas for continuous motion, orbit and water flow.</p>
+  <p>Review links open <a href="http://localhost:4187/">localhost:4187</a> and can change the active journey bookmark. Map comparisons and stored captures work offline. The source chart remains private.</p>
+  <p>Map reference &nbsp; <a href="https://www.reddit.com/r/OnePiece/comments/1lr2aby/updated_one_piece_world_map_with_luffys_full_path/#lightbox">XADS181’s chapter 1150 chart</a> &nbsp; · &nbsp; Theme reference &nbsp; <a href="https://onepiece-log.com/?no=1385">Totto Land island index</a></p>
+  <p>Story references &nbsp; <a href="https://one-piece.com/anime/483/index.html">Marineford</a> &nbsp; · &nbsp; <a href="https://one-piece.com/character/sabo/index.html">Sabo</a> &nbsp; · &nbsp; <a href="https://one-piece.com/anime/o6081/index.html">Red Roc</a> &nbsp; · &nbsp; <a href="https://one-piece.com/anime/o5305/index.html">Udon</a> &nbsp; · &nbsp; <a href="https://one-piece.com/anime/75128/index.html">Egghead</a></p>
+</footer>
+<dialog id="zoom"><img id="big" alt=""><div class="sides"><span id="caption"></span><button id="dismiss">Close</button></div></dialog>
+<!--OFFLINE_MEDIA-->
+<script>
+'use strict'
+const {original,implemented,stops,regions,charts,landmarks}=/*AUDIT_DATA*/
+const $=id=>document.getElementById(id)
+const format=n=>n.toLocaleString('en-US')
+function el(parent,tag,text){
+  const node=document.createElement(tag)
+  if(text!==undefined)node.textContent=text
+  parent.append(node)
+  return node
+}
+function uri(src){
+  return src[0]==='#'?'data:image/jpeg;base64,'+$(src.slice(1)).textContent:src
+}
+function picture(parent,src,alt=''){
+  const img=el(parent,'img')
+  img.alt=alt
+  img.src=uri(src)
+  return img
+}
+const pressed=(id,on)=>$(id).setAttribute('aria-pressed',String(on))
+const number=i=>String(i+1).padStart(2,'0')
+const stopName=i=>number(i)+'  '+stops[i].name
+function stat(key,note,value){
+  const group=el($('stats'),'div')
+  group.className='stat'
+  el(group,'small',key)
+  el(group,'b',format(value))
+  el(group,'span',note)
+}
+stat('Scenes',original.scenes.length+' in the original',implemented.scenes.length)
+stat('Fights',original.fights+' in the original',implemented.fights)
+stat('Landmarks','Searchable in six languages',landmarks)
+stat('Frames','Globe and chart',implemented.frames)
+$('formNote').textContent=original.standard+' of '+original.fights+' fights originally selected the standard defender. The update uses '+(implemented.fights-implemented.standard)+' alternate appearances. The remaining '+implemented.standard+' keep the standard body with a specific outfit, prop, reaction or setting.'
+$('methodNote').textContent='The original audit sampled '+format(original.frames)+' frames from build fecb675. The updated audit sampled '+format(implemented.frames)+' frames at 18%, 50% and 82% of every scene in both projections. All '+format(implemented.distinct)+' captures are distinct. The original and current scenes are matched by visit, event and move.'
+regions.forEach(([label],i)=>$('region').add(new Option(label,i)))
+function region(){
+  const [,x,y,w,h,caption]=regions[+$('region').value]
+  $('compare').style.aspectRatio=w+'/'+h
+  for(const key of ['atlas','reference'])Object.assign($(key).style,{
+    width:409600/w+'%',height:208500/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'
+  })
+  $('diff').textContent=caption
+}
+function mapLeft(source){
+  pressed('source',source)
+  pressed('priorMap',!source)
+  $('reference').src=uri(source?charts.source:charts.before)
+  $('leftLabel').textContent=source?'XADS181':'Original atlas'
+  $('reference').alt=$('leftLabel').textContent
+}
+$('atlas').src=uri(charts.current)
+$('region').onchange=region
+$('source').onclick=()=>mapLeft(true)
+$('priorMap').onclick=()=>mapLeft(false)
+const move=()=>{$('compare').style.setProperty('--pos',$('ratio').value+'%')}
+$('ratio').oninput=move
+function slide(e){
+  const box=$('compare').getBoundingClientRect()
+  $('ratio').value=100*(e.clientX-box.left)/box.width
+  move()
+}
+$('compare').onpointerdown=e=>{$('compare').setPointerCapture(e.pointerId);slide(e)}
+$('compare').onpointermove=e=>{if($('compare').hasPointerCapture(e.pointerId))slide(e)}
+mapLeft(true)
+region()
+const highlights=[
+  [8,'current','The uphill current'],[17,'sail','Rocketman'],[20,'florian','Florian Triangle'],[24,'ace','Ace’s sacrifice'],
+  [27,'visit','Inside the bubble'],[29,'corrida','Corrida Colosseum'],[30,'visit','Beside Zunesha'],[32,'redroc','Red Roc']
+]
+function scene(id,key){return implemented.scenes.find(b=>b.stop===id&&b.key===key)}
+for(const [id,key,label] of highlights){
+  const b=scene(id,key)
+  const tile=el($('tiles'),'button')
+  tile.className='tile'
+  picture(tile,b.globe[1].image)
+  const text=el(tile,'div')
+  el(text,'small',stopName(id))
+  el(text,'b',label)
+  tile.onclick=()=>jump(b)
+}
+// Preserve the selected scene, sample time and map projection across
+// comparisons. For a new scene, show the nearest match, preferring
+// the earlier scene when two matches are equally far away.
+let id=8,active=scene(8,'current'),projection='globe',sample=1,before=false,returnTo=null
+const currentData=()=>before?original:implemented
+const getScenes=()=>currentData().scenes.filter(b=>b.stop===id)
+stops.forEach(s=>$('stop').add(new Option(stopName(s.id),s.id)))
+const dress={
+  'axe-hand':'Axe hand','cat-claws':'Claw blades','iron-net':'Iron net','six-swords':'Six swords',
+  'map-room':'Map room','swan-shoes':'Swan shoes','god-thread':'God Thread','mirror-world':'Mirro-World',
+  'flaming-drum':'Flame-wreathed dragon','pacifista':'PX-5 cyborg','rooftop':'Human form on the rooftop',
+  'unmasked':'Exposed face','tekkai':'Tekkai stance','family':'Garp lowers his guard','duelist':'Three-sword duel',
+  'decoys':'Wax doubles','ordeal':'Ball ordeal','auction':'Auction house','duel':'Duel equipment',
+  'breaker':'Sea surface','warden':'Warden’s uniform','karate':'Fish-Man Karate','boxing':'Boxing gear',
+  'shusui':'Shusui','knuckles':'Brass knuckles','cannon':'Mouth cannon'
+}
+const costume=b=>b.costume?dress[b.costume]||b.costume.replaceAll('-',' '):''
+function jump(b){
+  before=false
+  returnTo=null
+  id=b.stop
+  active=b
+  sample=1
+  $('lookup').value=''
+  $('results').replaceChildren()
+  render()
+  $('journey').scrollIntoView()
+}
+function choose(n){
+  id=n
+  returnTo=null
+  active=before?getScenes()[0]:scene(id,stops[id].focus)
+  render()
+}
+function switchVersion(old){
+  if(before===old)return
+  if(old){
+    returnTo=active
+    const list=getScenes(),index=list.indexOf(active)
+    let match=active.before
+    for(let d=1;match===undefined&&d<list.length;d++){
+      match=list[index-d]?.before??list[index+d]?.before
+    }
+    before=true
+    active=match===undefined?getScenes()[0]:original.scenes[match]
+  }else{
+    before=false
+    const n=original.scenes.indexOf(active)
+    active=returnTo||getScenes().find(b=>b.before===n)||getScenes()[0]
+    returnTo=null
+  }
+  render()
+}
+$('prev').onclick=()=>choose(id-1)
+$('next').onclick=()=>choose(id+1)
+$('stop').onchange=()=>choose(+$('stop').value)
+$('original').onclick=()=>switchVersion(true)
+$('updated').onclick=()=>switchVersion(false)
+$('flat').onclick=()=>{projection='chart';render()}
+$('globe').onclick=()=>{projection='globe';render()}
+function render(){
+  const place=stops[id]
+  $('stop').value=id
+  $('prev').disabled=id===0
+  $('next').disabled=id===stops.length-1
+  pressed('updated',!before)
+  pressed('original',before)
+  pressed('globe',projection==='globe')
+  pressed('flat',projection==='chart')
+  $('request').textContent=place.request
+  $('result').textContent=place.result
+  const scenes=getScenes()
+  const b=active
+  const added=!before&&b.before===undefined
+  const point=b[projection][sample]
+  $('title').textContent=b.title
+  $('meta').textContent=(before?'Original':added?'Added scene':'Updated')+'  ·  '+(b.duration/1000).toFixed(2)+' s  ·  '+(b.kind==='fight'?'Fight':b.kind==='sail'?'Crossing':'Story')
+  $('actors').textContent=b.kind==='fight'?b.hero+'  ×  '+b.opponent+'  ·  '+[b.form,costume(b)].filter(Boolean).join('  ·  '):''
+  $('noOriginal').hidden=!before||!returnTo||returnTo.before!==undefined
+  $('noOriginal').textContent=before&&returnTo?'“'+returnTo.title+'” was absent. Showing the closest available scene at this stop.':''
+  $('marker').textContent=Math.round(point.t*100)+'%  ·  Camera ('+((point.x%4096+4096)%4096)+', '+point.y+') px'
+  $('frame').src=uri(point.image)
+  $('frame').alt=place.name+' · '+b.title+' at '+Math.round(point.t*100)+'%'
+  $('openScene').hidden=before
+  if(!before)$('openScene').href='http://localhost:4187/?place='+id+'&scene='+encodeURIComponent(b.key)
+  else $('openScene').removeAttribute('href')
+  $('frames').replaceChildren()
+  b[projection].forEach((f,i)=>{
+    const btn=el($('frames'),'button')
+    picture(btn,f.image)
+    el(btn,'span',Math.round(f.t*100)+'%')
+    btn.setAttribute('aria-pressed',String(i===sample))
+    btn.onclick=()=>{sample=i;render();$('frames').children[i].focus({preventScroll:true})}
+  })
+  $('sceneCount').textContent=scenes.length+(scenes.length===1?' scene':' scenes')
+  $('rail').replaceChildren()
+  scenes.forEach((s,i)=>{
+    const btn=el($('rail'),'button')
+    picture(btn,s[projection][1].image)
+    const desc=el(btn,'span')
+    const tag=before?'':s.before===undefined?'  ·  Added':''
+    el(desc,'small',number(i)+tag)
+    el(desc,'span',s.title)
+    btn.setAttribute('aria-pressed',String(active===s))
+    btn.onclick=()=>{
+      active=s;returnTo=null;render()
+      $('rail').children[i].focus({preventScroll:true})
+      if(innerWidth<=890)$('stage').scrollIntoView()
+    }
+  })
+}
+$('large').onclick=()=>{
+  $('big').src=$('frame').src
+  $('big').alt=$('frame').alt
+  $('caption').textContent=$('frame').alt
+  $('zoom').showModal()
+}
+$('dismiss').onclick=()=>$('zoom').close()
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()}
+function normalize(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')
+}
+function matches(b,q){
+  const text=normalize([stops[b.stop].name,b.key,b.title,b.hero,b.opponent,b.form,costume(b)].join(' '))
+  return normalize(q).trim().split(/\s+/).every(word=>text.includes(word))
+}
+$('lookup').oninput=()=>{
+  const q=$('lookup').value.trim(),parent=$('results')
+  parent.replaceChildren()
+  if(!q)return
+  const hits=implemented.scenes.filter(b=>matches(b,q))
+  if(!hits.length)el(parent,'p','No scene matches that search.')
+  for(const b of hits){
+    const button=el(parent,'button')
+    el(button,'span',stopName(b.stop))
+    el(button,'strong',b.title)
+    button.onclick=()=>jump(b)
+  }
+}
+$('lookup').onkeydown=e=>{
+  if(e.key==='Enter')$('results').querySelector('button')?.click()
+  if(e.key==='Escape'){$('lookup').value='';$('results').replaceChildren()}
+}
+function matrix(){
+  const group=$('group').value,q=$('fightSearch').value.trim()
+  const rows=implemented.scenes.filter(b=>b.kind==='fight'&&matches(b,q)&&
+    (group==='all'||group==='new'&&b.before===undefined||group==='standard'&&b.standard||group==='alt'&&!b.standard))
+  $('matrix').replaceChildren()
+  $('fightCount').textContent=rows.length+' of '+implemented.fights+' fights'
+  if(!rows.length)el(el($('matrix'),'tr'),'td','No fights match these filters.').colSpan=5
+  rows.forEach(b=>{
+    const row=el($('matrix'),'tr')
+    const location=el(row,'td',stopName(b.stop))
+    if(b.before===undefined)el(location,'span','New fight').className='tag'
+    const match=el(row,'td')
+    el(match,'strong',b.hero+' × '+b.opponent)
+    el(match,'span',b.title)
+    const first=original.scenes[b.before]
+    const prev=el(row,'td',first?first.form:'Absent')
+    prev.dataset.label='Original'
+    const curr=el(row,'td',b.form)
+    curr.dataset.label='Updated'
+    if(b.costume)el(curr,'span',costume(b))
+    const button=el(el(row,'td'),'button','Inspect ↗')
+    button.setAttribute('aria-label','Inspect '+b.title+' against '+b.opponent)
+    button.onclick=()=>jump(b)
+  })
+}
+$('group').onchange=matrix
+$('fightSearch').oninput=matrix
+matrix()
+render()
+</script>
+</body></html>
