@@ -1,4 +1,4 @@
-import {sailingCourse,anchorage} from '../src/data/course.js'
+import {sailingCourse,anchorage,railway} from '../src/data/course.js'
 import {W,H} from '../src/data/chart.js'
 import {siteWidth} from '../src/scene/tide.js'
 import {elders,playbackAt,routeFraming,sceneKey} from '../src/data/playback.js'
@@ -70,7 +70,8 @@ assert.equal(new Set(events).size,events.length,'Each environment event has a st
 for(const [i,from] of journey.slice(0,-1).entries()){
   const to=journey[i+1],leg=sailingCourse(from,to,siteWidth)
   for(const [t,p] of [[0,from],[1,to]]){
-    const port=anchorage(p,siteWidth)
+    // At Water 7 the crew leaves the Merry and boards Rocketman at Blue Station.
+    const port=i===17&&t===0?railway[0].at((siteWidth(p)+14)/railway[0].length):anchorage(p,siteWidth)
     assert(Math.abs((leg.at(t).x-port.x)/W-Math.round((leg.at(t).x-port.x)/W))<1e-8)
     assert(Math.abs(leg.at(t).y-port.y)<1e-8)
     for(let j=0;j<=100;j++){

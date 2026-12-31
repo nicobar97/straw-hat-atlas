@@ -56,6 +56,20 @@ for(const flat of [false,true]){
   mesh.dispose()
 }
 
+// The Merry must be able to reach Dock 1 from open water. Checking just
+// the berth misses a ship trapped inside the Shift Station triangle.
+const tracks=railway.flatMap(line=>sample(line,Math.ceil(line.length)))
+for(const globe of [true,false]){
+  const arrival=sailingCourse(journey[16],journey[17],siteWidth,null,globe)
+  const visit=routeTrack({kind:'visit',stop:17},globe)
+  assert(distance(arrival.at(1),visit.at(0))<1e-6,'Merry stays at the same berth')
+  assert(Math.cos(sailingHeading(arrival,1,globe).yaw-visit.heading.yaw)>.99,'Bow stays aligned at Dock 1')
+  // Allow for the half-length of the hull, sleepers and sampling gaps.
+  for(const p of sample(arrival))for(const q of tracks){
+    assert(distance(p,q)>20,'Water 7 approach must clear the Sea Train tracks')
+  }
+}
+
 const train=sailingCourse(journey[17],journey[18],siteWidth)
 const rail=railway[0],start=(siteWidth(journey[17])+14)/rail.length
 const world=new Group(),flat=new Group(),update=seaTrain(world,flat)

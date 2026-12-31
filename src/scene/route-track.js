@@ -1,6 +1,6 @@
 import {MathUtils} from 'three'
 import {journey} from '../data/places.js'
-import {anchorage,sailingCourse,sailingHeading,sunnyBerths} from '../data/course.js'
+import {anchorage,sailingCourse,sailingHeading,shipBerths} from '../data/course.js'
 import {siteWidth} from './tide.js'
 export const streamHeight=128,cloudTilt=.72
 
@@ -23,9 +23,9 @@ export function routeTrack(beat,globe,getRiver){
       return point
     }
     if(kind==='farewell')return path.at(1)
-    if(kind==='visit'&&sunnyBerths[stop]){
+    if(kind==='visit'&&shipBerths[stop]){
       this.depth=stop===27?1:0
-      this.heading={yaw:sunnyBerths[stop][2],pitch:0,tilt:globe?.78:1.02,depth:this.depth}
+      this.heading={yaw:shipBerths[stop][2],pitch:0,tilt:globe?.78:1.02,depth:this.depth}
       return start
     }
     if(stop===26&&(kind==='dive'||kind==='sail')||stop===27){
@@ -56,7 +56,7 @@ export function routeTrack(beat,globe,getRiver){
       this.heading=sailingHeading(path,t,globe)
       // Swing clear of the foreleg before turning north for Totto Land.
       if(stop===30){
-        const yaw=sunnyBerths[30][2],delta=this.heading.yaw-yaw
+        const yaw=shipBerths[30][2],delta=this.heading.yaw-yaw
         this.heading.yaw=yaw+Math.atan2(Math.sin(delta),Math.cos(delta))*MathUtils.smoothstep(progress,0,.15)
       }
       return path.at(t)

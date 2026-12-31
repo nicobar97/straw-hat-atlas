@@ -1,5 +1,5 @@
 import {routeStage} from './route-stage.js'
-import {course,anchorage,sunnyBerths} from '../data/course.js'
+import {course,anchorage,shipBerths} from '../data/course.js'
 import {routeTrack} from './route-track.js'
 import {W,H} from '../data/chart.js'
 import * as T from 'three'
@@ -22,14 +22,14 @@ import {below,submergeIsland,undersea} from './undersea.js'
 export {W,H}
 export const wrap=x=>((x+1800)%3600+3600)%3600-1800
 const pi=Math.PI
-// The two close berths sit within a ship length of the island pin. Use a
+// The close berths sit within a ship length of the island pin. Use a
 // smaller overview vessel there and ease its size along the crossing.
-const shipScale=p=>sunnyBerths[p.id]?siteWidth(p)*.3:17
+const shipScale=p=>shipBerths[p.id]?siteWidth(p)*.3:17
 
 // Keep the ship out of the label below each island. Use the north or west
 // shore where a neighbouring island or sea creature occupies the east side.
 function offshore(p){
-  if(sunnyBerths[p.id])return anchorage(p,siteWidth)
+  if(shipBerths[p.id])return anchorage(p,siteWidth)
   const distance=siteWidth(p)+25
   if([3,4,7,18,22,23,24,28].includes(p.id))return {id:p.id,x:p.x,y:p.y-distance}
   const side=[0,13,21,25,26].includes(p.id)?-1:1
@@ -112,8 +112,8 @@ export function makeWorld(canvas,shipButton,createButton){
     origin=port||destination
     port=destination
     track=course(origin,port)
-    const onChart=p=>sunnyBerths[p.id]?anchorage(places[p.id],siteWidth,false):p
-    chartTrack=sunnyBerths[origin.id]||sunnyBerths[port.id]?course(onChart(origin),onChart(port)):track
+    const onChart=p=>shipBerths[p.id]?anchorage(places[p.id],siteWidth,false):p
+    chartTrack=shipBerths[origin.id]||shipBerths[port.id]?course(onChart(origin),onChart(port)):track
     trip=voyage(p.id,sailingProgress,usesBurst(origin.id,p.id),undefined,true)
     departure=performance.now()
     deck.add(trip.root)
@@ -144,7 +144,7 @@ export function makeWorld(canvas,shipButton,createButton){
     }
     // Fade out the overview tilt so the mast follows the sea normal up close.
     const tilt=view.globe?T.MathUtils.lerp(.76,pi/2,view.closeBlend):chartTilt
-    deck.rotation.set(tilt,sunnyBerths[port.id]?.[2]??-.32,0)
+    deck.rotation.set(tilt,shipBerths[port.id]?.[2]??-.32,0)
     trip.tick(view.motion,progress)
   }
   const traffic=passages(world,flat)

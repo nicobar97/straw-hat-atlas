@@ -4,7 +4,7 @@ import {shipsAt} from '../../catalog/island-ships.js'
 import {crewAt} from '../../data/crew.js'
 import {islandCast} from '../../data/island-cast.js'
 import {places} from '../../data/places.js'
-import {sunnyBerths} from '../../data/course.js'
+import {shipBerths} from '../../data/course.js'
 import {voyage} from '../voyage.js'
 import {fleetModel} from './index.js'
 
@@ -60,10 +60,10 @@ const moorings={
   9:[[-.75,.95,-.35]],
   14:[[-.67,1.07,-.38]],
   15:[[-.78,.98,-.38],[1.04,.45,.32]],
-  17:[[-.58,1.15,-.44]],
+  17:[shipBerths[17]],
   24:[[0,.54,1.45],[.39,1.16,-.18]],
-  27:[sunnyBerths[27],[-1.23,-.38,-1.37]],
-  30:[sunnyBerths[30],[.74,.94,.46]],
+  27:[shipBerths[27],[-1.23,-.38,-1.37]],
+  30:[shipBerths[30],[.74,.94,.46]],
   63:[[-.87,.94,-.58]],
   65:[[-.64,1.05,-.28]]
 }

@@ -20,7 +20,7 @@ const bends={
   14:[[2844,986],[2876,991],[2930,986],[2957,1009]],
   15:[[3000,1032],[3024,1053],[3042,1054],[3070,1041]],
   16:[[3113,1014],[3153,1055]],
-  17:[[3261,1091],[3338,1114],[3415,1121],[3450,1106]],
+  17:[[3261,1091],[3310,1040],[3390,1026],[3424,1042]],
   18:[[3532,1107],[3605,1133]],
   19:[[3625,1124],[3563,1102],[3510,1094]],
   20:[[3526,1066],[3580,1056],[3620,1045]],
@@ -102,7 +102,9 @@ const railOffset=(port,width)=>(width(port)+14)/legs[18].length
 
 // Berths in the island model's local east/south axes. Enter the southern
 // edge of the protective bubble and tie up beside Zunesha's west foreleg.
-export const sunnyBerths={
+export const shipBerths={
+  // Dock 1 opens west. Approach from north of the Shift Station branch.
+  17:[-1.42,-.24,-1.32],
   27:[0,.961,0],
   30:[-.49,.718,-.19]
 }
@@ -115,8 +117,8 @@ function joined(a,b){
 // Chart bends were drawn to island centers. At deck scale, join the open
 // water part to each berth along the short arc around its coastline.
 export function anchorage(port,width,globe=true){
-  if(sunnyBerths[port.id]){
-    const [east,south]=sunnyBerths[port.id],r=width(port)
+  if(shipBerths[port.id]){
+    const [east,south]=shipBerths[port.id],r=width(port)
     if(!globe)return {x:port.x+east*r,y:port.y+south*r*Math.sin(chartTilt),id:port.id}
     // Invert the island's tangent frame at the waterline. The atlas
     // measures model widths on a sphere of radius 536, not in degrees.
@@ -126,10 +128,10 @@ export function anchorage(port,width,globe=true){
     const y=Math.asin(normal*Math.sin(lat)+v*Math.cos(lat))*H/Math.PI
     return {x,y,id:port.id}
   }
-  if(port.id===17||port.id===18){
+  if(port.id===18){
     const train=legs[18]
     const offset=railOffset(port,width)
-    return {...train.at(port.id===17?offset:1-offset),id:port.id}
+    return {...train.at(1-offset),id:port.id}
   }
   // The tracking camera looks north. Berth in front of tall buildings.
   const west=[0,13,21,25,26].includes(port.id)
@@ -196,6 +198,13 @@ export function sailingCourse(from,to,width,river=null,globe=true){
     const sea=through([start,knockUp])
     const length=sea.length+cloud.length,split=sea.length/length
     return {length,sea,cloud,at:t=>t<split?sea.at(t/split):cloud.at((t-split)/(1-split))}
+  }
+  if(from.id===16&&to.id===17){
+    // Dock 1 lies outside the usual coastal arc. Turn into the berth
+    // directly so the Merry does not double back at the end of the leg.
+    const yaw=shipBerths[17][2]
+    const lead={x:end.x-24*Math.cos(yaw),y:end.y+24*Math.sin(yaw)}
+    return through(roundBends([start,...bends[17].slice(0,-1).map(pair=>chartPoint(...pair)),lead,end]))
   }
   const line=course(from,to)
   const count=Math.ceil(line.length/4)
