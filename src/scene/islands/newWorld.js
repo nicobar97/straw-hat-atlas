@@ -1,6 +1,7 @@
 import {CylinderGeometry,ExtrudeGeometry,Path,Shape} from 'three'
 import {underworld,sunWorld,heavenWorld} from './elbaf.js'
 import {falls} from '../tide.js'
+import {basinWalls,wanoProvinces,flowerCapital} from './wano.js'
 import {pi,chalk,tile,ink,sea,gold,wood,grass,leaf,stone,blue,pink,snow} from './palette.js'
 
 // Share the skull, horns and sword between the Wano model and its descent.
@@ -242,54 +243,25 @@ export const newWorld={
     }
   },
   // Wano Country
-  32({parts,detail,add,pivot,box,ball,drum,bend,circle,isle,house,pagoda,tree,beam}){
+  32({parts,detail,add,pivot,box,ball,drum,bend,circle,isle,house,tree,beam}){
     // The country sits inside a raised basin. Frame the single seaward
     // spillway with two steep cliff faces, leaving the summit visible.
     isle(0,0,1,.145,0x77615e,0x514b57,0x93806c)
     drum(0,.14,0,.85,.39,0x74625c,.878,32)
     drum(0,.529,0,.873,.018,0x399db6)
-    circle(26,.828,(x,z,a,i)=>{
-      if(!i)return
-      const h=.52+.045*Math.sin(7*a)+.135*Math.sin(3*a)**2
-      drum(x,.025,z,.151,h,0x605660,.102,7)
-      if(i%3)ball(x,h+.021,z,.109,.032,.103,i%2?leaf:grass)
-      if(i===1||i===25)drum(x,.063,z,.119,.712,0x726664,.066,8)
-      if(detail)for(const d of [-1,1]){
-        const u=x*1.093+d*.047*Math.cos(a),v=z*1.093-d*.047*Math.sin(a)
-        drum(u,.001,v,.075,h*(.78+.12*Math.cos(i+d)),0x90817c,.039,6)
-      }
-    })
+    basinWalls({detail,add,drum,tree})
     // Inland channels separate the capital from the provinces. Keep a
     // clear crescent of water between the southern shore and the skull.
     drum(.025,.54,-.033,.38,.076,0xa37e65,.343,16)
     drum(.025,.612,-.033,.347,.012,grass,.338,16)
-    const districts=[[-.408,.174,.217,0x82ad54],[-.486,-.203,.163,0xc5a668],
-      [.01,-.437,.224,0x8ba461],[.393,-.321,.203,snow],[.498,.061,.17,0x916b52]]
-    for(const [x,z,r,c] of districts){
-      drum(x,.54,z,r,.086,0x987966,r*.91,9)
-      drum(x,.626,z,r*.91,.015,c,r*.86,9)
-      const a=Math.atan2(x,z)
-      box(x*.69,.646,z*.69,.056,.014,.173,wood,a)
-      if(detail)for(const d of [-1,1])box(x*.69+d*.027*Math.cos(a),.658,z*.69-d*.027*Math.sin(a),.008,.023,.174,tile,a)
-    }
-    // Snowy trees in Ringo and the stacks of the weapons works.
-    for(const [x,z,s] of [[.33,-.377,.59],[.448,-.289,.37],[.484,-.387,.42]])tree(x,z,s,.636,snow)
-    for(const [x,z] of [[.544,.042],[-.474,-.194]]){
-      drum(x,.641,z,.071,.074,0x645663,.057,7)
-      for(let j=0;j<3;j++){
-        drum(x+(j-1)*.033,.714,z,.014,.083+.013*j,0x3e3746,.01,6)
-        if(detail)drum(x+(j-1)*.033,.787+.013*j,z,.016,.018,stone,.016,6)
-      }
-    }
-    tree(-.48,.232,.54,.641)
-    tree(-.55,.168,.37,.641)
+    wanoProvinces({detail,drum,box,ball,bend,beam,tree,house})
     drum(-.155,.54,-.355,.295,.088,stone,.286,12)
     drum(-.155,.606,-.355,.285,.977,0x5b6187,.092,13)
     drum(-.155,1.347,-.355,.148,.244,snow,.095,13)
     drum(-.155,1.589,-.355,.068,.004,0x737992)
-    pagoda(.157,-.012,.616,.578,5,tile,0x184861)
+    flowerCapital({detail,box,drum,beam})
+    house(.215,.204,.405,.623,ink)
     for(const i of [-1,1]){
-      house(i<0?-.352:.215,i<0?.231:.179,.57,i<0?.641:.623,ink)
       for(let j=0;j<3;j++)tree(i*(.21+.047*Math.sin(j)),.063-j*.134,.4+j*.071,.62,pink)
       box(.097*i,.655,.384,.022,.209,.022,tile)
     }

@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import {webkit,chromium} from 'playwright'
 import {landmarksByView,landmarkForId,framingZoom} from '../src/scene/landmark-view.js'
 import {places} from '../src/data/places.js'
+import {Raycaster,Vector3} from 'three'
+import {buildModel} from '../src/scene/models.js'
+import {chartTilt,siteWidth} from '../src/scene/tide.js'
+import {disposeModel} from '../src/scene/island-life.js'
 
 assert.equal(new Set(landmarksByView.map(p=>p.key)).size,landmarksByView.length)
 for(const p of landmarksByView){
@@ -16,6 +20,28 @@ for(const p of landmarksByView){
       assert(zoom>(globe?3.1:1)&&zoom<=(globe?58:16))
     }
   }
+}
+
+// Kibi used to target the inside of the volcano. Check the actual ground
+// under the camera and nearby relief on both meshes, independently of
+// the coordinates used to build the province.
+for(const detail of [false,true]){
+  const port=places[32],model=buildModel(port,detail),r=siteWidth(port)
+  const ray=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  const height=(x,z)=>{
+    ray.ray.origin.set(x,2,z)
+    return ray.intersectObject(model,true)[0]?.point.y
+  }
+  for(const [name,y] of Object.entries({Kibi:.755,Kuri:.741,Ringo:.717,Udon:.72,Hakumai:.736})){
+    const p=landmarksByView.find(l=>l.name===name)
+    const x=(p.chart.x-port.x)/r,z=((p.chart.y-port.y)/r+y*Math.cos(chartTilt))/Math.sin(chartTilt)
+    const h=height(x,z)
+    assert(h>.62&&h<.9,name+' must be on the province')
+    if(name==='Kibi')assert(z<-.47&&h<.66,'Kibi valley north of the summit')
+    const sample=[-.08,0,.08].flatMap(a=>[-.06,0,.06].map(b=>height(x+a,z+b)))
+    assert(Math.max(...sample)>.69,name+' has a raised landmark')
+  }
+  disposeModel(model)
 }
 
 const base=process.env.ATLAS_URL||'http://127.0.0.1:4187/'
