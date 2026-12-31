@@ -1,0 +1,1327 @@
+ID,Key,Category,Model,Audit priority,Animated scale divisor,Vertical shift,Outside pixels at audit time,Still width %,Still height %,Old overlap %,New overlap %,Nearest outline,Old idle tracks,New idle tracks
+0,person-monkeydluffy,people,Monkey D. Luffy,Polish,1,0,,34.6,91.0,77.19,100.0,Bon Clay · Imitated appearance,5,5
+1,person-monkeydluffy-g2,people,Monkey D. Luffy · Gear 2,Polish,1,0,,62.9,91.0,70.28,68.38,X Drake · Allosaurus,18,18
+2,person-monkeydluffy-g3,people,Monkey D. Luffy · Gear 3,Still scale,1,0,,71.2,60.6,54.45,55.36,King · Pteranodon,12,12
+3,person-monkeydluffy-small,people,Monkey D. Luffy · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,5,5
+4,person-monkeydluffy-g4,people,Monkey D. Luffy · Gear 4,Reframe,1,0.09,0,86.3,94.9,62.47,62.44,Charlotte Linlin · Empowered giant form,5,5
+5,person-monkeydluffy-tankman,people,Monkey D. Luffy · Gear 4 · Tankman (Stuffed),Polish,1,0,,70.3,91.0,73.91,70.41,Tamago · Viscount Hiyoko,4,4
+6,person-monkeydluffy-snakeman,people,Monkey D. Luffy · Gear 4 · Snakeman,Polish,1,0,,64.0,91.3,55.87,55.47,Hody Jones · Energy Steroid overdose,4,4
+7,person-monkeydluffy-g5,people,Monkey D. Luffy · Gear 5,Polish,1,0,,49.5,91.0,55.12,55.02,Baskerville,5,5
+8,person-monkeydluffy-giant,people,Monkey D. Luffy · Gear 5 · Giant,Polish,1,0,,47.8,90.7,54.4,56.33,Shepherd Ju Peter · Sandworm,5,5
+9,person-monkeydluffy-goldenrifle,people,Monkey D. Luffy · Gum-Gum Golden Rifle,Check edge,1.09,-0.02,0,90.7,74.4,48.71,47.27,Helmeppo,2,2
+10,person-monkeydluffy-nightmare,people,Monkey D. Luffy · Nightmare Luffy,Polish,1,0,,70.6,90.4,52.33,54.13,Yamato · Okuchi-no-Makami hybrid,4,4
+11,person-monkeydluffy-redhawk,people,Monkey D. Luffy · Gear 2 · Red Hawk,Polish,1,0,,55.2,91.0,52.13,52.86,Arlong,7,7
+12,person-monkeydluffy-jetgatling,people,Monkey D. Luffy · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.7,57.7,Hyogoro · Restored physique,20,20
+13,person-monkeydluffy-jetbazooka,people,Monkey D. Luffy · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,59.4,59.4,Nami · Punk Hazard · Snow coat,6,6
+14,person-monkeydluffy-jetpistol,people,Monkey D. Luffy · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,54.06,55.72,Arlong,6,6
+15,person-monkeydluffy-hawkgatling,people,Monkey D. Luffy · Gear 2 · Hawk Gatling,Polish,1,0,,82.4,82.7,54.32,54.27,Lao G · Battle Fist,20,20
+16,person-monkeydluffy-giantballoon,people,Monkey D. Luffy · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.53,65.3,Hody Jones · Energy Steroid overdose,6,6
+17,person-monkeydluffy-grizzly,people,Monkey D. Luffy · Gear 3 · Grizzly Magnum,Still scale,1,0,,75.8,78.2,65.01,67.01,King · Pteranodon,6,6
+18,person-monkeydluffy-redroc,people,Monkey D. Luffy · Gear 3 · Red Roc,Still scale,1,0,,72.5,84.0,40.09,45.5,Napoleon,7,7
+19,person-monkeydluffy-elephantgatling,people,Monkey D. Luffy · Gear 3 · Elephant Gatling,Still scale,1,0,,69.5,69.9,48.46,49.45,Hody Jones · Energy Steroid overdose,20,20
+20,person-monkeydluffy-giantaxe,people,Monkey D. Luffy · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.33,40.87,Usopp · Boin Archipelago · Training,3,3
+21,person-monkeydluffy-giantwhip,people,Monkey D. Luffy · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.7,39.75,King · Pteranodon,3,3
+22,person-monkeydluffy-thor,people,Monkey D. Luffy · Gear 3 · Thor Elephant Gun,Still scale,1,0,,68.4,67.3,49.83,47.04,Dorry · Demonic form,7,7
+23,person-monkeydluffy-jetshell,people,Monkey D. Luffy · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.06,68.96,X Drake · Allosaurus,8,8
+24,person-monkeydluffy-partial,people,Monkey D. Luffy · Gear 4 · Partial Gear 4,Polish,1,0,,67.0,89.7,46.64,45.11,Bartholomew Kuma,7,7
+25,person-monkeydluffy-kingkong,people,Monkey D. Luffy · Gear 4 · King Kong Gun,Still scale,1,0,,76.6,66.0,58.97,60.7,Loki · Nidhöggr,9,9
+26,person-monkeydluffy-kingcobra,people,Monkey D. Luffy · Gear 4 · King Cobra,Polish,1,0.07,,83.0,91.3,60.03,60.03,Tony Tony Chopper · Onigashima · Samurai · Baby Geezer,7,7
+27,person-monkeydluffy-kongorgan,people,Monkey D. Luffy · Gear 4 · Kong Organ,Still scale,1,0,,83.8,73.7,66.21,72.54,Franky · Onigashima · Beasts Pirates disguise,20,20
+28,person-monkeydluffy-blackmamba,people,Monkey D. Luffy · Gear 4 · Black Mamba,Still scale,1,0,,79.7,74.7,55.19,57.75,Franky · Elbaf · Shipwright,20,20
+29,person-monkeydluffy-rhino,people,Monkey D. Luffy · Gear 4 · Rhino Schneider,Polish,1,0,,88.2,84.9,61.4,61.05,Tony Tony Chopper · Onigashima · Samurai · Kung Fu Point,4,4
+30,person-monkeydluffy-culverin,people,Monkey D. Luffy · Gear 4 · Culverin,Polish,1,0,,87.4,93.6,58.94,58.85,Bartholomew Kuma,7,7
+31,person-monkeydluffy-spent,people,Monkey D. Luffy · Gear 4 · Exhausted,Polish,1,0,,53.3,91.0,70.67,71.99,Kozuki Sukiyaki,4,4
+32,person-monkeydluffy-muscle,people,Monkey D. Luffy · Gear 5 · Muscle,Polish,1,0,,54.7,91.0,60.77,65.05,Kozuki Oden,5,5
+33,person-monkeydluffy-balloon,people,Monkey D. Luffy · Gear 5 · Balloon,Polish,1,0,,57.1,91.0,60.85,60.96,Kozuki Oden,8,8
+34,person-monkeydluffy-feral,people,Monkey D. Luffy · Gear 5 · Feral Nika,Polish,1,0,,64.3,90.7,52.44,53.16,Emporio Ivankov · Giant head,7,7
+35,person-monkeydluffy-silhouette,people,Monkey D. Luffy · Gear 5 · Nika Silhouette,Differentiate,1,0,,78.0,91.0,95.04,95.04,Tony Tony Chopper · Drum · Pink top hat · Guard Point,7,7
+36,person-monkeydluffy-flat,people,Monkey D. Luffy · Gear 5 · Flattened,Polish,1,0,,86.5,37.2,45.76,41.75,King · Pteranodon,5,5
+37,person-monkeydluffy-baseball,people,Monkey D. Luffy · Gear 5 · Baseballer,Polish,1,0,,59.6,91.0,44.7,44.08,Yamato · Okuchi-no-Makami,3,3
+38,person-monkeydluffy-goggles,people,Monkey D. Luffy · Gear 5 · Goggles,Polish,1,0,,47.8,91.0,61.73,61.77,Daruma,4,4
+39,person-monkeydluffy-lightning,people,Monkey D. Luffy · Gear 5 · Lightning,Polish,1,0,,51.4,91.0,52.0,52.0,Usopp · Boin Archipelago · Training,4,4
+40,person-monkeydluffy-bajrang,people,Monkey D. Luffy · Gear 5 · Bajrang Gun,Still scale,1,0,,56.0,81.7,56.09,61.47,Franky · Sabaody · Shirt,4,4
+41,person-monkeydluffy-star,people,Monkey D. Luffy · Gear 5 · White Star Gun,Still scale,1,0,,63.7,91.0,45.67,51.31,Hody Jones · Energy Steroid overdose,4,4
+42,person-monkeydluffy-cymbal,people,Monkey D. Luffy · Gear 5 · Dawn Cymbal,Polish,1,0,,57.1,91.0,72.73,72.51,Franky · Sabaody · Shirt,3,3
+43,person-monkeydluffy-whip,people,Monkey D. Luffy · Gear 5 · Dawn Whip,Polish,1,0,,68.7,91.0,39.87,40.32,Lola,4,4
+44,person-monkeydluffy-rocket,people,Monkey D. Luffy · Gear 5 · Dawn Rocket,Polish,1,0,,56.0,91.0,51.96,52.73,Sicilian · Sulong,8,8
+45,person-monkeydluffy-dawngatling,people,Monkey D. Luffy · Gear 5 · Dawn Gatling,Polish,1,0,,72.5,91.0,52.15,55.31,Emporio Ivankov · Giant head,22,22
+46,person-monkeydluffy-rope,people,Monkey D. Luffy · Gear 5 · Jump Rope,Polish,1,0,,71.2,90.7,45.67,48.15,Emporio Ivankov · Giant head,5,5
+47,person-monkeydluffy-runner,people,Monkey D. Luffy · Gear 5 · Road Runner,Polish,1,0,,59.3,91.3,63.77,64.87,Kozuki Momonosuke,16,16
+48,person-monkeydluffy-dawnballoon,people,Monkey D. Luffy · Gear 5 · Dawn Balloon,Polish,1,0,,73.6,91.0,63.27,63.32,Franky · Sabaody · Shirt,7,7
+49,person-monkeydluffy-feralbolt,people,Monkey D. Luffy · Gear 5 · Feral Nika · Lightning,Polish,1,0,,64.3,91.0,58.36,58.36,Tony Tony Chopper · Drum · Pink top hat · Heavy Point,8,8
+50,person-monkeydluffy-aged,people,Monkey D. Luffy · Gear 5 · Exhausted,Polish,1,0,,64.8,91.0,66.41,68.07,Ulti · Pachycephalosaurus,6,6
+51,person-monkeydluffy-look-east,people,Monkey D. Luffy · East Blue · Red vest,Polish,1,0,,34.1,91.0,77.38,92.8,Bon Clay · Imitated appearance,13,13
+52,person-monkeydluffy-look-child,people,Monkey D. Luffy · Foosha · Childhood,Polish,1,0,,26.9,91.0,82.92,87.12,Sanji · Germa · Number three,10,10
+53,person-monkeydluffy-look-drum,people,Monkey D. Luffy · Drum · Winter parka,Polish,1,0,,40.7,91.0,83.26,83.26,Usopp · Punk Hazard · Snow gear,15,15
+54,person-monkeydluffy-look-desert,people,Monkey D. Luffy · Alabasta · Desert cloak,Polish,1,0,,41.8,91.0,85.2,85.2,Usopp · Alabasta · Desert sniper,15,15
+55,person-monkeydluffy-look-sky,people,Monkey D. Luffy · Skypiea · Wristband,Polish,1,0,,34.1,91.0,77.41,93.02,Bon Clay · Imitated appearance,13,13
+56,person-monkeydluffy-look-sky-goldenrifle,people,Monkey D. Luffy · Skypiea · Wristband · Gum-Gum Golden Rifle,Check edge,1.09,-0.02,0,90.7,74.4,47.49,46.16,Jinbe · Onigashima · Beasts Pirates disguise,6,6
+57,person-monkeydluffy-look-afro,people,Monkey D. Luffy · Long Ring Long Land · Afro Luffy,Polish,1,0,,30.2,91.0,69.13,70.34,Nico Robin · Ohara · Young scholar,12,12
+58,person-monkeydluffy-look-return,people,Monkey D. Luffy · Water 7 · Galley-La,Polish,1,0,,34.6,91.0,77.44,97.87,Bon Clay · Imitated appearance,13,13
+59,person-monkeydluffy-look-lobby,people,Monkey D. Luffy · Enies Lobby · Black shorts,Polish,1,0,,34.1,91.0,77.49,92.91,Bon Clay · Imitated appearance,13,13
+60,person-monkeydluffy-look-lobby-g2,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 2,Polish,1,0,,62.9,91.0,67.25,65.59,X Drake · Allosaurus,20,20
+61,person-monkeydluffy-look-lobby-g3,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 3,Polish,1.03,0.01,,90.7,79.5,65.59,65.83,Pekoms · Turtle,13,13
+62,person-monkeydluffy-look-lobby-small,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,6,6
+63,person-monkeydluffy-look-lobby-jetgatling,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.32,57.32,Hyogoro · Restored physique,22,22
+64,person-monkeydluffy-look-lobby-jetbazooka,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.99,58.99,Nami · Punk Hazard · Snow coat,8,8
+65,person-monkeydluffy-look-lobby-jetpistol,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.49,55.23,Arlong,8,8
+66,person-monkeydluffy-look-lobby-giantballoon,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.53,65.3,Hody Jones · Energy Steroid overdose,9,9
+67,person-monkeydluffy-look-lobby-giantaxe,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.07,40.59,Usopp · Boin Archipelago · Training,6,6
+68,person-monkeydluffy-look-lobby-giantwhip,people,Monkey D. Luffy · Enies Lobby · Black shorts · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.23,39.32,King · Pteranodon,5,5
+69,person-monkeydluffy-look-bark,people,Monkey D. Luffy · Thriller Bark · Orange vest,Polish,1,0,,34.1,91.0,77.38,92.8,Bon Clay · Imitated appearance,13,13
+70,person-monkeydluffy-look-bark-g2,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 2,Polish,1,0,,62.9,91.0,67.3,65.64,X Drake · Allosaurus,20,20
+71,person-monkeydluffy-look-bark-g3,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3,Polish,1.03,0.01,,90.7,79.5,65.62,65.86,Pekoms · Turtle,13,13
+72,person-monkeydluffy-look-bark-small,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,6,6
+73,person-monkeydluffy-look-bark-jetgatling,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.32,57.32,Hyogoro · Restored physique,22,22
+74,person-monkeydluffy-look-bark-jetbazooka,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.99,58.99,Nami · Punk Hazard · Snow coat,8,8
+75,person-monkeydluffy-look-bark-jetpistol,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.48,55.16,Arlong,8,8
+76,person-monkeydluffy-look-bark-giantballoon,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.59,65.34,Hody Jones · Energy Steroid overdose,9,9
+77,person-monkeydluffy-look-bark-giantaxe,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.07,40.59,Usopp · Boin Archipelago · Training,6,6
+78,person-monkeydluffy-look-bark-giantwhip,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.22,39.3,King · Pteranodon,5,5
+79,person-monkeydluffy-look-bark-jetshell,people,Monkey D. Luffy · Thriller Bark · Orange vest · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.09,68.96,X Drake · Allosaurus,11,11
+80,person-monkeydluffy-look-knight,people,Monkey D. Luffy · Thriller Bark · Knight,Polish,1,0,,34.6,91.0,69.21,76.86,Bon Clay · Imitated appearance,13,13
+81,person-monkeydluffy-look-grove,people,Monkey D. Luffy · Sabaody · Blue vest,Polish,1,0,,34.1,91.0,77.38,92.8,Bon Clay · Imitated appearance,13,13
+82,person-monkeydluffy-look-grove-g2,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 2,Polish,1,0,,62.9,91.0,67.35,65.6,X Drake · Allosaurus,20,20
+83,person-monkeydluffy-look-grove-g3,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3,Polish,1.03,0.01,,90.7,79.5,65.62,65.86,Pekoms · Turtle,13,13
+84,person-monkeydluffy-look-grove-small,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,6,6
+85,person-monkeydluffy-look-grove-jetgatling,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.32,57.32,Hyogoro · Restored physique,22,22
+86,person-monkeydluffy-look-grove-jetbazooka,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.99,58.99,Nami · Punk Hazard · Snow coat,8,8
+87,person-monkeydluffy-look-grove-jetpistol,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.48,55.16,Arlong,8,8
+88,person-monkeydluffy-look-grove-giantballoon,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.69,65.44,Hody Jones · Energy Steroid overdose,9,9
+89,person-monkeydluffy-look-grove-giantaxe,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.13,40.57,Usopp · Boin Archipelago · Training,6,6
+90,person-monkeydluffy-look-grove-giantwhip,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.22,39.3,King · Pteranodon,5,5
+91,person-monkeydluffy-look-grove-jetshell,people,Monkey D. Luffy · Sabaody · Blue vest · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.09,68.96,X Drake · Allosaurus,11,11
+92,person-monkeydluffy-look-lily,people,Monkey D. Luffy · Amazon Lily · Light blue vest,Polish,1,0,,34.1,91.0,77.3,92.7,Bon Clay · Imitated appearance,13,13
+93,person-monkeydluffy-look-lily-g2,people,Monkey D. Luffy · Amazon Lily · Light blue vest · Gear 2,Polish,1,0,,62.9,91.0,67.25,65.59,X Drake · Allosaurus,20,20
+94,person-monkeydluffy-look-lily-jetgatling,people,Monkey D. Luffy · Amazon Lily · Light blue vest · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.32,57.32,Hyogoro · Restored physique,22,22
+95,person-monkeydluffy-look-lily-jetbazooka,people,Monkey D. Luffy · Amazon Lily · Light blue vest · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.99,58.99,Nami · Punk Hazard · Snow coat,8,8
+96,person-monkeydluffy-look-lily-jetpistol,people,Monkey D. Luffy · Amazon Lily · Light blue vest · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.52,55.2,Arlong,8,8
+97,person-monkeydluffy-look-prison,people,Monkey D. Luffy · Impel Down · Infiltration,Polish,1,0,,34.1,91.0,77.13,92.49,Bon Clay · Imitated appearance,13,13
+98,person-monkeydluffy-look-prison-g2,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 2,Polish,1,0,,62.9,91.0,67.5,65.82,X Drake · Allosaurus,20,20
+99,person-monkeydluffy-look-prison-g3,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3,Polish,1.03,0.01,,90.7,79.5,65.64,65.83,Pekoms · Turtle,13,13
+100,person-monkeydluffy-look-prison-small,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,6,6
+101,person-monkeydluffy-look-prison-jetgatling,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.46,57.46,Hyogoro · Restored physique,22,22
+102,person-monkeydluffy-look-prison-jetbazooka,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.86,58.86,Nami · Punk Hazard · Snow coat,8,8
+103,person-monkeydluffy-look-prison-jetpistol,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.74,55.41,Arlong,8,8
+104,person-monkeydluffy-look-prison-giantballoon,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.64,65.39,Hody Jones · Energy Steroid overdose,9,9
+105,person-monkeydluffy-look-prison-giantaxe,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.07,40.59,Usopp · Boin Archipelago · Training,6,6
+106,person-monkeydluffy-look-prison-giantwhip,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.22,39.3,King · Pteranodon,5,5
+107,person-monkeydluffy-look-prison-jetshell,people,Monkey D. Luffy · Impel Down · Infiltration · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.07,68.83,X Drake · Allosaurus,11,11
+108,person-monkeydluffy-look-ford,people,Monkey D. Luffy · Marineford · Yellow vest,Polish,1,0,,34.1,91.0,77.41,92.6,Bon Clay · Imitated appearance,13,13
+109,person-monkeydluffy-look-ford-g2,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 2,Polish,1,0,,62.9,91.0,67.41,65.67,X Drake · Allosaurus,20,20
+110,person-monkeydluffy-look-ford-g3,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3,Polish,1.03,0.01,,90.7,79.5,65.74,66.02,Pekoms · Turtle,13,13
+111,person-monkeydluffy-look-ford-small,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,Polish,1,0,,67.0,91.0,77.01,77.28,Emporio Ivankov · Giant head,6,6
+112,person-monkeydluffy-look-ford-jetgatling,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.66,57.66,Hyogoro · Restored physique,22,22
+113,person-monkeydluffy-look-ford-jetbazooka,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,58.92,58.92,Nami · Punk Hazard · Snow coat,8,8
+114,person-monkeydluffy-look-ford-jetpistol,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.96,55.4,Arlong,8,8
+115,person-monkeydluffy-look-ford-giantballoon,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.84,65.51,Hody Jones · Energy Steroid overdose,9,9
+116,person-monkeydluffy-look-ford-giantaxe,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,42.98,40.52,Usopp · Boin Archipelago · Training,6,6
+117,person-monkeydluffy-look-ford-giantwhip,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.17,39.16,King · Pteranodon,5,5
+118,person-monkeydluffy-look-ford-jetshell,people,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,68.98,68.94,X Drake · Allosaurus,11,11
+119,person-monkeydluffy-look-training,people,Monkey D. Luffy · Rusukaina · Recovery,Polish,1,0,,35.2,91.0,68.55,74.74,Bon Clay · Imitated appearance,10,10
+120,person-monkeydluffy-look-fish,people,Monkey D. Luffy · Fish-Man Island · Criminal shirt,Polish,1,0,,34.6,91.0,76.97,99.55,Bon Clay · Imitated appearance,13,13
+121,person-monkeydluffy-look-snow,people,Monkey D. Luffy · Punk Hazard · Coat,Polish,1,0,,40.7,91.0,77.12,83.26,Usopp · Punk Hazard · Snow gear,16,16
+122,person-monkeydluffy-look-lucy,people,Monkey D. Luffy · Dressrosa · Lucy,Polish,1,0,,31.9,91.0,68.68,66.99,Bon Clay · Imitated appearance,13,13
+123,person-monkeydluffy-look-rosa,people,Monkey D. Luffy · Dressrosa · Sunflowers,Polish,1,0,,34.6,91.0,77.22,99.44,Bon Clay · Imitated appearance,13,13
+124,person-monkeydluffy-look-rosa-g2,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2,Polish,1,0,,62.9,91.0,70.33,68.43,X Drake · Allosaurus,20,20
+125,person-monkeydluffy-look-rosa-g3,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3,Still scale,1,0,,71.2,60.6,54.29,55.36,King · Pteranodon,13,13
+126,person-monkeydluffy-look-rosa-redhawk,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2 · Red Hawk,Polish,1,0,,55.2,91.0,51.91,52.9,Arlong,9,9
+127,person-monkeydluffy-look-rosa-jetgatling,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.56,57.56,Hyogoro · Restored physique,22,22
+128,person-monkeydluffy-look-rosa-jetbazooka,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,59.4,59.4,Nami · Punk Hazard · Snow coat,8,8
+129,person-monkeydluffy-look-rosa-jetpistol,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.48,55.27,Arlong,8,8
+130,person-monkeydluffy-look-rosa-hawkgatling,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 2 · Hawk Gatling,Polish,1,0,,82.4,82.7,54.14,54.01,Lao G · Battle Fist,22,22
+131,person-monkeydluffy-look-rosa-giantballoon,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.53,65.3,Hody Jones · Energy Steroid overdose,9,9
+132,person-monkeydluffy-look-rosa-grizzly,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Grizzly Magnum,Still scale,1,0,,75.8,78.2,64.93,66.89,King · Pteranodon,8,8
+133,person-monkeydluffy-look-rosa-elephantgatling,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Elephant Gatling,Still scale,1,0,,69.5,69.9,48.41,49.4,Hody Jones · Energy Steroid overdose,22,22
+134,person-monkeydluffy-look-rosa-giantaxe,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.08,40.7,Usopp · Boin Archipelago · Training,6,6
+135,person-monkeydluffy-look-rosa-giantwhip,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.51,39.49,King · Pteranodon,5,5
+136,person-monkeydluffy-look-rosa-thor,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Thor Elephant Gun,Still scale,1,0,,68.4,67.3,49.62,46.86,Dorry · Demonic form,9,9
+137,person-monkeydluffy-look-rosa-jetshell,people,Monkey D. Luffy · Dressrosa · Sunflowers · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.06,68.96,X Drake · Allosaurus,11,11
+138,person-monkeydluffy-look-zou,people,Monkey D. Luffy · Zou · Laced shirt,Polish,1,0,,34.6,91.0,77.22,99.44,Bon Clay · Imitated appearance,13,13
+139,person-monkeydluffy-look-cake,people,Monkey D. Luffy · Whole Cake · Frilled shirt,Polish,1,0,,34.6,91.0,77.22,99.44,Bon Clay · Imitated appearance,13,13
+140,person-monkeydluffy-look-cake-g2,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2,Polish,1,0,,62.9,91.0,70.33,68.43,X Drake · Allosaurus,20,20
+141,person-monkeydluffy-look-cake-g3,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3,Still scale,1,0,,71.2,60.6,54.29,55.3,King · Pteranodon,13,13
+142,person-monkeydluffy-look-cake-g4,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4,Reframe,1,0.09,0,86.3,94.9,62.47,62.44,Charlotte Linlin · Empowered giant form,8,8
+143,person-monkeydluffy-look-cake-tankman,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Tankman (Stuffed),Polish,1,0,,70.3,91.0,73.91,70.41,Tamago · Viscount Hiyoko,6,6
+144,person-monkeydluffy-look-cake-snakeman,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Snakeman,Polish,1,0,,64.0,91.3,55.87,55.47,Hody Jones · Energy Steroid overdose,7,7
+145,person-monkeydluffy-look-cake-redhawk,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2 · Red Hawk,Polish,1,0,,55.2,91.0,51.91,52.9,Arlong,9,9
+146,person-monkeydluffy-look-cake-jetgatling,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,57.51,57.51,Hyogoro · Restored physique,22,22
+147,person-monkeydluffy-look-cake-jetbazooka,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2 · Jet Bazooka,Polish,1,0,,41.5,91.0,59.4,59.4,Nami · Punk Hazard · Snow coat,8,8
+148,person-monkeydluffy-look-cake-jetpistol,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2 · Jet Pistol,Polish,1,0,,47.8,91.0,53.41,55.2,Arlong,8,8
+149,person-monkeydluffy-look-cake-hawkgatling,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 2 · Hawk Gatling,Polish,1,0,,82.4,82.7,54.14,53.96,Lao G · Battle Fist,22,22
+150,person-monkeydluffy-look-cake-giantballoon,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,64.53,65.3,Hody Jones · Energy Steroid overdose,9,9
+151,person-monkeydluffy-look-cake-grizzly,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Grizzly Magnum,Still scale,1,0,,75.8,78.2,64.93,66.89,King · Pteranodon,8,8
+152,person-monkeydluffy-look-cake-elephantgatling,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Elephant Gatling,Still scale,1,0,,69.5,69.9,48.41,49.4,Hody Jones · Energy Steroid overdose,22,22
+153,person-monkeydluffy-look-cake-giantaxe,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Giant Axe,Polish,1,0,,52.2,91.0,43.08,40.7,Usopp · Boin Archipelago · Training,6,6
+154,person-monkeydluffy-look-cake-giantwhip,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Giant Whip,Polish,1,0,,81.9,91.0,38.48,39.44,King · Pteranodon,5,5
+155,person-monkeydluffy-look-cake-thor,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Thor Elephant Gun,Still scale,1,0,,68.4,67.3,49.48,46.86,Dorry · Demonic form,9,9
+156,person-monkeydluffy-look-cake-jetshell,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,69.06,68.96,X Drake · Allosaurus,11,11
+157,person-monkeydluffy-look-cake-kingkong,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · King Kong Gun,Still scale,1,0,,76.6,66.0,58.97,60.7,Loki · Nidhöggr,11,11
+158,person-monkeydluffy-look-cake-kingcobra,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · King Cobra,Polish,1,0.07,,83.0,91.3,60.03,60.03,Tony Tony Chopper · Onigashima · Samurai · Baby Geezer,9,9
+159,person-monkeydluffy-look-cake-kongorgan,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Kong Organ,Still scale,1,0,,83.8,73.7,66.17,72.54,Franky · Onigashima · Beasts Pirates disguise,22,22
+160,person-monkeydluffy-look-cake-blackmamba,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Black Mamba,Still scale,1,0,,79.7,74.7,55.19,57.79,Franky · Elbaf · Shipwright,22,22
+161,person-monkeydluffy-look-cake-rhino,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Rhino Schneider,Polish,1,0,,88.2,84.9,61.4,61.03,Tony Tony Chopper · Onigashima · Samurai · Kung Fu Point,7,7
+162,person-monkeydluffy-look-cake-culverin,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Culverin,Polish,1,0,,87.4,93.6,58.94,58.85,Bartholomew Kuma,9,9
+163,person-monkeydluffy-look-cake-spent,people,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Exhausted,Polish,1,0,,53.3,91.0,70.73,72.05,Kozuki Sukiyaki,6,6
+164,person-monkeydluffy-look-tea,people,Monkey D. Luffy · Tea Party · Red suit,Polish,1,0,,34.6,91.0,77.22,99.44,Bon Clay · Imitated appearance,13,13
+165,person-monkeydluffy-look-samurai,people,Monkey D. Luffy · Wano · Samurai armor,Polish,1,0,,34.6,91.0,69.05,77.64,Bon Clay · Imitated appearance,12,12
+166,person-monkeydluffy-look-farewell,people,Monkey D. Luffy · Wano · Farewell,Polish,1,0,,34.6,91.0,76.67,98.89,Bon Clay · Imitated appearance,13,13
+167,person-monkeydluffy-look-wano,people,Monkey D. Luffy · Wano · Luffytaro,Polish,1,0,,34.6,91.0,76.91,98.77,Bon Clay · Imitated appearance,13,13
+168,person-monkeydluffy-look-udon,people,Monkey D. Luffy · Udon · Prisoner,Polish,1,0,,34.1,91.0,75.88,91.91,Bon Clay · Imitated appearance,13,13
+169,person-monkeydluffy-look-raid,people,Monkey D. Luffy · Onigashima · Captain’s cape,Polish,1,0,,40.7,91.0,82.45,82.45,Usopp · Punk Hazard · Snow gear,15,15
+170,person-monkeydluffy-look-raid-g2,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2,Polish,1,0,,62.9,91.0,71.78,71.31,X Drake · Allosaurus,22,22
+171,person-monkeydluffy-look-raid-g3,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3,Still scale,1,0,,71.2,59.6,57.92,58.6,King · Pteranodon,15,15
+172,person-monkeydluffy-look-raid-g4,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4,Reframe,1,0.09,0,86.5,94.9,63.77,64.28,Basil Hawkins · Straw monster,8,8
+173,person-monkeydluffy-look-raid-snakeman,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Snakeman,Polish,1,0,,64.3,91.3,60.34,60.27,Hody Jones · Energy Steroid overdose,7,7
+174,person-monkeydluffy-look-raid-redhawk,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2 · Red Hawk,Polish,1,0,,56.3,91.0,70.26,72.45,Ethanbaron V. Nusjuro,11,11
+175,person-monkeydluffy-look-raid-jetgatling,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2 · Jet Gatling,Polish,1,0,,83.0,91.0,65.84,65.53,Buggy,24,24
+176,person-monkeydluffy-look-raid-jetbazooka,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2 · Jet Bazooka,Polish,1,0,,43.4,91.0,80.76,79.55,Tsuru,10,10
+177,person-monkeydluffy-look-raid-jetpistol,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2 · Jet Pistol,Polish,1,0,,48.9,91.0,75.15,76.3,Ethanbaron V. Nusjuro,10,10
+178,person-monkeydluffy-look-raid-hawkgatling,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 2 · Hawk Gatling,Polish,1,0,,82.4,82.7,62.06,63.32,Hody Jones · Energy Steroid overdose,24,24
+179,person-monkeydluffy-look-raid-giantballoon,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Giant Balloon,Polish,1,0,,65.4,91.0,74.01,73.13,Jinbe · Onigashima · Infiltration,11,11
+180,person-monkeydluffy-look-raid-grizzly,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Grizzly Magnum,Still scale,1,0,,75.8,78.2,65.95,69.85,Hody Jones · Energy Steroid overdose,10,10
+181,person-monkeydluffy-look-raid-redroc,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Red Roc,Still scale,1,0,,73.1,83.7,44.68,49.87,Franky · Onigashima · Beasts Pirates disguise,11,11
+182,person-monkeydluffy-look-raid-elephantgatling,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Elephant Gatling,Still scale,1,0,,69.5,69.9,53.42,54.27,Hody Jones · Energy Steroid overdose,24,24
+183,person-monkeydluffy-look-raid-giantaxe,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Giant Axe,Polish,1,0,,53.3,91.0,59.49,59.63,Aramaki,8,8
+184,person-monkeydluffy-look-raid-giantwhip,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Giant Whip,Polish,1.02,0,,83.0,91.0,51.68,51.43,Lola,7,7
+185,person-monkeydluffy-look-raid-thor,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Thor Elephant Gun,Still scale,1,0,,68.4,66.7,53.54,52.32,Dorry · Demonic form,11,11
+186,person-monkeydluffy-look-raid-jetshell,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Gigant Jet Shell,Reframe,1,0.12,0,77.5,91.0,72.18,72.03,X Drake · Allosaurus,13,13
+187,person-monkeydluffy-look-raid-kingkong,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · King Kong Gun,Still scale,1,0,,76.6,66.0,59.86,61.14,Loki · Nidhöggr,11,11
+188,person-monkeydluffy-look-raid-kingcobra,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · King Cobra,Polish,1,0.07,,83.0,91.3,62.93,63.2,Jack · Mammoth,9,9
+189,person-monkeydluffy-look-raid-kongorgan,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Kong Organ,Still scale,1,0,,83.8,73.7,66.96,72.99,Franky · Onigashima · Beasts Pirates disguise,22,22
+190,person-monkeydluffy-look-raid-blackmamba,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Black Mamba,Still scale,1,0,,79.7,74.7,57.6,60.49,Franky · Elbaf · Shipwright,22,22
+191,person-monkeydluffy-look-raid-rhino,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Rhino Schneider,Polish,1,0,,86.5,83.3,67.62,67.62,Franky · Punk Hazard · Winter,7,7
+192,person-monkeydluffy-look-raid-culverin,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Culverin,Polish,1,0,,84.9,91.0,63.78,64.21,Basil Hawkins · Straw monster,9,9
+193,person-monkeydluffy-look-raid-spent,people,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 4 · Exhausted,Polish,1,0,,55.5,91.0,75.54,75.54,Ulti · Pachycephalosaurus,8,8
+194,person-monkeydluffy-look-beasts,people,Monkey D. Luffy · Onigashima · Beasts Pirates disguise,Polish,1,0,,41.2,90.7,83.69,83.69,Usopp · Onigashima · Beasts Pirates disguise,15,15
+195,person-monkeydluffy-look-egg,people,Monkey D. Luffy · Egghead · SSG,Polish,1,0,,35.7,91.0,79.19,81.64,Bon Clay · Imitated appearance,14,14
+196,person-monkeydluffy-look-egg-g4,people,Monkey D. Luffy · Egghead · SSG · Gear 4,Reframe,1,0.08,0,86.3,94.9,62.61,62.58,Charlotte Linlin · Empowered giant form,8,8
+197,person-monkeydluffy-look-egg-snakeman,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Snakeman,Polish,1,0,,64.0,91.3,55.83,55.43,Hody Jones · Energy Steroid overdose,7,7
+198,person-monkeydluffy-look-egg-g5,people,Monkey D. Luffy · Egghead · SSG · Gear 5,Polish,1,0,,50.5,91.0,53.71,54.86,Emporio Ivankov · Giant head,7,7
+199,person-monkeydluffy-look-egg-giant,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Giant,Polish,1,0,,47.8,90.7,55.16,57.73,Shepherd Ju Peter · Sandworm,6,6
+200,person-monkeydluffy-look-egg-kingkong,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · King Kong Gun,Still scale,1,0,,76.6,66.0,59.42,61.01,Loki · Nidhöggr,11,11
+201,person-monkeydluffy-look-egg-kingcobra,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · King Cobra,Polish,1,0.07,,83.0,91.3,60.23,60.23,Tony Tony Chopper · Onigashima · Samurai · Baby Geezer,9,9
+202,person-monkeydluffy-look-egg-kongorgan,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Kong Organ,Still scale,1,0,,83.8,73.7,66.13,72.51,Franky · Onigashima · Beasts Pirates disguise,22,22
+203,person-monkeydluffy-look-egg-blackmamba,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Black Mamba,Still scale,1,0,,79.7,74.7,55.19,57.93,Franky · Elbaf · Shipwright,22,22
+204,person-monkeydluffy-look-egg-rhino,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Rhino Schneider,Polish,1,0,,84.1,81.1,64.53,61.6,Tony Tony Chopper · Onigashima · Samurai · Kung Fu Point,7,7
+205,person-monkeydluffy-look-egg-culverin,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Culverin,Polish,1,0,,87.4,93.6,60.04,59.57,Bartholomew Kuma,9,9
+206,person-monkeydluffy-look-egg-spent,people,Monkey D. Luffy · Egghead · SSG · Gear 4 · Exhausted,Polish,1,0,,58.8,91.0,67.46,69.9,Kozuki Sukiyaki,6,6
+207,person-monkeydluffy-look-egg-muscle,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Muscle,Polish,1,0,,54.4,91.0,62.3,65.8,Kozuki Oden,7,7
+208,person-monkeydluffy-look-egg-balloon,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Balloon,Polish,1,0,,57.1,91.0,61.76,62.29,Shepherd Ju Peter · Sandworm,11,11
+209,person-monkeydluffy-look-egg-silhouette,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,Differentiate,1,0,,78.0,91.0,95.04,95.04,Tony Tony Chopper · Drum · Pink top hat · Guard Point,9,9
+210,person-monkeydluffy-look-egg-flat,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Flattened,Polish,1,0,,90.7,37.8,44.05,41.7,King · Pteranodon,8,8
+211,person-monkeydluffy-look-egg-baseball,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Baseballer,Polish,1,0,,59.3,91.0,46.59,46.59,Chaka · Jackal,5,5
+212,person-monkeydluffy-look-egg-goggles,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Goggles,Polish,1,0,,47.8,91.0,62.0,62.04,Daruma,6,6
+213,person-monkeydluffy-look-egg-lightning,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Lightning,Polish,1,0,,51.4,91.0,53.81,53.81,Usopp · Boin Archipelago · Training,7,7
+214,person-monkeydluffy-look-egg-bajrang,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Bajrang Gun,Still scale,1,0,,56.3,81.7,55.87,61.36,Franky · Sabaody · Shirt,6,6
+215,person-monkeydluffy-look-egg-star,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · White Star Gun,Still scale,1,0,,63.7,91.0,46.86,54.4,Hody Jones · Energy Steroid overdose,7,7
+216,person-monkeydluffy-look-egg-cymbal,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Cymbal,Polish,1,0,,57.1,91.0,73.01,74.17,Magellan,5,5
+217,person-monkeydluffy-look-egg-whip,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Whip,Polish,1,0,,68.7,91.0,40.83,41.61,Lola,7,7
+218,person-monkeydluffy-look-egg-rocket,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Rocket,Polish,1,0,,56.0,91.0,55.23,55.28,Demalo Black,10,10
+219,person-monkeydluffy-look-egg-dawngatling,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Gatling,Polish,1,0,,72.5,91.0,53.34,56.02,Emporio Ivankov · Giant head,24,24
+220,person-monkeydluffy-look-egg-rope,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Jump Rope,Polish,1,0,,71.2,90.7,46.55,48.93,Emporio Ivankov · Giant head,8,8
+221,person-monkeydluffy-look-egg-runner,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Road Runner,Polish,1,0,,59.3,91.3,63.77,64.87,Kozuki Momonosuke,18,18
+222,person-monkeydluffy-look-egg-dawnballoon,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Balloon,Polish,1,0,,73.6,91.0,62.85,61.93,Franky · Sabaody · Shirt,10,10
+223,person-monkeydluffy-look-egg-aged,people,Monkey D. Luffy · Egghead · SSG · Gear 5 · Exhausted,Polish,1,0,,57.1,91.0,58.61,57.24,X Drake · Allosaurus,7,7
+224,person-monkeydluffy-look-elbaf,people,Monkey D. Luffy · Elbaf · Warrior,Polish,1,0,,40.7,90.4,82.93,82.93,Usopp · Elbaf · Sniper,15,15
+225,person-roronoazoro,people,Roronoa Zoro,Polish,1,0,,43.4,90.7,70.06,68.47,Brook · Whole Cake · Infiltration,4,4
+226,person-roronoazoro-asura,people,Roronoa Zoro · Asura,Polish,1,0,,90.7,76.6,46.69,45.45,Monet · Snow body,5,5
+227,person-roronoazoro-look-east,people,Roronoa Zoro · East Blue · Haramaki,Polish,1,0,,43.4,90.7,60.55,61.27,Charlotte Brûlée · Mirror image of Luffy,9,9
+228,person-roronoazoro-look-child,people,Roronoa Zoro · Shimotsuki · Dojo training,Polish,1,0,,63.2,90.7,77.22,77.21,Monkey D. Luffy · Foosha · Childhood,12,12
+229,person-roronoazoro-look-arlong,people,Roronoa Zoro · Arlong Park · Hawaiian shirt,Polish,1,0,,41.2,90.7,65.24,65.24,Monkey D. Luffy · Rusukaina · Recovery,9,9
+230,person-roronoazoro-look-drum,people,Roronoa Zoro · Drum · Fur collar,Polish,1,0,,48.4,90.7,80.79,80.79,Usopp · Drum · Parka,11,11
+231,person-roronoazoro-look-desert,people,Roronoa Zoro · Alabasta · Desert wrap,Polish,1,0,,48.4,90.7,82.26,82.26,Usopp · Alabasta · Desert sniper,11,11
+232,person-roronoazoro-look-sky,people,Roronoa Zoro · Skypiea · Goggles,Polish,1,0,,43.4,90.7,60.55,61.27,Charlotte Brûlée · Mirror image of Luffy,9,9
+233,person-roronoazoro-look-return,people,Roronoa Zoro · Water 7 · Galley-La,Polish,1,0,,41.2,90.7,65.01,65.01,Monkey D. Luffy · Rusukaina · Recovery,9,9
+234,person-roronoazoro-look-lobby,people,Roronoa Zoro · Enies Lobby · Zip jacket,Polish,1,0,,41.2,90.7,65.88,65.88,Monkey D. Luffy · Rusukaina · Recovery,9,9
+235,person-roronoazoro-look-lobby-asura,people,Roronoa Zoro · Enies Lobby · Zip jacket · Asura,Polish,1,0,,90.7,76.6,47.22,43.39,Peepley Lulu,7,7
+236,person-roronoazoro-look-bark,people,Roronoa Zoro · Thriller Bark · Black shirt,Polish,1,0,,43.4,90.7,60.55,61.27,Charlotte Brûlée · Mirror image of Luffy,9,9
+237,person-roronoazoro-look-grove,people,Roronoa Zoro · Sabaody · Striped shirt,Polish,1,0,,43.4,90.7,61.01,61.23,Charlotte Brûlée · Mirror image of Luffy,9,9
+238,person-roronoazoro-look-training,people,Roronoa Zoro · Kuraigana · Bandages,Polish,1,0,,43.4,90.7,60.93,61.28,Charlotte Brûlée · Mirror image of Luffy,9,9
+239,person-roronoazoro-look-snow,people,Roronoa Zoro · Punk Hazard · Winter coat,Polish,1,0,,48.4,90.7,80.79,80.79,Usopp · Drum · Parka,11,11
+240,person-roronoazoro-look-rosa,people,Roronoa Zoro · Dressrosa · Suit,Polish,1,0,,43.4,90.7,61.2,61.43,Charlotte Brûlée · Mirror image of Luffy,9,9
+241,person-roronoazoro-look-zou,people,Roronoa Zoro · Zou · Blue shirt,Polish,1,0,,43.4,90.7,61.04,61.39,Charlotte Brûlée · Mirror image of Luffy,9,9
+242,person-roronoazoro-look-wano,people,Roronoa Zoro · Wano · Zorojuro,Polish,1,0,,41.2,91.0,69.07,69.29,Trebol · Revealed body,9,9
+243,person-roronoazoro-look-raid,people,Roronoa Zoro · Onigashima · Bandana,Polish,1,0,,43.4,90.7,70.62,69.69,Brook · Whole Cake · Infiltration,9,9
+244,person-roronoazoro-look-raid-asura,people,Roronoa Zoro · Onigashima · Bandana · Asura,Polish,1,0,,90.7,76.6,46.89,45.97,Monet · Snow body,7,7
+245,person-roronoazoro-look-beasts,people,Roronoa Zoro · Onigashima · Beasts Pirates disguise,Polish,1,0,,48.4,90.4,80.37,80.37,Usopp · Drum · Parka,11,11
+246,person-roronoazoro-look-egg,people,Roronoa Zoro · Egghead · Future coat,Polish,1,0,,43.4,90.7,61.98,63.14,Lao G,9,9
+247,person-roronoazoro-look-elbaf,people,Roronoa Zoro · Elbaf · Swordsman,Polish,1,0,,47.8,90.7,82.39,82.39,Usopp · Drum · Parka,11,11
+248,person-nami,people,Nami,Polish,1,0,,33.0,91.0,70.28,71.87,Nico Olvia,5,5
+249,person-nami-look-east,people,Nami · East Blue · Striped shirt,Polish,1,0,,30.8,91.0,63.33,66.36,Banchina,9,9
+250,person-nami-look-arlong,people,Nami · Arlong Park · Dress,Polish,1,0,,30.8,91.0,62.91,65.76,Banchina,9,9
+251,person-nami-look-child,people,Nami · Cocoyasi · Young cartographer,Differentiate,1,0,,26.9,91.0,98.76,94.92,Nico Robin · Ohara · Young scholar,12,12
+252,person-nami-look-log,people,Nami · Loguetown · Pinwheel,Polish,1,0,,30.8,91.0,62.57,65.89,Banchina,9,9
+253,person-nami-look-drum,people,Nami · Drum · Winter jacket,Polish,1,0,,36.3,91.0,90.36,90.35,Nico Robin · Water 7 · Hooded cloak,11,11
+254,person-nami-look-desert,people,Nami · Alabasta · Traveler,Polish,1,0,,35.7,91.0,92.3,92.45,Nico Robin · Water 7 · Hooded cloak,11,11
+255,person-nami-look-dancer,people,Nami · Alabasta · Dancer,Polish,1,0,,31.3,91.0,75.11,75.18,Charlotte Brûlée,9,9
+256,person-nami-look-jaya,people,Nami · Long Ring Long Land · Davy Back Fight,Polish,1,0,,30.8,91.0,62.48,65.96,Nico Olvia,9,9
+257,person-nami-look-sky,people,Nami · Skypiea · Cloud sea,Polish,1,0,,30.8,91.0,60.18,63.9,Nico Olvia,9,9
+258,person-nami-look-water,people,Nami · Water 7 · City,Polish,1,0,,30.8,91.0,62.68,65.69,Banchina,9,9
+259,person-nami-look-lobby,people,Nami · Enies Lobby · Battle,Polish,1,0,,30.8,91.0,60.67,64.12,Nico Olvia,9,9
+260,person-nami-look-return,people,Nami · Water 7 · Galley-La,Polish,1,0,,30.8,91.0,62.41,65.25,Banchina,9,9
+261,person-nami-look-pool,people,Nami · Water 7 · Pool,Polish,1,0,,30.8,91.0,61.42,64.66,Nico Olvia,9,9
+262,person-nami-look-depart,people,Nami · Water 7 · Departure,Polish,1,0,,32.4,91.0,61.91,65.5,Banchina,9,9
+263,person-nami-look-castle,people,Nami · Thriller Bark · Hogback’s castle,Polish,1,0,,30.8,91.0,62.68,65.69,Banchina,9,9
+264,person-nami-look-escape,people,Nami · Thriller Bark · Escape,Polish,1,0,,30.8,91.0,62.77,65.93,Nico Olvia,9,9
+265,person-nami-look-sail,people,Nami · Thriller Bark · Departure,Polish,1,0,,30.8,91.0,62.65,65.32,Banchina,8,8
+266,person-nami-look-bark,people,Nami · Thriller Bark · Wedding dress,Polish,1,0,,45.1,91.0,77.25,77.06,Ginny,9,9
+267,person-nami-look-grove,people,Nami · Sabaody · Camie rescue,Polish,1,0,,30.8,91.0,63.0,65.65,Nico Olvia,9,9
+268,person-nami-look-training,people,Nami · Weatheria · Studies,Polish,1,0,,30.8,91.0,62.48,65.96,Nico Olvia,9,9
+269,person-nami-look-snow,people,Nami · Punk Hazard · Snow coat,Polish,1,0,,36.3,91.0,90.43,90.42,Nico Robin · Water 7 · Hooded cloak,11,11
+270,person-nami-look-rain,people,Nami · New World · Raincoat,Polish,1,0,,33.5,91.0,67.93,71.49,Nico Olvia,9,9
+271,person-nami-look-rosa,people,Nami · Dressrosa · Floral top,Polish,1,0,,33.0,91.0,70.3,71.98,Banchina,9,9
+272,person-nami-look-zou,people,Nami · Zou · Mink dress,Polish,1,0,,33.0,91.0,77.98,77.89,Boa Hancock,9,9
+273,person-nami-look-cake,people,Nami · Whole Cake · Cracker battle,Polish,1,0,,33.0,91.0,69.29,72.05,Jewelry Bonney · Child,9,9
+274,person-nami-look-tea,people,Nami · Tea Party · Red dress,Polish,1,0,,33.0,91.0,77.81,77.72,Boa Hancock,9,9
+275,person-nami-look-wano,people,Nami · Wano · O-Nami,Polish,1,0,,30.2,91.0,61.57,63.81,Banchina,9,9
+276,person-nami-look-raid,people,Nami · Onigashima · Kunoichi,Polish,1,0,,34.1,91.0,66.82,70.41,Nico Olvia,9,9
+277,person-nami-look-beasts,people,Nami · Onigashima · Beasts Pirates disguise,Polish,1,0,,35.2,90.4,88.69,89.05,Nico Robin · Onigashima · Beasts Pirates disguise,11,11
+278,person-nami-look-egg,people,Nami · Egghead · Future jacket,Polish,1,0,,34.1,91.0,67.63,70.81,Banchina,9,9
+279,person-nami-look-elbaf,people,Nami · Elbaf · Navigator,Polish,1,0,,34.1,90.4,87.94,88.0,Nico Robin · Elbaf · Archaeologist,11,11
+280,person-usopp,people,Usopp,Polish,1,0,,33.0,91.0,68.59,68.59,Monkey D. Luffy · Wano · Farewell,4,4
+281,person-usopp-look-east,people,Usopp · Syrup Village · Overalls,Polish,1,0,,33.5,91.0,68.16,68.16,Monkey D. Luffy · Wano · Farewell,9,9
+282,person-usopp-look-child,people,Usopp · Syrup Village · Childhood,Polish,1,0,,28.6,91.0,82.92,82.53,Nami · Cocoyasi · Young cartographer,13,13
+283,person-usopp-look-drum,people,Usopp · Drum · Parka,Polish,1,0,,43.1,91.0,83.47,83.47,Monkey D. Luffy · Alabasta · Desert cloak,11,11
+284,person-usopp-look-desert,people,Usopp · Alabasta · Desert sniper,Polish,1,0,,42.9,91.0,85.2,85.2,Monkey D. Luffy · Alabasta · Desert cloak,11,11
+285,person-usopp-look-sky,people,Usopp · Skypiea · Expedition,Polish,1,0,,33.5,91.0,68.16,68.16,Monkey D. Luffy · Wano · Farewell,9,9
+286,person-usopp-look-water,people,Usopp · Water 7 · Duel,Polish,1,0,,33.5,91.0,68.62,68.62,Monkey D. Luffy · Wano · Farewell,9,9
+287,person-usopp-look-sogeking,people,Usopp · Enies Lobby · Sogeking,Polish,1,0,,41.2,90.4,81.85,81.85,Monkey D. Luffy · Punk Hazard · Coat,11,11
+288,person-usopp-look-training,people,Usopp · Boin Archipelago · Training,Polish,1,0,,44.0,91.0,65.97,69.25,Arlong,9,9
+289,person-usopp-look-snow,people,Usopp · Punk Hazard · Snow gear,Polish,1,0,,42.9,91.0,83.76,83.76,Monkey D. Luffy · Alabasta · Desert cloak,11,11
+290,person-usopp-look-rosa,people,Usopp · Dressrosa · Disguise,Polish,1,0,,32.4,91.0,69.26,69.26,Monkey D. Luffy · Wano · Luffytaro,9,9
+291,person-usopp-look-wano,people,Usopp · Wano · Usohachi,Polish,1,0,,31.3,91.0,66.01,66.01,Monkey D. Luffy · Dressrosa · Lucy,9,9
+292,person-usopp-look-raid,people,Usopp · Onigashima · Samurai,Polish,1,0,,33.0,91.0,69.1,69.1,Brook · Whole Cake · Infiltration,9,9
+293,person-usopp-look-beasts,people,Usopp · Onigashima · Beasts Pirates disguise,Polish,1,0,,42.9,90.4,83.69,83.69,Monkey D. Luffy · Onigashima · Beasts Pirates disguise,11,11
+294,person-usopp-look-egg,people,Usopp · Egghead · Headset,Polish,1,0,,33.5,91.0,68.83,68.75,Hototogisu,9,9
+295,person-usopp-look-elbaf,people,Usopp · Elbaf · Sniper,Polish,1,0,,41.8,90.7,83.33,83.33,Monkey D. Luffy · Onigashima · Beasts Pirates disguise,11,11
+296,person-sanji,people,Sanji,Polish,1,0,,26.4,90.7,68.08,71.57,Rob Lucci,3,3
+297,person-sanji-raid,people,Sanji · Raid Suit,Polish,1,0,,57.1,90.7,88.6,88.6,Mont Blanc Noland,4,4
+298,person-sanji-diable,people,Sanji · Diable Jambe,Polish,1,0,,61.5,91.0,33.06,32.95,Jabra · Wolf,5,5
+299,person-sanji-ifrit,people,Sanji · Ifrit Jambe,Still scale,1,0,,64.0,84.3,31.2,34.61,Hannyabal,5,5
+300,person-sanji-look-baratie,people,Sanji · Baratie · Cook,Polish,1,0,,26.4,91.0,67.87,71.78,Rob Lucci,4,4
+301,person-sanji-look-child,people,Sanji · Germa · Number three,Polish,1,0,,26.9,91.0,87.51,87.12,Monkey D. Luffy · Foosha · Childhood,12,12
+302,person-sanji-look-iron,people,Sanji · Germa · Iron mask,Polish,1,0,,26.9,91.0,89.28,85.27,Monkey D. Luffy · Foosha · Childhood,12,12
+303,person-sanji-look-chef,people,Sanji · Baratie · Chef whites,Polish,1,0,,24.7,91.0,68.07,70.78,Shakuyaku,6,6
+304,person-sanji-look-drum,people,Sanji · Drum · Winter coat,Polish,1,0,,42.9,91.0,82.5,82.5,Usopp · Drum · Parka,8,8
+305,person-sanji-look-desert,people,Sanji · Alabasta · Desert traveler,Polish,1,0,,42.3,91.0,82.17,82.17,Usopp · Alabasta · Desert sniper,8,8
+306,person-sanji-look-prince,people,Sanji · Alabasta · Mr. Prince,Polish,1,0,,26.4,91.0,67.87,71.78,Rob Lucci,6,6
+307,person-sanji-look-sky,people,Sanji · Skypiea · Pink shirt,Polish,1,0,,27.5,91.0,67.86,71.55,Rob Lucci,6,6
+308,person-sanji-look-train,people,Sanji · Water 7 · Sea train,Polish,1,0,,26.4,91.0,67.87,71.78,Rob Lucci,6,6
+309,person-sanji-look-lobby,people,Sanji · Enies Lobby · Black suit,Polish,1,0,,26.4,91.0,67.87,71.78,Rob Lucci,6,6
+310,person-sanji-look-lobby-diable,people,Sanji · Enies Lobby · Black suit · Diable Jambe,Polish,1,0,,61.5,91.0,32.97,32.97,Jabra · Wolf,6,6
+311,person-sanji-look-bark,people,Sanji · Thriller Bark · Formal,Polish,1,0,,26.4,91.0,67.87,71.78,Rob Lucci,6,6
+312,person-sanji-look-bark-diable,people,Sanji · Thriller Bark · Formal · Diable Jambe,Polish,1,0,,61.5,91.0,32.83,32.97,Jabra · Wolf,6,6
+313,person-sanji-look-grove,people,Sanji · Sabaody · Casual,Polish,1,0,,27.5,91.0,67.95,71.64,Rob Lucci,6,6
+314,person-sanji-look-grove-diable,people,Sanji · Sabaody · Casual · Diable Jambe,Polish,1,0,,61.5,91.0,33.06,33.03,Jabra · Wolf,6,6
+315,person-sanji-look-snow,people,Sanji · Punk Hazard · Parka,Polish,1,0,,42.9,90.7,82.25,82.25,Usopp · Drum · Parka,7,7
+316,person-sanji-look-rosa,people,Sanji · Dressrosa · Suit,Polish,1,0,,26.4,90.7,68.08,71.57,Rob Lucci,6,6
+317,person-sanji-look-rosa-diable,people,Sanji · Dressrosa · Suit · Diable Jambe,Polish,1,0,,61.5,91.0,33.06,32.95,Jabra · Wolf,6,6
+318,person-sanji-look-disguise,people,Sanji · Dressrosa · Disguise,Polish,1,0,,26.4,90.7,69.02,71.83,Rob Lucci,6,6
+319,person-sanji-look-cake,people,Sanji · Whole Cake · Vinsmoke,Polish,1,0,,42.9,90.7,81.25,81.25,Usopp · Drum · Parka,8,8
+320,person-sanji-look-cake-diable,people,Sanji · Whole Cake · Vinsmoke · Diable Jambe,Polish,1,0,,65.4,91.0,48.91,52.18,Monkey D. Luffy · Nightmare Luffy,8,8
+321,person-sanji-look-tea,people,Sanji · Tea Party · Wedding tuxedo,Polish,1,0,,26.4,90.7,68.08,71.57,Rob Lucci,6,6
+322,person-sanji-look-wano,people,Sanji · Wano · Sangoro,Polish,1,0,,26.4,90.7,74.93,76.18,Viola,4,4
+323,person-sanji-look-raid,people,Sanji · Onigashima · Burgundy suit,Polish,1,0,,26.4,90.7,67.95,71.45,Rob Lucci,6,6
+324,person-sanji-look-raid-diable,people,Sanji · Onigashima · Burgundy suit · Diable Jambe,Polish,1,0,,61.5,91.0,32.92,32.95,Jabra · Wolf,6,6
+325,person-sanji-look-raid-ifrit,people,Sanji · Onigashima · Burgundy suit · Ifrit Jambe,Still scale,1,0,,64.0,84.3,31.2,34.61,Hannyabal,6,6
+326,person-sanji-look-beasts,people,Sanji · Onigashima · Beasts Pirates disguise,Polish,1,0,,41.2,90.4,80.76,80.76,Usopp · Elbaf · Sniper,8,8
+327,person-sanji-look-egg,people,Sanji · Egghead · Future shoes,Polish,1,0,,26.4,90.7,69.69,71.2,Jewelry Bonney · Child,7,7
+328,person-sanji-look-egg-diable,people,Sanji · Egghead · Future shoes · Diable Jambe,Polish,1,0,,63.2,91.0,34.11,33.73,Jabra · Wolf,6,6
+329,person-sanji-look-elbaf,people,Sanji · Elbaf · Cook,Polish,1,0,,40.7,90.7,79.47,79.47,Usopp · Elbaf · Sniper,7,7
+330,person-tonytonychopper,people,Tony Tony Chopper,Polish,1.01,0.05,,73.1,91.0,76.79,76.79,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,4,4
+331,person-tonytonychopper-heavy,people,Tony Tony Chopper · Heavy Point,Polish,1,0,,61.0,91.0,78.83,77.58,Hyogoro · Restored physique,3,3
+332,person-tonytonychopper-jump,people,Tony Tony Chopper · Jumping Point,Reframe,1.04,0.14,0,31.3,91.0,67.25,72.3,Shakuyaku,4,4
+333,person-tonytonychopper-arm,people,Tony Tony Chopper · Arm Point,Polish,1,0,,72.5,91.0,66.56,68.59,Jozu · Diamond body,3,3
+334,person-tonytonychopper-kungfu,people,Tony Tony Chopper · Kung Fu Point,Polish,1,0,,75.3,91.0,73.19,74.74,Gaimon,4,4
+335,person-tonytonychopper-monster,people,Tony Tony Chopper · Monster Point,Polish,1,0,,51.6,90.1,68.81,68.57,Franky · Sabaody · Shirt,3,3
+336,person-tonytonychopper-walk,people,Tony Tony Chopper · Walk Point,Polish,1,0,,49.2,90.1,64.13,61.18,Nami · Cocoyasi · Young cartographer,3,3
+337,person-tonytonychopper-guard,people,Tony Tony Chopper · Guard Point,Differentiate,1,0,,79.7,91.0,95.04,95.04,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,3,3
+338,person-tonytonychopper-horn,people,Tony Tony Chopper · Horn Point,Polish,1,0,,56.0,90.7,67.25,65.37,Gedatsu,3,3
+339,person-tonytonychopper-baby,people,Tony Tony Chopper · Baby Geezer,Polish,1,0,,90.7,91.0,66.94,68.79,Monkey D. Luffy · Gear 5 · Dawn Cymbal,4,4
+340,person-tonytonychopper-look-drum,people,Tony Tony Chopper · Drum · Pink top hat,Polish,1,0,,73.6,91.0,71.62,74.49,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,9,9
+341,person-tonytonychopper-look-drum-heavy,people,Tony Tony Chopper · Drum · Pink top hat · Heavy Point,Polish,1,0,,61.5,91.0,77.76,77.76,Hyogoro · Restored physique,4,4
+342,person-tonytonychopper-look-drum-walk,people,Tony Tony Chopper · Drum · Pink top hat · Walk Point,Polish,1,0,,49.2,90.1,62.69,60.05,Nami · Cocoyasi · Young cartographer,4,4
+343,person-tonytonychopper-look-drum-guard,people,Tony Tony Chopper · Drum · Pink top hat · Guard Point,Differentiate,1,0,,79.7,91.0,95.04,95.04,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,4,4
+344,person-tonytonychopper-look-drum-horn,people,Tony Tony Chopper · Drum · Pink top hat · Horn Point,Polish,1,0,,80.8,90.4,58.31,57.84,Nico Robin · Onigashima · Kimono · Demonio Fleur,4,4
+345,person-tonytonychopper-look-hiriluk,people,Tony Tony Chopper · Drum · Hiriluk’s patient,Polish,1,0,,80.2,90.7,65.26,65.26,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+346,person-tonytonychopper-look-desert,people,Tony Tony Chopper · Alabasta · Desert wrap,Polish,1,0.06,,73.6,91.0,73.47,75.08,Charlotte Daifuku,10,10
+347,person-tonytonychopper-look-sky,people,Tony Tony Chopper · Skypiea · Aviator,Polish,1,0,,73.6,91.0,71.62,74.49,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,9,9
+348,person-tonytonychopper-look-lobby,people,Tony Tony Chopper · Enies Lobby · Rumble Ball,Polish,1,0,,73.6,91.0,74.26,74.26,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+349,person-tonytonychopper-look-lobby-monster,people,Tony Tony Chopper · Enies Lobby · Rumble Ball · Monster Point,Polish,1,0,,51.6,90.1,68.52,67.97,Franky · Sabaody · Shirt,4,4
+350,person-tonytonychopper-look-training,people,Tony Tony Chopper · Torino · Chopper Mask,Polish,1,0,,73.6,91.0,71.68,74.52,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,9,9
+351,person-tonytonychopper-look-snow,people,Tony Tony Chopper · Punk Hazard · Winter,Polish,1,0,,73.1,91.0,75.95,77.4,Shepherd Ju Peter · Sandworm,11,11
+352,person-tonytonychopper-look-zou,people,Tony Tony Chopper · Zou · Doctor,Polish,1,0,,73.1,91.0,76.83,76.79,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+353,person-tonytonychopper-look-cake,people,Tony Tony Chopper · Whole Cake · Forest,Polish,1,0,,73.1,91.0,76.76,76.73,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+354,person-tonytonychopper-look-cake-kungfu,people,Tony Tony Chopper · Whole Cake · Forest · Kung Fu Point,Polish,1,0,,75.3,91.0,73.22,74.83,Gaimon,5,5
+355,person-tonytonychopper-look-tea,people,Tony Tony Chopper · Tea Party · Formal,Polish,1,0,,73.1,91.0,73.06,76.79,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+356,person-tonytonychopper-look-wano,people,Tony Tony Chopper · Wano · Chopperemon,Polish,1,0,,73.1,91.0,77.01,77.02,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,8,8
+357,person-tonytonychopper-look-raid,people,Tony Tony Chopper · Onigashima · Samurai,Polish,1,0,,72.5,91.0,72.97,74.05,S-Snake,8,8
+358,person-tonytonychopper-look-raid-monster,people,Tony Tony Chopper · Onigashima · Samurai · Monster Point,Polish,1,0,,51.6,90.1,69.82,69.14,Curly Dadan,4,4
+359,person-tonytonychopper-look-raid-kungfu,people,Tony Tony Chopper · Onigashima · Samurai · Kung Fu Point,Polish,1,0,,74.7,91.0,74.71,74.69,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,5,5
+360,person-tonytonychopper-look-raid-baby,people,Tony Tony Chopper · Onigashima · Samurai · Baby Geezer,Polish,1,0,,90.1,91.0,66.78,66.11,Monkey D. Luffy · Gear 5 · Dawn Cymbal,5,5
+361,person-tonytonychopper-look-beasts,people,Tony Tony Chopper · Onigashima · Beasts Pirates disguise,Polish,1,0,,72.0,90.7,76.67,76.71,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,10,10
+362,person-tonytonychopper-look-egg,people,Tony Tony Chopper · Egghead · DOM shoes,Polish,1,0,,73.1,91.0,76.65,76.96,S-Snake,9,9
+363,person-tonytonychopper-look-elbaf,people,Tony Tony Chopper · Elbaf · Doctor,Polish,1,0,,70.3,91.0,64.54,63.99,Nico Robin · Onigashima · Kimono · Demonio Fleur,10,10
+364,person-nicorobin,people,Nico Robin,Polish,1,0,,32.1,91.0,70.28,72.51,Banchina,3,3
+365,person-nicorobin-gigante,people,Nico Robin · Gigante Fleur,Polish,1,0,,90.7,62.8,53.72,52.39,Smiley · Axolotl,23,23
+366,person-nicorobin-demonio,people,Nico Robin · Demonio Fleur,Polish,1,0,,73.6,90.4,63.24,62.0,Hildon,22,22
+367,person-nicorobin-look-sunday,people,Nico Robin · Alabasta · Miss All Sunday,Polish,1,0,,35.2,91.0,89.94,89.94,Nami · Alabasta · Traveler,11,11
+368,person-nicorobin-look-child,people,Nico Robin · Ohara · Young scholar,Differentiate,1,0,,26.6,91.0,98.76,94.92,Nami · Cocoyasi · Young cartographer,11,11
+369,person-nicorobin-look-sky,people,Nico Robin · Skypiea · Explorer,Polish,1,0,,29.1,91.0,64.71,73.54,Mozu,9,9
+370,person-nicorobin-look-water,people,Nico Robin · Water 7 · Hooded cloak,Polish,1,0,,35.7,91.0,92.3,92.45,Nami · Alabasta · Traveler,11,11
+371,person-nicorobin-look-lobby,people,Nico Robin · Enies Lobby · Captive,Polish,1,0,,29.9,91.0,64.28,69.67,Mozu,9,9
+372,person-nicorobin-look-bark,people,Nico Robin · Thriller Bark · Dress,Polish,1,0,,28.6,91.0,64.48,72.71,Mozu,9,9
+373,person-nicorobin-look-grove,people,Nico Robin · Sabaody · Vacation,Polish,1,0,,28.6,91.0,64.73,73.15,Mozu,9,9
+374,person-nicorobin-look-training,people,Nico Robin · Tequila Wolf · Winter,Polish,1,0,,36.3,91.0,90.06,90.13,Nami · Alabasta · Traveler,11,11
+375,person-nicorobin-look-snow,people,Nico Robin · Punk Hazard · Winter,Polish,1,0,,36.3,91.0,89.91,89.98,Nami · Alabasta · Traveler,10,10
+376,person-nicorobin-look-rosa,people,Nico Robin · Dressrosa · Disguise,Polish,1,0,,31.0,91.0,71.12,72.2,Shachi · Doc Q’s disease,9,9
+377,person-nicorobin-look-zou,people,Nico Robin · Zou · Dress,Polish,1,0,,32.1,91.0,78.72,78.61,Boa Hancock,9,9
+378,person-nicorobin-look-wano,people,Nico Robin · Wano · O-Robi,Polish,1,0,,28.6,91.0,69.35,70.54,Kaya,9,9
+379,person-nicorobin-look-raid,people,Nico Robin · Onigashima · Kimono,Polish,1,0,,33.0,91.0,75.99,76.86,Kaya,9,9
+380,person-nicorobin-look-raid-gigante,people,Nico Robin · Onigashima · Kimono · Gigante Fleur,Polish,1,0,,90.7,62.8,57.4,52.94,Smiley · Axolotl,25,25
+381,person-nicorobin-look-raid-demonio,people,Nico Robin · Onigashima · Kimono · Demonio Fleur,Polish,1,0,,73.6,90.4,67.12,66.04,Tony Tony Chopper · Wano · Chopperemon,24,24
+382,person-nicorobin-look-beasts,people,Nico Robin · Onigashima · Beasts Pirates disguise,Polish,1,0,,35.2,90.7,88.69,89.05,Nami · Onigashima · Beasts Pirates disguise,11,11
+383,person-nicorobin-look-egg,people,Nico Robin · Egghead · Future jacket,Polish,1,0,,33.0,91.0,67.49,69.0,Penguin · Doc Q’s disease,9,9
+384,person-nicorobin-look-elbaf,people,Nico Robin · Elbaf · Archaeologist,Polish,1,0,,34.6,90.4,88.26,88.33,Nami · Onigashima · Beasts Pirates disguise,11,11
+385,person-franky,people,Franky,Polish,1,0,,78.6,91.0,57.87,60.34,Basil Hawkins · Straw monster,6,6
+386,person-franky-general,people,Franky · General Franky,Polish,1,0,,90.7,90.7,54.65,58.14,Pekoms · Turtle,6,6
+387,person-franky-look-water,people,Franky · Water 7 · Franky Family,Polish,1,0,,57.4,91.0,73.01,72.51,Monkey D. Luffy · Gear 5 · Dawn Cymbal,13,13
+388,person-franky-look-child,people,Franky · Water 7 · Cutty Flam,Polish,1,0,,28.0,91.0,78.21,77.1,Monkey D. Luffy · Foosha · Childhood,13,13
+389,person-franky-look-return,people,Franky · Water 7 · Sunny construction,Polish,1,0,,57.4,91.0,73.01,72.51,Monkey D. Luffy · Gear 5 · Dawn Cymbal,13,13
+390,person-franky-look-bark,people,Franky · Thriller Bark · Hawaiian,Polish,1,0,,57.4,91.0,73.01,72.51,Monkey D. Luffy · Gear 5 · Dawn Cymbal,13,13
+391,person-franky-look-grove,people,Franky · Sabaody · Shirt,Polish,1,0,,57.4,91.0,73.01,72.51,Monkey D. Luffy · Gear 5 · Dawn Cymbal,13,13
+392,person-franky-look-training,people,Franky · Karakuri · Winter,Polish,1,0,,76.4,91.0,85.61,85.65,Jinbe · Onigashima · Beasts Pirates disguise,15,15
+393,person-franky-look-snow,people,Franky · Punk Hazard · Winter,Polish,1,0,,80.8,91.0,76.97,77.31,Smiley,15,15
+394,person-franky-look-rosa,people,Franky · Dressrosa · Disguise,Polish,1,0,,73.6,91.0,61.76,62.11,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Cymbal,13,13
+395,person-franky-look-corrida,people,Franky · Dressrosa · Corrida,Polish,1,0,,78.6,91.0,58.16,60.66,Basil Hawkins · Straw monster,13,13
+396,person-franky-look-zou,people,Franky · Zou · T-shirt,Polish,1,0,,78.6,91.0,60.5,60.69,Basil Hawkins · Straw monster,14,14
+397,person-franky-look-wano,people,Franky · Wano · Franosuke,Polish,1,0,,70.9,91.0,69.74,67.36,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Tankman (Stuffed),13,13
+398,person-franky-look-raid,people,Franky · Onigashima · Armored,Polish,1,0,,74.2,91.0,64.13,62.09,Monkey D. Luffy · Whole Cake · Frilled shirt · Gear 4 · Tankman (Stuffed),13,13
+399,person-franky-look-beasts,people,Franky · Onigashima · Beasts Pirates disguise,Polish,1,0,,76.4,90.4,78.11,77.49,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,15,15
+400,person-franky-look-egg,people,Franky · Egghead · Future cyborg,Polish,1,0,,78.6,91.0,60.99,64.0,Basil Hawkins · Straw monster,13,13
+401,person-franky-look-elbaf,people,Franky · Elbaf · Shipwright,Polish,1,0,,75.3,90.7,78.1,78.13,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,15,15
+402,person-brook,people,Brook,Polish,1,0,,41.2,91.0,50.93,49.82,Portgas D. Ace · Flame body,4,4
+403,person-brook-soul,people,Brook · Soul form,Polish,1,0.06,,34.1,89.7,58.09,52.76,Tama,3,3
+404,person-brook-look-bark,people,Brook · Thriller Bark · Gentleman,Polish,1,0,,32.7,91.0,56.67,56.83,Monkey D. Luffy · Thriller Bark · Knight,6,6
+405,person-brook-look-living,people,Brook · Rumbar Pirates · Living Brook,Polish,1,0,,32.7,91.0,65.74,65.85,Nico Robin · Zou · Dress,6,6
+406,person-brook-look-training,people,Brook · Namakura · Ritual,Polish,1,0,,33.2,91.0,71.3,70.28,Monkey D. Luffy · Alabasta · Desert cloak,8,8
+407,person-brook-look-snow,people,Brook · Punk Hazard · Winter,Polish,1,0,,33.2,91.0,78.7,75.55,Ginny,7,7
+408,person-brook-look-rosa,people,Brook · Dressrosa · Long coat,Polish,1,0,,36.0,91.0,63.75,64.77,Kaya,6,6
+409,person-brook-look-zou,people,Brook · Zou · Tattered coat,Polish,1,0,,32.7,91.0,65.74,65.85,Nico Robin · Zou · Dress,6,6
+410,person-brook-look-cake,people,Brook · Whole Cake · Infiltration,Polish,1,0,,34.6,91.0,79.18,78.65,Ginny,8,8
+411,person-brook-look-tea,people,Brook · Tea Party · Disguise,Polish,1,0,,34.1,91.0,68.68,68.58,Monkey D. Luffy · Thriller Bark · Knight,6,6
+412,person-brook-look-wano,people,Brook · Wano · Honekichi,Polish,1,0,,36.0,91.0,72.27,72.19,Nico Robin · Zou · Dress,7,7
+413,person-brook-look-raid,people,Brook · Onigashima · Samurai,Polish,1,0,,36.0,91.0,63.91,64.89,Kaya,6,6
+414,person-brook-look-beasts,people,Brook · Onigashima · Beasts Pirates disguise,Polish,1,0,,34.3,90.7,77.32,76.3,Ulti,8,8
+415,person-brook-look-egg,people,Brook · Egghead · Future musician,Polish,1,0,,36.8,91.0,53.22,54.11,Monkey D. Luffy · Egghead · SSG,6,6
+416,person-brook-look-elbaf,people,Brook · Elbaf · Musician,Polish,1,0,,34.9,90.7,73.0,73.44,Nico Robin · Elbaf · Archaeologist,8,8
+417,person-jinbe,people,Jinbe,Polish,1,0,,56.6,91.0,89.91,90.15,Monkey D. Garp,6,6
+418,person-jinbe-look-child,people,Jinbe · Fish-Man Island · Karate student,Polish,1,0,,34.6,91.0,87.13,86.09,Monkey D. Luffy · Foosha · Childhood,12,12
+419,person-jinbe-look-sun,people,Jinbe · Sun Pirates · Crew,Polish,1,0,,52.2,90.7,81.31,83.17,Wapol,12,12
+420,person-jinbe-look-captain,people,Jinbe · Sun Pirates · Captain,Polish,1,0,,52.2,90.7,81.36,83.22,Wapol,13,13
+421,person-jinbe-look-ace,people,Jinbe · Ace duel · Dark robe,Polish,1,0,,52.2,90.7,81.31,83.17,Wapol,13,13
+422,person-jinbe-look-prison,people,Jinbe · Impel Down · Prisoner,Polish,1,0,,51.1,91.0,80.91,83.11,Wapol,13,13
+423,person-jinbe-look-ford,people,Jinbe · Marineford · Escape,Polish,1,0,,56.6,91.0,89.91,90.15,Monkey D. Garp,13,13
+424,person-jinbe-look-recovery,people,Jinbe · Amazon Lily · Recovery,Polish,1,0,,51.1,91.0,80.8,83.22,Wapol,10,10
+425,person-jinbe-look-fish,people,Jinbe · Fish-Man Island · Reunion,Polish,1,0,,56.6,91.0,89.91,90.15,Monkey D. Garp,13,13
+426,person-jinbe-look-cake,people,Jinbe · Whole Cake · Helmsman,Polish,1,0,,56.6,91.0,89.91,90.15,Monkey D. Garp,13,13
+427,person-jinbe-look-raid,people,Jinbe · Onigashima · Arrival,Polish,1,0,,56.6,91.0,89.91,90.15,Monkey D. Garp,7,7
+428,person-jinbe-look-infiltrate,people,Jinbe · Onigashima · Infiltration,Polish,1,0,,51.1,91.0,80.81,84.09,Wapol,13,13
+429,person-jinbe-look-beasts,people,Jinbe · Onigashima · Beasts Pirates disguise,Polish,1,0,,76.9,91.0,85.61,85.65,Franky · Karakuri · Winter,15,15
+430,person-jinbe-look-egg,people,Jinbe · Egghead · Tropical shirt,Polish,1,0,,51.1,91.0,81.35,83.73,Wapol,13,13
+431,person-jinbe-look-elbaf,people,Jinbe · Elbaf · Helmsman,Polish,1,0,,50.0,90.4,82.71,84.14,Wapol,12,12
+432,person-bartholomewkuma,people,Bartholomew Kuma,Polish,1,0,,70.3,91.0,70.84,71.15,Queen,12,14
+433,person-trafalgarlaw,people,Trafalgar Law,Polish,1,0,,32.1,91.0,72.03,72.31,Inazuma,12,14
+434,person-trafalgarlaw-disease,people,Trafalgar Law · Doc Q’s disease,Polish,1,0,,27.2,91.0,65.86,66.32,Inazuma · Female form,6,8
+435,person-goldroger,people,Gol D. Roger,Polish,1,0,,56.9,91.0,90.45,90.5,Pedro,12,14
+436,person-bepo,people,Bepo,Polish,1,0,,43.4,91.0,80.06,86.84,Igaram,11,13
+437,person-bepo-sulong,people,Bepo · Sulong,Polish,1,0,,67.0,91.0,79.29,76.54,Jack · Mammoth hybrid,12,12
+438,person-emporioivankov,people,Emporio Ivankov,Polish,1,0,,50.0,91.0,87.42,87.2,Tom,12,14
+439,person-emporioivankov-female,people,Emporio Ivankov · Female form,Polish,1,0,,28.0,91.0,78.6,78.53,Merry,12,14
+440,person-emporioivankov-wink,people,Emporio Ivankov · Giant head,Polish,1,0,,47.8,91.0,74.96,77.28,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,13,15
+441,person-monkeydgarp,people,Monkey D. Garp,Polish,1,0,,59.9,91.0,89.91,90.15,Jinbe · Onigashima · Arrival,12,14
+442,person-shanks,people,Shanks,Polish,1,0,,57.7,91.0,67.12,66.69,Otohime,9,11
+443,person-monkeyddragon,people,Monkey D. Dragon,Polish,1,0,,39.0,90.7,90.33,90.48,Koza,12,14
+444,person-kuzan,people,Kuzan,Polish,1,0,,29.4,91.0,60.02,62.27,Nami · Sabaody · Camie rescue,12,14
+445,person-kuzan-ice,people,Kuzan · Ice body,Polish,1,0,,29.4,91.0,60.25,62.88,Nami · Sabaody · Camie rescue,10,11
+446,person-marshalldteach,people,Marshall D. Teach,Polish,1,0,,68.1,91.0,86.92,91.0,Hogback,12,14
+447,person-nefertarivivi,people,Nefertari Vivi,Polish,1,0,,28.6,90.7,77.83,89.41,Boa Hancock,12,14
+448,person-portgasdace,people,Portgas D. Ace,Polish,1,0,,33.0,91.0,80.3,79.04,Paulie,12,14
+449,person-portgasdace-fire,people,Portgas D. Ace · Flame body,Polish,1,0,,43.7,91.0,58.47,62.52,Ulti · Pachycephalosaurus hybrid,12,14
+450,person-silversrayleigh,people,Silvers Rayleigh,Polish,1,0,,41.8,91.0,92.86,94.62,Koza,12,14
+451,person-donquixotedoflamingo,people,Donquixote Doflamingo,Polish,1,0,,36.3,91.0,74.45,75.65,Paulie,12,14
+452,person-kozukioden,people,Kozuki Oden,Polish,1,0.08,,79.1,91.0,67.35,68.24,Monkey D. Luffy · Marineford · Yellow vest · Gear 3 · Shrunken,12,14
+453,person-baby5,people,Baby 5,Polish,1,0,,35.2,91.0,81.05,80.74,Kiku,12,14
+454,person-baby5-weapon,people,Baby 5 · Weapon forms,Polish,1,0,,53.8,91.0,57.54,57.66,Viola,12,14
+455,person-boahancock,people,Boa Hancock,Polish,1,0,,28.0,91.0,79.05,89.41,Nefertari Vivi,12,14
+456,person-buggy,people,Buggy,Polish,1,0,,46.2,91.0,90.8,92.41,Shu,12,14
+457,person-buggy-chop,people,Buggy · Chop-Chop Festival,Polish,1,0,,34.6,91.0,66.54,67.2,Vinsmoke Reiju,13,15
+458,person-jewelrybonney,people,Jewelry Bonney,Polish,1,0,,21.4,91.0,70.8,70.77,Shakuyaku,12,14
+459,person-jewelrybonney-child,people,Jewelry Bonney · Child,Polish,1,0,,25.0,91.0,75.45,80.78,Banchina,14,16
+460,person-jewelrybonney-elder,people,Jewelry Bonney · Elder,Polish,1,0,,23.4,91.0,78.96,80.51,Boa Hancock,4,5
+461,person-jewelrybonney-distorted,people,Jewelry Bonney · Distorted Future,Polish,1,0,,54.4,91.0,70.82,70.51,Rob Lucci · Leopard hybrid,12,14
+462,person-jewelrybonney-nika,people,Jewelry Bonney · Nika-like future,Polish,1,0,,39.3,90.7,57.7,59.3,Baskerville,13,15
+463,person-sabo,people,Sabo,Polish,1,0,,31.6,91.0,76.7,77.58,Dracule Mihawk,12,14
+464,person-sabo-fire,people,Sabo · Flame body,Polish,1,0,,37.1,91.0,71.0,71.74,Dracule Mihawk,13,15
+465,person-tashigi,people,Tashigi,Polish,1,0,,40.7,91.0,84.14,93.46,Hototogisu,12,14
+466,person-buffalo,people,Buffalo,Polish,1,0,,51.6,91.0,86.83,88.17,Chocolat,13,15
+467,person-caesarclown,people,Caesar Clown,Polish,1,0,,48.9,90.7,78.34,78.12,Marguerite,12,14
+468,person-caesarclown-gas,people,Caesar Clown · Gas body,Polish,1,0,,50.3,95.2,78.28,75.27,Shinobu,13,15
+469,person-caesarclown-shinokuni,people,Caesar Clown · Shinokuni,Polish,1,0,,70.9,94.6,78.89,79.42,Road,13,15
+470,person-charlottelinlin,people,Charlotte Linlin,Polish,1,0,,68.1,91.0,75.57,76.67,Jaygarcia Saturn,13,15
+471,person-charlottelinlin-hunger,people,Charlotte Linlin · Hunger pangs,Polish,1,0,,32.1,95.5,64.38,67.07,Sanji · Germa · Iron mask,13,15
+472,person-charlottelinlin-empowered,people,Charlotte Linlin · Empowered giant form,Polish,1,0,,69.8,95.5,72.49,74.78,Kingbaum,14,16
+473,person-edwardnewgate,people,Edward Newgate,Polish,1,0,,59.1,89.4,82.72,83.06,Pedro,12,14
+474,person-hatchan,people,Hatchan,Polish,1,0,,76.9,91.0,62.33,62.45,Abdullah,12,14
+475,person-helmeppo,people,Helmeppo,Polish,1,0,,58.2,91.0,66.73,64.89,Ashura Doji,12,14
+476,person-jesusburgess,people,Jesus Burgess,Polish,1,0,,50.5,91.0,85.42,88.86,Hack,14,16
+477,person-kaku,people,Kaku,Differentiate,1,0,,30.2,91.0,100.0,94.94,Page One,14,16
+478,person-kaku-beast,people,Kaku · Giraffe,Polish,1,0,,31.3,91.0,56.73,56.1,Sanji · Wano · Sangoro,6,6
+479,person-kaku-hybrid,people,Kaku · Giraffe hybrid,Polish,1,0,,44.0,91.0,54.26,55.14,Charlotte Mont-d’Or,14,14
+480,person-kaku-awakened,people,Kaku · Awakened giraffe,Polish,1,0,,45.3,91.0,60.63,64.91,Ulti · Pachycephalosaurus hybrid,15,15
+481,person-kinemon,people,Kin’emon,Polish,1,0,,64.8,91.0,67.97,68.02,Vista,12,14
+482,person-koby,people,Koby,Polish,1,0,,25.3,91.0,78.32,79.65,Rob Lucci,12,14
+483,person-kozukimomonosuke,people,Kozuki Momonosuke,Polish,1,0,,47.8,91.0,77.8,80.64,Colon,12,14
+484,person-kozukimomonosuke-dragon,people,Kozuki Momonosuke · Adult dragon,Polish,1,0,,64.3,90.4,74.31,96.18,Kaido · Azure dragon,7,7
+485,person-kozukimomonosuke-young,people,Kozuki Momonosuke · Young dragon,Polish,1,0,,72.5,91.0,63.94,66.27,Boa Sandersonia · Anaconda hybrid,7,7
+486,person-kozukimomonosuke-adult,people,Kozuki Momonosuke · Adult human,Polish,1,0,,46.2,91.0,79.56,79.46,Kumadori,12,14
+487,person-mr3,people,Mr. 3,Polish,1,0,,26.9,91.0,79.53,78.71,Bartolomeo,12,14
+488,person-mr3-wax,people,Mr. 3 · Candle Champion,Polish,1,0,,80.8,95.5,72.04,71.58,Emet,13,15
+489,person-penguin,people,Penguin,Differentiate,1,0,,33.5,91.0,99.87,87.8,Tonjit,12,14
+490,person-penguin-disease,people,Penguin · Doc Q’s disease,Differentiate,1,0,,24.7,91.0,95.51,92.54,Domino,12,14
+491,person-perona,people,Perona,Polish,1,0,,62.9,91.0,52.99,51.64,Kiku,12,14
+492,person-perona-spectral,people,Perona · Spectral projection,Polish,1,0,,68.4,90.7,33.28,34.68,Helmeppo,13,15
+493,person-roblucci,people,Rob Lucci,Polish,1,0,,26.4,91.0,78.32,81.22,Jerry,12,14
+494,person-roblucci-beast,people,Rob Lucci · Leopard,Polish,1.04,0.11,,88.2,91.0,40.74,42.2,Sanji · Whole Cake · Vinsmoke · Diable Jambe,8,8
+495,person-roblucci-hybrid,people,Rob Lucci · Leopard hybrid,Polish,1,0,,51.6,91.0,70.82,72.42,Jean Bart,8,8
+496,person-roblucci-awakened,people,Rob Lucci · Awakened leopard,Polish,1,0,,51.6,95.5,54.92,54.73,Who’s-Who · Saber-toothed cat hybrid,8,8
+497,person-shachi,people,Shachi,Differentiate,1,0,,30.2,91.0,100.0,93.48,Kaku,12,14
+498,person-shachi-disease,people,Shachi · Doc Q’s disease,Differentiate,1,0,,23.9,91.0,95.51,90.9,Gunko,12,14
+499,person-smoker,people,Smoker,Polish,1,0,,42.3,91.0,70.06,70.22,Squard,12,14
+500,person-smoker-smoke,people,Smoker · Smoke body,Polish,1,0,,49.5,94.9,64.2,64.69,Shepherd Ju Peter · Sandworm,13,15
+501,person-vanaugur,people,Van Augur,Polish,1,0,,42.9,91.0,90.63,92.88,Vito,12,14
+502,person-inuarashi,people,Inuarashi,Polish,1,0.07,,59.3,91.0,93.5,92.81,Diez Barrels,12,14
+503,person-inuarashi-sulong,people,Inuarashi · Sulong,Polish,1,0,,50.5,90.1,86.5,87.39,Vinsmoke Judge,12,14
+504,person-bennbeckman,people,Benn Beckman,Polish,1,0,,48.4,91.0,86.21,94.49,Crocodile,12,14
+505,person-borsalino,people,Borsalino,Polish,1,0,,36.3,91.0,90.25,90.52,Hina,14,16
+506,person-borsalino-light,people,Borsalino · Light body,Polish,1,0,,36.3,91.0,89.92,90.5,Hina,12,14
+507,person-brogy,people,Brogy,Polish,1,0.07,,79.7,90.7,67.37,69.31,Dorry,12,14
+508,person-brogy-reversi,people,Brogy · Demonic form,Polish,1,0,,90.1,60.3,82.24,91.85,Dorry · Demonic form,15,17
+509,person-camie,people,Camie,Polish,1,0,,39.3,91.0,85.16,85.51,Shirahoshi,12,14
+510,person-caponebege,people,Capone Bege,Polish,1,0,,66.5,91.0,93.71,93.1,Buchi,12,14
+511,person-caponebege-fortress,people,Capone Bege · Big Father,Polish,1,0,,79.1,91.0,76.93,74.57,Smiley,4,4
+512,person-caribou,people,Caribou,Polish,1,0,,31.9,91.0,94.81,78.8,Sarquiss,12,14
+513,person-caribou-swamp,people,Caribou · Swamp body,Polish,1,0,,83.0,91.0,78.28,75.12,Basil Hawkins,13,15
+514,person-carrot,people,Carrot,Polish,1,0,,31.3,91.0,91.98,91.98,Ulti,13,15
+515,person-carrot-sulong,people,Carrot · Sulong,Polish,1,0,,30.5,91.0,84.78,86.21,Ulti,13,15
+516,person-charlottepudding,people,Charlotte Pudding,Polish,1,0,,24.2,91.0,81.45,91.96,Stussy,12,14
+517,person-chimney,people,Chimney,Polish,1,0,,43.4,91.0,78.04,94.59,Mocha,13,15
+518,person-crocodile,people,Crocodile,Polish,1,0,,46.2,91.0,90.95,94.49,Benn Beckman,12,14
+519,person-crocodile-sand,people,Crocodile · Sand body,Polish,1,0,,53.8,92.0,90.4,93.53,Benn Beckman,13,15
+520,person-diamante,people,Diamante,Check edge,1,0.09,0,43.4,91.0,97.18,90.63,Van Augur,12,14
+521,person-docq,people,Doc Q,Polish,1,0,,42.9,91.0,59.65,57.96,Scopper Gaban,12,14
+522,person-dorry,people,Dorry,Polish,1,0,,68.1,90.7,74.85,74.87,Avalo Pizarro,14,16
+523,person-dorry-reversi,people,Dorry · Demonic form,Polish,1,0,,90.1,60.3,82.24,91.85,Brogy · Demonic form,13,15
+524,person-draculemihawk,people,Dracule Mihawk,Polish,1,0,,29.1,90.1,76.7,77.58,Sabo,12,14
+525,person-eustasskid,people,Eustass Kid,Polish,1,0,,51.1,90.4,93.11,93.44,Sakazuki,12,14
+526,person-eustasskid-punk,people,Eustass Kid · Punk Rotten,Polish,1,0,,90.7,65.4,70.65,70.21,Pekoms · Turtle,14,16
+527,person-geckomoria,people,Gecko Moria,Polish,1,0,,59.3,90.1,86.48,88.04,Mont Blanc Noland,12,14
+528,person-geckomoria-asgard,people,Gecko Moria · Shadows Asgard,Polish,1,0,,81.9,90.4,78.03,76.37,Zeus,11,13
+529,person-hajrudin,people,Hajrudin,Polish,1,0,,74.7,90.7,81.47,82.05,Kashii,11,13
+530,person-inazuma,people,Inazuma,Polish,1,0,,33.8,91.0,72.03,74.13,Chess,12,14
+531,person-inazuma-female,people,Inazuma · Female form,Polish,1,0,,32.1,91.0,65.86,73.05,Mozu,12,14
+532,person-jaygarciasaturn,people,Jaygarcia Saturn,Polish,1,0,,68.1,91.0,88.84,89.16,Topman Warcury,12,14
+533,person-jaygarciasaturn-gyuki,people,Jaygarcia Saturn · Gyuki,Polish,1,0,,90.1,67.9,60.86,62.81,Roronoa Zoro · Punk Hazard · Winter coat,12,14
+534,person-jeanbart,people,Jean Bart,Differentiate,1,0,,50.0,91.0,99.23,84.71,Jaguar D. Saul,12,14
+535,person-kanjuro,people,Kanjuro,Polish,1,0,,47.3,90.7,87.12,87.94,Kumadori,12,14
+536,person-killer,people,Killer,Polish,1,0,,52.2,91.0,75.81,77.57,Kuroobi,12,14
+537,person-kokoro,people,Kokoro,Polish,1,0,,53.3,91.0,86.52,89.55,Vasco Shot,12,14
+538,person-kokoro-land,people,Kokoro · Walking on land,Polish,1,0,,53.3,91.0,85.0,92.27,Vasco Shot,14,16
+539,person-nekomamushi,people,Nekomamushi,Polish,1,0,,58.2,91.0,90.09,89.92,Ashura Doji,12,14
+540,person-nekomamushi-sulong,people,Nekomamushi · Sulong,Polish,1,0,,55.8,91.0,78.94,81.31,Shepherd Ju Peter · Sandworm,14,16
+541,person-paulie,people,Paulie,Polish,1,0,,34.1,91.0,80.59,81.16,Jabra,12,14
+542,person-peepleylulu,people,Peepley Lulu,Polish,1,0,,29.7,91.0,93.56,92.39,Merry,12,14
+543,person-pekoms,people,Pekoms,Polish,1,0,,39.6,91.0,90.65,94.88,Blueno,12,14
+544,person-pekoms-sulong,people,Pekoms · Sulong,Polish,1,0,,42.6,91.0,72.56,73.54,Baskerville,12,14
+545,person-pekoms-turtle,people,Pekoms · Turtle,Polish,1.02,-0.02,,90.7,63.5,77.19,77.14,Smiley,4,4
+546,person-pica,people,Pica,Check edge,1.03,0.14,0,75.3,91.0,73.12,72.73,Jozu,12,14
+547,person-pica-stone,people,Pica · Stone giant,Polish,1,0,,90.7,88.1,71.86,72.39,Zeus,4,4
+548,person-rocksdxebec,people,Rocks D. Xebec,Polish,1,0,,52.7,90.4,88.93,89.38,Sengoku,12,14
+549,person-rocksdxebec-reversi,people,Rocks D. Xebec · Demonic form,Polish,1,0,,89.6,77.6,66.46,71.41,Gunko · Possessed by Imu,13,15
+550,person-sai,people,Sai,Polish,1,0,,49.5,90.7,76.71,93.51,Ikaros Much,16,18
+551,person-sakazuki,people,Sakazuki,Polish,1,0,,51.1,91.0,93.5,94.41,Issho,12,14
+552,person-sakazuki-magma,people,Sakazuki · Magma body,Polish,1,0,,51.1,91.0,92.63,93.52,Issho,12,14
+553,person-sentomaru,people,Sentomaru,Polish,1,0,,73.6,91.0,67.45,70.15,Dosun,12,14
+554,person-shakuyaku,people,Shakuyaku,Polish,1,0,,22.5,91.0,85.19,86.09,Shachi · Doc Q’s disease,12,14
+555,person-shiki,people,Shiki,Polish,1,0,,38.5,91.0,80.83,84.79,Mr. 5,13,15
+556,person-shiryu,people,Shiryu,Polish,1,0,,52.2,91.0,82.26,82.83,Kawamatsu,12,14
+557,person-shiryu-invisible,people,Shiryu · Invisibility,Polish,1,0,,42.3,84.9,48.35,48.25,Abdullah,13,15
+558,person-stussy,people,Stussy,Polish,1,0,,23.6,91.0,92.22,91.96,Charlotte Pudding,12,14
+559,person-stussy-bat,people,Stussy · Bat wings,Polish,1,0,,90.1,60.3,78.73,79.04,Brogy · Demonic form,14,16
+560,person-tilestone,people,Tilestone,Differentiate,1,0,,63.7,91.0,99.8,70.79,Dosun,14,16
+561,person-trebol,people,Trebol,Polish,1,0,,76.9,91.0,86.12,86.12,Road,12,14
+562,person-trebol-revealed,people,Trebol · Revealed body,Polish,1,0,,29.9,91.0,79.05,79.81,Boa Hancock,13,15
+563,person-tsuru,people,Tsuru,Differentiate,1,0,,45.6,91.0,96.6,91.87,Vinsmoke Niji,12,14
+564,person-xdrake,people,X Drake,Polish,1,0,,68.1,91.0,86.27,85.97,Boo,12,14
+565,person-xdrake-beast,people,X Drake · Allosaurus,Polish,1,0,,53.8,90.7,80.73,76.78,Ulti · Pachycephalosaurus,6,6
+566,person-xdrake-hybrid,people,X Drake · Allosaurus hybrid,Polish,1,0,,61.8,90.4,79.18,83.26,Jabra · Wolf hybrid,12,12
+567,person-zambai,people,Zambai,Differentiate,1,0,,41.2,91.0,99.23,93.58,Pekoms,12,14
+568,person-donquixoterosinante,people,Donquixote Rosinante,Polish,1,0,,43.4,91.0,87.1,87.13,Karasu,12,14
+569,person-drvegapunk,people,Dr. Vegapunk,Polish,1,0,,33.5,91.0,74.06,74.01,Dogra,12,14
+570,person-sengoku,people,Sengoku,Polish,1,0,,52.2,91.0,93.13,93.91,Sakazuki,11,12
+571,person-sengoku-buddha,people,Sengoku · Buddha,Polish,1,0,,62.4,90.7,71.63,73.27,Fukurou,10,10
+572,person-aramaki,people,Aramaki,Polish,1,0,,47.8,91.0,83.1,84.07,Yorki,12,14
+573,person-aramaki-forest,people,Aramaki · Forest giant,Polish,1,0,,90.1,91.0,59.73,59.68,Pica · Stone giant,13,15
+574,person-arlong,people,Arlong,Polish,1,0,,44.0,91.0,66.41,69.28,Ideo,12,14
+575,person-basilhawkins,people,Basil Hawkins,Differentiate,1,0,,38.2,91.0,95.52,94.71,Doll,12,14
+576,person-basilhawkins-straw,people,Basil Hawkins · Straw monster,Polish,1,0,,85.2,91.0,75.27,76.39,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,9,10
+577,person-bellamy,people,Bellamy,Differentiate,1,0,,42.9,91.0,95.15,86.48,Duval,14,16
+578,person-bellamy-spring,people,Bellamy · Spring legs,Polish,1,0,,42.9,91.0,82.63,74.55,Duval,14,16
+579,person-blueno,people,Blueno,Differentiate,1,0,,39.6,90.7,96.08,94.88,Pekoms,12,14
+580,person-bonclay,people,Bon Clay,Polish,1,0,,31.3,91.0,64.64,63.4,Jerry,14,16
+581,person-bonclay-copy,people,Bon Clay · Imitated appearance,Polish,1,0,,34.6,91.0,79.19,100.0,Monkey D. Luffy,14,16
+582,person-boo,people,Boo,Polish,1,0,,70.9,91.0,86.27,85.97,X Drake,14,16
+583,person-cabaji,people,Cabaji,Polish,1,0,,39.6,91.0,94.74,92.71,Bogard,12,14
+584,person-chaka,people,Chaka,Polish,1,0,,56.0,90.4,89.22,94.07,Vinsmoke Judge,12,14
+585,person-chaka-beast,people,Chaka · Jackal,Polish,1,0,,48.1,91.0,54.0,58.58,Killingham · Kirin,6,6
+586,person-chaka-hybrid,people,Chaka · Jackal hybrid,Polish,1,0,,58.0,90.7,79.18,79.1,Jabra · Wolf hybrid,13,13
+587,person-charlos,people,Charlos,Polish,1,0,,59.6,90.7,78.21,87.93,Coribou,12,14
+588,person-charlotteperospero,people,Charlotte Perospero,Polish,1,0,,29.1,91.0,65.02,66.26,Trafalgar Law · Doc Q’s disease,12,14
+589,person-chinjao,people,Chinjao,Polish,1,0,,31.9,91.0,88.24,89.44,Hiriluk,12,14
+590,person-dalton,people,Dalton,Polish,1,0,,52.2,90.4,84.8,84.87,Heracles,11,13
+591,person-dalton-beast,people,Dalton · Bison,Polish,1,0,,56.6,90.4,70.13,79.16,Sasaki · Triceratops,8,8
+592,person-dalton-hybrid,people,Dalton · Bison hybrid,Polish,1,0,,61.3,90.1,78.47,75.27,Sasaki · Triceratops hybrid,11,11
+593,person-duval,people,Duval,Polish,1,0,,41.2,91.0,77.01,86.48,Bellamy,12,14
+594,person-ethanbaronvnusjuro,people,Ethanbaron V. Nusjuro,Polish,1,0.07,,47.3,90.7,83.19,82.58,Yorki,12,14
+595,person-ethanbaronvnusjuro-bakotsu,people,Ethanbaron V. Nusjuro · Bakotsu,Polish,1,0,,58.2,91.0,55.66,55.51,Monkey D. Luffy · Egghead · SSG · Gear 5 · Muscle,7,7
+596,person-figarlandgarling,people,Figarland Garling,Polish,1,0,,44.0,91.0,73.89,74.96,Kozuki Momonosuke · Adult human,12,14
+597,person-gerd,people,Gerd,Differentiate,1,0,,56.0,91.0,96.51,70.89,Ochoku,12,14
+598,person-ginny,people,Ginny,Differentiate,1,0,,34.1,91.0,96.8,94.66,Hina,12,14
+599,person-giolla,people,Giolla,Polish,1,0,,59.3,91.0,86.7,86.98,Charlos,12,14
+600,person-gloriosa,people,Gloriosa,Polish,1,0,,33.5,91.0,90.97,90.99,Rosward,12,14
+601,person-goldberg,people,Goldberg,Polish,1,0,,63.5,91.0,67.51,74.6,Machvise,14,16
+602,person-hack,people,Hack,Differentiate,1,0,,55.5,91.0,100.0,93.43,Pickles,12,14
+603,person-haredas,people,Haredas,Polish,1,0,,41.2,90.7,74.54,72.17,Mjosgard,12,14
+604,person-heracles,people,Heracles,Check edge,1,0.09,0,51.6,90.7,84.8,84.87,Dalton,8,9
+605,person-iceburg,people,Iceburg,Polish,1,0,,30.8,91.0,83.76,91.34,Gladius,12,14
+606,person-igaram,people,Igaram,Differentiate,1,0,,41.8,91.0,96.08,86.84,Bepo,12,14
+607,person-imu,people,Imu,Polish,1,0,,26.9,88.8,58.18,58.26,Nefertari Vivi,4,4
+608,person-imu-devil,people,Imu · Partial devil form,Polish,1,0,,50.0,90.4,70.56,73.51,Carrot · Sulong,7,7
+609,person-issho,people,Issho,Polish,1,0,,49.5,91.0,93.5,94.41,Sakazuki,12,14
+610,person-jack,people,Jack,Polish,1,0,,84.1,91.0,68.82,64.05,Dosun · Energy Steroid overdose,12,14
+611,person-jack-beast,people,Jack · Mammoth,Polish,1,0,,74.7,91.0,74.32,75.83,Topman Warcury · Fengxi,6,6
+612,person-jack-hybrid,people,Jack · Mammoth hybrid,Polish,1,0,,75.3,91.0,79.29,76.54,Bepo · Sulong,12,12
+613,person-jaguardsaul,people,Jaguar D. Saul,Polish,1,0,,46.7,91.0,80.19,84.71,Jean Bart,12,14
+614,person-johnny,people,Johnny,Differentiate,1,0.07,,44.0,91.0,96.83,90.12,Spandam,11,13
+615,person-kaido,people,Kaido,Reframe,1.19,0.04,0,87.9,90.1,49.41,49.49,Dosun · Energy Steroid overdose,12,14
+616,person-kaido-dragon,people,Kaido · Azure dragon,Polish,1,0,,64.3,90.4,74.31,96.18,Kozuki Momonosuke · Adult dragon,6,6
+617,person-kaido-hybrid,people,Kaido · Azure dragon hybrid,Polish,1,0,,75.5,90.1,60.62,62.92,Machvise,12,12
+618,person-kalifa,people,Kalifa,Polish,1,0,,30.8,91.0,64.92,65.88,Sadi,12,14
+619,person-karasu,people,Karasu,Polish,1,0,,45.1,91.0,87.1,87.13,Donquixote Rosinante,12,14
+620,person-karasu-soot,people,Karasu · Soot body,Polish,1,0,,52.2,92.0,72.57,74.13,Nekomamushi,13,15
+621,person-kashii,people,Kashii,Polish,1,0,,76.4,91.0,77.25,82.05,Hajrudin,14,16
+622,person-kiwi,people,Kiwi,Differentiate,1,0,,23.6,91.0,99.19,91.94,Nojiko,12,14
+623,person-koala,people,Koala,Polish,1,0,,23.6,91.0,84.38,88.21,Gunko,12,14
+624,person-kureha,people,Kureha,Polish,1,0,,33.5,91.0,84.98,87.58,Mr. 5,14,16
+625,person-leo,people,Leo,Polish,1,0,,47.0,91.0,69.83,69.75,Kitton,14,16
+626,person-lilith,people,Lilith,Polish,1,0,,23.1,91.0,87.64,89.13,Dellinger,12,14
+627,person-lindbergh,people,Lindbergh,Polish,1,0,,39.3,91.0,78.89,90.65,Mjosgard,13,15
+628,person-makino,people,Makino,Differentiate,1,0,,23.6,91.0,97.36,89.94,York,12,14
+629,person-marco,people,Marco,Polish,1,0,,74.7,91.0,59.24,64.65,Hildon,13,15
+630,person-marco-beast,people,Marco · Phoenix,Polish,1,0,,89.0,58.7,41.53,36.76,Marcus Mars · Itsumade,7,11
+631,person-marco-hybrid,people,Marco · Phoenix hybrid,Polish,1,0,,89.0,61.9,75.99,79.48,King · Pteranodon hybrid,10,10
+632,person-marcusmars,people,Marcus Mars,Polish,1,0,,38.5,91.0,91.05,91.92,Silvers Rayleigh,12,14
+633,person-marcusmars-itsumade,people,Marcus Mars · Itsumade,Polish,1,0,,87.4,51.0,53.5,45.39,Pell · Falcon,7,11
+634,person-missvalentine,people,Miss Valentine,Polish,1,0,,48.1,91.0,42.73,42.89,Belo Betty,14,16
+635,person-mjosgard,people,Mjosgard,Polish,1,0,,40.1,90.7,73.03,90.65,Lindbergh,8,9
+636,person-montblancnoland,people,Mont Blanc Noland,Polish,1,0,,54.7,91.0,94.84,94.84,Charlotte Oven,11,12
+637,person-morley,people,Morley,Polish,1,0,,63.5,90.4,72.39,76.15,Oimo,12,14
+638,person-mozu,people,Mozu,Differentiate,1,0,,28.0,91.0,99.19,73.54,Nico Robin · Skypiea · Explorer,12,14
+639,person-mr1,people,Mr. 1,Polish,1,0,,40.7,91.0,92.76,91.2,Macro,12,14
+640,person-mr1-blade,people,Mr. 1 · Blade body,Polish,1,0,,59.3,91.0,79.81,79.58,Macro,12,14
+641,person-mr5,people,Mr. 5,Polish,1,0,,34.6,91.0,91.24,87.58,Kureha,11,13
+642,person-mr9,people,Mr. 9,Polish,1,0,,32.4,91.0,81.3,84.02,Porchemy,12,14
+643,person-nefertaricobra,people,Nefertari Cobra,Differentiate,1,0,,44.5,91.0,98.37,92.09,Vinsmoke Ichiji,11,13
+644,person-neptune,people,Neptune,Polish,1,0,,67.0,91.0,73.53,73.25,Manboshi,11,13
+645,person-oimo,people,Oimo,Polish,1,0,,63.7,90.7,81.14,80.92,Little Oars Jr.,14,16
+646,person-pedro,people,Pedro,Polish,1,0,,58.2,90.7,93.5,93.33,Diez Barrels,12,14
+647,person-pell,people,Pell,Polish,1,0,,61.0,90.7,93.85,93.56,Laffitte,12,13
+648,person-pell-beast,people,Pell · Falcon,Polish,1,0,,88.2,43.9,53.5,45.39,Marcus Mars · Itsumade,7,11
+649,person-pell-hybrid,people,Pell · Falcon hybrid,Polish,1,0,,89.6,63.5,68.94,69.94,King · Pteranodon hybrid,8,8
+650,person-raizo,people,Raizo,Polish,1,0,,51.6,90.7,86.99,90.94,Shinobu,12,14
+651,person-ramen,people,Ramen,Differentiate,1,0,,40.9,91.0,98.38,94.79,Cezar,12,14
+652,person-rebecca,people,Rebecca,Polish,1,0,,47.8,91.0,67.21,69.12,Charlotte Cracker,11,13
+653,person-rikudoldoiii,people,Riku Doldo III,Polish,1,0,,48.9,91.0,87.87,87.39,Yorki,12,14
+654,person-rosward,people,Rosward,Polish,1,0,,33.5,90.7,90.56,90.99,Gloriosa,12,14
+655,person-scoppergaban,people,Scopper Gaban,Polish,1,0,,50.5,91.0,59.65,61.88,Helmeppo,12,14
+656,person-scratchmenapoo,people,Scratchmen Apoo,Polish,1,0,,34.6,91.0,75.79,77.2,Jabra,12,14
+657,person-scratchmenapoo-music,people,Scratchmen Apoo · Instrument body,Polish,1,0,,61.5,91.0,48.78,52.8,Monkey D. Luffy · Nightmare Luffy,13,15
+658,person-shepherdjupeter,people,Shepherd Ju Peter,Polish,1,0,,53.8,91.0,89.76,88.37,Fullbody,12,14
+659,person-shepherdjupeter-worm,people,Shepherd Ju Peter · Sandworm,Polish,1,0,,47.8,91.0,81.26,81.31,Nekomamushi · Sulong,3,3
+660,person-shirahoshi,people,Shirahoshi,Polish,1,0,,37.6,91.0,85.16,85.51,Camie,12,14
+661,person-sicilian,people,Sicilian,Polish,1,0,,50.3,90.4,89.1,87.94,Who’s-Who,12,14
+662,person-sicilian-sulong,people,Sicilian · Sulong,Polish,1,0,,50.0,91.0,66.48,69.8,Who’s-Who,13,15
+663,person-spandam,people,Spandam,Polish,1,0.07,,42.9,90.7,82.27,90.12,Johnny,12,14
+664,person-tamago,people,Tamago,Polish,1,0,,52.7,91.0,88.51,88.89,Chocolat,14,16
+665,person-tamago-hiyoko,people,Tamago · Viscount Hiyoko,Polish,1,0,,61.0,91.0,86.14,85.88,Wadatsumi,13,15
+666,person-tamago-niwatori,people,Tamago · Count Niwatori,Polish,1,0,,53.8,91.0,76.21,81.15,Jinbe · Egghead · Tropical shirt,15,17
+667,person-topmanwarcury,people,Topman Warcury,Polish,1,0,,75.3,91.0,88.84,89.16,Jaygarcia Saturn,14,16
+668,person-topmanwarcury-fengxi,people,Topman Warcury · Fengxi,Polish,1,0,,67.0,95.5,73.07,75.83,Jack · Mammoth,6,6
+669,person-vergo,people,Vergo,Differentiate,1,0,,37.9,91.0,100.0,82.11,Jabra,11,13
+670,person-vergo-haki,people,Vergo · Full-body Armament,Differentiate,1,0,,55.8,91.0,100.0,79.54,Jabra,12,14
+671,person-vinsmokeichiji,people,Vinsmoke Ichiji,Polish,1,0,,42.0,90.7,94.92,94.95,Vinsmoke Niji,12,14
+672,person-vinsmokejudge,people,Vinsmoke Judge,Polish,1,0,,55.2,90.4,88.87,94.07,Chaka,11,13
+673,person-vinsmokeniji,people,Vinsmoke Niji,Polish,1,0,,42.9,91.0,91.62,94.95,Vinsmoke Ichiji,16,18
+674,person-vinsmokereiju,people,Vinsmoke Reiju,Differentiate,1,0,,33.5,91.0,98.29,82.18,Nico Robin · Water 7 · Hooded cloak,12,16
+675,person-vinsmokeyonji,people,Vinsmoke Yonji,Differentiate,1,0,,62.6,91.0,97.64,84.2,Clapp,12,16
+676,person-viola,people,Viola,Differentiate,1,0,,29.9,91.0,100.0,80.0,Kozuki Toki,12,14
+677,person-vito,people,Vito,Polish,1,0,,41.8,91.0,91.67,92.88,Van Augur,12,14
+678,person-wanda,people,Wanda,Polish,1,0,,36.8,91.0,69.57,69.86,Charlotte Smoothie,11,13
+679,person-wanda-sulong,people,Wanda · Sulong,Polish,1,0,,35.2,90.1,63.36,68.09,Catarina Devon,13,15
+680,person-wapol,people,Wapol,Polish,1,0,,48.9,91.0,90.02,89.33,Du Feld,12,14
+681,person-wapol-house,people,Wapol · Wapol House,Polish,1,0,,64.3,91.0,73.78,76.34,Don Krieg,5,5
+682,person-woopslap,people,Woop Slap,Polish,1,0,,34.1,91.0,94.73,91.88,Tonjit,12,14
+683,person-yasopp,people,Yasopp,Polish,1,0,,35.2,91.0,69.12,70.09,Charlotte Smoothie,12,14
+684,person-yosaku,people,Yosaku,Differentiate,1,0,,49.5,91.0,96.83,89.54,Abdullah,12,14
+685,person-byron,people,Byron,Polish,1,0,,32.7,91.0,76.78,79.98,Dogra,12,14
+686,person-cezar,people,Cezar,Polish,1,0,,40.9,91.0,89.95,94.79,Ramen,10,11
+687,person-diezbarrels,people,Diez Barrels,Polish,1,0.08,,58.8,91.0,92.23,93.33,Pedro,12,14
+688,person-thalassalucas,people,Thalassa Lucas,Differentiate,1,0,,51.6,91.0,98.37,94.01,Pekkori,12,14
+689,person-abdullah,people,Abdullah,Polish,1,0,,50.3,91.0,79.69,89.54,Yosaku,14,16
+690,person-absalom,people,Absalom,Polish,1,0,,38.5,91.0,92.78,92.7,Mont Blanc Cricket,12,14
+691,person-absalom-invisible,people,Absalom · Invisibility,Polish,1,0,,37.9,80.1,28.92,54.13,Scratchmen Apoo,13,15
+692,person-aisa,people,Aisa,Polish,1,0,,79.1,91.0,81.83,87.55,S-Snake,13,15
+693,person-alpha,people,Alpha,Polish,1,0,,23.6,91.0,90.0,92.29,Miss Doublefinger,14,16
+694,person-alvida,people,Alvida,Polish,1,0,,40.4,91.0,88.84,88.84,Hibari,12,14
+695,person-alvida-before,people,Alvida · Before the Slip-Slip Fruit,Polish,1,0,,67.3,91.0,84.45,88.74,Boa Marigold,14,16
+696,person-aphelandra,people,Aphelandra,Differentiate,1,0.07,,39.6,91.0,97.18,88.3,Ramen,12,14
+697,person-aruyutayanv,people,Aruyutayan V,Differentiate,1,0,,37.9,91.0,98.38,90.13,Basil Hawkins,12,14
+698,person-ashuradoji,people,Ashura Doji,Polish,1,0,,60.4,91.0,90.09,89.92,Nekomamushi,12,14
+699,person-atlas,people,Atlas,Polish,1,0,,38.5,90.7,80.83,91.49,Sheepshead,13,15
+700,person-avalopizarro,people,Avalo Pizarro,Polish,1,0,,55.2,91.0,80.62,91.52,Oars,12,14
+701,person-avalopizarro-island,people,Avalo Pizarro · Island body,Polish,1,0,,90.7,70.5,62.43,60.39,Gladius · Balloon body,4,4
+702,person-babanuki,people,Babanuki,Polish,1,0,,63.2,91.0,79.69,84.37,Little Oars Jr.,12,14
+703,person-banchina,people,Banchina,Polish,1,0,,26.6,91.0,94.83,84.78,Penguin · Doc Q’s disease,11,13
+704,person-bariete,people,Bariete,Polish,1,0,,38.5,91.0,78.39,83.62,Cosmo,13,15
+705,person-bartolomeo,people,Bartolomeo,Polish,1,0,,31.9,90.7,79.53,78.71,Mr. 3,12,14
+706,person-baskerville,people,Baskerville,Polish,1,0,,41.2,91.0,79.21,76.61,Pekoms,18,20
+707,person-bekori,people,Bekori,Polish,1,0,,64.6,91.0,87.53,91.25,Buchi,12,14
+708,person-bellmere,people,Bell-mère,Polish,1,0,,34.1,91.0,75.31,76.5,Baby 5,12,14
+709,person-belobetty,people,Belo Betty,Polish,1,0,,47.3,91.0,49.49,49.6,Hyouzou,12,14
+710,person-bigpan,people,Big Pan,Polish,1,0,,56.6,91.0,88.76,89.68,Avalo Pizarro,14,16
+711,person-blackmaria,people,Black Maria,Polish,1,0,,60.4,90.7,72.07,74.64,Oran,12,14
+712,person-blackmaria-spider,people,Black Maria · Spider hybrid,Polish,1,0,,90.1,61.2,56.61,57.11,Jaygarcia Saturn · Gyuki,12,14
+713,person-bluegrass,people,Bluegrass,Differentiate,1,0,,42.9,91.0,96.6,89.58,Stelly,12,14
+714,person-bluejam,people,Bluejam,Differentiate,1,0,,65.9,91.0,98.49,92.42,Vice Admiral Tosa,12,14
+715,person-boamarigold,people,Boa Marigold,Polish,1,0,,68.1,90.7,89.4,91.59,Hogback,14,16
+716,person-boamarigold-cobra,people,Boa Marigold · King cobra hybrid,Polish,1,0,,76.4,91.0,77.09,77.3,Boa Sandersonia · Anaconda hybrid,12,14
+717,person-boasandersonia,people,Boa Sandersonia,Polish,1,0,,66.5,91.0,93.71,92.72,Capone Bege,12,14
+718,person-boasandersonia-anaconda,people,Boa Sandersonia · Anaconda hybrid,Polish,1,0,,79.7,91.0,84.2,84.32,Trebol,12,14
+719,person-bogard,people,Bogard,Polish,1,0,,39.0,91.0,94.74,92.71,Cabaji,12,14
+720,person-boodle,people,Boodle,Polish,1,0,,33.0,91.0,89.47,89.78,Gloriosa,11,13
+721,person-brownbeard,people,Brownbeard,Differentiate,1,0,,61.8,91.0,95.09,77.81,Vasco Shot,12,14
+722,person-buchi,people,Buchi,Polish,1,0,,67.6,90.7,89.4,93.1,Capone Bege,14,16
+723,person-bulldog,people,Bulldog,Polish,1,0,,57.7,91.0,93.54,92.01,Mont Blanc Noland,11,12
+724,person-bunnyjoe,people,Bunny Joe,Polish,1,0,,37.4,91.0,78.89,81.53,Lindbergh,12,14
+725,person-caponepez,people,Capone Pez,Polish,1,0,,38.5,91.0,78.27,84.12,Sugar,14,16
+726,person-carne,people,Carne,Polish,1,0,,29.7,91.0,80.09,79.96,Itomimizu,12,14
+727,person-catarinadevon,people,Catarina Devon,Polish,1,0,,36.8,90.7,80.87,80.09,Cavendish · Hakuba,12,14
+728,person-catarinadevon-kitsune,people,Catarina Devon · Nine-tailed fox,Polish,1,0,,90.7,88.1,64.01,62.54,Franky · Karakuri · Winter,12,14
+729,person-cavendish,people,Cavendish,Polish,1,0,,37.9,90.4,79.75,86.12,Jeet,12,14
+730,person-cavendish-hakuba,people,Cavendish · Hakuba,Polish,1,0,,37.9,90.4,79.98,86.35,Jeet,12,14
+731,person-charlottebrulee,people,Charlotte Brûlée,Polish,1,0,,28.6,91.0,81.45,82.35,Kozuki Toki,12,14
+732,person-charlottebrulee-mirror,people,Charlotte Brûlée · Mirror image of Luffy,Polish,1,0,,34.6,91.0,64.75,64.91,Roronoa Zoro · Enies Lobby · Zip jacket,14,16
+733,person-charlottechiffon,people,Charlotte Chiffon,Polish,1,0,,51.6,91.0,94.59,94.63,Uholisia,12,14
+734,person-charlottecracker,people,Charlotte Cracker,Polish,1,0,,59.9,91.0,70.38,70.42,Gotti,12,14
+735,person-charlottecracker-biscuit,people,Charlotte Cracker · Biscuit armor,Polish,1,0,,78.8,90.1,63.5,61.32,Don Krieg,12,13
+736,person-charlottedaifuku,people,Charlotte Daifuku,Differentiate,1,0,,67.3,91.0,98.49,91.12,Vice Admiral Tosa,12,14
+737,person-charlottekatakuri,people,Charlotte Katakuri,Polish,1,0,,48.4,91.0,62.42,69.02,Gerd,12,14
+738,person-charlottekatakuri-mochi,people,Charlotte Katakuri · Mochi body,Polish,1,0,,90.7,82.1,55.42,55.2,Franky · Onigashima · Beasts Pirates disguise,14,16
+739,person-charlottemontdor,people,Charlotte Mont-d’Or,Polish,1,0,,31.9,91.0,73.16,73.8,Peepley Lulu,12,14
+740,person-charlotteoven,people,Charlotte Oven,Polish,1,0,,54.7,91.0,94.84,94.84,Mont Blanc Noland,12,14
+741,person-charlotteoven-heat,people,Charlotte Oven · Heated body,Polish,1,0,,54.7,91.0,94.74,94.74,Mont Blanc Noland,12,14
+742,person-charlottesmoothie,people,Charlotte Smoothie,Polish,1,0.08,,35.7,91.0,75.97,77.46,Jeet,12,14
+743,person-charlottesmoothie-juice,people,Charlotte Smoothie · Enlarged form,Polish,1,0.1,,72.5,91.0,52.66,54.0,Yasopp,13,15
+744,person-chess,people,Chess,Polish,1,0,,31.9,91.0,70.65,86.0,Itomimizu,12,14
+745,person-chessmarimo,people,Chessmarimo,Polish,1,0,,58.2,91.0,78.61,83.64,Pound,11,13
+746,person-chew,people,Chew,Polish,1,0,,28.0,91.0,81.87,94.28,Outlook III,12,14
+747,person-chocolat,people,Chocolat,Differentiate,1,0,,51.6,91.0,98.98,91.39,Curly Dadan,12,14
+748,person-cindry,people,Cindry,Polish,1,0,,29.4,91.0,69.4,73.86,Kaya,12,14
+749,person-clapp,people,Clapp,Differentiate,1,0,,48.9,91.0,95.84,84.71,Prince Grus,12,16
+750,person-clover,people,Clover,Differentiate,1,0,,32.4,91.0,97.25,92.66,Miyagi,12,14
+751,person-colon,people,Colon,Polish,1,0,,47.3,90.7,73.78,80.64,Kozuki Momonosuke,13,15
+752,person-conis,people,Conis,Polish,1,0,,64.3,90.7,81.83,81.73,Raki,13,15
+753,person-conney,people,Conney,Polish,1,0,,31.9,91.0,88.24,91.62,Hiriluk,12,14
+754,person-coribou,people,Coribou,Polish,1,0.07,,58.5,91.0,87.81,87.93,Charlos,12,14
+755,person-cosette,people,Cosette,Polish,1,0,,22.3,91.0,84.22,83.21,Dellinger,12,14
+756,person-cosmo,people,Cosmo,Polish,1,0,,39.0,91.0,76.79,83.62,Bariete,12,14
+757,person-crocus,people,Crocus,Polish,1,0,,47.3,91.0,91.46,90.49,Kozuki Sukiyaki,10,11
+758,person-curlydadan,people,Curly Dadan,Differentiate,1,0,,50.5,91.0,100.0,93.18,Senor Pink,12,14
+759,person-daruma,people,Daruma,Polish,1,0,,36.8,91.0,74.85,83.78,Capone Pez,14,16
+760,person-daruma-overdose,people,Daruma · Energy Steroid overdose,Polish,1,0,,67.0,90.1,70.52,77.18,Sasaki · Triceratops hybrid,6,6
+761,person-dellinger,people,Dellinger,Polish,1,0,,23.1,90.7,84.73,89.13,Lilith,14,16
+762,person-dellinger-fangs,people,Dellinger · Fighting Fish traits,Polish,1,0,,23.1,90.7,81.9,86.14,Lilith,14,16
+763,person-demaloblack,people,Demalo Black,Polish,1,0,,51.4,91.0,83.9,93.54,Senor Pink,12,14
+764,person-denjiro,people,Denjiro,Polish,1,0,,38.7,91.0,82.28,81.32,Koushirou,12,14
+765,person-disco,people,Disco,Polish,1,0,,28.0,91.0,83.76,89.87,Shaka,12,14
+766,person-dogra,people,Dogra,Polish,1,0,,33.5,91.0,73.77,86.89,Porchemy,12,14
+767,person-doll,people,Doll,Differentiate,1,0,,38.5,91.0,97.33,94.71,Basil Hawkins,12,14
+768,person-domino,people,Domino,Polish,1,0,,23.4,91.0,92.43,92.54,Penguin · Doc Q’s disease,11,12
+769,person-donkrieg,people,Don Krieg,Check edge,1,0.1,0,63.7,90.7,86.01,90.2,Vice Admiral Tosa,12,14
+770,person-dosun,people,Dosun,Differentiate,1,0,,70.9,91.0,99.8,78.54,Stansen,14,16
+771,person-dosun-overdose,people,Dosun · Energy Steroid overdose,Polish,1,0,,86.3,90.7,64.52,64.05,Jack,6,6
+772,person-drtsukimi,people,Dr. Tsukimi,Differentiate,1,0,,28.6,91.0,97.25,83.77,Rika,12,14
+773,person-dufeld,people,Du Feld,Differentiate,1,0,,48.9,91.0,95.75,92.31,Curly Dadan,12,14
+774,person-edison,people,Edison,Polish,1,0,,34.6,91.0,67.2,71.43,Spacey,13,15
+775,person-emet,people,Emet,Polish,1,0,,82.4,90.7,72.04,72.04,Topman Warcury,6,6
+776,person-enel,people,Enel,Polish,1,0,,37.1,91.0,67.88,68.03,Cosmo,12,14
+777,person-enel-amaru,people,Enel · Amaru,Polish,1,0,,70.3,91.0,70.7,70.37,Sengoku · Buddha,10,10
+778,person-eris,people,Eris,Differentiate,1,0,,41.2,91.0,98.29,88.11,Doll,12,16
+779,person-estrid,people,Estrid,Polish,1,0,,33.0,91.0,90.83,94.48,Vinsmoke Sora,12,14
+780,person-figarlandshamrock,people,Figarland Shamrock,Differentiate,1,0.07,,56.0,91.0,96.47,90.43,Gol D. Roger,11,13
+781,person-fishertiger,people,Fisher Tiger,Polish,1,0,,39.6,91.0,78.06,89.31,Miss Monday,11,13
+782,person-foxy,people,Foxy,Polish,1,0,,34.1,90.4,73.93,73.93,Rosward,12,14
+783,person-fukaboshi,people,Fukaboshi,Polish,1,0.09,0,59.3,90.7,85.43,85.54,Vinsmoke Judge,12,14
+784,person-fukurou,people,Fukurou,Polish,1,0,,57.7,91.0,86.83,89.93,Pound,13,15
+785,person-fullbody,people,Fullbody,Differentiate,1,0,,54.4,91.0,97.64,91.56,Orlumbus,12,14
+786,person-gaimon,people,Gaimon,Polish,1,0,,53.3,91.0,81.26,80.98,Shepherd Ju Peter · Sandworm,8,10
+787,person-galaxy,people,Galaxy,Polish,1,0,,48.4,90.7,80.06,79.65,Spacey,10,11
+788,person-ganfall,people,Gan Fall,Polish,1,0,,46.2,90.7,74.54,73.69,Yosaku,12,14
+789,person-gedatsu,people,Gedatsu,Polish,1,0,,68.1,90.7,92.71,92.61,S-Bear,13,15
+790,person-genzo,people,Genzo,Polish,1,0,,27.5,91.0,77.37,79.87,Peepley Lulu,12,14
+791,person-gin,people,Gin,Polish,1,0,,39.6,91.0,76.94,81.22,Mjosgard,12,14
+792,person-gladius,people,Gladius,Differentiate,1,0,,30.2,90.7,96.03,91.34,Iceburg,12,14
+793,person-gladius-rupture,people,Gladius · Balloon body,Polish,1,0,,59.9,90.7,81.39,82.05,Tamago · Viscount Hiyoko,13,15
+794,person-gotti,people,Gotti,Polish,1,0,,42.3,91.0,85.66,85.55,Ida,12,14
+795,person-gunko,people,Gunko,Polish,1,0,,23.6,91.0,92.43,94.33,Nojiko,12,14
+796,person-gunko-reversi,people,Gunko · Possessed by Imu,Polish,1,0,,90.1,82.1,65.95,71.41,Rocks D. Xebec · Demonic form,13,15
+797,person-gyogyo,people,Gyogyo,Polish,1,0,,50.0,91.0,90.95,79.84,Uholisia,12,14
+798,person-hakugan,people,Hakugan,Polish,1,0,,43.4,91.0,70.92,86.07,Johnny,11,12
+799,person-hamburg,people,Hamburg,Differentiate,1,0,,50.5,91.0,95.15,82.12,Kuromarimo,12,14
+800,person-hannyabal,people,Hannyabal,Polish,1,0,,71.4,90.4,75.82,76.66,Ohm,13,15
+801,person-harald,people,Harald,Polish,1,0,,58.2,91.0,88.76,88.91,Avalo Pizarro,11,13
+802,person-hibari,people,Hibari,Polish,1,0,,40.4,91.0,88.84,89.95,Izo,12,14
+803,person-higuma,people,Higuma,Polish,1,0,,38.7,91.0,78.25,83.6,Jeet,12,14
+804,person-hildon,people,Hildon,Polish,1,0,,71.2,91.0,75.82,75.83,Hannyabal,14,16
+805,person-hina,people,Hina,Differentiate,1,0,,34.6,91.0,97.33,94.66,Ginny,11,13
+806,person-hiriluk,people,Hiriluk,Polish,1,0,,31.9,91.0,84.66,91.62,Conney,10,11
+807,person-hodyjones,people,Hody Jones,Polish,1,0,,43.4,91.0,82.67,88.28,Masira,12,14
+808,person-hodyjones-overdose,people,Hody Jones · Energy Steroid overdose,Polish,1,0,,63.7,90.4,83.56,80.61,Queen,6,6
+809,person-hogback,people,Hogback,Polish,1,0,,69.8,91.0,86.78,91.59,Boa Marigold,12,14
+810,person-hototogisu,people,Hototogisu,Polish,1,0,,39.8,91.0,86.44,93.46,Tashigi,11,12
+811,person-hyogoro,people,Hyogoro,Polish,1,0,,37.9,90.4,79.38,78.98,Hina,12,13
+812,person-hyogoro-restored,people,Hyogoro · Restored physique,Polish,1,0,,66.5,92.6,82.56,77.76,Tony Tony Chopper · Drum · Pink top hat · Heavy Point,12,12
+813,person-hyouzou,people,Hyouzou,Polish,1,0,,57.1,91.0,56.98,61.18,Vista,12,14
+814,person-hyouzou-overdose,people,Hyouzou · Energy Steroid overdose,Polish,1,0,,90.7,65.7,68.82,47.33,Sweet Pea,6,6
+815,person-ida,people,Ida,Polish,1,0,,43.4,91.0,85.66,85.55,Gotti,12,14
+816,person-ideo,people,Ideo,Polish,1,0,,56.0,91.0,78.13,71.95,Jean Bart,12,14
+817,person-ikarosmuch,people,Ikaros Much,Check edge,1,0.09,0,49.5,90.7,95.05,93.51,Sai,11,13
+818,person-ikarosmuch-overdose,people,Ikaros Much · Energy Steroid overdose,Polish,1,0,,90.1,90.7,67.02,68.53,Tony Tony Chopper · Heavy Point,6,6
+819,person-ipponmatsu,people,Ipponmatsu,Differentiate,1,0,,45.6,91.0,99.05,84.39,Shimotsuki Kozaburo,12,14
+820,person-itomimizu,people,Itomimizu,Polish,1,0,,31.3,91.0,80.09,86.0,Chess,13,15
+821,person-izo,people,Izo,Polish,1,0,,39.6,91.0,84.74,89.95,Hibari,12,14
+822,person-jabra,people,Jabra,Polish,1,0,,36.8,91.0,80.59,82.11,Vergo,12,14
+823,person-jabra-beast,people,Jabra · Wolf,Polish,1,0,,53.8,91.0,71.58,73.11,Yamato · Okuchi-no-Makami,6,6
+824,person-jabra-hybrid,people,Jabra · Wolf hybrid,Polish,1,0,,61.8,90.7,75.1,83.26,X Drake · Allosaurus hybrid,13,13
+825,person-jango,people,Jango,Polish,1,0,,26.9,91.0,87.38,88.14,Sancrin,12,14
+826,person-jeet,people,Jeet,Polish,1,0,,38.7,91.0,92.28,92.38,Bogard,14,16
+827,person-jozu,people,Jozu,Polish,1,0,,69.8,91.0,76.85,77.34,Lao G · Battle Fist,12,14
+828,person-jozu-diamond,people,Jozu · Diamond body,Polish,1,0,,69.8,91.0,76.57,77.05,Lao G · Battle Fist,12,14
+829,person-kalgara,people,Kalgara,Differentiate,1,0.09,,52.7,90.7,95.05,77.03,Dalton,12,14
+830,person-kamakiri,people,Kamakiri,Differentiate,1,0,,64.3,90.4,98.41,83.39,McKinley,13,15
+831,person-kappa,people,Kappa,Polish,1,0,,31.3,91.0,85.19,92.95,Piiman,12,14
+832,person-kawamatsu,people,Kawamatsu,Differentiate,1,0,,52.2,91.0,95.48,93.44,Ochoku,13,15
+833,person-kaya,people,Kaya,Differentiate,1,0,,27.5,91.0,99.87,82.46,Portgas D. Rouge,12,14
+834,person-kiku,people,Kiku,Polish,1,0,,36.3,91.0,81.05,80.74,Baby 5,11,13
+835,person-killingham,people,Killingham,Differentiate,1,0,,50.0,91.0,96.47,85.89,Yorki,12,14
+836,person-killingham-beast,people,Killingham · Kirin,Polish,1,0,,42.3,90.7,58.25,59.32,Otohime,7,7
+837,person-killingham-hybrid,people,Killingham · Kirin hybrid,Polish,1,0,,50.0,90.1,60.63,62.19,Ulti · Pachycephalosaurus hybrid,13,13
+838,person-king,people,King,Check edge,1,0.09,0,59.3,90.7,72.62,75.8,Urouge,13,15
+839,person-king-beast,people,King · Pteranodon,Polish,1,0,,89.6,64.4,67.26,67.1,Dorry · Demonic form,8,8
+840,person-king-hybrid,people,King · Pteranodon hybrid,Polish,1,0,,90.1,73.7,75.99,79.48,Marco · Phoenix hybrid,8,8
+841,person-kingbaum,people,Kingbaum,Polish,1,0,,72.0,91.0,73.91,76.7,Tony Tony Chopper · Drum · Pink top hat · Guard Point,3,3
+842,person-kitton,people,Kitton,Polish,1,0,,44.0,91.0,77.28,77.96,Ninjin,14,16
+843,person-koushirou,people,Koushirou,Polish,1,0,,42.0,91.0,92.32,92.51,Ryuma,11,13
+844,person-koza,people,Koza,Polish,1,0,,40.7,91.0,94.92,94.62,Silvers Rayleigh,11,13
+845,person-kozukihiyori,people,Kozuki Hiyori,Polish,1,0,,22.5,90.7,86.3,86.99,Shinobu · After Green Bull’s attack,12,14
+846,person-kozukisukiyaki,people,Kozuki Sukiyaki,Polish,1,0,,47.0,91.0,91.46,90.49,Crocus,12,14
+847,person-kozukitoki,people,Kozuki Toki,Differentiate,1,0,,26.4,91.0,100.0,88.42,Portgas D. Rouge,12,14
+848,person-kuina,people,Kuina,Polish,1,0,,52.2,91.0,69.49,70.72,Miss Goldenweek,12,14
+849,person-kujaku,people,Kujaku,Polish,1,0,,39.0,91.0,84.74,88.65,Hibari,12,14
+850,person-kumadori,people,Kumadori,Polish,1,0,,47.5,91.0,87.12,87.94,Kanjuro,12,14
+851,person-kumashi,people,Kumashi,Differentiate,1,0,,51.1,91.0,95.75,84.62,Du Feld,11,12
+852,person-kuro,people,Kuro,Differentiate,1,0,,28.0,91.0,100.0,92.8,Chew,12,14
+853,person-kuromarimo,people,Kuromarimo,Polish,1,0,,48.9,91.0,87.58,83.78,Jesus Burgess,12,14
+854,person-kuroobi,people,Kuroobi,Polish,1,0,,45.6,91.0,77.89,77.85,Shoujou,11,13
+855,person-kurozumiorochi,people,Kurozumi Orochi,Polish,1,0,,48.9,91.0,87.8,91.55,Shinobu,12,14
+856,person-kurozumiorochi-orochi,people,Kurozumi Orochi · Eight-headed serpent,Polish,1,0,,90.7,64.1,58.76,59.08,Pekoms · Turtle,3,3
+857,person-kyros,people,Kyros,Check edge,1.01,0.13,0,61.5,91.0,87.84,87.55,Inuarashi,12,14
+858,person-kyros-soldier,people,Kyros · Thunder Soldier,Polish,1,0,,37.4,91.0,63.82,67.04,Nami · Alabasta · Traveler,5,5
+859,person-laffitte,people,Laffitte,Polish,1,0,,61.0,91.0,93.85,93.56,Pell,13,15
+860,person-laffitte-wings,people,Laffitte · Winged form,Polish,1,0,,89.8,64.1,65.07,67.74,Pell · Falcon hybrid,15,17
+861,person-lami,people,Lami,Polish,1,0,,42.6,91.0,85.19,87.64,Chimney,12,14
+862,person-laog,people,Lao G,Polish,1,0,,42.3,91.0,76.6,77.92,Hamburg,12,14
+863,person-laog-battle,people,Lao G · Battle Fist,Polish,1,0,,69.2,91.0,83.56,77.76,Tony Tony Chopper · Drum · Pink top hat · Heavy Point,12,12
+864,person-littleoarsjr,people,Little Oars Jr.,Polish,1,0,,63.2,90.7,83.98,84.37,Babanuki,14,16
+865,person-loki,people,Loki,Polish,1,0,,52.2,90.7,68.56,71.34,Kalgara,12,14
+866,person-loki-beast,people,Loki · Nidhöggr,Polish,1,0,,81.3,90.1,65.95,66.45,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Grizzly Magnum,6,6
+867,person-loki-hybrid,people,Loki · Nidhöggr hybrid,Polish,1,0,,90.1,73.7,63.9,63.11,King · Pteranodon,14,14
+868,person-lola,people,Lola,Polish,1,0,,78.6,91.0,66.73,63.64,Helmeppo,12,14
+869,person-luckyroux,people,Lucky Roux,Polish,1,0,,74.7,91.0,85.46,89.0,Road,14,16
+870,person-machvise,people,Machvise,Polish,1,0,,59.3,91.0,78.43,78.32,Tamago · Viscount Hiyoko,14,16
+871,person-macro,people,Macro,Polish,1,0,,39.6,91.0,92.16,92.38,Mont Blanc Cricket,12,14
+872,person-magellan,people,Magellan,Polish,1,0,,69.2,90.4,72.33,74.17,Monkey D. Luffy · Egghead · SSG · Gear 5 · Dawn Cymbal,13,15
+873,person-magellan-venom,people,Magellan · Venom Demon,Polish,1,0,,62.4,90.4,67.44,68.54,Buchi,14,16
+874,person-magura,people,Magura,Polish,1,0,,39.6,90.7,92.16,92.46,Mont Blanc Cricket,12,14
+875,person-manboshi,people,Manboshi,Polish,1,0.07,,63.7,91.0,73.53,73.25,Neptune,12,14
+876,person-mansherry,people,Mansherry,Polish,1,0,,47.0,91.0,75.04,75.59,Spacey,12,14
+877,person-marguerite,people,Marguerite,Differentiate,1,0,,39.0,91.0,96.34,93.36,Doll,12,14
+878,person-masira,people,Masira,Polish,1,0,,40.7,91.0,90.25,89.59,Mr. 1,14,16
+879,person-mckinley,people,McKinley,Polish,1,0,,66.5,90.7,84.43,83.39,Kamakiri,12,14
+880,person-merry,people,Merry,Polish,1,0,,29.7,90.7,93.56,92.86,Shanba,8,9
+881,person-missdoublefinger,people,Miss Doublefinger,Polish,1,0,,24.2,91.0,91.98,92.77,Sham,12,14
+882,person-missdoublefinger-spike,people,Miss Doublefinger · Spike body,Polish,1,0,,69.2,91.0,58.43,58.02,S-Snake,13,15
+883,person-missgoldenweek,people,Miss Goldenweek,Polish,1,0,,47.8,91.0,70.12,70.91,Mocha,12,14
+884,person-missmerrychristmas,people,Miss Merry Christmas,Differentiate,1,0,,45.6,91.0,98.98,85.64,Du Feld,12,14
+885,person-missmerrychristmas-beast,people,Miss Merry Christmas · Mole,Polish,1.05,-0.12,,74.2,90.7,77.74,82.19,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,6,6
+886,person-missmerrychristmas-hybrid,people,Miss Merry Christmas · Mole hybrid,Polish,1,0,,90.7,90.4,77.43,79.18,Zeus,13,13
+887,person-missmonday,people,Miss Monday,Polish,1,0,,40.7,91.0,90.95,89.31,Fisher Tiger,12,14
+888,person-miyagi,people,Miyagi,Polish,1,0,,31.9,90.7,84.66,92.66,Clover,12,14
+889,person-mocha,people,Mocha,Polish,1,0,,44.0,91.0,74.37,94.59,Chimney,12,14
+890,person-mohji,people,Mohji,Polish,1,0,,49.5,91.0,78.92,80.37,Ochoku,12,14
+891,person-monet,people,Monet,Polish,1,0,,87.4,74.4,58.94,57.8,King · Pteranodon hybrid,7,7
+892,person-monet-snow,people,Monet · Snow body,Polish,1,0,,87.9,76.3,65.19,64.29,Monkey D. Luffy · Onigashima · Captain’s cape · Gear 3 · Grizzly Magnum,7,7
+893,person-montblanccricket,people,Mont Blanc Cricket,Polish,1,0,,39.0,91.0,92.78,92.7,Absalom,12,14
+894,person-morgan,people,Morgan,Polish,1,0,,64.3,91.0,79.47,84.74,X Drake,12,14
+895,person-morgans,people,Morgans,Polish,1,0,,52.7,91.0,76.17,76.17,Jinbe · Onigashima · Infiltration,6,6
+896,person-mothercarmel,people,Mother Carmel,Polish,1,0,,33.0,91.0,81.94,81.08,Clover,12,14
+897,person-mr4,people,Mr. 4,Polish,1,0,,53.8,91.0,86.14,88.59,Kokoro · Walking on land,12,14
+898,person-nako,people,Nako,Differentiate,1,0,,29.7,91.0,96.03,87.51,Clover,12,14
+899,person-napoleon,people,Napoleon,Polish,1,0,,69.5,91.0,57.59,57.47,Tony Tony Chopper · Whole Cake · Forest,3,3
+900,person-napoleon-saber,people,Napoleon · Sword,Polish,1,0,,89.6,41.3,31.22,29.03,Monkey D. Luffy · Gear 5 · Flattened,4,4
+901,person-nezumi,people,Nezumi,Polish,1,0,,44.0,91.0,92.3,92.31,Shu,12,14
+902,person-nicoolvia,people,Nico Olvia,Polish,1,0,,28.0,91.0,78.14,79.24,Banchina,12,14
+903,person-ninjin,people,Ninjin,Polish,1,0,,44.0,91.0,90.55,91.07,Tamanegi,13,15
+904,person-nojiko,people,Nojiko,Polish,1,0,,23.6,91.0,92.62,94.33,Gunko,12,14
+905,person-oars,people,Oars,Polish,1,0,,55.5,90.7,80.62,91.52,Avalo Pizarro,14,16
+906,person-ochoku,people,Ochoku,Differentiate,1,0,,52.7,91.0,97.15,93.44,Kawamatsu,12,14
+907,person-ohm,people,Ohm,Polish,1,0,,66.5,90.7,80.95,84.08,Urouge,13,15
+908,person-oran,people,Oran,Polish,1,0,,30.8,91.0,81.94,81.89,Iceburg,12,14
+909,person-orlumbus,people,Orlumbus,Polish,1,0,,56.0,91.0,94.08,91.56,Fullbody,12,14
+910,person-otohime,people,Otohime,Polish,1,0,,42.9,91.0,67.22,67.95,Vinsmoke Ichiji,8,9
+911,person-outlookiii,people,Outlook III,Polish,1,0,,28.0,91.0,94.81,94.28,Chew,12,14
+912,person-pagaya,people,Pagaya,Polish,1,0,,72.0,90.7,80.76,83.02,Gedatsu,13,15
+913,person-pageone,people,Page One,Differentiate,1,0,,30.2,91.0,95.09,94.94,Kaku,12,14
+914,person-pageone-beast,people,Page One · Spinosaurus,Polish,1,0,,40.1,90.7,72.04,70.81,Queen · Brachiosaurus,6,6
+915,person-pageone-hybrid,people,Page One · Spinosaurus hybrid,Polish,1,0,,61.8,91.0,78.99,78.85,X Drake · Allosaurus hybrid,12,12
+916,person-patty,people,Patty,Polish,1,0,,48.9,91.0,71.14,69.98,Haredas,12,14
+917,person-pearl,people,Pearl,Polish,1,0,,60.4,91.0,74.88,75.22,Tony Tony Chopper · Drum · Pink top hat · Heavy Point,12,14
+918,person-pekkori,people,Pekkori,Polish,1,0,,50.8,91.0,93.79,94.01,Thalassa Lucas,12,14
+919,person-pickles,people,Pickles,Polish,1,0,,56.6,91.0,87.58,93.43,Hack,14,16
+920,person-piiman,people,Piiman,Polish,1,0,,30.5,91.0,92.94,92.95,Kappa,13,15
+921,person-porche,people,Porche,Polish,1,0,,33.0,91.0,73.78,73.85,Baby 5,12,14
+922,person-porchemy,people,Porchemy,Polish,1,0,,32.4,91.0,81.3,86.89,Dogra,12,14
+923,person-portgasdrouge,people,Portgas D. Rouge,Differentiate,1,0,,23.9,91.0,100.0,91.16,Stussy,12,14
+924,person-pound,people,Pound,Differentiate,1,0,,59.9,91.0,100.0,89.93,Fukurou,12,14
+925,person-princegrus,people,Prince Grus,Differentiate,1,0,,58.2,91.0,96.38,85.89,Sweet Pea,13,17
+926,person-prometheus,people,Prometheus,Polish,1,0,,79.1,95.2,73.26,76.32,Tony Tony Chopper · Drum · Pink top hat · Guard Point,4,4
+927,person-prometheus-blaze,people,Prometheus · Enlarged blaze,Polish,1,0,,79.1,95.2,79.71,81.44,Tony Tony Chopper · Drum · Pink top hat · Guard Point,4,4
+928,person-pythagoras,people,Pythagoras,Polish,1,0,,48.9,91.0,89.03,85.86,Du Feld,11,13
+929,person-queen,people,Queen,Polish,1,0,,67.0,91.0,78.61,84.26,Pound,12,14
+930,person-queen-beast,people,Queen · Brachiosaurus,Polish,1,0,,41.8,91.0,72.68,75.38,Monkey D. Luffy · Alabasta · Desert cloak,8,8
+931,person-queen-hybrid,people,Queen · Brachiosaurus hybrid,Polish,1,0,,58.0,91.0,73.36,72.09,Wadatsumi,12,12
+932,person-raki,people,Raki,Polish,1,0,,64.3,90.7,81.83,81.73,Conis,13,15
+933,person-rika,people,Rika,Polish,1,0,,29.7,91.0,82.51,85.4,Tama,14,16
+934,person-ripley,people,Ripley,Polish,1,0,,61.0,90.7,83.98,84.04,Little Oars Jr.,12,14
+935,person-ririka,people,Ririka,Differentiate,1,0,,27.2,91.0,97.36,79.71,Banchina,12,14
+936,person-road,people,Road,Polish,1,0.09,0,76.1,91.0,86.12,89.0,Lucky Roux,12,14
+937,person-roji,people,Roji,Polish,1,0,,23.6,91.0,89.64,89.86,Makino,12,14
+938,person-ryuboshi,people,Ryuboshi,Polish,1,0,,46.7,90.7,64.63,64.68,Shyarly,12,14
+939,person-ryuma,people,Ryuma,Polish,1,0,,42.9,91.0,92.32,92.51,Koushirou,12,14
+940,person-sbear,people,S-Bear,Polish,1,0,,68.1,90.7,92.41,92.61,Gedatsu,11,12
+941,person-shawk,people,S-Hawk,Polish,1,0,,81.3,91.0,88.59,88.89,S-Snake,13,15
+942,person-sshark,people,S-Shark,Polish,1,0,,68.1,90.7,92.71,92.48,Urouge,14,16
+943,person-ssnake,people,S-Snake,Polish,1,0,,81.0,91.0,88.59,88.89,S-Hawk,13,15
+944,person-sadi,people,Sadi,Polish,1,0,,34.1,91.0,70.18,71.76,Porche,12,14
+945,person-saintjalmack,people,Saint Jalmack,Differentiate,1,0,,55.5,90.7,95.09,81.28,Coribou,12,14
+946,person-saldeath,people,Saldeath,Polish,1,0,,53.3,90.7,67.97,67.69,Leo,11,13
+947,person-sancrin,people,Sancrin,Polish,1,0,,28.0,91.0,87.38,88.14,Jango,12,14
+948,person-sanjuanwolf,people,Sanjuan Wolf,Polish,1,0,,63.2,91.0,82.83,85.33,Pound,14,16
+949,person-sanjuanwolf-colossus,people,Sanjuan Wolf · Giant form,Polish,1,0,,87.9,90.7,74.03,78.05,Wadatsumi · Inflated form,13,15
+950,person-sarfunkel,people,Sarfunkel,Polish,1,0,,40.7,91.0,77.88,80.01,Aruyutayan V,12,14
+951,person-sarquiss,people,Sarquiss,Polish,1,0,,30.8,91.0,74.53,80.87,Dogra,12,14
+952,person-sasaki,people,Sasaki,Polish,1,0.09,,53.0,90.7,81.67,82.44,Ochoku,12,14
+953,person-sasaki-beast,people,Sasaki · Triceratops,Polish,1,0,,54.9,91.0,80.73,79.16,Dalton · Bison,8,8
+954,person-sasaki-hybrid,people,Sasaki · Triceratops hybrid,Polish,1,0,,63.2,91.0,78.47,77.18,Daruma · Energy Steroid overdose,12,12
+955,person-satori,people,Satori,Polish,1,0,,85.7,90.7,71.94,71.87,Franky · Onigashima · Beasts Pirates disguise,15,17
+956,person-scarlett,people,Scarlett,Polish,1,0,,23.1,91.0,88.09,88.31,Shinobu · After Green Bull’s attack,12,14
+957,person-senorpink,people,Senor Pink,Polish,1,0,,51.1,91.0,93.63,93.54,Demalo Black,12,14
+958,person-shaka,people,Shaka,Polish,1,0,,27.5,91.0,79.98,89.87,Disco,10,11
+959,person-shalria,people,Shalria,Polish,1,0,,22.5,90.7,91.98,87.43,Alpha,12,14
+960,person-sham,people,Sham,Polish,1,0,,23.6,90.7,91.69,93.23,Gunko,13,15
+961,person-shanba,people,Shanba,Polish,1,0,,29.7,90.7,92.64,92.86,Merry,12,14
+962,person-sheepshead,people,Sheepshead,Polish,1,0,,38.5,90.7,86.99,91.49,Atlas,12,14
+963,person-sheepshead-ram,people,Sheepshead · Sheep horns,Polish,1,0,,73.6,90.7,73.0,76.27,Atlas,13,15
+964,person-shimotsukikozaburo,people,Shimotsuki Kozaburo,Differentiate,1,0,,48.4,91.0,99.05,86.35,Kanjuro,12,14
+965,person-shimotsukiyasuie,people,Shimotsuki Yasuie,Polish,1,0,,41.8,91.0,92.62,92.83,Vinsmoke Ichiji,12,14
+966,person-shinobu,people,Shinobu,Polish,1,0,,50.5,91.0,87.8,91.55,Kurozumi Orochi,13,15
+967,person-shinobu-drained,people,Shinobu · After Green Bull’s attack,Polish,1,0,,24.2,91.0,87.59,89.47,Stussy,11,13
+968,person-shoujou,people,Shoujou,Polish,1,0,,40.7,91.0,92.01,88.92,Masira,10,12
+969,person-shu,people,Shu,Differentiate,1,0,,45.1,91.0,95.52,92.41,Buggy,13,15
+970,person-shura,people,Shura,Differentiate,1,0,,66.2,90.7,98.41,84.39,Urouge,13,15
+971,person-shyarly,people,Shyarly,Polish,1,0,,48.6,91.0,63.81,65.55,Viola,12,14
+972,person-sind,people,Sind,Polish,1,0,,35.7,91.0,92.94,74.85,Kappa,12,14
+973,person-smiley,people,Smiley,Polish,1,0,,86.3,90.7,85.07,88.34,Monkey D. Luffy · Egghead · SSG · Gear 5 · Nika Silhouette,5,5
+974,person-smiley-axolotl,people,Smiley · Axolotl,Reframe,1.55,0.03,0,90.4,66.7,63.72,63.23,Pekoms · Turtle,6,7
+975,person-sommers,people,Sommers,Polish,1,0,,54.9,91.0,71.74,71.19,Mont Blanc Cricket,12,14
+976,person-spacey,people,Spacey,Polish,1,0,,34.6,91.0,80.06,79.65,Galaxy,12,14
+977,person-spandine,people,Spandine,Differentiate,1,0,,30.2,91.0,99.87,88.77,Shachi,12,14
+978,person-squard,people,Squard,Differentiate,1,0.07,,54.4,91.0,97.15,86.26,Ochoku,12,14
+979,person-stansen,people,Stansen,Check edge,1,0,0,67.6,91.0,96.51,78.54,Dosun,12,14
+980,person-stelly,people,Stelly,Differentiate,1,0,,40.7,91.0,96.36,91.41,Ramen,12,14
+981,person-sugar,people,Sugar,Polish,1,0,,50.8,91.0,77.97,84.12,Capone Pez,12,14
+982,person-sweetpea,people,Sweet Pea,Polish,1,0,,64.3,91.0,90.4,88.27,Bluejam,14,18
+983,person-tama,people,Tama,Polish,1,0,,29.7,91.0,80.62,85.4,Rika,12,14
+984,person-tamanegi,people,Tamanegi,Polish,1,0,,43.4,91.0,90.55,91.07,Ninjin,14,16
+985,person-toko,people,Toko,Polish,1,0,,43.4,91.0,77.4,76.5,Tama,13,15
+986,person-tom,people,Tom,Polish,1,0,,49.5,90.7,90.16,87.31,Senor Pink,12,14
+987,person-tonjit,people,Tonjit,Polish,1,0,,34.6,91.0,94.59,91.88,Woop Slap,12,14
+988,person-toto,people,Toto,Polish,1,0,,29.1,91.0,94.73,82.53,Nako,12,14
+989,person-tristan,people,Tristan,Polish,1,0,,23.1,90.7,81.44,81.81,Koala,12,14
+990,person-uholisia,people,Uholisia,Polish,1,0,,51.6,91.0,94.59,94.63,Charlotte Chiffon,12,14
+991,person-ulti,people,Ulti,Polish,1,0,,31.9,90.7,91.98,91.98,Carrot,12,14
+992,person-ulti-beast,people,Ulti · Pachycephalosaurus,Polish,1,0,,53.3,90.7,75.54,76.78,X Drake · Allosaurus,7,7
+993,person-ulti-hybrid,people,Ulti · Pachycephalosaurus hybrid,Polish,1,0,,52.2,90.7,66.1,64.91,Kaku · Awakened giraffe,14,14
+994,person-urouge,people,Urouge,Polish,1,0,,68.1,90.7,77.26,92.48,S-Shark,13,15
+995,person-urouge-karma,people,Urouge · Enlarged form,Polish,1,0,,72.0,89.7,74.21,74.21,Hyogoro · Restored physique,13,13
+996,person-vanderdeckenix,people,Vander Decken IX,Polish,1,0,,37.4,91.0,75.27,75.55,Gin,12,14
+997,person-vascoshot,people,Vasco Shot,Polish,1,0,,52.7,91.0,83.9,92.27,Kokoro · Walking on land,12,14
+998,person-verygood,people,Very Good,Polish,1,0,,57.7,91.0,90.22,88.88,Fullbody,14,16
+999,person-verygood-berry,people,Very Good · Berry spheres,Polish,1,0,,56.6,90.4,46.66,46.46,Bluejam,14,16
+1000,person-viceadmiraltosa,people,Vice Admiral Tosa,Polish,1,0,,64.3,91.0,94.34,92.42,Bluejam,12,14
+1001,person-vinsmokesora,people,Vinsmoke Sora,Differentiate,1,0,,33.0,91.0,97.37,94.48,Estrid,12,14
+1002,person-vista,people,Vista,Polish,1,0,,63.2,91.0,67.97,68.02,Kin’emon,12,14
+1003,person-wadatsumi,people,Wadatsumi,Polish,1,0,,59.3,91.0,86.14,89.47,Fukurou,14,16
+1004,person-wadatsumi-inflate,people,Wadatsumi · Inflated form,Polish,1,0,,87.4,91.0,81.09,81.43,Topman Warcury,14,16
+1005,person-whoswho,people,Who’s-Who,Polish,1,0,,50.0,90.7,89.1,87.94,Sicilian,12,14
+1006,person-whoswho-beast,people,Who’s-Who · Saber-toothed cat,Polish,1,0,,62.6,91.0,71.58,66.55,Jabra · Wolf,7,7
+1007,person-whoswho-hybrid,people,Who’s-Who · Saber-toothed cat hybrid,Polish,1,0,,64.3,91.0,73.89,75.27,Tony Tony Chopper · Heavy Point,12,12
+1008,person-wyper,people,Wyper,Polish,1,0,,62.1,90.7,78.94,78.54,Shura,13,15
+1009,person-yamato,people,Yamato,Check edge,1,0.13,0,44.0,91.0,64.58,61.55,Shimotsuki Kozaburo,13,15
+1010,person-yamato-beast,people,Yamato · Okuchi-no-Makami,Polish,1,0,,65.9,91.0,70.15,73.11,Jabra · Wolf,7,7
+1011,person-yamato-hybrid,people,Yamato · Okuchi-no-Makami hybrid,Polish,1,0,,57.4,90.4,58.18,57.41,Machvise,14,14
+1012,person-york,people,York,Polish,1,0,,24.2,91.0,89.16,89.94,Makino,12,14
+1013,person-yorki,people,Yorki,Polish,1,0,,47.8,91.0,87.87,87.39,Riku Doldo III,12,14
+1014,person-zeff,people,Zeff,Polish,1,0,,30.8,91.0,81.62,87.22,Hiriluk,14,16
+1015,person-zeo,people,Zeo,Polish,1,0,,47.8,91.0,72.86,73.74,Who’s-Who,13,15
+1016,person-zeo-overdose,people,Zeo · Energy Steroid overdose,Polish,1,0,,73.1,89.4,70.87,66.47,Tony Tony Chopper · Onigashima · Samurai · Monster Point,7,7
+1017,person-zeus,people,Zeus,Polish,1,0,,89.0,91.0,85.07,85.42,Smiley,4,4
+1018,person-zeus-storm,people,Zeus · Thundercloud,Polish,1,0,,89.0,95.5,80.58,84.48,Smiley,4,4
+1019,person-jerry,people,Jerry,Differentiate,1,0,,27.5,91.0,100.0,81.22,Rob Lucci,12,14
+1020,person-terrygilteo,people,Terry Gilteo,Differentiate,1,0,,28.0,91.0,99.21,92.17,Shachi,12,14
+1021,ship-going-merry,ships,Going Merry,Polish,1.04,0.03,,86.3,91.0,82.11,82.11,Thousand Sunny,,
+1022,ship-thousand-sunny,ships,Thousand Sunny,Polish,1.06,0.03,,88.5,91.0,82.11,82.11,Going Merry,,
+1023,ship-moby-dick,ships,Moby Dick,Polish,1,0,,67.6,91.0,80.55,80.55,Marine Battleship,,
+1024,ship-polar-tang,ships,Polar Tang,Reframe,1.14,-0.01,0,90.7,82.7,72.67,72.67,Pluton,,
+1025,ship-red-force,ships,Red Force,Polish,1,0,,73.6,91.0,89.18,89.18,Jewelry Margherita,,
+1026,ship-coffin-boat,ships,Coffin Boat,Polish,1.01,0.01,,76.9,91.0,54.48,54.48,Victoria Punk,,
+1027,ship-maxim,ships,Maxim,Check edge,1.08,-0.02,0,90.7,91.0,70.8,70.8,Pluton,,
+1028,ship-queen-mama-chanter,ships,Queen Mama Chanter,Polish,1,0,,65.9,91.0,79.01,79.01,Hanjomaru,,
+1029,ship-big-top,ships,Big Top,Polish,1,0,,70.9,91.0,89.48,89.48,Jewelry Margherita,,
+1030,ship-bezan-black,ships,Bezan Black,Polish,1.01,-0.01,,75.8,91.0,81.94,81.94,Big Top,,
+1031,ship-dreadnaught-sabre,ships,Dreadnaught Sabre,Polish,1.01,-0.01,,77.5,91.0,88.72,88.72,Flying Dutchman,,
+1032,ship-mini-merry-ii,ships,Mini-Merry II,Reframe,1.13,0.01,0,90.7,63.5,63.11,63.11,Pluton,,
+1033,ship-perfume-yuda,ships,Perfume Yuda,Polish,1,0,,86.3,91.0,73.94,73.94,Stay Tune,,
+1034,ship-jewelry-margherita,ships,Jewelry Margherita,Polish,1,0,,72.0,91.0,89.48,89.48,Big Top,,
+1035,ship-flying-dutchman,ships,Flying Dutchman,Polish,1,0,,78.0,91.0,88.72,88.72,Dreadnaught Sabre,,
+1036,ship-noah,ships,Noah,Polish,1,0,,90.7,77.6,71.76,71.76,Pluton,,
+1037,ship-mammoth,ships,Mammoth,Polish,1,0,,73.6,91.0,75.09,75.09,Moby Dick,,
+1038,ship-nostra-castello,ships,Nostra Castello,Polish,1.01,0.01,,72.0,91.0,71.52,71.52,Thriller Bark,,
+1039,ship-great-eirik,ships,Great Eirik,Reframe,1.18,0.01,0,90.7,82.1,59.65,59.73,Polar Tang,,
+1040,ship-victoria-punk,ships,Victoria Punk,Polish,1,0,,76.9,91.0,83.11,83.11,Red Force,,
+1041,ship-baratie,ships,Baratie,Polish,1.04,0,,85.7,91.0,65.34,65.34,Polar Tang,,
+1042,ship-thriller-bark,ships,Thriller Bark,Polish,1,0,,66.5,91.0,71.52,71.52,Nostra Castello,,
+1043,ship-st-briss,ships,St. Briss,Polish,1,0,,73.6,91.0,88.44,88.44,Oro Jackson,,
+1044,ship-oro-jackson,ships,Oro Jackson,Polish,1,0,,72.5,91.0,88.44,88.44,St. Briss,,
+1045,ship-numancia-flamingo,ships,Numancia Flamingo,Polish,1,0,,74.7,91.0,87.48,87.48,Red Force,,
+1046,ship-saber-of-xebec,ships,Saber of Xebec,Polish,1,0,,78.0,91.0,78.03,78.03,Liberal Hind,,
+1047,ship-liberal-hind,ships,Liberal Hind,Polish,1,0,,64.8,91.0,94.56,94.56,Marine Battleship,,
+1048,ship-grudge-dolph,ships,Grudge Dolph,Polish,1,0,,71.2,91.0,78.78,78.78,Victoria Punk,,
+1049,ship-stay-tune,ships,Stay Tune,Polish,1,0,,83.5,91.0,73.94,73.94,Perfume Yuda,,
+1050,ship-hanjomaru,ships,Hanjomaru,Polish,1,0,,69.0,91.0,85.0,85.0,Big Top,,
+1051,ship-marine-battleship,ships,Marine Battleship,Polish,1,0,,65.9,91.0,94.56,94.56,Liberal Hind,,
+1052,ship-pluton,ships,Pluton,Reframe,1.11,-0.02,0,90.7,84.0,72.67,72.67,Polar Tang,,
+1053,animal-striped,animals,Striped Sea King,Polish,1,0,,90.7,75.6,83.44,83.37,Hooded Sea King,,
+1054,animal-whiskered,animals,Whiskered Sea King,Polish,1,0,,90.7,81.4,74.65,74.64,Hooded Sea King,,
+1055,animal-hooded,animals,Hooded Sea King,Polish,1,0,,90.7,76.9,83.44,83.37,Striped Sea King,,
+1056,animal-spiked,animals,Spiked Sea King,Polish,1,0,,90.7,51.0,82.83,82.83,Island Whales,,
+1057,animal-cat,animals,Sea Cat,Polish,1,0,,90.7,56.1,79.71,79.76,Island Whales,,
+1058,animal-whale,animals,Island Whales,Polish,1,0,,90.7,51.9,82.83,82.83,Spiked Sea King,,
+1059,animal-fish,animals,Fighting Fish,Polish,1,0,,90.7,47.8,82.05,82.05,Spiked Sea King,,
+1060,animal-bacura,animals,Bacura,Polish,1,0,,39.6,90.7,78.16,80.13,Yokozuna,6,6
+1061,animal-biblo,animals,Biblo,Polish,1,0,,52.2,90.7,85.57,93.33,Mr. 13,6,6
+1062,animal-cerberus,animals,Cerberus,Polish,1,0,,90.7,62.8,60.9,61.27,Laboon,12,12
+1063,animal-chouchou,animals,Chouchou,Polish,1,0,,57.7,91.0,77.97,93.35,Lassoo,6,6
+1064,animal-funkfreed,animals,Funkfreed,Polish,1,0,,57.7,91.0,80.96,82.78,Richie,6,6
+1065,animal-funkfreed-sword,animals,Funkfreed · Sword form,Polish,1,0,,19.8,90.4,27.61,26.59,Shelly,3,3
+1066,animal-gonbe,animals,Gonbe,Polish,1,0,,40.7,91.0,66.48,66.67,Hattori,8,8
+1067,animal-hattori,animals,Hattori,Polish,1,0,,46.2,91.0,87.27,84.62,Yokozuna,7,7
+1068,animal-karoo,animals,Karoo,Polish,1,0,,33.5,91.0,67.99,67.29,Momoo,7,7
+1069,animal-laboon,animals,Laboon,Polish,1,0,,90.7,69.9,79.8,82.97,Megalo,6,6
+1070,animal-lassoo,animals,Lassoo,Differentiate,1,0,,68.7,91.0,100.0,93.35,Chouchou,6,6
+1071,animal-lassoo-gun,animals,Lassoo · Gun form,Polish,1,0,,39.0,91.0,64.7,63.96,Hattori,3,3
+1072,animal-lordofthecoast,animals,Lord of the Coast,Polish,1,0,,81.3,90.7,94.59,94.99,Salome,6,6
+1073,animal-megalo,animals,Megalo,Polish,1.03,-0.02,,90.7,77.2,79.82,82.97,Laboon,6,6
+1074,animal-missfriday,animals,Miss Friday,Polish,1,0,,61.5,91.0,91.09,91.09,Biblo,7,7
+1075,animal-momoo,animals,Momoo,Polish,1,0,,35.7,90.7,78.16,74.31,Pierre,6,6
+1076,animal-mr13,animals,Mr. 13,Polish,1,0,,49.2,91.0,91.09,93.33,Biblo,6,6
+1077,animal-nola,animals,Nola,Polish,1,0,,90.4,91.0,80.86,80.86,Salome,6,6
+1078,animal-pappag,animals,Pappag,Polish,1,0,,81.9,91.0,67.51,67.51,Megalo,3,3
+1079,animal-pierre,animals,Pierre,Polish,1,0,,44.5,91.0,75.55,76.52,Bacura,6,6
+1080,animal-pierre-bird,animals,Pierre · Bird,Polish,1,0,,89.6,56.1,65.19,50.19,Stronger · Pegasus,7,11
+1081,animal-pierre-horse,animals,Pierre · Horse,Polish,1,0,,25.3,91.0,88.37,88.37,Stronger,7,7
+1082,animal-richie,animals,Richie,Polish,1,0,,52.2,91.0,82.45,82.78,Funkfreed,8,8
+1083,animal-salome,animals,Salome,Polish,1,0,,82.1,91.0,94.59,94.99,Lord of the Coast,6,6
+1084,animal-shelly,animals,Shelly,Polish,1,0,,19.8,90.7,66.01,72.82,Zunesha,7,7
+1085,animal-stronger,animals,Stronger,Polish,1,0,,24.7,91.0,88.37,88.37,Pierre · Horse,7,7
+1086,animal-stronger-pegasus,animals,Stronger · Pegasus,Polish,1,0,,90.1,62.2,65.19,50.19,Pierre · Bird,8,8
+1087,animal-tararan,animals,Tararan,Polish,1.04,-0.03,,90.7,35.9,38.95,38.95,Stronger · Pegasus,4,4
+1088,animal-taroimo,animals,Taroimo,Differentiate,1,0,,72.5,91.0,100.0,80.24,Chouchou,7,7
+1089,animal-yokozuna,animals,Yokozuna,Polish,1,0,,45.1,91.0,85.62,84.62,Hattori,8,8
+1090,animal-zunesha,animals,Zunesha,Polish,1,0,,25.3,91.0,63.27,72.82,Shelly,8,8
+1091,0,places,Foosha Village,Polish,1,0,,90.7,84.6,87.15,87.29,Shells Town,,
+1092,1,places,Shells Town,Polish,1,0,,90.7,83.0,87.15,87.29,Foosha Village,,
+1093,2,places,Orange Town,Polish,1,0,,90.7,67.9,90.06,89.83,Lodestar Island,,
+1094,3,places,Island of Rare Animals,Polish,1,0,,90.7,71.2,89.09,90.05,Syrup Village,,
+1095,4,places,Syrup Village,Polish,1,0,,90.7,68.9,88.26,90.05,Island of Rare Animals,,
+1096,5,places,Baratie,Polish,1,0,,90.7,81.7,78.37,79.09,Shells Town,,
+1097,6,places,Arlong Park,Polish,1,0,,86.8,91.0,86.81,86.73,Shells Town,,
+1098,7,places,Loguetown,Polish,1,0,,90.7,67.9,91.02,87.22,Syrup Village,,
+1099,8,places,Reverse Mountain,Polish,1,0,,60.4,90.7,75.26,64.65,Zou,,
+1100,9,places,Twin Cape,Polish,1,0,,67.0,91.0,77.69,75.77,Fish-Man Island,,
+1101,10,places,Whisky Peak,Polish,1,0,,90.7,85.9,88.94,88.89,Little Garden,,
+1102,11,places,Little Garden,Polish,1,0,,90.7,86.5,88.94,88.89,Whisky Peak,,
+1103,12,places,Drum Island,Polish,1,0,,77.5,91.0,84.63,82.98,Kano Country,,
+1104,13,places,Alabasta,Polish,1,0,,90.7,64.1,89.11,86.12,Rubeck Island,,
+1105,14,places,Jaya,Polish,1,0,,90.7,67.9,80.71,80.76,Shimotsuki Village,,
+1106,15,places,Skypiea,Polish,1,0,,90.7,90.4,80.23,82.01,Weatheria,,
+1107,16,places,Long Ring Long Land,Polish,1,0,,90.7,81.4,53.49,53.31,Weatheria,,
+1108,17,places,Water 7,Polish,1,0,,85.7,90.7,87.64,84.49,Ilusia Kingdom,,
+1109,18,places,Enies Lobby,Polish,1,0,,66.5,91.0,65.94,77.57,Kano Country,,
+1110,20,places,Thriller Bark,Polish,1,0,,67.0,91.0,77.91,79.32,Elbaf,,
+1111,21,places,Sabaody Archipelago,Polish,1,0,,80.8,91.0,82.74,86.28,Ohara,,
+1112,22,places,Amazon Lily,Polish,1,0,,90.7,85.3,87.64,84.09,Water 7,,
+1113,23,places,Impel Down,Polish,1,0,,52.7,91.0,82.54,73.45,Torino Kingdom,,
+1114,24,places,Marineford,Polish,1,0,,84.1,90.7,80.47,79.57,Weatheria,,
+1115,25,places,Rusukaina,Polish,1,0,,90.7,78.2,88.41,87.93,Namakura Island,,
+1116,27,places,Fish-Man Island,Polish,1,0,,72.0,74.4,74.03,75.77,Twin Cape,,
+1117,28,places,Punk Hazard,Polish,1,0,,90.7,77.6,68.85,80.31,Dawn Island,,
+1118,29,places,Dressrosa,Polish,1,0,,83.0,91.0,87.55,83.26,Mary Geoise,,
+1119,30,places,Zou,Polish,1,0,,49.5,91.0,74.25,68.77,Impel Down,,
+1120,31,places,Whole Cake Island,Polish,1,0,,90.7,89.1,85.25,84.49,Shells Town,,
+1121,32,places,Wano Country,Polish,1,0,,82.4,91.0,87.55,85.75,Arlong Park,,
+1122,33,places,Egghead,Polish,1,0,,81.3,91.0,86.2,82.69,Sabaody Archipelago,,
+1123,34,places,Elbaf,Polish,1,0,,66.5,91.0,89.62,79.32,Thriller Bark,,
+1124,35,places,Ohara,Polish,1,0,,89.3,91.0,89.62,86.74,Momoiro Island,,
+1125,36,places,Germa Kingdom,Polish,1,0,,62.6,91.0,70.94,75.37,Fish-Man Island,,
+1126,37,places,Flevance,Polish,1,0,,90.7,77.6,88.9,86.51,Island of Rare Animals,,
+1127,38,places,Lvneel,Polish,1,0,,83.0,91.0,82.85,81.16,Mary Geoise,,
+1128,39,places,Spider Miles,Polish,1,0,,86.8,91.0,81.63,83.22,Arlong Park,,
+1129,40,places,Minion Island,Polish,1,0,,90.7,80.1,91.02,87.64,Toroa,,
+1130,41,places,Swallow Island,Polish,1,0,,86.3,91.0,80.08,76.45,Ohara,,
+1131,42,places,Rubeck Island,Polish,1,0,,90.7,62.2,84.21,86.12,Alabasta,,
+1132,43,places,Ilusia Kingdom,Polish,1,0,,88.5,91.0,84.4,84.49,Water 7,,
+1133,44,places,Kano Country,Polish,1,0,,76.4,90.7,82.53,82.98,Drum Island,,
+1134,45,places,Toroa,Polish,1,0,,90.7,79.5,87.7,87.64,Minion Island,,
+1135,46,places,God Valley,Polish,1,0,,80.2,91.0,84.63,80.15,Drum Island,,
+1136,47,places,Baterilla,Polish,1,0,,90.7,56.7,84.37,85.46,Alabasta,,
+1137,48,places,Torino Kingdom,Polish,1,0,,63.7,91.0,71.68,73.45,Impel Down,,
+1138,49,places,Sorbet Kingdom,Polish,1,0,,86.3,91.0,84.59,84.12,Water 7,,
+1139,50,places,Centaurea,Polish,1,0,,90.7,82.7,83.26,83.95,Water 7,,
+1140,51,places,Karate Island,Polish,1,0,,90.7,63.5,89.11,87.4,Shimotsuki Village,,
+1141,52,places,Briss Kingdom,Polish,1,0,,86.3,91.0,83.46,83.46,Ilusia Kingdom,,
+1142,53,places,Shimotsuki Village,Polish,1,0,,90.7,59.0,87.4,87.4,Karate Island,,
+1143,54,places,Tequila Wolf,Polish,1,0,,90.7,52.6,56.57,56.86,Baterilla,,
+1144,55,places,Dawn Island,Polish,1,0,,90.7,69.2,88.57,86.91,Karate Island,,
+1145,56,places,Kuraigana Island,Polish,1,0,,90.7,84.9,83.4,82.99,Ilusia Kingdom,,
+1146,57,places,Boin Archipelago,Polish,1,0,,90.7,73.1,72.96,70.59,Orange Town,,
+1147,58,places,Karakuri Island,Polish,1,0,,90.7,89.1,80.49,82.36,Whole Cake Island,,
+1148,59,places,Momoiro Island,Polish,1,0,,88.5,91.0,88.18,86.74,Ohara,,
+1149,60,places,Namakura Island,Polish,1,0,,90.7,75.0,88.41,87.93,Rusukaina,,
+1150,61,places,Weatheria,Polish,1,0,,90.7,84.9,84.54,84.54,Namakura Island,,
+1151,62,places,Mary Geoise,Polish,1,0,,80.8,91.0,85.65,85.6,Wano Country,,
+1152,63,places,Hachinosu,Polish,1,0,,90.7,85.9,87.76,87.76,Winner Island,,
+1153,64,places,Lodestar Island,Polish,1,0,,90.7,64.7,90.06,89.83,Orange Town,,
+1154,65,places,Winner Island,Polish,1,0,,90.7,86.5,87.76,87.76,Hachinosu,,
+1155,fruit-zushi-zushi-no-mi,fruits,Zushi Zushi no Mi,Differentiate,1.03,0.04,,78.0,91.0,100.0,89.28,Kuri Kuri no Mi,,
+1156,fruit-bara-bara-no-mi,fruits,Bara Bara no Mi,Polish,1,0,,51.1,91.0,89.38,89.38,Yami Yami no Mi,,
+1157,fruit-sube-sube-no-mi,fruits,Sube Sube no Mi,Polish,1,0,,69.8,91.0,84.4,84.4,Moku Moku no Mi,,
+1158,fruit-bomu-bomu-no-mi,fruits,Bomu Bomu no Mi,Polish,1,0,,59.9,90.7,84.33,84.33,Baku Baku no Mi,,
+1159,fruit-kiro-kiro-no-mi,fruits,Kiro Kiro no Mi,Polish,1,0,,56.0,91.0,79.73,79.73,Bomu Bomu no Mi,,
+1160,fruit-hana-hana-no-mi,fruits,Hana Hana no Mi,Polish,1,0,,63.2,90.7,90.15,90.15,Nikyu Nikyu no Mi,,
+1161,fruit-doru-doru-no-mi,fruits,Doru Doru no Mi,Polish,1,0,,51.1,90.7,78.38,78.38,Gura Gura no Mi,,
+1162,fruit-baku-baku-no-mi,fruits,Baku Baku no Mi,Polish,1,0,,59.3,91.0,94.39,94.39,Nikyu Nikyu no Mi,,
+1163,fruit-mane-mane-no-mi,fruits,Mane Mane no Mi,Polish,1,0,,67.0,91.0,67.66,67.66,Elephant SMILE,,
+1164,fruit-supa-supa-no-mi,fruits,Supa Supa no Mi,Polish,1,0.03,,89.0,91.0,68.8,68.8,Ushi Ushi no Mi · Giraffe,,
+1165,fruit-toge-toge-no-mi,fruits,Toge Toge no Mi,Differentiate,1,0,,89.6,90.4,99.22,89.44,Fuku Fuku no Mi,,
+1166,fruit-ori-ori-no-mi,fruits,Ori Ori no Mi,Differentiate,1.03,-0.01,,90.4,84.6,99.57,90.44,Bata Bata no Mi,,
+1167,fruit-bane-bane-no-mi,fruits,Bane Bane no Mi,Differentiate,1.01,0.02,,64.3,91.0,100.0,88.96,Iku Iku no Mi,,
+1168,fruit-noro-noro-no-mi,fruits,Noro Noro no Mi,Differentiate,1.02,0.03,,67.0,91.0,100.0,92.81,Aro Aro no Mi,,
+1169,fruit-doa-doa-no-mi,fruits,Doa Doa no Mi,Differentiate,1.03,0.05,,62.6,91.0,100.0,90.32,Pika Pika no Mi,,
+1170,fruit-awa-awa-no-mi,fruits,Awa Awa no Mi,Polish,1,0,,75.8,91.0,56.06,57.34,Susu Susu no Mi,,
+1171,fruit-beri-beri-no-mi,fruits,Beri Beri no Mi,Differentiate,1.03,0.04,,76.9,91.0,100.0,92.43,Pero Pero no Mi,,
+1172,fruit-sabi-sabi-no-mi,fruits,Sabi Sabi no Mi,Differentiate,1,0.03,,63.2,91.0,99.25,92.62,Iba Iba no Mi,,
+1173,fruit-shari-shari-no-mi,fruits,Shari Shari no Mi,Differentiate,1.02,0.04,,77.5,91.0,99.35,88.71,Shima Shima no Mi,,
+1174,fruit-yomi-yomi-no-mi,fruits,Yomi Yomi no Mi,Polish,1,0,,56.0,90.7,82.88,83.09,Riki Riki no Mi,,
+1175,fruit-kage-kage-no-mi,fruits,Kage Kage no Mi,Polish,1,0,,69.8,90.7,85.8,85.8,Nikyu Nikyu no Mi,,
+1176,fruit-horo-horo-no-mi,fruits,Horo Horo no Mi,Polish,1,0,,90.7,75.6,56.71,56.71,Mero Mero no Mi,,
+1177,fruit-suke-suke-no-mi,fruits,Suke Suke no Mi,Differentiate,1,0,,61.5,91.0,99.48,92.83,Kira Kira no Mi,,
+1178,fruit-nikyu-nikyu-no-mi,fruits,Nikyu Nikyu no Mi,Polish,1,0,,60.4,91.0,94.39,94.39,Baku Baku no Mi,,
+1179,fruit-toshi-toshi-no-mi,fruits,Toshi Toshi no Mi,Differentiate,1.02,0.04,,58.8,91.0,100.0,89.93,Kuku Kuku no Mi,,
+1180,fruit-jiki-jiki-no-mi,fruits,Jiki Jiki no Mi,Polish,1,0,,73.9,90.4,87.96,87.96,Mera Mera no Mi,,
+1181,fruit-ope-ope-no-mi,fruits,Ope Ope no Mi,Polish,1,0,,74.7,91.0,81.09,83.79,Ryu Ryu no Mi · Pachycephalosaurus,,
+1182,fruit-shiro-shiro-no-mi,fruits,Shiro Shiro no Mi,Differentiate,1.03,0.02,,82.4,90.1,100.0,90.47,Maki Maki no Mi,,
+1183,fruit-wara-wara-no-mi,fruits,Wara Wara no Mi,Differentiate,1,0,,81.3,90.4,100.0,94.06,Ishi Ishi no Mi,,
+1184,fruit-oto-oto-no-mi,fruits,Oto Oto no Mi,Differentiate,1,0,,59.3,91.0,99.38,89.82,Ryu Ryu no Mi · Kirin,,
+1185,fruit-mero-mero-no-mi,fruits,Mero Mero no Mi,Polish,1,0,,79.7,91.0,56.71,56.71,Horo Horo no Mi,,
+1186,fruit-doku-doku-no-mi,fruits,Doku Doku no Mi,Differentiate,1,0,,80.2,90.4,100.0,89.56,Chiyu Chiyu no Mi,,
+1187,fruit-horu-horu-no-mi,fruits,Horu Horu no Mi,Differentiate,1,0,,76.4,90.1,100.0,90.72,Rako Rako no Mi,,
+1188,fruit-choki-choki-no-mi,fruits,Choki Choki no Mi,Differentiate,1,0,,69.2,90.4,99.11,89.12,Guru Guru no Mi,,
+1189,fruit-gura-gura-no-mi,fruits,Gura Gura no Mi,Polish,1,0,,51.1,91.0,84.92,84.92,Baku Baku no Mi,,
+1190,fruit-ito-ito-no-mi,fruits,Ito Ito no Mi,Polish,1,0,,58.8,91.0,77.31,77.31,Gura Gura no Mi,,
+1191,fruit-woshu-woshu-no-mi,fruits,Woshu Woshu no Mi,Differentiate,1.02,0.02,,76.4,91.0,100.0,90.22,Bisu Bisu no Mi,,
+1192,fruit-kira-kira-no-mi,fruits,Kira Kira no Mi,Differentiate,1.01,0.02,,63.7,91.0,100.0,92.83,Suke Suke no Mi,,
+1193,fruit-fuwa-fuwa-no-mi,fruits,Fuwa Fuwa no Mi,Differentiate,1.02,0.01,,80.8,91.0,100.0,90.68,Nori Nori no Mi,,
+1194,fruit-mato-mato-no-mi,fruits,Mato Mato no Mi,Differentiate,1.01,0.03,,68.7,91.0,99.41,89.67,Pika Pika no Mi,,
+1195,fruit-fuku-fuku-no-mi,fruits,Fuku Fuku no Mi,Differentiate,1,0,,86.5,90.4,99.57,91.4,Maki Maki no Mi,,
+1196,fruit-buki-buki-no-mi,fruits,Buki Buki no Mi,Differentiate,1.03,0.05,,64.3,91.0,100.0,91.97,Nagi Nagi no Mi,,
+1197,fruit-guru-guru-no-mi,fruits,Guru Guru no Mi,Differentiate,1,0,,68.7,90.4,100.0,89.12,Choki Choki no Mi,,
+1198,fruit-bari-bari-no-mi,fruits,Bari Bari no Mi,Differentiate,1.01,0.01,,61.5,91.0,99.22,90.6,Netsu Netsu no Mi,,
+1199,fruit-nui-nui-no-mi,fruits,Nui Nui no Mi,Polish,1,0,,51.9,90.4,75.33,75.33,Hito Hito no Mi,,
+1200,fruit-giro-giro-no-mi,fruits,Giro Giro no Mi,Differentiate,1.03,0.04,,70.3,91.0,99.53,93.45,Pero Pero no Mi,,
+1201,fruit-ato-ato-no-mi,fruits,Ato Ato no Mi,Differentiate,1.03,0.01,,84.1,90.1,100.0,88.47,Maki Maki no Mi,,
+1202,fruit-jake-jake-no-mi,fruits,Jake Jake no Mi,Differentiate,1.04,0.04,,66.5,91.0,99.22,92.61,Zou Zou no Mi,,
+1203,fruit-pamu-pamu-no-mi,fruits,Pamu Pamu no Mi,Differentiate,1,0.03,,51.6,91.0,99.48,90.79,Juku Juku no Mi,,
+1204,fruit-sui-sui-no-mi,fruits,Sui Sui no Mi,Differentiate,1.01,0.03,,83.5,91.0,100.0,93.78,Magu Magu no Mi,,
+1205,fruit-ton-ton-no-mi,fruits,Ton Ton no Mi,Differentiate,1,0,,83.5,90.4,100.0,91.37,Maki Maki no Mi,,
+1206,fruit-hira-hira-no-mi,fruits,Hira Hira no Mi,Differentiate,1.03,0.04,,67.0,91.0,100.0,91.7,Nagi Nagi no Mi,,
+1207,fruit-ishi-ishi-no-mi,fruits,Ishi Ishi no Mi,Differentiate,1,0,,81.3,90.4,99.64,94.06,Wara Wara no Mi,,
+1208,fruit-beta-beta-no-mi,fruits,Beta Beta no Mi,Differentiate,1,0,,71.2,90.4,100.0,87.35,Deka Deka no Mi,,
+1209,fruit-hobi-hobi-no-mi,fruits,Hobi Hobi no Mi,Polish,1,0,,56.0,91.0,75.97,76.59,Inu Inu no Mi · Jackal,,
+1210,fruit-nagi-nagi-no-mi,fruits,Nagi Nagi no Mi,Differentiate,1.02,0.04,,63.5,91.0,99.5,92.0,Kibi Kibi no Mi,,
+1211,fruit-chiyu-chiyu-no-mi,fruits,Chiyu Chiyu no Mi,Differentiate,1,0,,83.5,90.7,100.0,89.56,Doku Doku no Mi,,
+1212,fruit-fude-fude-no-mi,fruits,Fude Fude no Mi,Polish,1,0,,63.2,91.0,75.31,75.31,Bomu Bomu no Mi,,
+1213,fruit-soru-soru-no-mi,fruits,Soru Soru no Mi,Polish,1,0,,68.1,91.0,92.9,92.9,Mera Mera no Mi,,
+1214,fruit-mira-mira-no-mi,fruits,Mira Mira no Mi,Differentiate,1.01,0.02,,54.1,91.0,98.71,86.18,Zou Zou no Mi · Mammoth,,
+1215,fruit-pero-pero-no-mi,fruits,Pero Pero no Mi,Differentiate,1.03,0.05,,74.2,91.0,99.51,93.45,Giro Giro no Mi,,
+1216,fruit-bisu-bisu-no-mi,fruits,Bisu Bisu no Mi,Differentiate,1.02,0.02,,78.0,91.0,100.0,90.98,Mori Mori no Mi,,
+1217,fruit-buku-buku-no-mi,fruits,Buku Buku no Mi,Differentiate,1.02,0.04,,68.7,91.0,98.39,93.65,Zou Zou no Mi,,
+1218,fruit-kuri-kuri-no-mi,fruits,Kuri Kuri no Mi,Differentiate,1.03,0.03,,80.8,91.0,100.0,91.75,Shima Shima no Mi,,
+1219,fruit-bata-bata-no-mi,fruits,Bata Bata no Mi,Differentiate,1.03,0.01,,90.4,86.5,100.0,90.44,Ori Ori no Mi,,
+1220,fruit-shibo-shibo-no-mi,fruits,Shibo Shibo no Mi,Differentiate,1,0,,89.8,90.1,99.33,90.96,Yuki Yuki no Mi,,
+1221,fruit-memo-memo-no-mi,fruits,Memo Memo no Mi,Polish,1,0,,67.0,91.0,83.17,83.17,Sara Sara no Mi · Axolotl,,
+1222,fruit-mochi-mochi-no-mi,fruits,Mochi Mochi no Mi,Polish,1,0,,47.3,90.7,72.91,72.91,Yomi Yomi no Mi,,
+1223,fruit-hoya-hoya-no-mi,fruits,Hoya Hoya no Mi,Differentiate,1,0,,78.0,90.1,99.06,91.37,Numa Numa no Mi,,
+1224,fruit-netsu-netsu-no-mi,fruits,Netsu Netsu no Mi,Differentiate,1.01,0.03,,62.1,91.0,100.0,90.6,Bari Bari no Mi,,
+1225,fruit-kuku-kuku-no-mi,fruits,Kuku Kuku no Mi,Differentiate,1.02,0.04,,61.5,91.0,100.0,89.93,Toshi Toshi no Mi,,
+1226,fruit-gocha-gocha-no-mi,fruits,Gocha Gocha no Mi,Differentiate,1,0,,83.2,90.1,99.33,88.96,Toge Toge no Mi,,
+1227,fruit-oshi-oshi-no-mi,fruits,Oshi Oshi no Mi,Differentiate,1.01,0.03,,66.5,91.0,100.0,90.62,Kira Kira no Mi,,
+1228,fruit-kobu-kobu-no-mi,fruits,Kobu Kobu no Mi,Differentiate,1.02,0.04,,73.6,91.0,99.31,91.24,Pero Pero no Mi,,
+1229,fruit-kibi-kibi-no-mi,fruits,Kibi Kibi no Mi,Differentiate,1.02,0.04,,64.8,91.0,100.0,93.45,Ryu Ryu no Mi · Allosaurus,,
+1230,fruit-toki-toki-no-mi,fruits,Toki Toki no Mi,Differentiate,1.04,0.04,,67.0,91.0,99.12,94.35,Zou Zou no Mi,,
+1231,fruit-juku-juku-no-mi,fruits,Juku Juku no Mi,Differentiate,1.01,0.03,,51.6,91.0,100.0,91.98,Gasu Gasu no Mi,,
+1232,fruit-maki-maki-no-mi,fruits,Maki Maki no Mi,Differentiate,1,0,,87.4,90.4,99.3,92.16,Risu Risu no Mi · Ratatoskr,,
+1233,fruit-shiku-shiku-no-mi,fruits,Shiku Shiku no Mi,Differentiate,1.02,0.04,,73.1,91.0,99.48,91.98,Giro Giro no Mi,,
+1234,fruit-wapu-wapu-no-mi,fruits,Wapu Wapu no Mi,Differentiate,1.03,0.04,,65.9,91.0,98.12,92.3,Giro Giro no Mi,,
+1235,fruit-riki-riki-no-mi,fruits,Riki Riki no Mi,Differentiate,1.03,0.04,,52.2,91.0,100.0,88.86,Zou Zou no Mi · Mammoth,,
+1236,fruit-nomi-nomi-no-mi,fruits,Nomi Nomi no Mi,Differentiate,1,0,,78.0,90.4,98.95,89.81,Ishi Ishi no Mi,,
+1237,fruit-shima-shima-no-mi,fruits,Shima Shima no Mi,Differentiate,1.02,0.03,,75.8,91.0,99.43,91.75,Kuri Kuri no Mi,,
+1238,fruit-gabu-gabu-no-mi,fruits,Gabu Gabu no Mi,Differentiate,1,0,,64.3,91.0,98.54,92.3,Suke Suke no Mi,,
+1239,fruit-deka-deka-no-mi,fruits,Deka Deka no Mi,Differentiate,1,0,,77.5,90.4,100.0,89.51,Nomi Nomi no Mi,,
+1240,fruit-muchi-muchi-no-mi,fruits,Muchi Muchi no Mi,Differentiate,1,0,,72.5,91.0,100.0,94.16,Nori Nori no Mi,,
+1241,fruit-gunyo-gunyo-no-mi,fruits,Gunyo Gunyo no Mi,Differentiate,1,0,,88.5,90.1,100.0,87.53,Chiyu Chiyu no Mi,,
+1242,fruit-nori-nori-no-mi,fruits,Nori Nori no Mi,Differentiate,1,0.02,,74.2,91.0,98.69,94.16,Muchi Muchi no Mi,,
+1243,fruit-tsutsu-tsutsu-no-mi,fruits,Tsutsu Tsutsu no Mi,Differentiate,1,0,,65.4,91.0,100.0,90.02,Bari Bari no Mi,,
+1244,fruit-iku-iku-no-mi,fruits,Iku Iku no Mi,Differentiate,1.01,0.02,,69.2,91.0,100.0,90.53,Buku Buku no Mi,,
+1245,fruit-aro-aro-no-mi,fruits,Aro Aro no Mi,Differentiate,1,0,,67.6,91.0,100.0,92.81,Noro Noro no Mi,,
+1246,fruit-iba-iba-no-mi,fruits,Iba Iba no Mi,Differentiate,1.01,0.04,,64.3,91.0,100.0,92.62,Sabi Sabi no Mi,,
+1247,fruit-unnamed-damage-conversion,fruits,Unnamed (damage conversion),Differentiate,1.05,0.05,,69.2,91.0,100.0,84.54,Buki Buki no Mi,,
+1248,fruit-moku-moku-no-mi,fruits,Moku Moku no Mi,Polish,1,0,,65.9,91.0,88.57,89.28,Nagi Nagi no Mi,,
+1249,fruit-suna-suna-no-mi,fruits,Suna Suna no Mi,Polish,1,0,,90.7,86.5,73.18,73.18,Baku Baku no Mi,,
+1250,fruit-mera-mera-no-mi,fruits,Mera Mera no Mi,Polish,1,0,,68.1,90.7,92.9,92.9,Soru Soru no Mi,,
+1251,fruit-goro-goro-no-mi,fruits,Goro Goro no Mi,Polish,1,0,,68.1,90.1,72.44,73.54,Pamu Pamu no Mi,,
+1252,fruit-hie-hie-no-mi,fruits,Hie Hie no Mi,Differentiate,1,0,,67.6,90.4,100.0,87.63,Choki Choki no Mi,,
+1253,fruit-yami-yami-no-mi,fruits,Yami Yami no Mi,Polish,1,0,,56.6,91.0,89.38,89.38,Bara Bara no Mi,,
+1254,fruit-pika-pika-no-mi,fruits,Pika Pika no Mi,Differentiate,1.03,0.05,,67.6,91.0,99.44,90.32,Doa Doa no Mi,,
+1255,fruit-magu-magu-no-mi,fruits,Magu Magu no Mi,Differentiate,1.02,0.03,,83.5,91.0,100.0,93.78,Sui Sui no Mi,,
+1256,fruit-numa-numa-no-mi,fruits,Numa Numa no Mi,Differentiate,1,0,,80.8,90.1,99.18,91.37,Hoya Hoya no Mi,,
+1257,fruit-gasu-gasu-no-mi,fruits,Gasu Gasu no Mi,Differentiate,1.01,0.02,,52.7,91.0,99.33,91.98,Juku Juku no Mi,,
+1258,fruit-yuki-yuki-no-mi,fruits,Yuki Yuki no Mi,Differentiate,1,0,,90.1,86.2,99.57,90.96,Shibo Shibo no Mi,,
+1259,fruit-mori-mori-no-mi,fruits,Mori Mori no Mi,Differentiate,1.03,0.03,,81.9,91.0,100.0,93.03,Hebi Hebi no Mi · Anaconda,,
+1260,fruit-susu-susu-no-mi,fruits,Susu Susu no Mi,Differentiate,1,0,,62.6,91.0,100.0,88.4,Gabu Gabu no Mi,,
+1261,fruit-ushi-ushi-no-mi-bison,fruits,Ushi Ushi no Mi · Bison,Polish,1,0,,90.4,90.4,76.36,77.74,Kumo Kumo no Mi · Rosamygale grauvogeli,,
+1262,fruit-hito-hito-no-mi,fruits,Hito Hito no Mi,Polish,1,0,,50.0,90.7,75.33,76.91,Inu Inu no Mi · Hound,,
+1263,fruit-tori-tori-no-mi-falcon,fruits,Tori Tori no Mi · Falcon,Differentiate,1.04,0.04,,67.0,91.0,99.44,91.63,Jake Jake no Mi,,
+1264,fruit-inu-inu-no-mi-dachshund,fruits,Inu Inu no Mi · Dachshund,Differentiate,1,0,,39.6,91.0,100.0,81.72,Inu Inu no Mi · Kyubi no Kitsune,,
+1265,fruit-mogu-mogu-no-mi,fruits,Mogu Mogu no Mi,Differentiate,1.01,0.02,,68.7,91.0,99.18,92.98,Buku Buku no Mi,,
+1266,fruit-inu-inu-no-mi-jackal,fruits,Inu Inu no Mi · Jackal,Differentiate,1,0,,51.6,91.0,100.0,93.83,Ryu Ryu no Mi · Pteranodon,,
+1267,fruit-uma-uma-no-mi,fruits,Uma Uma no Mi,Differentiate,1.01,0.02,,87.4,91.0,100.0,93.25,Hebi Hebi no Mi · Anaconda,,
+1268,fruit-neko-neko-no-mi-leopard,fruits,Neko Neko no Mi · Leopard,Polish,1,0,,69.2,91.0,83.17,83.17,Sube Sube no Mi,,
+1269,fruit-inu-inu-no-mi-wolf,fruits,Inu Inu no Mi · Wolf,Differentiate,1.03,0.04,,80.8,91.0,95.74,86.97,Kobu Kobu no Mi,,
+1270,fruit-zou-zou-no-mi,fruits,Zou Zou no Mi,Differentiate,1.03,0.04,,67.6,91.0,99.29,94.35,Toki Toki no Mi,,
+1271,fruit-ushi-ushi-no-mi-giraffe,fruits,Ushi Ushi no Mi · Giraffe,Polish,1.01,0.03,,84.1,91.0,68.8,68.8,Supa Supa no Mi,,
+1272,fruit-hebi-hebi-no-mi-king-cobra,fruits,Hebi Hebi no Mi · King Cobra,Differentiate,1.01,0.02,,90.7,89.7,100.0,90.65,Uma Uma no Mi,,
+1273,fruit-hebi-hebi-no-mi-anaconda,fruits,Hebi Hebi no Mi · Anaconda,Differentiate,1.03,0.04,,87.4,91.0,99.53,93.25,Uma Uma no Mi,,
+1274,fruit-tama-tama-no-mi,fruits,Tama Tama no Mi,Differentiate,1,0,,84.1,90.4,100.0,90.75,Rako Rako no Mi,,
+1275,fruit-kame-kame-no-mi,fruits,Kame Kame no Mi,Differentiate,1,0,,81.9,90.1,100.0,87.58,Ton Ton no Mi,,
+1276,fruit-sara-sara-no-mi-axolotl,fruits,Sara Sara no Mi · Axolotl,Polish,1,0,,69.8,91.0,92.71,92.53,Noro Noro no Mi,,
+1277,fruit-mushi-mushi-no-mi-rhinoceros-beetle,fruits,Mushi Mushi no Mi · Rhinoceros Beetle,Differentiate,1.01,0.03,,64.3,91.0,99.37,87.65,Ryu Ryu no Mi · Kirin,,
+1278,fruit-mushi-mushi-no-mi-hornet,fruits,Mushi Mushi no Mi · Hornet,Differentiate,1.02,0.03,,78.6,91.0,100.0,90.69,Buku Buku no Mi,,
+1279,fruit-tori-tori-no-mi-albatross,fruits,Tori Tori no Mi · Albatross,Differentiate,1,0,,81.9,90.4,100.0,88.88,Fuku Fuku no Mi,,
+1280,fruit-inu-inu-no-mi-tanuki,fruits,Inu Inu no Mi · Tanuki,Differentiate,1,0,,68.7,91.0,95.88,90.38,Ryu Ryu no Mi · Spinosaurus,,
+1281,fruit-batto-batto-no-mi,fruits,Batto Batto no Mi,Differentiate,1,0.02,,54.7,91.0,100.0,82.97,Oto Oto no Mi,,
+1282,fruit-rako-rako-no-mi,fruits,Rako Rako no Mi,Differentiate,1,0,,79.7,90.4,100.0,90.75,Tama Tama no Mi,,
+1283,fruit-inu-inu-no-mi-hound,fruits,Inu Inu no Mi · Hound,Differentiate,1.01,0.02,,47.8,91.0,100.0,84.97,Ryu Ryu no Mi · Pteranodon,,
+1284,fruit-ryu-ryu-no-mi-allosaurus,fruits,Ryu Ryu no Mi · Allosaurus,Differentiate,1.02,0.04,,68.1,91.0,99.5,93.45,Kibi Kibi no Mi,,
+1285,fruit-zou-zou-no-mi-mammoth,fruits,Zou Zou no Mi · Mammoth,Differentiate,1.03,0.03,,56.0,91.0,100.0,88.86,Riki Riki no Mi,,
+1286,fruit-ryu-ryu-no-mi-spinosaurus,fruits,Ryu Ryu no Mi · Spinosaurus,Differentiate,1.01,0.01,,69.8,91.0,97.74,91.57,Ryu Ryu no Mi · Pachycephalosaurus,,
+1287,fruit-ryu-ryu-no-mi-pteranodon,fruits,Ryu Ryu no Mi · Pteranodon,Differentiate,1,0,,51.1,91.0,100.0,93.83,Inu Inu no Mi · Jackal,,
+1288,fruit-ryu-ryu-no-mi-brachiosaurus,fruits,Ryu Ryu no Mi · Brachiosaurus,Differentiate,1.02,0.04,,57.7,91.0,99.53,89.66,Netsu Netsu no Mi,,
+1289,fruit-ryu-ryu-no-mi-pachycephalosaurus,fruits,Ryu Ryu no Mi · Pachycephalosaurus,Differentiate,1.03,0.03,,67.0,91.0,95.47,91.57,Ryu Ryu no Mi · Spinosaurus,,
+1290,fruit-ryu-ryu-no-mi-triceratops,fruits,Ryu Ryu no Mi · Triceratops,Differentiate,1.03,0.04,,45.6,91.0,100.0,81.51,Inu Inu no Mi · Kyubi no Kitsune,,
+1291,fruit-kumo-kumo-no-mi-rosamygale-grauvogeli,fruits,Kumo Kumo no Mi · Rosamygale grauvogeli,Differentiate,1.03,0.04,,67.0,91.0,99.06,90.16,Sabi Sabi no Mi,,
+1292,fruit-neko-neko-no-mi-saber-tiger,fruits,Neko Neko no Mi · Saber Tiger,Differentiate,1.03,0.04,,76.9,91.0,100.0,90.41,Kuri Kuri no Mi,,
+1293,fruit-hito-hito-no-mi-nika,fruits,Hito Hito no Mi · Nika,Polish,1,0,,63.2,91.0,86.35,88.45,Buki Buki no Mi,,
+1294,fruit-tori-tori-no-mi-phoenix,fruits,Tori Tori no Mi · Phoenix,Polish,1,0,,46.2,90.7,77.0,80.24,Inu Inu no Mi · Kyubi no Kitsune,,
+1295,fruit-hito-hito-no-mi-daibutsu,fruits,Hito Hito no Mi · Daibutsu,Differentiate,1,0,,75.0,90.4,98.95,89.13,Nomi Nomi no Mi,,
+1296,fruit-uo-uo-no-mi-seiryu,fruits,Uo Uo no Mi · Seiryu,Polish,1,0,,54.4,91.0,84.14,85.56,Mira Mira no Mi,,
+1297,fruit-inu-inu-no-mi-kyubi-no-kitsune,fruits,Inu Inu no Mi · Kyubi no Kitsune,Differentiate,1,0.03,,45.6,91.0,100.0,84.28,Inu Inu no Mi · Hound,,
+1298,fruit-hebi-hebi-no-mi-yamata-no-orochi,fruits,Hebi Hebi no Mi · Yamata no Orochi,Polish,1,0,,61.5,90.7,84.02,83.51,Yami Yami no Mi,,
+1299,fruit-hito-hito-no-mi-onyudo,fruits,Hito Hito no Mi · Onyudo,Differentiate,1.02,0.03,,73.1,91.0,100.0,90.03,Hira Hira no Mi,,
+1300,fruit-inu-inu-no-mi-okuchi-no-makami,fruits,Inu Inu no Mi · Okuchi no Makami,Polish,1,0,,71.4,91.0,82.92,82.92,Sube Sube no Mi,,
+1301,fruit-uma-uma-no-mi-pegasus,fruits,Uma Uma no Mi · Pegasus,Differentiate,1,0,,57.1,91.0,100.0,88.36,Inu Inu no Mi · Jackal,,
+1302,fruit-ryu-ryu-no-mi-kirin,fruits,Ryu Ryu no Mi · Kirin,Differentiate,1.01,0.02,,63.7,91.0,99.37,90.36,Kira Kira no Mi,,
+1303,fruit-risu-risu-no-mi-ratatoskr,fruits,Risu Risu no Mi · Ratatoskr,Differentiate,1,0,,90.1,88.8,100.0,92.16,Maki Maki no Mi,,
+1304,fruit-ryu-ryu-no-mi-nidhoggr,fruits,Ryu Ryu no Mi · Nidhöggr,Differentiate,1.03,0.04,,81.9,91.0,99.06,91.47,Mori Mori no Mi,,
+1305,fruit-artificial-seiryu,fruits,Artificial Seiryu,Differentiate,1,0,,72.5,90.7,100.0,100.0,Elephant SMILE,,
+1306,fruit-sheep-smile,fruits,Sheep SMILE,Differentiate,1,0,,72.5,90.7,100.0,100.0,Elephant SMILE,,
+1307,fruit-elephant-smile,fruits,Elephant SMILE,Differentiate,1,0,,72.5,90.7,100.0,100.0,Sheep SMILE,,
+1308,sword-wado-ichimonji,swords,Wado Ichimonji,Differentiate,1.02,0.05,,90.4,70.8,100.0,88.35,Ame no Habakiri,,
+1309,sword-sandai-kitetsu,swords,Sandai Kitetsu,Differentiate,1,0,,90.4,64.4,100.0,87.44,Nidai Kitetsu,,
+1310,sword-yubashiri,swords,Yubashiri,Differentiate,1.01,0.05,,90.7,67.3,100.0,89.5,Shigure,,
+1311,sword-shusui,swords,Shusui,Differentiate,1.01,0.05,,90.7,66.7,100.0,88.76,Enma,,
+1312,sword-enma,swords,Enma,Differentiate,1,0,,90.7,65.4,100.0,88.76,Shusui,,
+1313,sword-ame-no-habakiri,swords,Ame no Habakiri,Differentiate,1.01,0.05,,90.7,70.5,100.0,88.35,Wado Ichimonji,,
+1314,sword-yoru,swords,Yoru,Check edge,1.01,0.1,0,90.7,66.7,63.15,48.1,Napoleon,,
+1315,sword-ace,swords,Ace,Differentiate,1,0,,90.4,62.2,100.0,81.54,Funkfreed,,
+1316,sword-gryphon,swords,Gryphon,Differentiate,1,0,,90.7,57.7,100.0,81.03,Flower Room saber,,
+1317,sword-kikoku,swords,Kikoku,Check edge,1.01,0.06,0,90.7,66.7,100.0,73.39,Shigure,,
+1318,sword-shigure,swords,Shigure,Differentiate,1.01,0.05,,90.4,67.9,100.0,89.5,Yubashiri,,
+1319,sword-nidai-kitetsu,swords,Nidai Kitetsu,Differentiate,1,0,,90.7,62.8,100.0,87.44,Sandai Kitetsu,,
+1320,sword-soul-solid,swords,Soul Solid,Polish,1.04,0.05,,90.4,72.8,68.19,53.55,Raiu,,
+1321,sword-funkfreed,swords,Funkfreed,Differentiate,1,0,,90.7,63.5,100.0,81.54,Ace,,
+1322,sword-napoleon,swords,Napoleon,Differentiate,1,0,,90.4,54.5,100.0,63.32,Gryphon,,
+1323,sword-raiu,swords,Raiu,Check edge,1.02,0.05,0,90.7,70.5,100.0,75.79,Wado Ichimonji,,
+1324,sword-gram,swords,Gram,Reframe,1.09,0.07,0,90.7,80.8,63.15,36.59,Ame no Habakiri,,
+1325,sword-flower-room-saber,swords,Flower Room saber,Differentiate,1,0,,90.7,59.6,100.0,81.03,Gryphon,,
