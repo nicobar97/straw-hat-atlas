@@ -308,6 +308,7 @@ export const outposts={
     isle(0,0,1,.158,0xd7e9f4,0x8db0d3,0xc0e2f4)
     drum(0,.149,-.093,.622,.806,0xa9c8e6,.102,9)
     circle(11,.531,(x,z,a,j)=>{
+      if(!j)return
       const h=.172+.229*(1+Math.cos(j*2.75))*.5
       drum(x,.139,z,.261,h,0x88afcf,.048,7)
       drum(x,.139+h*.47,z,.171,h*.736,snow,0,7)
@@ -338,6 +339,7 @@ export const outposts={
     if(detail)for(const i of [-1,1])ball(i*.057,1.274,.042,.032,.039,.019,0x6994b6)
     // Baldimore's lower works sit on the ice between the furnaces.
     circle(11,.703,(x,z,a,j)=>{
+      if(!j)return
       const h=.108+.039*(j%3)
       box(x,.151+h/2,z,.138,h,.114,0x819db7,a)
       box(x,.159+h,z,.158,.039,.127,snow,a)
@@ -349,6 +351,16 @@ export const outposts={
       drum(x,.185,.606,.051,.23,0x63849b)
       drum(x,.407,.606,.064,.041,snow)
     }
+    // Recess the portal into the southern ice slope.
+    box(0,.348,.519,.344,.316,.172,0x3e526a)
+    box(0,.508,.524,.387,.051,.205,snow)
+    for(const side of [-1,1]){
+      box(side*.052,.339,.613,.096,.214,.022,0x7294b1)
+      box(side*.132,.339,.62,.037,.271,.056,ink)
+      if(detail)box(side*.051,.385,.627,.067,.039,.011,0xbfeeff)
+    }
+    box(0,.461,.622,.243,.027,.039,gold)
+    for(let j=0;j<5;j++)box(0,.224-j*.016,.651+j*.043,.23,.033,.048,stone)
   },
   // Momoiro Island
   59({detail,ball,drum,circle,isle,bend}){
