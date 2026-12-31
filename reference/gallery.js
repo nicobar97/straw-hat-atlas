@@ -1,7 +1,7 @@
 import {reveal} from '../src/ui/motion.js'
 import {creatorLinks} from '../src/ui/creator.js'
 import {renderCharacterStats} from '../src/ui/character-stats.js'
-import {sectionLinks,selectSection,referenceEntry,listEntries,describe} from './sections.js'
+import {sectionLinks,selectSection,referenceEntry,listEntries,describe,fieldNotes} from './sections.js'
 import './sections.css'
 import {createIcons,BookOpen,Box,Map as MapIcon,MapPin,Languages,Search,Waves} from 'lucide'
 import {places,modelId} from '../src/data/places.js'
@@ -21,7 +21,7 @@ export function mount(){
   localizePage(()=>{
     const url=new URL(location.href)
     const form=$('#studies:not([hidden]) .stage > canvas')?.dataset.form
-    if(form&&form!=='base')url.searchParams.set('form',form)
+    if(form&&form!=='base'&&!site?.owner)url.searchParams.set('form',form)
     else url.searchParams.delete('form')
     return url
   })
@@ -86,13 +86,14 @@ export function mount(){
     if(entry){
       site=entry
       atlasLinks(describe(entry))
-      const modeled=!!(entry.kind||entry.model||entry.character||entry.section==='ships')
+      const modeled=!!(entry.owner||entry.kind||entry.model||entry.character||entry.section==='ships')
       $('#studies').hidden=!modeled
       if(modeled){
         if(studies)studies.show(entry)
         else import('./studies.js').then(module=>{if(entries.isConnected&&site===entry)module.show(entry)})
       }
     }else renderPlace(visit)
+    fieldNotes(site,entry?null:visit)
     reveal($('main > .heading'))
     reveal(entry?$('#connections'):$('.lore'),45)
     document.title=[$('h1').textContent,t('References'),'Straw Hat Atlas'].join(' · ')

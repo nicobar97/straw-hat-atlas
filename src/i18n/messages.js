@@ -5,6 +5,7 @@ import {landmarkNames} from './landmarks.js'
 
 // English key | Italian | French | Spanish | German | Japanese
 const rows = `
+Model notes|Note sul modello|Notes sur le modèle|Notas del modelo|Modellnotizen|モデル解説
 Devil Fruits|Frutti del diavolo|Fruits du démon|Frutas del diablo|Teufelsfrüchte|悪魔の実
 Swords|Spade|Sabres|Espadas|Schwerter|刀剣
 Current holders|Possessori attuali|Détenteurs actuels|Poseedores actuales|Aktuelle Besitzer|現在の所有者

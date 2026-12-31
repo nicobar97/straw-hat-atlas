@@ -45,7 +45,6 @@ main > #connections:not(:empty) {
 #connections small {text-align: right; font-size: 13px; max-width: 60%; font-weight: 450; color: #526669}
 .panels:has(#connections) .stage {aspect-ratio: 1.1}
 @media(min-width: 961px) {
-  #sections [data-section="ships"] {grid-column:1 / -1}
   .panels > #connections {max-height: max(430px, 36vw); overflow: auto; padding-right: 12px; scrollbar-width: thin}
 }
 @media(max-width: 960px) {
@@ -106,4 +105,77 @@ main > #connections:not(:empty) {
 #memberships [aria-pressed=true] { background: var(--selected); color: var(--selected-text) }
 @media(max-width: 960px) {
   #people-filters:not([hidden]) { margin: 8px 0 0; grid-template-columns: 1fr 1.25fr }
+}
+
+#field-notes:empty {display:none}
+#field-notes {
+  margin: 0 0 22px;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--brass);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#field-notes p {margin:0 0 6px;max-width:80ch}
+#field-notes strong {
+  font-size:11px;
+  text-transform:uppercase;
+  color:var(--subtle);
+  letter-spacing:.12em;
+  margin-right:12px;
+}
+#field-notes div {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#field-notes a {font-size:13px;font-weight:600;color:var(--accent)}
+#field-notes a:hover {text-decoration:underline}
+#entries a:has(small), #connections a {overflow-wrap:anywhere}
+#entries a.variant {display:grid;gap:3px}
+#sections a {line-height:1.15;text-align:center}
+@media(min-width:961px){
+  aside {overflow-y:auto}
+  #sections {margin:0 0 16px}
+  #sections a {font-size:12px;min-height:34px}
+  #sections svg {flex:none;width:14px}
+  #entries {min-height:130px}
+}
+@media(max-width:1250px){
+  #sections a {font-size:12px}
+  #sections svg {display:none}
+}
+@media(max-width:600px){
+  #entries a.variant {white-space:normal;min-width:145px}
+}
+#connections .tile {
+  position:relative;
+  overflow:hidden;
+  flex:0 0 46px;
+  aspect-ratio:7/6;
+  background:var(--soft);
+  border-radius:9px;
+}
+#connections .tile img {position:absolute;width:400%;height:400%;max-width:none}
+#connections .tile ~ small {margin-left:auto}
+#connections section {scroll-margin-top:calc(var(--bar) + 10px)}
+#field-notes .article-index {margin-top:8px;gap:5px}
+.article-index button {
+  color:var(--sea);
+  padding:6px 9px;
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-radius:6px;
+  font-weight:600;
+  font-size:12px;
+}
+.article-index button:hover {border-color:var(--accent)}
+@media(max-width:600px){
+  #sections {grid-auto-flow:column;grid-template-rows:repeat(2,1fr);grid-template-columns:none;grid-auto-columns:max-content;overflow:auto;scrollbar-width:thin;padding-bottom:5px}
+  #sections a {flex:none;padding-inline:12px}
+  #entries a.variant {display:flex;flex-direction:column;align-items:start;gap:4px;justify-content:center}
+}
+@media(max-width:960px){
+  .filters select {min-width:0;max-width:48%}
+  .filters h2 {min-width:0;overflow-wrap:anywhere}
+  .filters h2 svg {flex:none}
+}
+@media(max-width:960px){
+  #entries:not(.expanded) a.variant {flex:0 0 170px;min-width:0;white-space:normal}
+  #entries:not(.expanded) a.variant > small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }

@@ -70,14 +70,18 @@ function createStudies(){
     setText('#note',r.note||'')
     Array.from($('.strip').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
   }
-  function show(current){
+  function show(article){
+    const current=article.owner?{...article.owner,stats:null}:article
     if(site?.section!==current.section)angle='front'
     site=current
     const catalog=$('#transformation-catalog')
     catalog.hidden=!Object.keys(formsFor(current.character)).length&&!pendingFor(current.character).length
     if(!catalog.hidden)catalog.href=localizedHref('/reference/tools/transformations.html?character='+encodeURIComponent(current.character))
     const initial=new URLSearchParams(location.search).get('form')
-    carousel.show(current,form=>{
+    if(article.owner){
+      carousel.clear()
+      canvas.dataset.form=article.form
+    }else carousel.show(current,form=>{
       site={...current,form}
       const url=new URL(location.href)
       if(form==='base')url.searchParams.delete('form')

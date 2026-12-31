@@ -128,6 +128,7 @@ export default function References() {
         </div>
         <div id="visits" aria-label="Story visits" data-i18n-attrs="aria-label"></div>
         <div id="memberships" role="group" aria-label="Character groups" data-i18n-attrs="aria-label"></div>
+        <section id="field-notes"></section>
         <ModelStudies />
         <div id="connections"></div>
         <article className="lore"></article>
