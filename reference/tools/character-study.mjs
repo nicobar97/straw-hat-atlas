@@ -37,7 +37,9 @@ try{
         const bounds=new Box3().setFromObject(model,true),size=bounds.getSize(new Vector3())
         const head=model.getObjectByName('Portrait')??model.getObjectByName('Head')??model.getObjectByName('Reindeer')
         const center=close&&head?head.getWorldPosition(new Vector3()):bounds.getCenter(new Vector3())
-        const h=close&&head?.parent ? .697*head.getWorldScale(new Vector3()).y : Math.max(size.y,size.x*height/width)*.533
+        const portrait=close&&head&&['Chouchou','Shirahoshi','Blueno','Loki','King','Hannyabal','Queen'].includes(name)?new Box3().setFromObject(model.getObjectByName('Head')??head,true):null
+        if(portrait)portrait.getCenter(center)
+        const h=portrait?Math.max(...portrait.getSize(new Vector3()).toArray().slice(0,2))*.54:close&&head?.parent ? .697*head.getWorldScale(new Vector3()).y : Math.max(size.y,size.x*height/width)*.533
         Object.assign(camera,{top:h,bottom:-h,left:-h*width/height,right:h*width/height})
         camera.position.copy(center).add(new Vector3(0,.7,15))
         camera.lookAt(center)

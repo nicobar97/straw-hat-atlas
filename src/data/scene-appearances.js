@@ -11,7 +11,7 @@ const labels={
   'swan-shoes':'Alabasta · Swan shoes',ordeal:'Skypiea · Ordeal of Balls',
   boxing:'Long Ring Long Land · Boxing gloves',duel:'Water 7 · Duel bandages',
   tekkai:'Enies Lobby · Iron Body',shusui:'Thriller Bark · Shusui',
-  auction:'Sabaody · Auction house',warden:'Impel Down · Warden',
+  auction:'Sabaody · Auction house',warden:'Impel Down · Vice Warden with Blood Sucker',
   family:'Marineford · Family',pacifista:'Sabaody · Pacifista',
   'god-thread':'Dressrosa · God Thread','mirror-world':'Mirror World · Uncovered face',
   rooftop:'Onigashima · Rooftop',unmasked:'Onigashima · Unmasked',
@@ -28,6 +28,12 @@ for(const [stop,rows] of Object.entries(fights)){
     if(labels[costume])add(enemy,defender,+stop,costume,labels[costume])
   }
 }
+// The island renderer swaps these meshes by stop even with the same outfit.
+add('Laboon','base',9,'unpainted','Twin Cape · Before the promise')
+add('Roronoa Zoro','look-east',5,'wado','Baratie · Wado Ichimonji alone')
+add('Roronoa Zoro','look-east',7,'loguetown','Loguetown · Sandai Kitetsu and Yubashiri')
+add('Roronoa Zoro','base',26,'shusui-set','Return to Sabaody · Shusui')
+add('Chouchou','base',2,'guard','Orange Town · Guarding the shop')
 add('Dracule Mihawk','base',5,'baratie','Baratie · Drawn sword')
 add('Sabo','base',29,'finalist','Dressrosa · Colosseum finalist')
 add('Bartholomew Kuma','base',21,'warlord','Sabaody · Warlord')

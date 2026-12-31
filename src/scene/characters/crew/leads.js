@@ -1,3 +1,4 @@
+import {lawFinish} from './heart-pirates.js'
 import {kobySpec} from './koby.js'
 import {sabo} from './sabo.js'
 import {doflamingo} from './doflamingo.js'
@@ -13,7 +14,7 @@ import {standingKuma} from './kuma.js'
 import {swordFinish} from '../../../data/treasures.js'
 import {ace} from './ace.js'
 import {face} from './faces.js'
-import {joint,stance,form,sample,sweep,strip,fist,shoe,trousers,sash,ink,skin,tan,brass,mix} from './sculpt.js'
+import {surface,joint,stance,form,sample,sweep,strip,fist,shoe,trousers,sash,ink,skin,tan,brass,mix} from './sculpt.js'
 import {chest,jacket} from './east-blue.js'
 import {emperorPortrait} from './emperors.js'
 import {hairdo,headwear} from '../head.js'
@@ -132,15 +133,31 @@ export const featured={
         for(let i=0;i<8;i++)p.ball('white',s*(.641+i*.088),5.494-i*.072,-.171,.103,.341,.071).rotation.z=-s*.753
       }
     }},
-  'Arlong':{width:1.415,leg:.783,spread:.618,pose:[[-1.171,4.049,.541],[.673,3.98,.392]],shorts:true,sash:ink,skin:0x91badd,size:.748,
-    finish(p,q){
-      q.rod(0x91badd,[0,-.224,.629],[0,-.176,1.726],.113,.041)
-      for(const s of sides)for(let j=0;j<7;j++)q.rod(0x668ebc,[0,-.196,.792+j*.132],[s*(.226-j*.016),-.136,.846+j*.132],.078,0)
-
-      for(const s of sides)for(let i=0;i<5;i++){
-        const x=s*(.451+.034*i),y=4.266+.246*i
-        for(let j=0;j<5;j++)p.ball('red',x+.046*Math.cos(j*1.257),y+.061*Math.sin(j*1.257),.244,.031)
+  'Arlong':{width:1.415,leg:.783,spread:.618,pose:[[-1.171,4.049,.541],[.673,3.98,.392]],shorts:true,sash:0x665281,skin:0xa3a5db,size:.706,
+    finish(p,q,d,legs,{left,right}){
+      q.rod(0xa3a5db,[0,-.224,.629],[0,-.176,1.726],.113,.041)
+      for(const s of sides){
+        for(let j=0;j<7;j++)q.rod(0x747cb0,[0,-.196,.792+j*.132],[s*(.226-j*.016),-.136,.846+j*.132],.078,0)
+        for(let j=0;j<3;j++)q.line(0x434669,.016,[s*(.46+j*.057),-.32,.419-j*.066],[s*(.39+j*.063),-.59,.33-j*.04])
+        for(let i=0;i<5;i++){
+          const x=s*[.373,.366,.408,.534,.508][i],y=4.14+.291*i,z=[.192,.174,.215,.265,.277][i]
+          p.star(ink,x,y,z,.138)
+        }
       }
+      if(d.has('cap')){
+        q.drum(0x54382c,0,.661,0,.544,.746,.517)
+        q.drum('cream',0,.432,0,.751,.754,.178)
+        q.rod(0x9296c7,[0,.893,0],[0,1.256,-.159],.139,0)
+        for(const s of sides)q.ball(0x54382c,s*.673,.243,.027,.093,.37,.31)
+      }
+      const red=0x931a30
+      p.ball(red,.239,5.225,.324,.095,.138,.016)
+      for(let j=0;j<9;j++){
+        const a=j*.698
+        p.rod(red,[.239+.117*Math.cos(a),5.225+.16*Math.sin(a),.326],[.239+.17*Math.cos(a+.18),5.225+.216*Math.sin(a+.18),.323],.029,.003)
+      }
+      left.rod(brass,[-1.097,4.196,.406],[-1.135,4.122,.473],.161,.155)
+      for(let j=0;j<3;j++)right.line(red,.021,[.713+j*.05,4.21,.457],[.793+j*.043,4.319,.404],[.753+j*.06,4.38,.359])
     }},
   'Aramaki':{width:1.101,leg:1.036,spread:.59,pose:[[-1.137,4.969,.501],[.615,3.719,.414]],bare:true,coat:'white',skin:tan,
     finish(p,q,d,legs,{left}){
@@ -178,17 +195,27 @@ export const featured={
       for(let j=0;j<7;j++)q.ball(ink,.031*Math.sin(j*3),-.686-j*.114,.451,.121-j*.008,.126,.118)
     }},
   'Enel':{width:1.021,leg:.946,spread:.544,pose:[[-1.147,4.52,.411],[1.121,5.067,.566]],bare:true,sash:'blue',cuff:'gold',turn:.224,
-    finish(p,q,d,legs,{left}){
-      p.ring(brass,0,5.496,-.461,1.151,.053)
+    finish(p,q,d,legs,{left,right}){
+      p.ring(brass,0,5.496,-.461,1.331,.053)
       for(const s of sides){
-        q.ball(skin,s*.623,-.577,.074,.081,.474,.074)
-        q.ring(brass,s*.623,-1.053,.066,.094,.031)
+        sweep(p,skin,[[s*.394,6.163,.118,.049],[s*.422,5.731,.412,.043],[s*.347,5.147,.475,.04],[s*.308,4.466,.39,.065]])
+        p.ring(brass,s*.308,4.411,.395,.078,.021)
+        p.ball(brass,s*.308,4.349,.398,.059)
+        const arm=s<0?left:right,hand=s<0?[-1.147,4.52,.411]:[1.121,5.067,.566],elbow=[s*.932,4.52,hand[2]*.266]
+        for(let i=0;i<5;i++){
+          arm.rod(brass,mix(elbow,hand,.29+i*.11),mix(elbow,hand,.375+i*.11),.194-i*.007)
+          legs.drum(brass,s*.544,.268+i*.054,0,.159,.159,.041)
+        }
       }
       for(let j=0;j<4;j++){
-        const a=(j-1.5)*.873,x=1.151*Math.sin(a),y=5.496+1.151*Math.cos(a)
+        const a=(j-1.5)*.873,x=1.331*Math.sin(a),y=5.496+1.331*Math.cos(a)
         p.ball('cream',x,y,-.442,.347,.346,.12)
         p.ring(brass,x,y,-.439,.347,.038)
-        for(let i=0;i<3;i++)p.ball(ink,x+.13*Math.cos(i*2.094),y+.13*Math.sin(i*2.094),-.331,.067)
+        for(let i=0;i<3;i++){
+          const point=(angle,r,w)=>[x+r*Math.cos(angle+i*2.094),y+r*Math.sin(angle+i*2.094),-.321,w,.018]
+          p.ball(ink,x+.15*Math.cos(i*2.094),y+.15*Math.sin(i*2.094),-.319,.096,.096,.022)
+          sweep(p,ink,[point(-.43,.133,.037),point(0,.162,.134),point(.514,.214,.088),point(1.37,.282,0)])
+        }
       }
       form(p,0x459995,[[2.486,.73,.697,0,0,.462],[2.738,.703,.667,0,0,.444],[3.869,.566,.407,0,0,.15]],{distort:([x,y,z])=>[x,y+x*.49,z]})
       left.rod(brass,[-1.59,6.767,.411],[-.334,.399,.411],.04)
@@ -390,7 +417,25 @@ export const featured={
     }},
   'Sakazuki':{width:1.291,leg:.898,spread:.59,pose:[[-.874,3.713,.321],[1.021,4.823,.784]],shirt:0x9d372b,coat:'white',skin:tan,turn:.217,
     finish(p,q,d,legs,{right}){
-      admiralSuit(p,0x9b2024,false)
+      if(d.look?.id==='ohara'){
+        admiralSuit(p,0xe0e5ef,false,ink)
+        form(q,'white',[[-1.064,.691,.637,0,-.116,.451],[-.274,.846,.947,0,-.073,.725],[.45,.942,1.076,0,0,.599],[.93,.783,.846,0,0,.317],[1.273,.34,.422],[1.311,.003,.003]])
+        q.drum('white',0,.613,0,.69,.74,.541)
+        q.ball('navy',0,.244,.648,.69,.062,.609).rotation.x=.211
+        for(const s of sides)p.line('navy',.028,[s*.259,5.641,.252],[s*.274,5.242,.408],[s*.103,4.987,.424])
+        return
+      }
+      const fleet=!d.look
+      admiralSuit(p,fleet?0xe0e5ef:0x9b2024,false,fleet?0x777e8a:brass)
+      if(fleet){
+        for(const s of sides){
+          strip(p,0xab2828,[[s*.127,5.631,.217],[s*.171,5.392,.41],[0,5.053,.42]],[[s*.293,5.642,.28],[s*.458,5.305,.414],[s*.231,5.198,.43]])
+          for(let j=0;j<3;j++)p.star(0xf89145,s*(.153+j*.059),5.191+.112*j,.439,.065)
+          for(let j=0;j<2;j++)q.line('navy',.014,[s*(.411+j*.056),.455,.631],[s*(.316+j*.053),.892,.568])
+        }
+        q.rod(0x693c28,[.146,-.392,.636],[.49,-.328,1.015],.056)
+        q.ball(0xc7bcb8,.49,-.328,1.015,.057)
+      }
       q.drum('white',0,.68,0,.655,.779,.517)
       q.ball('white',0,.899,0,.662,.174,.652)
       q.ball('navy',0,.359,.621,.665,.049,.535)
@@ -401,7 +446,9 @@ export const featured={
         for(let j=0;j<15;j++)if(bits[j]==='1')q.box('navy',(i-2.5)*.114+(j%3-1)*.029,.637+(2-Math.floor(j/3))*.031,.731,.029,.031,.019)
       })
       for(const s of sides)for(let j=0;j<4;j++)p.ball(0xee7733,s*(.121+.03*j),5.226+.074*j,.335,.04,.05,.024)
-      for(let j=0;j<7;j++)p.ball('rose',.469+.107*Math.cos(j*.897),5.24+.099*Math.sin(j*.897),.321,.069)
+      for(let j=0;j<7;j++)p.ball('rose',.469+.107*Math.cos(j*.897),5.24+.099*Math.sin(j*.897),.429,.084)
+      p.ball(0xd94e79,.469,5.24,.461,.089)
+      if(fleet)return
       for(let j=0;j<11;j++)right.ball(j%3?0x442528:0xf54b18,1.016+.197*Math.sin(j*2.39),4.588+j*.056,.773+.213*Math.cos(j*2.39),.142)
     }},
   'Koby':kobySpec(),
@@ -460,12 +507,34 @@ export const featured={
       for(let j=-4;j<=4;j++)sweep(q,'silver',[[j*.083,-.52+j*j*.009,.498-j*j*.008,.094],[j*.079,-.758+j*j*.012,.457,.072],[j*.082,-.933+j*j*.017,.444,0]])
     }},
   'Gol D. Roger':{width:1.324,leg:.815,spread:.643,pose:[[-1.171,4.379,.477],[.654,4.087,.479]],coat:'red',sash:'gold',skin:tan,size:.711,
-    finish(p,q){
+    finish(p,q,d,legs,{right}){
+      const young=d.look?.id==='young',prison=d.look?.id==='execution'
       for(const s of sides){
-        sweep(q,ink,[[0,-.441,.697,.065],[s*.322,-.465,.651,.094],[s*.657,-.392,.516,.055],[s*.878,-.14,.443,0]])
-        p.line(brass,.022,[s*.307,5.646,.311],[s*.512,5.182,.329],[s*.383,4.228,.304])
+        if(!young)sweep(q,ink,[[0,-.358,.716,.058],[s*.311,-.321,.691,.104],[s*.661,-.374,.526,.072],[s*.851,-.241,.493,0]])
+        if(!d.look)p.line(brass,.035,[s*.307,5.646,.311],[s*.512,5.182,.329],[s*.383,4.228,.304])
       }
-      q.line(brass,.021,[-.264,.806,.74],[0,.563,.75],[.264,.806,.74])
+      if(young){
+        p.drum('ochre',0,5.57,-.62,.782,.782,.117).rotation.x=1.28
+        p.ball('ochre',0,5.528,-.719,.488,.467,.279)
+      }else if(prison){
+        for(const s of sides)p.drum('silver',s*.242,4.186,.622,.172,.181,.159)
+        for(let i=-2;i<=2;i++)p.ring(ink,i*.076,4.159+.011*i*i,.719,.068,.017).rotation.y=(i%2)*1.153
+      }else{
+        q.ball('wine',0,.916,.188,.821,.621,.586)
+        q.ball('white',0,.959,.781,.196,.168,.041)
+        for(const s of sides){
+          q.ball(ink,s*.078,.964,.819,.043)
+          q.rod('white',[s*.338,.738,.769],[-s*.338,1.174,.769],.027)
+          q.line(ink,.023,[0,.884,.843],[s*.153,.838,.843],[s*.253,.902,.841])
+          p.rod(brass,[s*.674,5.422,0],[s*.501,5.906,-.106],.151,.074)
+        }
+        for(let j=-2;j<=2;j++)sweep(p,'white',[[j*.043,5.649,.263,.064],[j*.071,5.364,.422,.063],[j*.103,4.928+.024*j,.469,.089]])
+        for(let i=0;i<3;i++)q.ball('white',.708+i*.094,1.111-i*.109,.151,.117,.415,.066).rotation.z=-.736
+        right.rod('wine',[.566,4.016,.428],[.816,5.019,.387],.071)
+        right.ring(brass,.693,4.517,.417,.218,.042).scale.y=2.31
+        right.rod(ink,[.566,4.016,.428],[.88,1.148,-.621],.088)
+        right.drum(brass,.566,4.016,.428,.216,.224,.103)
+      }
     }},
   'Eustass Kid':{width:1.26,leg:.79,spread:.636,pose:[[-.763,3.669,.352],[1.263,4.987,.776]],coat:0x9e1d36,sash:0x7d5636,
     marks({pen}){pen(0x9d3e2d,.014,[[.269,.176],[.14,.046],[.197,-.117],[.102,-.326]])},
@@ -482,16 +551,7 @@ export const featured={
       for(let i=0;i<24;i++)p.ball(0x7e1420,.91*Math.sin(i*.262),5.555+.066*Math.sin(i*7),.364*Math.cos(i*.262),.163,.226,.173)
     }},
   'Trafalgar Law':{width:.988,leg:.945,spread:.539,pose:[[-1.056,4.935,.485],[.616,3.994,.516]],shirt:'yellow',cuff:ink,
-    finish(p,q){
-      p.ring(ink,0,4.966,.343,.215,.025)
-      for(const s of sides){
-        p.ball(ink,s*.08,5.02,.351,.031)
-        q.ring(brass,s*.433,-.283,.048,.067,.017)
-        for(let i=0;i<4;i++)q.rod(ink,[s*i*.041,-.686,.446],[s*i*.04,-.89+i*.034,.482],.058,.002)
-      }
-      p.line(ink,.019,[-.144,4.955,.359],[0,4.881,.367],[.144,4.955,.359])
-      for(let i=0;i<19;i++){const a=i*2.39;q.ball(ink,.579*Math.cos(a),.842+.046*Math.sin(i),.579*Math.sin(a),.061)}
-    }},
+    finish:lawFinish},
   'Sabo':{shirt:ink,width:1,leg:.946,spread:.451,pose:[[-1.064,4.76,.545],[.911,4.369,.669]],cuff:ink,
     marks({pen}){for(let i=0;i<4;i++)pen(0xa74938,.012,[[.139+i*.036,.18],[.218+i*.028,.066],[.167+i*.041,-.121]])},
     finish(p,q,d,legs,{left}){
@@ -522,18 +582,19 @@ function printedTrousers(legs,parts,name,spread){
       [[.216,.177,.176,x],[.421,.215,.206,x],[1.121,.189,.201,x*.927],
         [2.019,.194,.193,(x+s*.221)*.5,.073],[3.441,.248,.251,s*.227],[3.838,.204,.203,s*.21]]
     const sections=rows.map(([y,w,r,a,z=0])=>[y,w,r,a,z])
-    form(legs,enel?0xe99736:kid?0xb49738:0xbd376d,sections)
+    form(legs,enel?ink:kid?0xb49738:0xbd376d,sections)
     function cloth(t,a){
       const [y,w,r,c,z]=sample(sections,t)
       return [c+(w+.004)*Math.sin(a),y,z+(r+.004)*Math.cos(a)]
     }
     if(enel){
-      for(const t of [.331,.517,.703]){
-        form(legs,ink,[-.048,0,.048].map(k=>{
-          const [y,w,r,c,z]=sample(sections,t+k)
-          return [y,w+.012,r+.012,c,z]
-        }))
-        for(let j=0;j<12;j++)legs.ball('sun',...cloth(t,j*Math.PI/6),.055)
+      for(const t of [.423,.673])for(let i=0;i<4;i++){
+        const a=i*Math.PI/2
+        for(let j=-3;j<=3;j++)surface(legs,0xf3922d,8,6,(u,v)=>{
+          const offset=(j+v*.91-.455)*.167
+          return cloth(t+offset*.143,a+(u*2-1)*.713*Math.sqrt(1-offset*offset*2.56))
+        },true)
+        legs.ball('sun',...cloth(t,a+.774),.061)
       }
     }else if(kid){
       for(const sign of sides)for(let j=0;j<4;j++)
@@ -559,12 +620,27 @@ export function buildLead(parent,d){
   if(d.basePose&&d.name==='Nefertari Vivi')return standingVivi(parent,d)
   if(d.basePose&&d.name==='Bartholomew Kuma')return standingKuma(parent,d)
   if(d.name==='Trafalgar Law'&&d.form==='disease')return winnerIslandLaw(parent,d)
-  const {name,parts,top,bottom,has,accent,hair}=d
+  const {name,parts,has,accent,hair}=d
+  const law=name==='Trafalgar Law',roger=name==='Gol D. Roger',child=law&&d.look?.has('child')
+  const shark=name==='Arlong',fleet=name==='Sakazuki'&&!d.look
+  const vice=name==='Sakazuki'&&d.look?.id==='ohara'
+  const top=law?d.look?.top??0x203357:roger?d.look?.top??0xd56e89:fleet||vice?0xe0e5ef:shark?0xe3b643:d.top
+  const bottom=child?'navy':law?0x8597ae:roger?d.look?.bottom??0xb87027:fleet||vice?top:shark?0x344c31:d.bottom
   const agent=d.basePose&&name==='Rob Lucci'
   const travel=d.basePose&&name==='Portgas D. Ace'
   const dock=name==='Rob Lucci'&&d.look?.id==='dock'
   let spec=featured[name],pants=bottom
-  if(agent){
+  if(law)spec={...spec,shirt:null,leg:child?.661:.945,width:child?.831:.988,size:child?.908:.619,
+    pose:child?[[-.793,3.828,.292],[.793,3.828,.292]]:[[-1.04,4.935,.485],[.738,3.814,.28]]}
+  else if(roger){
+    spec={...spec,shirt:d.look?null:top,coat:d.look?null:'red',turn:.046}
+    if(d.look?.id==='execution')spec={...spec,pose:[[-.178,4.111,.644],[.178,4.111,.644]]}
+  }else if(vice)spec={...spec,shirt:'navy',turn:-.356,pose:[[-.874,3.713,.321],[.917,3.664,.386]]}
+  else if(fleet){
+    spec={...spec,marks({pen}){
+      for(let i=0;i<3;i++)pen(0x9b4e3e,.021,[[-.405+i*.052,.264],[-.335+i*.052,.174],[-.396+i*.052,.064],[-.341+i*.052,-.15]])
+    }}
+  }else if(agent){
     spec={...spec,size:.476,turn:-.117,shirt:0xcbd8ee,tie:null,belt:'white',cuff:'white',baseHands:[[-.741,3.664,.113],[.48,3.703,.572]]}
     pants='white'
   }else if(dock){
@@ -627,7 +703,7 @@ export function buildLead(parent,d){
       p.ball(i%2?0x704797:0x9b6abd,.392+.104*Math.cos(a),5.158+.096*Math.sin(a),.413,.068,.071,.046)
     }
     p.ball(0x643881,.392,5.158,.469,.074)
-  }else if(!spec.bare)jacket(p,top,true)
+  }else if(!law&&!spec.bare&&name!=='Sakazuki')jacket(p,top,true)
   if(spec.tie){
     p.ball(spec.tie,0,5.536,.319,.08,.096,.073)
     sweep(p,spec.tie,[[0,5.486,.339,.041,.019],[0,4.837,.351,.098,.021],[0,4.571,.316,0,0]])
@@ -635,7 +711,7 @@ export function buildLead(parent,d){
   }
   if(spec.coat&&d.form!=='reversi')mantle(p,spec.coat,brass,leg)
   if(spec.sash)sash(p,spec.sash,3.894,.56,.395)
-  else p.drum(spec.belt??'brown',0,3.854,0,.515,.512,.177,.719)
+  else if(!law)p.drum(spec.belt??'brown',0,3.854,0,.515,.512,.177,.719)
   const arms=parts(p.group('Arms'))
   const hands=d.basePose&&spec.baseHands?spec.baseHands:d.form==='fire'&&spec.firePose?spec.firePose:pose
   for(const s of sides){
@@ -643,12 +719,15 @@ export function buildLead(parent,d){
     const sleeve=agent?'white':spec.bare?c:top
     const p=joint(arms,parts,'Shoulder',s*.441,5.422,0)
     limbs[s<0?'left':'right']=p
-    const arm=sweep(p,sleeve,[[s*.441,5.422,0,.161],[s*.659,5.308,0,.232],[s*.817,4.927,.039,.18],[...elbow,.156],
+    const arm=sweep(p,shark?c:sleeve,[[s*.441,5.422,0,.161],[s*.659,5.308,0,.232],[s*.817,4.927,.039,.18],[...elbow,.156],
       [...mix(elbow,hand,.293),.183],[...mix(elbow,hand,.863),.121],[...hand,.099]],24)
-    p.rod(spec.cuff??shade(sleeve),mix(elbow,hand,.693),mix(elbow,hand,.867),.154,.139)
+    if(shark){
+      sweep(p,top,[[s*.441,5.422,0,.173],[s*.659,5.308,0,.248],[s*.817,4.927,.039,.239],[s*.87,4.779,.063,.242]])
+      for(let j=0;j<2;j++)p.star(ink,s*(.69+.126*j),5.304-j*.304,.263,.166)
+    }else p.rod(spec.cuff??shade(sleeve),mix(elbow,hand,.693),mix(elbow,hand,.867),.154,.139)
     fist(p,parts,hand,c,1.049,s*.124)
     if(spec===ace&&s>0)ace.lettering(p,arm)
-    if(spec!==ace&&!(name==='Smoker'&&!d.look))equipment(p.parent,s,hand,{...d,has:k=>!['pigeon gull','vines snakes','wings darkWings batWings swans','drums','book paper cards scroll','swords'].includes(k)&&has(k)})
+    if(!law&&(!roger||d.look?.id==='young')&&spec!==ace&&!fleet&&!vice&&!(name==='Smoker'&&!d.look))equipment(p.parent,s,hand,{...d,has:k=>!['pigeon gull','vines snakes','wings darkWings batWings swans','drums','book paper cards scroll','swords'].includes(k)&&has(k)})
   }
   const g=p.group('Head',0,6.148,.036),q=parts(g),k=travel?.542:spec.size??.65
   g.scale.set(k/width,k,k/width)
@@ -669,7 +748,7 @@ export function buildLead(parent,d){
       q.line(ink,.031,[s*.243,-.661,.439],[s*.135,-.734,.488],[0,-.733,.506])
     }
     q.rod(ink,[0,-.691,.512],[0,-1.254,.488],.092,.014)
-  }else if(!dock&&name!=='Koby'&&name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
+  }else if(!law&&!(roger&&d.look)&&!shark&&!dock&&name!=='Koby'&&name!=='Sakazuki'&&d.costume!=='finalist')headwear(q,{...d,skin:c})
   spec.finish?.(p,q,d,legs,limbs)
 }
 

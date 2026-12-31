@@ -93,9 +93,12 @@ assert.equal(storyAppearance('Shanks',{name:'Foosha Village',id:0}),'base')
 
 // A stop may reuse another stop's outfit without duplicating a gallery entry.
 for(const [name,stops] of Object.entries({
-  'Caesar Clown':{31:'gastino'},'Dracule Mihawk':{56:'farm'},
+  Crocodile:{13:'alabasta',23:'prison'},'Caesar Clown':{31:'gastino'},'Dracule Mihawk':{56:'farm'},
   Buggy:{2:'east',3:'east',7:'east',23:'prison',24:'war'},
   Koby:{1:'shells',19:'cadet',24:'cadet'},
+  'Trafalgar Law':{21:'east',22:'east',24:'east',28:'punk',29:'rosa',32:'wano',37:'child',39:'child',40:'child',41:'child'},
+  'Gol D. Roger':{7:'execution',46:'young'},Bepo:{32:'wano'},
+  Hannyabal:{},Jabra:{},Blueno:{17:'bar'},Sakazuki:{24:'admiral',28:'admiral',35:'ohara'},'Jaygarcia Saturn':{62:'council'},
   Hatchan:{6:'arlong'},Smoker:{7:'east',13:'east',24:'east'},
   Tashigi:{7:'east',13:'east',24:'east'},
   Kaku:{17:'dock',18:'cp9'},'Rob Lucci':{17:'dock',18:'cp9'}
@@ -122,4 +125,30 @@ for(const [name,stops] of Object.entries({
       disposeCharacter(model)
     }
   }
+}
+
+assert.equal(storyAppearance('Jabra',{id:18}),'base')
+assert.equal(storyAppearance('Blueno',{id:18}),'base')
+assert.equal(storyAppearance('Hannyabal',{id:23}),'base')
+
+// Stop-dependent equipment must be inspectable outside the original scene.
+for(const [name,form,stop,variant] of [
+  ['Roronoa Zoro','look-east',5,'wado'],
+  ['Roronoa Zoro','look-east',7,'loguetown'],
+  ['Roronoa Zoro','base',26,'shusui-set'],
+  ['Chouchou','base',2,'guard'],
+  ['Laboon','base',9,'unpainted']
+]){
+  function signature(model){
+    const geometry=[]
+    model.updateMatrixWorld(true)
+    model.traverseVisible(node=>{
+      if(node.isMesh)geometry.push([node.material.color.getHex(),node.geometry.attributes.position.count,...node.matrixWorld.elements])
+    })
+    disposeCharacter(model)
+    return JSON.stringify(geometry)
+  }
+  const gallery=signature(createCharacter(name,form+'~scene-'+variant))
+  assert.ok(gallery===signature(createCharacter(name,form,false,stop)),name+' '+variant+' differs from scene')
+  assert.ok(gallery!==signature(createCharacter(name,form)),name+' '+variant+' duplicates default')
 }

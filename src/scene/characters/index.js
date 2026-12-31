@@ -1,3 +1,4 @@
+import {crocodile} from './crew/crocodile.js'
 import {mihawk} from './crew/mihawk.js'
 import {caesar} from './crew/caesar.js'
 import {momonosuke} from './crew/momonosuke.js'
@@ -203,6 +204,10 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
     return root
   }
   const outfit=look??castLook(name,stop)
+  if(name==='Crocodile'){
+    crocodile(parts(root),parts,outfit)
+    return root
+  }
   if(name==='Dracule Mihawk'&&(basePose||outfit)){
     mihawk(parts(root),parts,outfit?.id==='farm')
     return root
@@ -225,6 +230,10 @@ function buildCharacter(name,form,design,look,miniature,kick,stop,costume,basePo
     return root
   }
   const model=name==='Emet'?ironGiant:['Morgans','Monet'].includes(name)?birdBody:humanoid?figure:creature
+  if(name==='Hannyabal'&&outfit?.id==='chief'){
+    traits.delete('horns')
+    traits.delete('spear')
+  }
   if(name==='Jabra')traits.delete('wolf')
   if(name==='Chaka')traits.delete('jackal')
   if(name==='Who’s-Who'){traits.delete('cat');traits.delete('mask')}

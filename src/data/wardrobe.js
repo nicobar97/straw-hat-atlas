@@ -18,7 +18,7 @@ function register(name,rows){
       if(looks.has(key)||power!=='base'&&!Object.hasOwn(formsFor(name),power))
         throw new Error('Invalid appearance '+name+' '+key)
       const label=power==='base'?title:title+' · '+formsFor(name)[power]
-      looks.set(key,{key,id,stop,title,label,top,bottom,trim,power,early:stop<26,has:tag=>tags.has(tag)})
+      looks.set(key,{key,id,stop,title,label,top,bottom,trim,power,early:stop!=null&&stop<26,has:tag=>tags.has(tag)})
     }
   }
   wardrobes.set(name,looks)
@@ -267,7 +267,52 @@ register('Caesar Clown',[
 register('Dracule Mihawk',[
   ['farm',56,'Kuraigana Island · Farming','white navy brown','civilian']
 ])
+register('Crocodile',[
+  ['alabasta',13,'Alabasta · Baroque Works','orange brown gold','','sand'],
+  ['prison',23,'Impel Down · Striped uniform','white black gold','','sand']
+])
+register('Sakazuki',[
+  ['ohara',35,'Ohara · Vice Admiral','white white navy'],
+  ['admiral',24,'Marineford · Admiral','red red white','','magma']
+])
+register('Jaygarcia Saturn',[
+  ['council',62,'Mary Geoise · Council suit','ink ink purple']
+])
+register('Blueno',[
+  ['bar',17,'Water 7 · Bartender','black black yellow','civilian'],
+  ['mask',17,'Water 7 · Painted mask','black black white','masked'],
+  ['bear',17,'Water 7 · Bear mask','black black white','masked'],
+  ['cp0',null,'CP0 · White suit','white white navy']
+])
+register('Jabra',[
+  ['cp0',null,'CP0 · White uniform','white white wine']
+])
+register('Hannyabal',[
+  ['chief',null,'Impel Down · Warden after the time skip','black black gold']
+])
+register('Trafalgar Law',[
+  ['east',21,'Sabaody · Yellow hoodie','black blue yellow'],
+  ['punk',28,'Punk Hazard · Long coat','black blue yellow'],
+  ['rosa',29,'Dressrosa · Corazon coat','black blue white'],
+  ['wano',32,'Wano · Yukata','navy black orange','robe'],
+  ['basket',32,'Wano · Basket disguise','navy black orange','robe civilian'],
+  ['raid',32,'Onigashima · Captain’s cloak','yellow blue black'],
+  ['child',37,'Flevance · Childhood','white navy white','child']
+])
+register('Bepo',[
+  ['wano',32,'Wano · Fish yukata','ochre ochre navy']
+])
+register('Gol D. Roger',[
+  ['young',46,'God Valley · Young captain','red black gold'],
+  ['execution',7,'Loguetown · Execution','red brown white','civilian']
+])
 const repeatStops={
+  'Trafalgar Law':{22:21,24:21,39:37,40:37,41:37},Bepo:{},'Gol D. Roger':{},
+  Hannyabal:{},
+  Blueno:{},Jabra:{},
+  'Jaygarcia Saturn':{},
+  Sakazuki:{28:24},
+  Crocodile:{},
   'Caesar Clown':{},'Dracule Mihawk':{},
   Buggy:{3:2,7:2},Koby:{24:19},Smoker:{13:7,24:7},Tashigi:{13:7,24:7},
   Hatchan:{},'Rob Lucci':{},Kaku:{}

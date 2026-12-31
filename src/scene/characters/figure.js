@@ -1,3 +1,6 @@
+import {bepoFace,bepoSuit} from './crew/heart-pirates.js'
+import {tailoredUniform,uniformArm} from './crew/wardens.js'
+import {bluenoSuit} from './crew/blueno.js'
 import {tashigi} from './crew/tashigi.js'
 import {ivankov} from './crew/ivankov.js'
 import {magellan} from './crew/magellan.js'
@@ -73,10 +76,23 @@ export function figure(root,d){
   const galdino=d.basePose&&d.name==='Mr. 3'
   const makino=d.basePose&&d.name==='Makino'
   if(makino)d={...d,top:blouse,hair:0x203218}
+  const bear=d.name==='Bepo',yukata=bear&&d.look?.id==='wano'
+  if(yukata)d={...d,top:'ochre',bottom:'ochre'}
+  const king=d.name==='King',queen=d.name==='Queen',loki=d.name==='Loki'
+  const chief=d.name==='Hannyabal'&&d.look?.id==='chief'
+  if(chief)d={...d,build:'round',bottom:'black'}
+  if(queen||loki)d={...d,top:'skin'}
+  if(loki)d={...d,hair:0xe9b657,bottom:'ink'}
+  const agent=d.name==='Jabra'&&d.look?.id==='cp0'
+  if(agent)d={...d,top:'white',bottom:'white',accent:'white'}
+  const blueno=d.name==='Blueno'
+  if(blueno&&d.look)d={...d,top:d.look.top,bottom:d.look.bottom}
+  const princess=d.name==='Shirahoshi'
+  if(princess)d={...d,top:'skin',bottom:0xee8e88,hair:0xffb5ad}
   const {build,parts,has,accent,bottom,top}=d
   const fit=d.basePose?baseFits[d.name]:undefined
   const standard=frame(d,builds[build])
-  const [leg,width,waist,size]=fit?standard.map((value,i)=>value*fit[i]/100):standard
+  const [leg,width,waist,size]=chief?[1.076,1.764,1.922,.492]:fit?standard.map((value,i)=>value*fit[i]/100):standard
   const spread=fit?.[6]??0
   d.skin=complexion(d)
   const {skin,name}=d
@@ -89,7 +105,7 @@ export function figure(root,d){
   const base=parts(root)
   const upper=base.group('Jacket and arms',0,leg)
   const torso=base.group('Tailoring',0,leg)
-  const height=merry?1.38:name==='Gecko Moria'?1.553:name==='Hyogoro'?.919:build==='kid'||build==='tiny'?1:build==='giant'?1.381:1.199
+  const height=queen?1.671:chief?1.494:merry?1.38:name==='Gecko Moria'?1.553:name==='Hyogoro'?.919:build==='kid'||build==='tiny'?1:build==='giant'?1.381:1.199
   upper.scale.y=torso.scale.y=height
   torso.scale.x=width
   const waistR=.334*waist/width
@@ -97,24 +113,29 @@ export function figure(root,d){
   const {ball,box,profile,rod,drum,line}=p
   if(has('chestBox')){
     // The rim sits under Gaimon's beard. Only his arms and feet emerge.
-    base.box('brown',0,.82,0,1.64,1.25,1.08)
-    for(const y of [.265,1.327])base.box('ochre',0,y,0,1.69,.105,1.127)
-    for(const s of sides){
-      base.box('ochre',s*.581,.816,0,.127,1.275,1.117)
-      for(let i=0;i<5;i++)base.ball('gold',s*.581,.323+i*.239,.561,.024)
-      base.ball(skin,s*.454,.147,.122,.239,.147,.322)
-      const elbow=[s*.795,1.561,.428]
-      base.rod(skin,[s*.447,1.594,0],elbow,.21)
-      base.ball(skin,...elbow,.207)
-      base.rod(skin,elbow,[s*.141,1.53,.555],.201,.13)
-      base.ball(skin,s*.123,1.538,.551,.166,.117,.13)
+    const iron=0x494447
+    for(let i=0;i<5;i++){
+      const y=.306+i*.186
+      base.box(i%2?0x825c40:0x906846,0,y,0,1.421+i*.039,.182,.932)
+      for(const side of sides)base.line('brown',.007,[side*.211,y-.045,.469],[side*.376,y-.019,.469],[side*.59,y-.033,.469])
     }
-    base.box('gold',0,1.194,.584,.261,.337,.061)
-    base.ball('ink',0,1.242,.618,.048)
-    base.box('ink',0,1.167,.62,.053,.116,.018)
-    base.ball(top,0,1.539,0,.687,.309,.474)
-    const face=base.group('Head',0,2.13,.061)
-    face.scale.setScalar(.767)
+    for(const y of [.253,1.163]){
+      base.box(iron,0,y,0,y<1?1.491:1.689,.131,1.014)
+      for(let j=-4;j<=4;j++)base.ball(0x302e31,j*.156,y,.511,.022)
+    }
+    for(const s of sides){
+      base.box(iron,s*.706,.715,0,.112,1.014,.996).rotation.z=-s*.093
+      base.ball(skin,s*.454,.131,.122,.281,.131,.357)
+      for(let j=0;j<5;j++)base.ball(skin,s*(.317+j*.091),.067,.442-j*.012,.065,.067,.093)
+      base.ball(skin,s*.726,1.252,.384,.156,.123,.157)
+      for(let j=0;j<4;j++)base.ball(skin,s*(.625+j*.065),1.187,.509,.047,.107-j*.009,.059).rotation.z=-s*.217
+    }
+    base.box(iron,0,.998,.526,.32,.373,.063)
+    base.ball('ink',0,1.047,.564,.048)
+    base.box('ink',0,.972,.564,.053,.116,.018)
+    base.ball(top,0,1.227,0,.639,.198,.427)
+    const face=base.group('Head',0,1.728,.083)
+    face.scale.setScalar(.81)
     head(face,d)
     return
   }
@@ -123,7 +144,20 @@ export function figure(root,d){
       [.436,.267,0,.199],[.679,.195,-.41,.138],[.706,.187,-.641,.077]],28)
     for(const s of sides)sweep(base,bottom,[[.68,.199,-.455,.08],[.709+s*.138,.174,-.659,.152,.079],
       [.719+s*.294,.228,-.887,.168,.069],[.739+s*.463,.413,-1.166,0]])
-    for(let i=0;i<5;i++){
+    if(princess){
+      for(let j=0;j<12;j++){
+        const t=(j+.5)/12,y=leg+.03+(.591-leg-.03)*t,r=.309-.052*t
+        around(14,(x,z,i)=>{
+          const a=(i+j%2*.5)*pi/7
+          base.ball(j%6<2?0xc04548:j%2?0xf49c91:0xf7a99a,.116*t+r*Math.sin(a),y,.11*t+r*Math.cos(a),.081,.089,.024).rotation.y=a
+        })
+      }
+      for(const s of sides){
+        sweep(p,'white',[[s*.179,.947,-.106,.037],[s*.617,1.269,-.347,.086],[s*.846,1.482,-.338,.101],[s*.716,1.621,-.293,.098],[s*.314,1.512,-.202,.061]])
+        for(let i=0;i<4;i++)sweep(p,d.hair,[[s*(.239+.026*i),1.558,-.186,.133],[s*(.391+.023*i),1.041,-.249,.137],[s*(.332+.048*i),.723,-.271,.136],[s*(.449+.049*i),.337,-.232,.119],[s*(.419+.043*i),-.043,-.196,.107],[s*.62,-.226,-.169,0]])
+      }
+      around(19,(x,z)=>ball('white',x*.411,.033-.062*z,z*.328,.055))
+    }else for(let i=0;i<5;i++){
       const t=(i+1)/6
       base.ring(accent,.116*t,leg+.03+(.591-leg-.03)*t,.11*t,.313-.052*t,.013,true).rotation.z=.125
     }
@@ -180,6 +214,11 @@ export function figure(root,d){
     }
     return sample(panels,(lo+hi)/2)
   }
+  if(princess)for(let j=0;j<6;j++){
+    const y=.462+j*.073,[,w,z]=radius(y)
+    drum(0xf8d877,0,y,0,w+.011,w+.012,.082,z/w)
+    for(const s of sides)ball(0xffedac,s*(.064+.025*j),y,z-.009*j,.062,.056,.042)
+  }
   if(!has('robe apron open suit armor cyborg')&&top!=='skin'){
     for(const s of sides){
       const path=[.241,.346,.49,.647,.791,.878].map(y=>{
@@ -234,7 +273,15 @@ export function figure(root,d){
     }
   }
   const open=!galdino&&has('open vest')
-  if(open||has('suit')){
+  if(agent){
+    for(let i=0;i<5;i++){
+      const y=.413+i*.107,[,,z]=radius(y)
+      rod('wine',[-.081,y,z+.013],[.081,y,z+.013],.016)
+      ball('wine',0,y,z+.026,.028)
+    }
+    for(const s of sides)rod('white',[s*.248,.878,.139],[s*.333,1.137,-.022],.132,.081)
+  }else if(blueno)bluenoSuit(p,d.look,leg,height)
+  else if(open||has('suit')){
     const shirt=open?skin:'white'
     ball(shirt,0,.615,broad&&has('council')?.334:.281,open?.202:.159,open?.378:.322,.093)
     for(const s of sides){
@@ -258,7 +305,8 @@ export function figure(root,d){
     }
   }
   if(has('robe')&&!open)for(const s of sides)line(has('council')?'silver':accent,.038,[s*.223,.939,.148],[s*.127,.738,.341],[-s*.178,.231,.291])
-  if(has('stripes checks')){
+  tailoredUniform(p,d,radius)
+  if(!queen&&has('stripes checks')){
     for(let i=0;i<5;i++){
       const y=.32+i*.118,[,rw,depth]=radius(y),r=rw+.012
       form(p,accent,[-.032,0,.032].map(dy=>{const [h,w,z]=radius(y+dy);return [h,w+.012,z+.012]}))
@@ -331,7 +379,7 @@ export function figure(root,d){
     const y=.183+j*.128,[,,z]=radius(y)
     p.ring('gold',.075,y,z+.016,.061,.018)
   }
-  if(has('council')){
+  if(has('council')&&d.look?.id!=='council'){
     const mantle={
       'Jaygarcia Saturn':0x80695f,'Marcus Mars':0x8196bc,'Topman Warcury':0xbcb59d,
       'Ethanbaron V. Nusjuro':0xb9d2a6,'Shepherd Ju Peter':0x636270
@@ -386,7 +434,7 @@ export function figure(root,d){
     ball('gold',0,.812,.385,.048)
     for(let i=0;i<3;i++)ball('white',0,.746-i*.074,.359,.116-i*.019,.071,.047)
   }
-  if(has('marine cape cloak')){
+  if(agent||has('marine cape cloak')){
     const c=has('marine')?'white':has('cloak')?'ink':accent
     const cut=capeCuts[name]
     const [ground,flare]=cut??[.173,.966]
@@ -429,9 +477,10 @@ export function figure(root,d){
     form(p,'navy',[[.761,.372,.374],[.897,.518,.451],[1.013,.39,.417],[1.111,.337,.329]],{folds:6,ripple:.043})
     sweep(p,'navy',[[.202,.934,.313,.12],[.239,.61,.341,.096],[.301,.301,.359,.088],[.59,.099,.302,.073],[.754,-.134,.179,.023]])
   }else if(!galdino&&has('scarf bow tie choker')){drum(accent,0,.934,0,.342,.298,.137,.86);for(const s of sides)ball(accent,s*.117,.823,.351,.069,.196,.054).rotation.z=s*(has('bow')?1.189:.519)}
-  if(has('beads necklace pearls'))around(21,(x,z)=>ball(name==='Vasco Shot'?'blue':has('pearls')?'white':accent,x*.357,.861-.157*z,z*(name==='Vasco Shot'?.44:.383),.055))
+  if(!princess&&has('beads necklace pearls'))around(21,(x,z)=>ball(name==='Vasco Shot'?'blue':has('pearls')?'white':accent,x*.357,.861-.157*z,z*(name==='Vasco Shot'?.44:.383),.055))
   if(has('cross')){box('gold',0,.63,.403,.055,.327,.036);box('gold',0,.693,.404,.224,.059,.038)}
-  if(has('emblem circles')){
+  if(bear)bepoSuit(p,yukata,leg,height)
+  else if(has('emblem circles')){
     const emblem=parts(p.group('Chest emblem',0,0,radius(.582)[2]-.327))
     emblem.ring(accent,0,.582,.349,.178,.028)
     if(has('circles')||d.name==='Bepo'){
@@ -442,7 +491,7 @@ export function figure(root,d){
     }else emblem.star(accent,0,.582,.359,.127)
   }
   if(has('rope'))around(22,(x,z,i)=>ball(i%2?'purple':'white',x*.478,.174,z*.363,.105))
-  if(!merry&&!dorry){
+  if(!bear&&!king&&!queen&&!loki&&!chief&&!agent&&!merry&&!dorry&&!princess&&!blueno){
     const belt=name==='Figarland Shamrock'?'wine':has('council')&&!has('robe')?top:has('sash robe')?accent:'brown'
     drum(belt,0,.152,0,waistR+.034,waistR+.036,.167,.81)
     for(const y of [.096,.208])drum(shade(belt),0,y,0,waistR+.041,waistR+.041,.016,.817)
@@ -456,7 +505,7 @@ export function figure(root,d){
   }
   for(const s of sides)for(let j=0;j<4;j++){
     const x=(open?.213:.146)*s
-    if(merry||['Killer','Mr. 3','Kalifa','Shakuyaku','Camie','Satori'].includes(name)||top==='skin'||open&&s===1||has('stripes apron robe braces'))continue
+    if(bear||king||name==='Hannyabal'||agent||blueno||merry||['Killer','Mr. 3','Kalifa','Shakuyaku','Camie','Satori'].includes(name)||top==='skin'||open&&s===1||has('stripes apron robe braces'))continue
     const y=.339+.146*j,[,w,z]=radius(y)
     if(!['Caesar Clown','Trebol'].includes(name))ball('gold',x,y,open?.315:z*Math.sqrt(1-(x/w)**2)+.011,.023)
   }
@@ -466,14 +515,17 @@ export function figure(root,d){
     const start=[arm*.383,.794,.011]
     const a=joint(parts(upper),parts,'Shoulder',...start)
     const side=s<0?0:1
-    const pose=d.basePose&&armPose(name,side,width,waist,Math.max(.35,belly*.88))
+    const pose=chief||king&&has('mask')?[[s*.674,.483,.14],[-s*.256,.551+s*.077,.471]]:
+      agent?[[s*.571,.427,.106],[-s*.231,.604+s*.074,.461]]:
+      princess?[[s*.451,.442,.193],[s*.213,.069,.392]]:
+      d.basePose&&armPose(name,side,width,waist,Math.max(.35,belly*.88))
     const rest=pose?0:fit?.[4+side]??restingArms[name]?.[side]
     if(rest)a.parent.parent.rotation.z=s*rest*pi/180
     const elbow=pose?pose[0]:merry?[s*.817,s===1?.558:.514,.087]:[arm*(.528+reach),longArm?.246:.462+s*.063,combat?.154:-.051]
     const raised=s===1&&(beast||has('stitch flame fists grin'))&&!has('paws')
     const fist=pose?pose[1]:merry?(s===1?[.596,.913,.353]:[-1.01,.229,.194]):raised?[arm*.703,.71,.481]:[arm*(.512+reach),longArm?-.612:.087+s*.056,s===1?.363:.246]
     const bare=top==='skin'||(has('vest open sandals bracelet')&&!has('council')&&!['Paulie','Foxy','Jabra'].includes(name))
-    const mech=has('cyborg')||has('metalArm diamond')&&s===-1
+    const mech=has('cyborg')||has('metalArm diamond')&&s===(queen?1:-1)
     const r=width*(beast?.167:feminine?.107:combat?.145:.13)
     const sleeve=bare?skin:top
     sweep(a,sleeve,[[...start,r*1.117],[...mix(start,elbow,.364),r*1.087],
@@ -483,6 +535,7 @@ export function figure(root,d){
     const cuff=mech?has('cyborg')?'red':'silver':bare?skin:top
     sweep(a,cuff,[[...elbow,r*(mech?1.332:.836)],[...mix(elbow,fist,.33),r*(mech?1.454:.959)],
       [...mix(elbow,fist,.81),r*(mech?1.283:.706)],[...fist,r*(mech?1.246:.609)]],18)
+    uniformArm(a,name,s,start,elbow,fist,r)
     if(ryuma){
       const hem=mix(elbow,fist,.85)
       sweep(a,'white',[[...start,.142],[...elbow,.179],[...hem,.234]])
@@ -493,7 +546,10 @@ export function figure(root,d){
       }
     }
     if(has('cyborg'))a.star('sky',arm*.589,.389,.405,.137)
-    if(!bare||mech||has('bracelet')){
+    if(chief){
+      a.rod('white',mix(start,elbow,.261),mix(start,elbow,.647),r*1.126)
+      a.rod('ink',mix(elbow,fist,.51),fist,r*1.13)
+    }else if(!bare||mech||has('bracelet')){
       a.rod(mech?'silver':accent,mix(elbow,fist,.718),mix(elbow,fist,.842),r*(mech?1.38:.83),r*(mech?1.35:.793))
       a.rod(shade(cuff),mix(elbow,fist,.678),mix(elbow,fist,.713),r*(mech?1.39:.859))
     }
@@ -517,7 +573,12 @@ export function figure(root,d){
       a.ball('silver',at[0],at[1],at[2]+.083,.062,.059,.023)
     }
     if(has('hook')&&s===1){f.line('gold',.044,[0,0,0],[0,-.224,.216],[.157,-.213,.26],[.177,-.041,.235]);continue}
-    const glove=name==='Figarland Shamrock'?'wine':mech?'silver':has('gloves fists paws')?accent:skin
+    if(blueno&&d.look?.id==='bar')for(let j=0;j<4;j++){
+      const [x,y,z]=mix(start,elbow,j*.276)
+      a.ball('yellow',x,y,z+r*(1.042-j*.064),.049,.049,.024)
+      a.ball('yellow',x+s*r,y,z,.024,.049,.049)
+    }
+    const glove=bear?'white':king||loki||chief?'black':queen&&mech?'red':blueno&&d.look?.id!=='bar'?'black':name==='Figarland Shamrock'?'wine':mech?'silver':has('gloves fists paws')?accent:skin
     hand.scale.setScalar((mech||has('paws fists')?1.31:.821)*Math.sqrt(width))
     f.ball(glove,0,0,0,.119,.149,.124)
     for(let i=0;i<4;i++){
@@ -528,7 +589,7 @@ export function figure(root,d){
     if(beast)for(let j=-1;j<=1;j++)f.rod('cream',[j*.081,-.074,.095],[j*.11,-.236,.207],.039,0)
     if(has('rings knuckles'))for(let i=0;i<3;i++)f.ring('gold',-.026*s,.073-i*.058,.114,.038,.012)
     if(has('spikes'))for(let i=0;i<4;i++)a.rod('silver',[arm*.435,.822,.016],[arm*(.528+i*.066),1.121-i*.108,.063],.073,0)
-    if(has('paws')){f.ball('pink',0,0,.143,.071,.046,.017);for(const x of [-.062,0,.062])f.ball('pink',x,.064,.139,.026)}
+    if(!bear&&has('paws')){f.ball('pink',0,0,.143,.071,.046,.017);for(const x of [-.062,0,.062])f.ball('pink',x,.064,.139,.026)}
     if(has('claws'))for(let i=-1;i<=1;i++)f.rod('silver',[.053*i,0,.081],[.102*i,-.063,.618],.026,0)
     if(d.basePose&&name==='Ikaros Much'){
       // Anchor the extra sleeves to the ribs independently of the spear arm.
@@ -561,6 +622,7 @@ export function figure(root,d){
   face.scale.setScalar(size)
   face.rotation.y=has('sword spear')?-.159:has('grin')?.098:0
   face.rotation.z=makino?.216:d.slim?.054:0
+  if(blueno){face.scale.x*=.805;face.scale.y*=1.169;face.position.y+=.129}
   if(galdino){face.scale.x*=.809;face.scale.y*=1.078;face.position.y+=.076}
   if(makino)face.position.y+=.112
   if(ryuma){
@@ -568,6 +630,7 @@ export function figure(root,d){
     face.position.y-=.058
     face.rotation.x=.279
   }
+  if(loki)face.position.y+=.171
   if(name==='Gecko Moria')face.position.y+=.326
   if(name==='Hyogoro')face.position.z+=.128
   if(dorry){
@@ -575,6 +638,7 @@ export function figure(root,d){
     face.rotation.y=0
     dorryHead(parts(face),d)
   }
+  else if(bear)bepoFace(parts(face),yukata)
   else head(face,d)
   if(has('threeHeads'))for(const s of sides){
     const side=face.clone()

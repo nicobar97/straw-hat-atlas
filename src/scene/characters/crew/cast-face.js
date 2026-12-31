@@ -27,7 +27,7 @@ export function castFace(p,d){
       }else{
         fill('white',(u,t)=>lid(u,t*2-1),.01)
         oval(ink,x,y,h*.654,h*.939,.013)
-        oval(slim?'brown':shade(hair,.66),x,y,h*.472,h*.77,.016)
+        oval(d.name==='Shirahoshi'?0x318abe:slim?'brown':shade(hair,.66),x,y,h*.472,h*.77,.016)
         oval(ink,x,y,h*.342,h*.631,.018)
         oval('white',x-.009,y+.011,h*.167,h*.168,.021)
         if(!young)pen(fold,.003,[.08,.35,.67,.95].map(u=>{const [a,b]=lid(u,1);return [a,b+.027]}),.009)
@@ -48,8 +48,20 @@ export function castFace(p,d){
       pen(fold,.004,[[.014,-.207],[.033,-.202],[.051,-.213]])
       pen(fold,.004,[[-.053,mouth-.067],[0,mouth-.072],[.049,mouth-.066]])
     }
+    if(d.name==='Jabra')pen(0x833632,.009,[[.254,.223],[.213,.097],[.175,-.038],[.142,-.189]],.029)
+    if(d.name==='Jaygarcia Saturn'){
+      pen(0x873d35,.012,[[.193,.284],[.17,.142],[.196,.017],[.252,-.136],[.27,-.211]],.024)
+      for(const s of sides)pen(fold,.009,[[s*.069,.028],[s*.158,.056],[s*.311,.104]])
+    }
     const smile=has('grin shark teeth vampire')
-    if(d.basePose&&d.name==='Mr. 3'){
+    if(d.name==='Gaimon'){
+      for(const s of sides)pen(ink,.023,[[0,.003],[s*.144,.044],[s*.324,.171]],.028)
+      oval(ink,0,mouth,.217,.067,.021)
+      oval(0xc87e72,0,mouth,.174,.031,.029)
+    }else if(d.name==='Blueno'){
+      oval(0xa06254,0,mouth,.207,.067,.017)
+      pen(ink,.011,[[-.217,mouth-.021],[0,mouth+.014],[.217,mouth-.021]],.026)
+    }else if(d.basePose&&d.name==='Mr. 3'){
       pen(ink,.009,[[-.124,mouth-.021],[0,mouth+.014],[.124,mouth-.021]])
       pen(fold,.006,[[-.058,mouth-.044],[0,mouth-.031],[.058,mouth-.044]])
     }else if(makino)pen(ink,.005,[[-.067,mouth],[0,mouth+.014],[.067,mouth]])

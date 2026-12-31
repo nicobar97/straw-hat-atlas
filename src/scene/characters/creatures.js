@@ -5,8 +5,32 @@ import {emit} from './effects.js'
 import {sweep,form} from './crew/sculpt.js'
 import {around,pi,sides,shade} from './shapes.js'
 
+function seatedChouchou(p,parts){
+  const coat=0xf5f2e7
+  p.ball(coat,0,.672,-.22,.557,.684,.559)
+  p.ball(coat,0,1.121,.064,.413,.563,.422)
+  sweep(p,coat,[[0,.211,-.598,.103],[.58,.18,-.591,.116],[.874,.284,-.463,.116],[1.046,.539,-.323,0]])
+  const h=parts(p.group('Head',0,1.762,.215))
+  form(h,coat,[[-.837,.137,.154,0,.348],[-.762,.413,.356,0,.262],[-.486,.493,.503,0,.19],[.293,.473,.468],[.688,.411,.392],[.803,.207,.194],[.816,0,0]])
+  for(const s of sides){
+    p.ball(coat,s*.484,.484,-.089,.332,.487,.504)
+    p.ball(coat,s*.538,.119,.237,.302,.119,.297)
+    sweep(p,coat,[[s*.317,1.235,.198,.151],[s*.31,.791,.341,.147],[s*.272,.213,.398,.125]])
+    p.ball(coat,s*.272,.107,.497,.182,.107,.23)
+    for(const x of [.223,.321,.532,.638])p.line('gray',.006,[s*x,.034,x>.4?.512:.696],[s*x,.131,x>.4?.536:.724])
+    h.ball(coat,s*.474,.456,-.029,.146,.279,.243).rotation.z=s*.356
+    h.ball('ink',s*.122,.069,.533,.044,.042,.029)
+    h.line('ink',.009,[s*.077,.086,.538],[s*.184,.134,.493],[s*.287,.131,.411])
+    for(let i=0;i<4;i++)h.rod(coat,[s*(.452-.031*i),-.413-.077*i,.357],[s*(.515-.037*i),-.592-.073*i,.395],.067,0)
+  }
+  h.ball('ink',0,-.624,.663,.129,.086,.048)
+  h.ball(0xeb7775,0,-.956,.431,.155,.224,.069)
+  h.line('wine',.009,[0,-.828,.486],[0,-1.012,.507])
+}
+
 export function creature(root,{parts,build:k,hair:c,has,name,basePose,stop}){
   const p=parts(root)
+  if(basePose&&name==='Chouchou'&&stop!==2)return seatedChouchou(p,parts)
   if(basePose&&name==='Lord of the Coast')return coastLord(p,parts)
   if(basePose&&name==='Laboon'&&stop!==9&&stop!==20)return laboon(p,parts)
   if(basePose&&name==='Lassoo')return lassoo(p,parts)

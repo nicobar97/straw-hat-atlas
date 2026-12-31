@@ -61,7 +61,11 @@ export function equipment(parent,s,fist,d,grip=parent){
       rod('silver',[0,1.616,0],[0,1.926,0],.104,.003,4)
       return
     }
-    if(has('triple sword dagger saber swords greatSword knife blade blades')){
+    if(d.name==='King'&&has('mask')){
+      p.rod('wine',[-.685,.456,.247],[-.482,.923,.231],.047)
+      p.drum('gold',-.685,.454,.247,.131,.131,.044)
+      p.rod('ink',[-.685,.433,.247],[-.788,-.947,-.253],.071)
+    }else if(has('triple sword dagger saber swords greatSword knife blade blades')){
       const n=has('triple')?3:has('swords')?2:1
       for(let i=0;i<n;i++){
         const handle=parts(prop).group('Blade',.13*i,0,.096*i)
@@ -121,7 +125,7 @@ export function equipment(parent,s,fist,d,grip=parent){
       drum(accent,0,2.15,0,.061,.803,.308,.98,9)
       prop.rotation.z=.478
     }
-    if(has('whip chain chains'))line('brown',.027,[0,0,0],[-.306,-.823,0],[-.607,-.472,.318],[-.236,.672,.395])
+    if(d.name!=='Loki'&&has('whip chain chains'))line('brown',.027,[0,0,0],[-.306,-.823,0],[-.607,-.472,.318],[-.236,.672,.395])
     if(has('bottle mug meat')){
       drum('brown',0,.303,0,.149,.113,.461)
       ball(has('meat')?'brown':'white',0,.543,0,.189,.139,.193)
@@ -141,6 +145,8 @@ export function equipment(parent,s,fist,d,grip=parent){
     if(has('ice')){
       around(11,(x,z,i)=>rod('ice',[x*.166,-.163,z*.167],[x*.309,.288+(i%3)*.153,z*.293],.104,.006))
       ball('sky',0,0,.097,.199)
+    }else if(d.name==='King'&&has('flame')){
+      around(7,(x,z,i)=>emit(p,'fire',x*.16,.967,-.331+z*.156,.203,.668+i%3*.164,'orange','yellow'))
     }else if(has('flame magma')){
       const edge=d.name==='Marco'?'sky':has('magma')?'red':'orange'
       around(9,(x,z,i)=>emit(hand,'fire',x*.178,-.172,z*.184,.159,.58+.17*(i%3),edge,'yellow'))
@@ -148,7 +154,8 @@ export function equipment(parent,s,fist,d,grip=parent){
     if(has('backpack'))p.box('blue',0,.64,-.411,.731,.747,.393)
     if(has('wings darkWings batWings swans')){
       const pair=p.group('Shoulder wings',0,.721,-.237)
-      pair.scale.set(.532,.644,.714)
+      if(d.name==='King')pair.scale.set(.811,.944,.714)
+      else pair.scale.set(.532,.644,.714)
       wings(parts(pair),has('darkWings batWings')?'ink':'white',has('batWings'))
     }
     if(has('drums'))for(let i=-2;i<=2;i++){

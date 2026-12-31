@@ -72,7 +72,12 @@ export function emperorPortrait(p,d){
       }
     }
     d.marks?.({pen,oval,fill,eyeLine})
-    if(koby){
+    if(name==='Sakazuki'){
+      oval(ink,0,mouth,.195,.054,.013)
+      oval('white',0,mouth,.181,.045,.017)
+      pen(ink,.005,[[-.176,mouth],[0,mouth+.014],[.18,mouth-.012]],.025)
+      if(!d.look)for(const s of sides)pen(ink,.035,[[s*.264,-.295],[s*.183,-.401],[s*.108,-.45],[0,-.441]],.028)
+    }else if(koby){
       pen(ink,.007,[[-.113,mouth],[0,mouth+.014],[.113,mouth]])
     }else if(name==='Portgas D. Ace'&&d.costume){
       pen(ink,.012,[[-.156,mouth+.014],[0,mouth+.033],[.164,mouth+.009]])
