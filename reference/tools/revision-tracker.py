@@ -76,7 +76,7 @@ with target.open('w') as f:
 def count(group,step):
     return sum(r[2]==group and r[3]==step for r in rows)
 lines=['# Character revision queue','',
-    '[Filter the full list](character-revision-queue.csv) · [Visual comparison](character-revision-queue.html) · [Review criteria](base-character-likeness.md) · [Wardrobe audit](character-outfits.csv)','',
+    '[Before and after](character-before-after.html) · [Filter the full list](character-revision-queue.csv) · [Visual comparison](character-revision-queue.html) · [Review criteria](base-character-likeness.md) · [Wardrobe audit](character-outfits.csv)','',
     f'[Complete gallery inventory](character-gallery.csv) · {len(gallery)} characters · {len(inventory)} selectable appearances including the accepted crew. Run `node reference/tools/revision-geometry.mjs` to check the meshes for every entry. This check cannot establish visual likeness.','',
     f'**Outfit check** · {sum(r[23] for r in rows)} open characters appear at multiple islands with no alternate outfit or story look listed. Filter the visual comparison by “Multiple islands, standard outfit only” to review them. Some characters keep the same clothes across visits.','',
     'The ten accepted Straw Hats are excluded. Scene means a named actor in a scripted story beat or fight. Island lead means a named priority actor on a location model who is absent from scripted scenes. Crew covers every pirate group in the atlas, including former members. Scene and island lead take priority over crew, so each open character appears once. Island appearances are counted separately.','',

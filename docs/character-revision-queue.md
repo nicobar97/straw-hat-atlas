@@ -1,6 +1,6 @@
 # Character revision queue
 
-[Filter the full list](character-revision-queue.csv) · [Visual comparison](character-revision-queue.html) · [Review criteria](base-character-likeness.md) · [Wardrobe audit](character-outfits.csv)
+[Before and after](character-before-after.html) · [Filter the full list](character-revision-queue.csv) · [Visual comparison](character-revision-queue.html) · [Review criteria](base-character-likeness.md) · [Wardrobe audit](character-outfits.csv)
 
 [Complete gallery inventory](character-gallery.csv) · 475 characters · 1950 selectable appearances including the accepted crew. Run `node reference/tools/revision-geometry.mjs` to check the meshes for every entry. This check cannot establish visual likeness.
 
