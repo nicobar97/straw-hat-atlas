@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 14 needs correction · 451 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 15 needs correction · 450 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -480,7 +480,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 201 | Urouge | `person-urouge` | [study](https://one-piecewiki.com/wiki/urouge/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 202 | Borsalino | `person-borsalino` | [study](https://one-piecewiki.com/wiki/borsalino/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 202 | Borsalino | `person-borsalino` | [study](https://one-piecewiki.com/wiki/borsalino/) | needs correction | Stubble and curls revised | Suit front needs overlap | Legs and hem revised | Glasses and epaulettes | Hands at pockets | Rear missing | [record](likeness-borsalino.md) |
 | pending |  |  |  |  |  |  |  |
 | 203 | Sentomaru | `person-sentomaru` | [study](https://one-piecewiki.com/wiki/sentomaru/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
