@@ -1,6 +1,6 @@
 # Base character likeness · 1:1 review
 
-0 verified · 10 accepted by user · 24 needs correction · 441 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
+0 verified · 10 accepted by user · 25 needs correction · 440 pending · [Local comparison page](base-character-likeness.html) · [Spreadsheet](base-character-likeness.csv)
 
 ## Goal for this iteration
 
@@ -198,7 +198,7 @@ Use a separate record for each reviewed ID. Link it from the roster so measureme
 | pending |  |  |  |  |  |  |  |
 | 60 | Ipponmatsu | `person-ipponmatsu` | [study](https://one-piecewiki.com/wiki/ipponmatsu/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
 | pending |  |  |  |  |  |  |  |
-| 61 | Monkey D. Dragon | `person-monkeyddragon` | [study](https://one-piecewiki.com/wiki/monkey-d-dragon/) | accepted by user | Straw Hat crew excluded from this pass. No new verification claimed. |
+| 61 | Monkey D. Dragon | `person-monkeyddragon` | [study](https://one-piecewiki.com/wiki/monkey-d-dragon/) | needs correction | Stern eyes, stubble and pointed hairline | Closed green cloak with rust lining | Ankles 106/335 vs 94/277 | Linked red diamonds over left eye | Hands concealed, both shoes grounded | Tattoo depth, head turn, repeating hair and drapery remain open | [record](likeness-monkey-d-dragon.md) |
 | pending |  |  |  |  |  |  |  |
 | 62 | Laboon | `animal-laboon` | [study](https://one-piecewiki.com/wiki/laboon/) | needs correction | Eyes and tooth row lowered | Navy hide revised | Head and fins revised | Crest and scars added | Underwater pose unknown | Water hides body | [record](likeness-laboon.md) |
 | pending |  |  |  |  |  |  |  |
